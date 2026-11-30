@@ -60,11 +60,11 @@ and an `events` table with their events.
 <TabItem label="CLI / API">
 
 ```bash
-kbagent job list --component-id keboola.ex-gcalendar --limit 1
-kbagent storage tables --bucket-id in.c-my-bucket
+kbagent job list --component-id keboola.ex-gcalendar --config-id 123456789 --limit 1
+kbagent storage tables --bucket-id in.c-keboola-ex-gcalendar-123456789
 ```
 
-Replace `in.c-my-bucket` with the bucket your configuration writes to; `status` shows `success`, and `id` lists the `calendars` and `events` tables with their `rows_count`.
+Replace `123456789` with your configuration ID: `status` shows whether the job succeeded, and `id` lists the `calendars` and `events` tables it loaded, with their `rows_count`.
 
 </TabItem>
 </Tabs>

@@ -125,11 +125,11 @@ private network.
 <TabItem label="CLI / API">
 
 ```bash
-kbagent job list --component-id ex-generic-v2 --limit 1
+kbagent job list --component-id ex-generic-v2 --config-id 123456789 --limit 1
 kbagent storage tables --bucket-id in.c-my-bucket
 ```
 
-Replace `in.c-my-bucket` with your configuration's output bucket; `status` shows `success`, and each table in `id` has a `rows_count` above zero.
+Replace `123456789` with your configuration ID and `in.c-my-bucket` with the bucket set in your configuration's `outputBucket` (the **Output Bucket** field): `status` shows whether the job succeeded, and each table in `id` has a `rows_count` above zero.
 
 </TabItem>
 </Tabs>

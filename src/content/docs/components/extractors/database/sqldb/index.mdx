@@ -78,11 +78,11 @@ destination name shown in its table detail.
 <TabItem label="CLI / API">
 
 ```bash
-kbagent job list --component-id keboola.ex-db-mysql --limit 1
-kbagent storage tables --bucket-id in.c-my-bucket
+kbagent job list --component-id keboola.ex-db-mysql --config-id 123456789 --limit 1
+kbagent storage tables --bucket-id in.c-keboola-ex-db-mysql-123456789
 ```
 
-Use your connector's component ID instead of `keboola.ex-db-mysql` (for example `keboola.ex-db-mssql` for SQL Server) and its bucket instead of `in.c-my-bucket`; `status` shows `success`, and `id` lists one table per enabled row with its `rows_count`.
+Replace `123456789` with your configuration ID, and for another database use your connector's component ID and bucket (for example `keboola.ex-db-mssql` and `in.c-keboola-ex-db-mssql-123456789` for SQL Server). If a row's table detail sets a destination in another bucket, use that bucket: `status` shows whether the job succeeded, and `id` lists the table it loaded for each enabled row, with its `rows_count`.
 
 </TabItem>
 </Tabs>

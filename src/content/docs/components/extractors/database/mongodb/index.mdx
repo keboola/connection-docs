@@ -84,11 +84,11 @@ your mapping defines.
 <TabItem label="CLI / API">
 
 ```bash
-kbagent job list --component-id keboola.ex-mongodb --limit 1
-kbagent storage tables --bucket-id in.c-my-bucket
+kbagent job list --component-id keboola.ex-mongodb --config-id 123456789 --limit 1
+kbagent storage tables --bucket-id in.c-keboola-ex-mongodb-123456789
 ```
 
-Replace `in.c-my-bucket` with the bucket your configuration writes to; `status` shows `success`, and `id` lists the table named after the export's **Name** with its `rows_count`.
+Replace `123456789` with your configuration ID: `status` shows whether the job succeeded, and `id` lists the table it loaded, named after the export's **Name**, with its `rows_count`.
 
 </TabItem>
 </Tabs>

@@ -202,11 +202,11 @@ campaign, and `campaigns__links`. With the output bucket `ge-tutorial` used here
 <TabItem label="CLI / API">
 
 ```bash
-kbagent job list --component-id ex-generic-v2 --limit 1
+kbagent job list --component-id ex-generic-v2 --config-id 123456789 --limit 1
 kbagent storage tables --bucket-id in.c-ge-tutorial
 ```
 
-If you used another output bucket, replace `in.c-ge-tutorial`; `status` shows `success`, `id` lists `in.c-ge-tutorial.campaigns` and `in.c-ge-tutorial.campaigns__links`, and the `rows_count` of `campaigns` is your number of campaigns.
+Replace `123456789` with your configuration ID, and `in.c-ge-tutorial` if you used another output bucket: `status` shows whether the job succeeded, `id` lists `in.c-ge-tutorial.campaigns` and `in.c-ge-tutorial.campaigns__links`, and the `rows_count` of `campaigns` is your number of campaigns.
 
 </TabItem>
 </Tabs>
