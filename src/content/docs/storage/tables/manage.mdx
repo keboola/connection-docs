@@ -8,6 +8,7 @@ description: 'Manage Storage tables: create an alias, set or remove a primary ke
 search_keywords: [create alias, alias table, primary key, set primary key, truncate table, delete rows, empty table, change column type, change data type, typed table, non-typed table, precision, length]
 ---
 
+import { Tabs, TabItem } from '@astrojs/starlight/components';
 import Prereqs from '../../../../components/Prereqs.astro';
 
 Step-by-step tasks for an existing Storage table. The first four start from its table detail; the last three deal with
@@ -20,12 +21,13 @@ column data types. What tables, aliases and primary keys are is explained in [Ta
 The first four tasks start the same way: open **Storage → Tables & Buckets**, open the bucket, and select the table. Its
 **table detail** opens at the top of the screen, with a three-dots menu on the right.
 
-<Prereqs id="before-you-start" needs={[]}>
+<Prereqs id="before-you-start" needs={[]} tabs={3}>
   <li><strong>The table you want to change.</strong> For <a href="#keep-the-lengths-and-precisions-of-a-typed-table">Keep the lengths and precisions</a>, the bucket you create it in instead.</li>
   <li><strong>A project role that can change data in Storage.</strong> The ReadOnly role can't; see <a href="/management/project/users/#user-roles">User roles</a>.</li>
   <li><strong>For the data type tasks that call the Storage API:</strong> a <a href="/management/project/tokens/">Storage API token</a> with write access to the table's bucket. Your master token has it.</li>
   <li><strong>For the typed table tasks:</strong> a project on Snowflake or BigQuery. The Table Definition API and column definition updates work only there.</li>
   <li><strong>For the transformation examples:</strong> a Snowflake SQL transformation. The queries on this page are written for Snowflake.</li>
+  <span slot="cli"><a href="/cli/getting-started/">kbagent</a>, connected to your project. The checks only read.</span>
 </Prereqs>
 
 {/* Checked 2026-11-30: Storage API OpenAPI spec (api.keboola.com/specs/storage.json). The 403 responses of tables-definition, delete column and update column definition ask for bucket or table write access, not bucket management; add column lists no 403. */}
@@ -45,7 +47,34 @@ The first four tasks start the same way: open **Storage → Tables & Buckets**, 
 **Result:** the table detail of the alias contains a reference to the source table and the filters applied. You can
 adjust the alias filters even after the alias table has been created.
 
-**Check:** open the alias table from its bucket. Its table detail names the source table and the filter you set.
+**Check:**
+
+<Tabs syncKey="howto">
+<TabItem label="Prompt">
+
+```text title="Prompt" wrap
+Is the table in.c-my-bucket.my-alias an alias? Which table is its source, and which filter does it use?
+```
+
+Kai only reads here, so by default it asks for no approval, and its answer links to what it found in your project.
+
+</TabItem>
+<TabItem label="UI">
+
+Open the alias table from its bucket. Its table detail names the source table and the filter you set.
+
+</TabItem>
+<TabItem label="CLI / API">
+
+```bash
+kbagent --json storage table-detail --table-id in.c-my-bucket.my-alias
+```
+
+Use your alias table's ID. In the output's `data`, `is_alias` is `true` for an alias table.
+{/* VERIFY(Nikita): key names against kbagent 1.4.1 --json output */}
+
+</TabItem>
+</Tabs>
 
 ![Screenshot - Simple alias result](/storage/tables/create-simple-alias-result.png)
 
@@ -79,7 +108,33 @@ To remove an existing primary key, click the **bin** icon:
 **Result:** the table has the new primary key, or none. Be aware that creating or removing the primary key can take
 some time on large tables.
 
-**Check:** the table detail shows the primary key columns you selected, or no primary key after you removed it.
+**Check:**
+
+<Tabs syncKey="howto">
+<TabItem label="Prompt">
+
+```text title="Prompt" wrap
+What is the primary key of the table in.c-my-bucket.my-table?
+```
+
+Kai only reads here, so by default it asks for no approval, and its answer links to what it found in your project.
+
+</TabItem>
+<TabItem label="UI">
+
+The table detail shows the primary key columns you selected, or no primary key after you removed it.
+
+</TabItem>
+<TabItem label="CLI / API">
+
+```bash
+kbagent --json storage table-detail --table-id in.c-my-bucket.my-table
+```
+
+Use your table ID. In the output's `data`, `primary_key` lists the key columns, or is empty after you removed it.
+
+</TabItem>
+</Tabs>
 
 ## Truncate a table
 
@@ -96,7 +151,33 @@ duplication, or to automate scheduled table resets (e.g., overwriting temporary 
 
 **Result:** the table has no rows; its columns, primary key and metadata are unchanged.
 
-**Check:** the table's data sample is empty, and its columns are the same as before.
+**Check:**
+
+<Tabs syncKey="howto">
+<TabItem label="Prompt">
+
+```text title="Prompt" wrap
+How many rows does the table in.c-my-bucket.my-table have now, and which columns?
+```
+
+Kai only reads here, so by default it asks for no approval, and its answer links to what it found in your project.
+
+</TabItem>
+<TabItem label="UI">
+
+The table's data sample is empty, and its columns are the same as before.
+
+</TabItem>
+<TabItem label="CLI / API">
+
+```bash
+kbagent --json storage table-detail --table-id in.c-my-bucket.my-table
+```
+
+In the output's `data`, `rows_count` is `0`, and `columns` lists the same columns as before.
+
+</TabItem>
+</Tabs>
 
 ## Delete rows
 
@@ -116,7 +197,33 @@ synchronizing data with external systems (e.g., deleting stale records).
 
 **Result:** the matching rows are gone from the table.
 
-**Check:** the table's data sample no longer has rows that match your filters.
+**Check:**
+
+<Tabs syncKey="howto">
+<TabItem label="Prompt">
+
+```text title="Prompt" wrap
+Does the table in.c-my-bucket.my-table still have rows where my-column is my-value? How many rows does it have now?
+```
+
+Kai only reads here, so by default it asks for no approval, and its answer links to what it found in your project.
+
+</TabItem>
+<TabItem label="UI">
+
+The table's data sample no longer has rows that match your filters.
+
+</TabItem>
+<TabItem label="CLI / API">
+
+```bash
+kbagent --json storage table-detail --table-id in.c-my-bucket.my-table
+```
+
+Use your table ID. In the output's `data`, `rows_count` is lower than before by the number of rows you deleted.
+
+</TabItem>
+</Tabs>
 
 To delete rows before each incremental load of a transformation instead, use the
 **Delete rows** option of the [transformation output mapping](/transformations/mappings/output/), with Incremental
@@ -144,7 +251,33 @@ Be cautious when dropping and recreating tables. If a job creates a table, it wi
 
 **Result:** the table keeps the lengths and precisions you defined, as long as the data written to it matches that structure.
 
-**Check:** after the jobs run, the **Schema** tab of the table still shows the lengths and precisions you defined.
+**Check:**
+
+<Tabs syncKey="howto">
+<TabItem label="Prompt">
+
+```text title="Prompt" wrap
+Show the columns of the table in.c-my-bucket.my-table with the data type, length and precision of each.
+```
+
+Kai only reads here, so by default it asks for no approval, and its answer links to what it found in your project.
+
+</TabItem>
+<TabItem label="UI">
+
+After the jobs run, the **Schema** tab of the table still shows the lengths and precisions you defined.
+
+</TabItem>
+<TabItem label="CLI / API">
+
+```bash
+kbagent --json storage table-detail --table-id in.c-my-bucket.my-table
+```
+
+Use your table ID. In the output's `data`, `definition` lists each column with its type and length.
+
+</TabItem>
+</Tabs>
 
 ## Change a column type in a typed table
 
@@ -175,7 +308,33 @@ Assume you have a column `date` of type `VARCHAR` in a typed table, and you want
 the `date_timestamp` column of type `TIMESTAMP` holds the data of every row, all configurations use it, and the `date`
 column is removed.
 
-**Check:** on the **Schema** tab, the new full-load table shows the types you defined. For the incremental table, `date_timestamp` is listed as a timestamp column and `date` is gone.
+**Check:**
+
+<Tabs syncKey="howto">
+<TabItem label="Prompt">
+
+```text title="Prompt" wrap
+Show the columns of the table in.c-my-bucket.my-table and the data type of each. Is there still a column named date?
+```
+
+Kai only reads here, so by default it asks for no approval, and its answer links to what it found in your project.
+
+</TabItem>
+<TabItem label="UI">
+
+On the **Schema** tab, the new full-load table shows the types you defined. For the incremental table, `date_timestamp` is listed as a timestamp column and `date` is gone.
+
+</TabItem>
+<TabItem label="CLI / API">
+
+```bash
+kbagent --json storage table-detail --table-id in.c-my-bucket.my-table
+```
+
+Use your table ID. In the output's `data`, `definition` lists each column with its type; for the incremental table, `date_timestamp` is a timestamp and `columns` no longer has `date`.
+
+</TabItem>
+</Tabs>
 
 ## Widen a text column
 
@@ -195,7 +354,33 @@ To change the length without running a transformation, call the Storage API's [u
 
 **Result:** the column accepts the longer values, and the rows already in the table are unchanged.
 
-**Check:** the **Schema** tab shows the column with its new length.
+**Check:**
+
+<Tabs syncKey="howto">
+<TabItem label="Prompt">
+
+```text title="Prompt" wrap
+What is the data type and length of each column in the table in.c-my-bucket.my-table?
+```
+
+Kai only reads here, so by default it asks for no approval, and its answer links to what it found in your project.
+
+</TabItem>
+<TabItem label="UI">
+
+The **Schema** tab shows the column with its new length.
+
+</TabItem>
+<TabItem label="CLI / API">
+
+```bash
+kbagent --json storage table-detail --table-id in.c-my-bucket.my-table
+```
+
+Use your table ID. In the output's `data`, `definition` shows the column with its new length.
+
+</TabItem>
+</Tabs>
 
 ## Create a typed table from a non-typed table
 
@@ -232,7 +417,33 @@ If you have a non-typed table, `non_typed_table`, with undefined data types and 
 
 **Result:** `typed_table` is a new typed table. It should now include the appropriate data types.
 
-**Check:** the **Schema** tab of `typed_table` shows a data type for each of its four columns.
+**Check:**
+
+<Tabs syncKey="howto">
+<TabItem label="Prompt">
+
+```text title="Prompt" wrap
+Show the columns of the table typed_table and the data type of each.
+```
+
+Kai only reads here, so by default it asks for no approval, and its answer links to what it found in your project.
+
+</TabItem>
+<TabItem label="UI">
+
+The **Schema** tab of `typed_table` shows a data type for each of its four columns.
+
+</TabItem>
+<TabItem label="CLI / API">
+
+```bash
+kbagent --json storage table-detail --table-id out.c-my-bucket.typed_table
+```
+
+Use the bucket you wrote it to. In the output's `data`, `definition` lists each column with its type.
+
+</TabItem>
+</Tabs>
 
 ***Note:** [Incremental loading](/storage/tables/incremental-loading/#incremental-loading) cannot be used when creating a typed table in this manner.*
 

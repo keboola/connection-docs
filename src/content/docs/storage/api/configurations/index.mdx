@@ -7,6 +7,7 @@ redirect_from:
     - /integrate/storage/api/configurations/
 ---
 
+import { Tabs, TabItem } from '@astrojs/starlight/components';
 import Prereqs from '../../../../../components/Prereqs.astro';
 
 
@@ -93,11 +94,12 @@ will use `keboola.ex-aws-s3` --- the AWS S3 extractor.
 
 {/* How-to-type page. Source: keboola/connection-docs history; classified 2026-10-13. */}
 
-<Prereqs id="before-you-start" needs={[]}>
+<Prereqs id="before-you-start" needs={[]} tabs={3}>
   <li><strong>A Storage API token with access to the component.</strong> A master token has access to all components. A limited token has none by default, so add the component to it: see <a href="/management/project/tokens/#limited-access-to-components">Limited access to components</a>.</li>
   <li><strong>The <code>componentId</code></strong> of the component, from the index call above or the Developer Portal.</li>
   <li><strong>A configuration of that component</strong> and its ID. Create it in the UI first, as <a href="#configuration-structure">Configuration structure</a> recommends.</li>
   <li><strong>An HTTP client</strong> such as <code>curl</code> or Postman. The examples use the US stack, <code>connection.keboola.com</code>; on another <a href="/overview/#stacks">stack</a>, use its URL.</li>
+  <span slot="cli"><a href="/cli/getting-started/">kbagent</a>, connected to your project. The checks only read.</span>
 </Prereqs>
 
 ## Configuration Structure
@@ -537,7 +539,34 @@ It will return the ID of the newly created configuration:
 }
 ```
 
-**Check:** open the component in the Keboola UI. Its list of configurations shows the copy you created, and the **Versions** tab of your configuration lists the versions your API calls created, the rollback among them.
+**Check:**
+
+<Tabs syncKey="howto">
+<TabItem label="Prompt">
+
+```text title="Prompt" wrap
+List the configurations of the keboola.ex-aws-s3 component. Is test-copy among them, and what is the current version of the configuration 364479526?
+```
+
+Kai only reads here, so by default it asks for no approval, and its answer links to what it found in your project.
+
+</TabItem>
+<TabItem label="UI">
+
+Open the component in the Keboola UI. Its list of configurations shows the copy you created, and the **Versions** tab of your configuration lists the versions your API calls created, the rollback among them.
+
+</TabItem>
+<TabItem label="CLI / API">
+
+```bash
+kbagent --json config list --component-id keboola.ex-aws-s3
+```
+
+Use your component ID. In the output's `data`, `config_name` lists `test-copy`, with its new ID in `config_id`.
+{/* VERIFY(Nikita): key names against kbagent 1.4.1 --json output */}
+
+</TabItem>
+</Tabs>
 
 ---
 
