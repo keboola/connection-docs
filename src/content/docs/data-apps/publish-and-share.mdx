@@ -5,16 +5,18 @@ slug: 'data-apps/publish-and-share'
 description: Publish a Keboola app and share it with your team or external users.
 ---
 
+import { Tabs, TabItem } from '@astrojs/starlight/components';
 import Prereqs from '../../../components/Prereqs.astro';
 
 Once your app is ready, publish it and share the link with the people who need it.
 
 {/* How-to-type page. Typed 2026-11-27 with its prerequisites and check step (T4/T5). */}
 
-<Prereqs id="before-you-start" needs={[]}>
+<Prereqs id="before-you-start" needs={[]} tabs={3}>
   <li><strong>An app in your project</strong>, built with Kai (<a href="/data-apps/getting-started/">Build your first app with Kai</a>) or from your own code (<a href="/data-apps/build-locally/">Build locally</a>).</li>
   <li><strong>A project role other than ReadOnly</strong>, which can't deploy an app or change its configuration.</li>
   <li><strong>For OIDC, GitHub, GitLab or JumpCloud sign-in:</strong> an OAuth app registered in that provider's console, so you need the right to register applications there (for Google, the <strong>Owner</strong> or <strong>OAuth Config Editor</strong> role on a Google Cloud project). <strong>Basic (Password)</strong>, the default, and <strong>None</strong> need nothing outside Keboola. See <a href="/data-apps/authentication/">Authentication</a>.</li>
+  <span slot="cli"><a href="/cli/getting-started/">kbagent</a>, connected to your project. The checks only read.</span>
 </Prereqs>
 
 {/* VERIFY(Nikita): which roles can deploy an app and change its authentication under Governed Change Management. Only keboola/ui, or a walk in such a project, settles it. */}
@@ -30,8 +32,34 @@ An app is "published" once it's deployed and reachable at its URL, with the righ
 2. **Set authentication.** Choose who can open it — a shared password, SSO, GitHub, and more. See [Authentication](/data-apps/authentication/).
 3. **Share the URL.** Anyone who passes the app's authentication can open it.
 
-**Check:** the app's status badge reads **Running**, and the **App access** card on its **Overview** tab shows the **App URL**
+**Check:**
+
+<Tabs syncKey="howto">
+<TabItem label="Prompt">
+
+```text title="Prompt" wrap
+Is the app my-app running, and what is its URL?
+```
+
+Kai only reads here, so it asks for no approval, and its answer links to what it found in your project.
+
+</TabItem>
+<TabItem label="UI">
+
+The app's status badge reads **Running**, and the **App access** card on its **Overview** tab shows the **App URL**
 with an **Open** button. Open the URL: with **Basic (Password)**, the app asks for the password before it opens.
+
+</TabItem>
+<TabItem label="CLI / API">
+
+```bash
+kbagent --json data-app list
+```
+
+Under `data`, find your app by `name`: `state` shows whether it runs, and `url` is its App URL. {/* VERIFY(Nikita): key names against kbagent 1.4.1 --json output */}
+
+</TabItem>
+</Tabs>
 {/* Source for Running: operate.md, checked 2026-10-14 (Start shows Starting, then Deploying, then Running). VERIFY(Nikita): the badge after a first deploy, and whether the Apps list uses the same label. */}
 
 ## Share with your team
