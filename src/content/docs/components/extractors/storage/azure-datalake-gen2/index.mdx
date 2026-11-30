@@ -1,6 +1,6 @@
 ---
 title: Azure Datalake Gen 2
-lastUpdated: 2026-11-27
+lastUpdated: 2026-11-30
 slug: 'components/extractors/storage/azure-datalake-gen2'
 description: 'Load CSV files from an Azure Datalake Gen2 file system into Keboola tables with an account name and key, and set wildcards and CSV options.'
 redirect_from:
@@ -9,7 +9,6 @@ redirect_from:
 
 import { Tabs, TabItem } from '@astrojs/starlight/components';
 import Prereqs from '../../../../../../components/Prereqs.astro';
-
 
 
 This data source connector loads a single or multiple CSV files from a filesystem in Azure Datalake Gen2 and stores them in tables 
@@ -28,27 +27,24 @@ you save them to Keboola Storage.
 </Prereqs>
 
 ## Configuration
-[Create a new configuration](/components/configurations/#create-a-configuration) of the **Azure Datalake Gen 2** connector.
+[Create a new configuration](/components/configurations/#create-a-configuration) of the **Azure Data Lake Gen2** connector.
 
 ### Authentication 
-Fill in the Account name, key and file system you wish to retrieve data from.
-
-![Screenshot - Azure Datalake Gen2 Credentials](/components/extractors/storage/azure-datalake-gen2/auth.png)
-
+Fill in the **Account Name**, **Account Key** and **File System** you wish to retrieve data from.
 
 
 ## Add Tables
-To create a new table, click the **New Table** button and assign it a name.
+To create a new table, click **Add row** in the **Rows** section and assign it a name.
 It will be used to create the destination table name in Storage and can be modified.
 
-![Screenshot - Create table](/components/extractors/storage/azure-datalake-gen2/new_table.png)
+![Screenshot - An Azure Data Lake Gen2 configuration with Add row marked](/components/extractors/storage/azure-datalake-gen2/azure-datalake-gen2-add-row.png)
 
 Configured tables are stored as [configuration rows](/components/#configuration-rows).
 Each table has different settings (key, load type, etc.) but they all share the same credentials.
 
 ### Source
 
-![Screenshot - Azure Datalake Gen2 Settings](/components/extractors/storage/azure-datalake-gen2/source.png)
+{/* VERIFY(Nikita): no screenshot of the row page (Search Key, additional source settings). The old 2019 shot (a person's name) was removed; the row page needs a configuration row, and only empty configurations may be created in project 264. Also check there: **Reset State** (the old UI said Clear State), the row-number column name (`azure_row_filename` below; the old UI said `azure_row_number`) and the undocumented **Add Timestamp To Filename** option. */}
 
 For each table you have to specify the folder in the Azure Datalake Gen2 and a **Search Key**.
 The **Search Key** can be a path to a single file or a prefix to multiple files
@@ -65,8 +61,6 @@ The **additional source settings** section allows you to set up the following:
 
 ### CSV Settings
 
-![Screenshot - Azure Datalake Gen2 Settings](/components/extractors/storage/azure-datalake-gen2/csv_settings.png)
-
 - **Delimiter** and **Enclosure** specify the CSV format settings.
 - **Header** specifies how the destination table column names are obtained:
   - **CSV file(s) contain(s) a header row**: All downloaded files contain a row with the CSV header. The connector obtains 
@@ -78,8 +72,6 @@ The **additional source settings** section allows you to set up the following:
                  
 ### Destination
 
-![Screenshot - Azure Datalake Gen2 Settings](/components/extractors/storage/azure-datalake-gen2/destination.png)
-
 - The initial value in **Storage Table Name** is derived from the configuration table name. You can change it at any time; however,
 the [Storage bucket](/storage/buckets/) where the table will be saved cannot be changed.
 - **Incremental Load** will turn on [incremental loading to Storage](/storage/tables/incremental-loading/#incremental-loading). The result of the
@@ -88,8 +80,6 @@ incremental load depends on other settings (mainly **Primary Key**).
 and **New Files Only** to create a configuration that incrementally loads all new files into a table in Storage.
 
 ## Processing Settings
-
-![Screenshot - Azure Datalake Gen2 Settings](/components/extractors/storage/azure-datalake-gen2/processing_settings.png)
 
  - **Decompress**: All downloaded files will be decompressed (currently supporting ZIP and GZIP). All files in all archives
  will be imported into a single Storage table.

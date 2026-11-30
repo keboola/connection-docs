@@ -1,6 +1,6 @@
 ---
 title: Google Drive Sheets
-lastUpdated: 2026-11-27
+lastUpdated: 2026-11-30
 slug: 'components/extractors/storage/google-drive'
 description: 'Import sheets from Google Drive spreadsheets into tables in your project after you authorize your Google account, and rename the destination tables.'
 redirect_from:
@@ -10,7 +10,6 @@ redirect_from:
 
 import { Tabs, TabItem } from '@astrojs/starlight/components';
 import Prereqs from '../../../../../../components/Prereqs.astro';
-
 
 
 Each sheet you select lands as its own table in one bucket of the current project.
@@ -25,27 +24,23 @@ Each sheet you select lands as its own table in one bucket of the current projec
 {/* Checked 2026-11-27: keboola/components components/ex-google-drive/README.md lists the scopes drive, spreadsheets.readonly, userinfo.profile and userinfo.email. */}
 
 ## Configuration
-[Create a new configuration](/components/configurations/#create-a-configuration) of the **Google Drive** connector.
+[Create a new configuration](/components/configurations/#create-a-configuration) of the **Google Sheets** connector.
 Then click **Authorize Account** to [authorize the configuration](/components/authorization/). 
 
 Click **New Sheet** to configure extraction and **Select spreadsheet** to list accessible spreadsheets 
-in your account:
+in your account.
 
-![Screenshot - Empty configuration](/components/extractors/storage/google-drive/google-drive-1.png)
+![Screenshot - A Google Sheets configuration with New Sheet marked](/components/extractors/storage/google-drive/google-drive-new-sheet.png)
 
 You may be asked once again to log in. In that case, use the same account in which you authorized the first step of the setup.
 Choose the document you want to import:
 
 ![Screenshot - Select document](/components/extractors/storage/google-drive/google-drive-2.png)
 
-The sheets of the selected document are shown; you can select which sheets you want to import:
-
-![Screenshot - Select sheet](/components/extractors/storage/google-drive/google-drive-3.png)
+The sheets of the selected document are shown; you can select which sheets you want to import.
 
 ## Modify Configuration
-When a sheet is added to the connector, it is displayed in the list of extracted sheets:
-
-![Screenshot - Sheet list](/components/extractors/storage/google-drive/google-drive-4.png)
+When a sheet is added to the connector, it is displayed in the list of extracted sheets.
 
 Configured tables are stored as [configuration rows](/components/#configuration-rows).
 The list shows the name (and the link) of the imported document and sheet, and also the name of the destination

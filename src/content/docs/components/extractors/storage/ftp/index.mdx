@@ -1,6 +1,6 @@
 ---
 title: FTP 
-lastUpdated: 2026-11-27
+lastUpdated: 2026-11-30
 slug: 'components/extractors/storage/ftp'
 description: 'Load CSV files from FTP, FTPS or SFTP servers into Keboola tables with a password or private key, and pick files with a path or glob pattern.'
 redirect_from:
@@ -9,7 +9,6 @@ redirect_from:
 
 import { Tabs, TabItem } from '@astrojs/starlight/components';
 import Prereqs from '../../../../../../components/Prereqs.astro';
-
 
 
 Set up the connection once, then add a table for each file or group of files you want to load.
@@ -26,19 +25,19 @@ Set up the connection once, then add a table for each file or group of files you
 
 ## Configuration
 [Create a new configuration](/components/configurations/#create-a-configuration) of the **FTP** connector.
-To access the files on FTP, you need to set up access credentials.
+To access the files on FTP, you need to set up access credentials: choose the **Connection Type**, then fill in **Hostname/IP**, **Port**, **Username** and **Password**.
 
-![Screenshot - FTP extractor server configuration](/components/extractors/storage/ftp/ftp-1.png)
+![Screenshot - An FTP configuration with Connection Type marked](/components/extractors/storage/ftp/ftp-connection-type.png)
 
 You can use a private key for the **SFTP** connection type. If you fill in the private key,
 the connector will use it for login instead of the password. You can also change
 the port for each connection method. The default port for **FTP** and **FTPS** is **21**, and for **SFTP**, it is **22**.
 
 ## Add Tables
-To create a new table, click the **Add Table** button and assign a name. It will
+To create a new table, click **Add row** in the **Rows** section and assign a name. It will
 be used to create the destination table name in Storage and can be modified.
 
-![Screenshot - FTP extractor create table](/components/extractors/storage/ftp/ftp-2.png)
+![Screenshot - An FTP configuration with Add row marked](/components/extractors/storage/ftp/ftp-add-row.png)
 
 Configured tables are stored as [configuration rows](/components/#configuration-rows).
 Each table has a different setting, but all tables share the same credentials to the server.
@@ -49,7 +48,7 @@ use the glob syntax (for testing the glob path, you can use the [Glob tester](ht
 If you want to list inside subdirectories (e.g., `/dir/**/*.csv`), please make sure that your FTP server
 supports a recursive list of directories.
 
-![Screenshot - FTP extractor download settings](/components/extractors/storage/ftp/ftp-3.png)
+{/* VERIFY(Nikita): no screenshot of the row page (Path). The old 2019 shot (a person's name, avatar) was removed; the row page needs a configuration row, and only empty configurations may be created in project 264. Also check **Reset State** there (the old UI said Clear State). */}
 
 - **New Files Only**: The connector will keep track of downloaded files and will continue with the unprocessed files
  on the next run. To reset the state which keeps track of the progress and enables to continue with new files, 
@@ -60,8 +59,6 @@ supports a recursive list of directories.
 ### Save Settings
 Now determine how to save the data in Storage.
 
-![Screenshot - FTP extractor save settings](/components/extractors/storage/ftp/ftp-4.png)
-
 - The initial value in **Table Name** is derived from the configuration table name. You can change it at any time; however,
 the [Storage bucket](/storage/buckets/) where the table will be saved cannot be changed.
 - **Incremental Load** will turn on [incremental loading to Storage](/storage/tables/incremental-loading/#incremental-loading). The result of the
@@ -70,8 +67,6 @@ incremental load depends on other settings (mainly **Primary Key**).
 
 ### Header & Primary Key
 There are three options for determining column names:
-
-![Screenshot - FTP extractor header & primary key](/components/extractors/storage/ftp/ftp-5.png)
 
 - **Set header manually** -- enables the Set Header input to manually specify all columns in the table.
 - **Read from the file header** -- assumes that each file has a header in the first row. A random file will be chosen to extract the header, and the first row in all files will be removed.
@@ -83,8 +78,6 @@ and **New Files Only** to create a configuration that incrementally loads all ne
 ### Audit
 The data source connector can optionally add audit columns to the table. `ftp_filename` adds the processed file name, and `ftp_row_number`
 adds the row number in the source file.
-
-![Screenshot - FTP extractor audit](/components/extractors/storage/ftp/ftp-6.png)
 
 Save the table and click **Run Component**.
 

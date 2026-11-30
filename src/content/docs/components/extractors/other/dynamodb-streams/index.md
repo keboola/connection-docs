@@ -1,12 +1,11 @@
 ---
 title: DynamoDB Streams
-lastUpdated: 2026-10-14
+lastUpdated: 2026-11-30
 slug: 'components/extractors/other/dynamodb-streams'
 description: 'Download data from DynamoDB Streams with an AWS access key ID and secret, region and table name, in back-fill mode or incrementally using a state file.'
 redirect_from:
     - /extractors/other/dynamodb-streams/
 ---
-
 
 
 This data source connector downloads data from DynamoDB Streams. It supports back-fill mode and incremental fetching.
@@ -31,10 +30,12 @@ Fill in the following parameters:
 
 
 ## Row Configuration
+In the **Rows** section, click **Add row**, then fill in:
+
 - **Table Name** (table) - [REQ] DynamoDB Table Name
 - **Attributes** (attributes) - [OPT] Comma separated list of attributes
 
-![Screenshot - DynamoDB Streams Confguration](/components/extractors/other/dynamodb-streams/dynamodb-streams.png)
+![Screenshot - A DynamoDB Streams configuration with Add row marked](/components/extractors/other/dynamodb-streams/dynamodb-streams-add-row.png)
 
 When done, **save** the configuration. 
 

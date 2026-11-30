@@ -1,6 +1,6 @@
 ---
 title: Geocoding Augmentation
-lastUpdated: 2026-11-27
+lastUpdated: 2026-11-30
 slug: 'components/extractors/other/geocoding-augmentation'
 description: 'Add latitude and longitude to place names or addresses, or find the closest place for coordinates, using Google Maps, OpenStreetMap or another provider.'
 redirect_from:
@@ -9,7 +9,6 @@ redirect_from:
 
 import { Tabs, TabItem } from '@astrojs/starlight/components';
 import Prereqs from '../../../../../../components/Prereqs.astro';
-
 
 
 This data source connector provides detailed data for locations specified by their names, addresses, or coordinates.
@@ -38,7 +37,9 @@ Specify a single table in the [output mapping](/transformations/mappings/output/
 and select the **geocode** method in the configuration. You can use the `openstreetmap` provider for free.
 (The names of the input and CSV files are arbitrary, and so are the names of the columns.)
 
-![Screenshot - Add coordinates to locations](/components/extractors/other/geocoding-augmentation/geocoding-1.png)
+To add the input table, click **Add Table Input**.
+
+![Screenshot - A Geocoding Augmentation configuration with Add Table Input marked](/components/extractors/other/geocoding-augmentation/geocoding-add-table-input.png)
 
 ### Augment Coordinates
 In this mode of operation, specify the geographical latitude and longitude. The connector
@@ -50,8 +51,6 @@ You can test the extraction on this [sample file](/components/extractors/other/g
 Specify a single table in the [output mapping](/transformations/mappings/output/), 
 and select the **reverse** method in the configuration.
 (The names of the input and CSV files are arbitrary, so are the names of the columns.) 
-
-![Screenshot - Add locations to coordinates](/components/extractors/other/geocoding-augmentation/geocoding-2.png)
 
 Save the configuration and click **Run Component**.
 

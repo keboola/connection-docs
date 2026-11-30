@@ -1,13 +1,12 @@
 ---
 title: Dark Sky
-lastUpdated: 2026-11-19
+lastUpdated: 2026-11-30
 slug: 'components/extractors/other/dark-sky'
 description: 'The Dark Sky connector no longer works since its API ended in March 2023; see the input and output of existing configurations, or move to Weather API.'
 redirect_from:
     - /extractors/other/dark-sky/
 
 ---
-
 
 
 :::caution[Deprecated — this connector no longer works]
@@ -25,8 +24,6 @@ To configure the connector, you provided tables with locations, your Dark Sky AP
 ## API Secret Key
 The connector authenticated with a Dark Sky API Secret key. **New keys are no longer issued** — the sign-up and documentation pages now redirect to Apple's WeatherKit announcement.
 
-![Screenshot - Dark Sky API key](/components/extractors/other/dark-sky/dark-sky-token.png)
-
 ## Configuration
 [Create a new configuration](/components/configurations/#create-a-configuration) of the **Dark Sky** connector.
 
@@ -40,8 +37,6 @@ Each table must contain the following columns in this particular order:
 Column names are not important. The only condition that has to be matched is the column order. 
 If you have a table with more columns, or the order of your columns is different, use the advanced input mapping and 
 select the required columns in the desired order.
-
-![Screenshot - Advanced Input Mapping](/components/extractors/other/dark-sky/input-mapping.png)
 
 ### Sample input table
 

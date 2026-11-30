@@ -1,6 +1,6 @@
 ---
 title: HTTP
-lastUpdated: 2026-11-27
+lastUpdated: 2026-11-30
 slug: 'components/extractors/storage/http'
 description: 'Download a CSV file or a ZIP or GZ archive from an HTTP or HTTPS base URL into a Keboola table, one file per configuration row.'
 redirect_from:
@@ -9,7 +9,6 @@ redirect_from:
 
 import { Tabs, TabItem } from '@astrojs/starlight/components';
 import Prereqs from '../../../../../../components/Prereqs.astro';
-
 
 
 This data source connector loads a single CSV file from an HTTP/HTTPS URL and stores it in Storage.
@@ -29,16 +28,16 @@ This data source connector loads a single CSV file from an HTTP/HTTPS URL and st
 Open **Base URL and Connection Options** and enter a base URL -- the prefix for all downloaded CSV files from a given website
 *(for example, `https://help.keboola.com`; you can then test the extraction on our sample tables)*.
 
-![Screenshot - Base URL](/components/extractors/storage/http/http-1.png)
+![Screenshot - An HTTP configuration with Base URL and Connection Options marked](/components/extractors/storage/http/http-base-url.png)
 
 The base URL can also contain folder specification if the same folder is used for all files downloaded using this base URL.
 
 ## Add Rows
-Each file you download is a configuration row. Click **Add Row** in the **Rows** section,
+Each file you download is a configuration row. Click **Add row** in the **Rows** section,
 assign a name, and click **Create**. The name seeds the destination table name in Storage and
 can be changed afterwards.
 
-![Screenshot - Create table](/components/extractors/storage/http/http-2.png)
+![Screenshot - An HTTP configuration with Add row marked](/components/extractors/storage/http/http-add-row.png)
 
 Each table has different settings (path, load type, etc.) but they all share the same base URL.
 The configuration can extract as many tables as you wish *(to add more test tables, use our other sample tables: /getting-started/account.csv, /getting-started/level.csv, and /getting-started/user.csv)*. Configured tables are stored as [configuration rows](/components/#configuration-rows).
@@ -48,14 +47,12 @@ The configuration can extract as many tables as you wish *(to add more test tabl
 For each table you have to specify a path that leads to a single CSV file or to an archive (GZ and ZIP are supported),
 which will be imported into a single table in Storage.
 
-![Screenshot - Download Settings](/components/extractors/storage/http/http-3.png)
+![Screenshot - An HTTP configuration row with Path marked](/components/extractors/storage/http/http-path.png)
 
 *(If you used our example base URL `https://help.keboola.com` and
 want to load one of our tutorial tables, enter its path, e.g., `/getting-started/opportunity.csv`.)*
 
 ### Save Settings
-
-![Screenshot - Save Settings](/components/extractors/storage/http/http-4.png)
 
 - The initial value in **Table name** is derived from the row name. You can change it at any time; however,
 the [Storage bucket](/storage/buckets/) where the table will be saved to cannot be changed.
@@ -64,8 +61,6 @@ incremental load depends on other settings (mainly **Primary Key**).
 - **Delimiter** and **Enclosure** specify the CSV settings.
 
 ### Header & Primary Key
-
-![Screenshot - Header & Primary Key](/components/extractors/storage/http/http-5.png)
 
 The **Read Header** option defaults to *Read the header from the file(s) header*. There are three options for determining column names:
 

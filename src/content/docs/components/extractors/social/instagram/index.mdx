@@ -1,6 +1,6 @@
 ---
 title: Instagram
-lastUpdated: 2026-11-27
+lastUpdated: 2026-11-30
 slug: 'components/extractors/social/instagram'
 description: 'Extract Instagram Business Account media, comments and insights through a connected Facebook page, with queries that set the endpoint and fields.'
 redirect_from:
@@ -9,7 +9,6 @@ redirect_from:
 
 import { Tabs, TabItem } from '@astrojs/starlight/components';
 import Prereqs from '../../../../../../components/Prereqs.astro';
-
 
 
 This data source connector uses the [Instagram Graph API](https://developers.facebook.com/docs/instagram-api) (built on the 
@@ -38,18 +37,16 @@ Optionally, you can use `Direct token insert` to specify a manually generated ac
 You can always revoke the authorization by removing the **Keboola IG data source** from the list
 in the [Facebook apps tab](https://www.facebook.com/settings?tab=applications) (under settings).
 
-![Screenshot - Authorize configuration](/components/extractors/social/instagram/instagram-1.png)
+![Screenshot - An Instagram configuration with Authorize Account marked](/components/extractors/social/instagram/instagram-authorize.png)
 
 From the list of fetched Instagram Business Accounts associated with the authorized Facebook account, select 
 the one you want to extract from.
-
-![Screenshot - Select Instagram business Account](/components/extractors/social/instagram/instagram-2.png)
 
 ## Create New Query
 Create a new query and specify what data to extract. If you choose a preconfigured template,
 all necessary fields will be filled automatically.
 
-![Screenshot - New Query](/components/extractors/social/instagram/instagram-3.png)
+{/* VERIFY(Nikita): no screenshot of creating a query. The old shot (2019 UI) was removed; the control appears only in an authorized configuration, and project 264 has no authorized Instagram account. */}
 
 The query describes the connector request to be sent to the Instagram Graph API that is built on the Facebook 
 Graph API. Knowing the API will make creating a query easy because all options except `name` represent the 
@@ -170,4 +167,4 @@ top parent is named `page`, and it represents Instagram Business Account id.
 Instagram Graph API versioning follows Facebook Graph API versioning. You can set the version of the Facebook Graph API that will be applied for all requests made to the API
 by the Instagram data source connector. Read more about the Graph API versions [here](https://developers.facebook.com/docs/graph-api/changelog/versions).
 
-![Screenshot - Api Version](/components/extractors/social/instagram/instagram-4.png)
+{/* VERIFY(Nikita): no screenshot of where the API version is set. The old dialog shot was removed; it needs an authorized configuration, and project 264 has no authorized Instagram account. */}

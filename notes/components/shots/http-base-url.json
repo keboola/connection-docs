@@ -1,0 +1,33 @@
+{
+  "viewport": [
+    760,
+    720
+  ],
+  "top": 52,
+  "hideAvatars": true,
+  "mask": [
+    {
+      "pattern": "[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[a-z]{2,}",
+      "with": "user@example.com"
+    },
+    {
+      "pattern": "\\d+ (minutes|hours) ago",
+      "with": "2 hours ago"
+    }
+  ],
+  "out": "/tmp/keboola-clips/http-base-url",
+  "steps": [
+    {
+      "goto": "https://connection.europe-west3.gcp.keboola.com/admin/projects/264/branch/434234/components/keboola.ex-http/01kz5050bhhezq9scmd0t9c73f"
+    },
+    {
+      "wait": 3500
+    },
+    {
+      "shot": "s",
+      "ring": {
+        "text": "Base URL and Connection Options"
+      }
+    }
+  ]
+}
