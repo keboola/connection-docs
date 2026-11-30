@@ -1,6 +1,6 @@
 ---
 title: Keboola Model Context Protocol (MCP) Server
-lastUpdated: 2026-11-27
+lastUpdated: 2026-11-30
 slug: 'ai/mcp-server'
 description: 'Connect Cursor, Claude, ChatGPT, Windsurf, VS Code, Make or another MCP client to your Keboola project, limit its tools, or run the MCP server locally.'
 search_keywords: [mcp, mcp server]
@@ -48,9 +48,6 @@ Keboola's MCP Server brings powerful AI agents like Claude and Cursor directly i
 - Update and run data pipelines before key meetings — no technical help required.
 - Automatically generate clear, human-readable descriptions down to the column level for full data transparency.
 
-
-![Claude debug error flow in MCP Server](/ai/mcp-server/mcp-claude-debug-error.gif)
-
 <Prereqs id="before-you-start" needs={[]}>
   <li><strong>A Keboola account</strong> with access to a project. The remote server runs on the multi-tenant stacks; a <a href="#running-the-mcp-server-locally">local server</a> works with any stack.</li>
   <li><strong>An MCP client</strong> that supports remote Streamable HTTP connections with OAuth, such as Claude, ChatGPT, Cursor, Windsurf, VS Code or Make. A client without it can connect through the <a href="#via-mcp-remote-adapter-fallback"><code>mcp-remote</code></a> adapter, which needs Node.js.</li>
@@ -78,6 +75,7 @@ In case your AI assistant supports remote connection, you can connect to Keboola
      - `https://mcp.north-europe.azure.keboola.com/mcp`
      - `https://mcp.europe-west3.gcp.keboola.com/mcp`
    - You can find the url in your Keboola [Project Settings](/management/project/) under the tab `MCP Server`
+     {/* VERIFY(Nikita): on 2026-11-30 project 264's Project Settings had no MCP Server tab (Project, Users, Branch Protection, Features, All workspaces, Kai Agent, Account, Developer settings). Find where the server URL lives today and add a ringed still of it; this step has no picture. */}
      - In there you can also find specific instructions for various clients.
 2. Copy the server URL and paste it into your AI assistant's settings.
 3. Once you save the settings and refresh your AI assistant, you will be prompted to authenticate with your Keboola account, then choose which project(s) to work in (see [Choosing Your Project(s)](#choosing-your-projects) below).

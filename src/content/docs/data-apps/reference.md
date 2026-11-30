@@ -1,6 +1,6 @@
 ---
 title: Apps reference
-lastUpdated: 2026-11-19
+lastUpdated: 2026-11-30
 slug: 'data-apps/reference'
 description: Per-app settings, environment variables, data access, backend versions, and limits for Keboola apps.
 redirect_from:
@@ -205,11 +205,9 @@ The Suspend/Resume feature saves resources by putting your app to sleep after a 
 
 If you open the URL of a sleeping app, it triggers wakeup and shows a **waking up** page.
 
-![Waking up](/data-apps/proxy-wakeup.png)
-
 If something goes wrong, a **wakeup error** page appears; click **Show More** for details.
 
-![Wakeup error](/data-apps/proxy-error-wakeing-up.png)
+<!-- VERIFY(Nikita): the picture that stood here showed a 404 "not found in the stack" page, not a wakeup error page with Show More. Check what a failed wakeup shows today, and shoot it with a ring on Show More if the button still exists. -->
 
 If a deploy or start of a stopped or sleeping app fails, Keboola stops trying, and visits no longer wake the app. Its URL shows a page headed **This app is not running** instead, which tells visitors to contact the app's maintainer. The app's page in Keboola warns that it "was disabled because it failed to start automatically multiple times", though one failed start is enough. It stays off until someone fixes the cause and starts it by hand with **Start**, which turns waking on visits back on (`kbagent data-app deploy` starts it from a terminal); [Troubleshooting](/data-apps/troubleshooting/#sleeping-and-waking) explains how to find the cause. A failed **Redeploy** of a running app doesn't disable it: the previous version keeps running.
 
@@ -221,7 +219,13 @@ When you **Deploy**, a wizard prompts for the backend version, the backend size 
 
 If the app deployment job fails, you can see the logs from its container in the event log of the deployment job. For example, there may be a conflict with the specified packages:
 
-![Job error log](/data-apps/job-error-log.png)
+```text
+Failed to build fbprophet
+ERROR: Could not build wheels for fbprophet, which is required to install pyproject.toml-based projects
+./run.sh: line 39: streamlit: command not found
+```
+
+<!-- VERIFY(Nikita): no picture of where the deployment job's event log is. The old screenshot was a 2023 job page from another stack. Project 264's docs-screenshots branch has no Data Apps page, and causing a failed deployment is not allowed. Shoot a ringed still of a failed deploy job's events in a project that has one. -->
 
 ## Limits
 

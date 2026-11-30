@@ -1,6 +1,6 @@
 ---
 title: n8n Integration
-lastUpdated: 2026-11-27
+lastUpdated: 2026-11-30
 slug: 'external-integrations/n8n'
 description: 'Install the Keboola node in self-hosted n8n, connect it with a Storage API token, and build workflows that read from or write to Keboola tables.'
 ---
@@ -43,6 +43,7 @@ The Keboola node uses **API Key authentication**.
 
 1. In the n8n Editor UI, click the **Add** button (+) in the sidebar and select **Create Credential**.
 2. Search for **Keboola Token API** and click **Continue**.
+   {/* VERIFY(Nikita): the screenshot below shows the credential as "Keboola Storage API" (account "Keboola Storage account"), not "Keboola Token API". Check the name in n8n. */}
 3. Select your stack region from the dropdown:
    - [https://connection.keboola.com](https://connection.keboola.com) (Stack: AWS, Region: us-east-1)
    - [https://connection.eu-central-1.keboola.com](https://connection.eu-central-1.keboola.com) (Stack: AWS, Region: eu-central-1)

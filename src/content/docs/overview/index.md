@@ -1,6 +1,6 @@
 ---
 title: Keboola Overview
-lastUpdated: 2026-11-12
+lastUpdated: 2026-11-30
 slug: 'overview'
 description: "What Keboola is and how its parts fit together: deployment options, architecture, governance, extending the platform, and the terms you meet everywhere, including stacks, jobs, tokens and the APIs."
 redirect_from:
@@ -43,6 +43,8 @@ data warehouse structure for various needs and use cases.
 The following diagram illustrates the structure of a single Keboola project, composed of various categorized components described below.
 
 ![Keboola Architecture 1](/overview/project-structure1.png)
+
+<!-- VERIFY(Nikita): the diagram is dated. Its storage row lists Snowflake, Redshift, Synapse and Exasol and no BigQuery, and Apps and Kai are missing. Redraw it as a docs-visuals SVG. -->
 
 ### Data Source Connectors
 [Data source connectors](/components/extractors/), formerly known as extractors, are Keboola components used 
