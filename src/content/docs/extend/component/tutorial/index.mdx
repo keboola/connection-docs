@@ -21,22 +21,20 @@ pushed there by the [deploy script](/extend/component/deployment/) in your CI pi
 
 {/* Tutorial-type page. Typed 2026-11-27 with its prerequisites and check step (T4/T5). */}
 
-## Before you start
+<Prereqs id="before-you-start" needs={[]}>
+  <li><strong><a href="https://www.docker.com/why-docker">Docker</a>,</strong> for the component generator (PHP, R or CI-only templates) and to build and run the image locally. The <a href="#python">Python</a> template doesn't need it: CI builds the image.</li>
+  <li><strong>An account in the <a href="https://components.keboola.com/">Keboola Developer Portal</a>,</strong> which manages the list of components available in Keboola. See <a href="#get-a-developer-portal-account">Get a Developer Portal account</a>.</li>
+  <li><strong>Membership in a vendor in the Developer Portal,</strong> approved by the vendor administrator (or, for a new vendor, by Keboola).</li>
+  <li><strong>A Keboola project on one of the <a href="/overview/#stacks">stacks</a></strong> that you can log in to.</li>
+  <li><strong>Git,</strong> version 2.28 or later for the <a href="#python">Python</a> template.</li>
+  <li><strong>A <a href="https://github.com/">GitHub</a> account</strong> for the Python template's CI; with the generator, GitHub, Bitbucket or GitLab.</li>
+  <li><strong>For the <a href="#python">Python</a> template's CI, a <a href="https://hub.docker.com/">Docker Hub</a> account and access token</strong> for the <code>DOCKERHUB_USER</code> and <code>DOCKERHUB_TOKEN</code> secrets, unless your GitHub organization already sets them.</li>
+  <li><strong>For the <a href="#python">Python</a> template, Python with <code>pip</code> and <a href="https://docs.astral.sh/uv/">uv</a>:</strong> <code>pip</code> installs the cookiecutter tool, and uv locks the template's dependencies and brings the Python 3.14 the component runs on.</li>
+</Prereqs>
 
-- A computer with working [Docker](https://www.docker.com/why-docker), to develop the Keboola component code.
-  The [Python](#python) path can run the component locally without it.
-- An account in the [Keboola Developer Portal](https://components.keboola.com/), which manages the list of
-  components available in Keboola. You must be able to log in to it; how to get an account is below.
-- Membership in a vendor in the Developer Portal, approved by the vendor administrator (or, for a new
-  vendor, by Keboola).
-- A Keboola project on one of the [stacks](/overview/#stacks) that you can log in to. Joining or creating a
-  vendor should give you a development project.
-- A [GitHub](https://github.com/) account, and Git 2.28 or later to push the component repository.
-- For the [Python](#python) template's CI, a [Docker Hub](https://hub.docker.com/) account and access token
-  for the `DOCKERHUB_USER` and `DOCKERHUB_TOKEN` secrets, unless your GitHub organization already sets them.
-- For the [Python](#python) template: Python with `pip`, to install the cookiecutter tool, and
-  [uv](https://docs.astral.sh/uv/), which the template uses to lock its dependencies and which brings the
-  Python 3.14 the component runs on.
+{/* Checked 2026-11-30: Docker only for the generator route (cookiecutter-python-component README; CI builds the image); Git 2.28 from the template's hooks (pre_gen_project.py checks 2.28, post_gen_project.py runs `git init -b main`); Docker Hub secrets from keboola/component-ci actions/push-to-ecr. */}
+
+## Get a Developer Portal account
 
 The Developer Portal uses different credentials than Keboola. [Creating an account](https://components.keboola.com/auth/create-account) is free; it requires a working email address
 (to which a confirmation email will be sent) and a mobile phone for a mandatory two-factor authorization.
@@ -55,7 +53,6 @@ with a channel for receiving internal errors from your components. Anything supp
 by [Papertrail notifications](https://help.papertrailapp.com/kb/how-it-works/alerts#supported-services)
 is available, though e-mail or a Slack channel is most commonly used.
 
-When you are confirmed as a member of a vendor, you may proceed to creating your own component.
 The example component is written in the Python language, but no knowledge of Python is required.
 
 *Note: Even though the tutorial assumes using [GitHub](https://github.com/) + [Travis](https://www.travis-ci.com/) services, they are not required for extending Keboola.
@@ -277,3 +274,5 @@ all the details in the respective parts of the documentation:
 - [deployment settings](/extend/component/deployment/) (including [Bitbucket integration](/extend/component/deployment/#bitbucket-integration))
 - [UI settings](/extend/component/ui-options/)
 
+
+**Next:** [Input Mapping →](/extend/component/tutorial/input-mapping/)

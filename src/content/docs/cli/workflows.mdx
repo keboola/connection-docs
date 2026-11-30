@@ -16,15 +16,17 @@ Practical recipes for [kbagent](/cli/). Each is self-contained: a goal, the step
 {/* How-to-type page. Source: keboola/cli docs/guide.md + docs/use-cases.md. Flags flagged where not run live. */}
 
 <Prereqs id="before-you-start" needs={[]}>
-  <li>kbagent, installed and connected to your projects: <a href="/cli/getting-started/">Get started with kbagent</a>.</li>
-  <li>For onboarding a whole organization, a Manage API token of an organization admin (<code>org setup --org-id</code> requires one).</li>
-  <li>The admin role in the project for the recipes that create branches or workspaces. A project you connected with a token needs that admin's master token; a browser sign-in (<code>kbagent auth login</code>) works as it is. Creating tokens always needs a master <a href="/management/project/tokens/">token</a>.</li>
-  <li>Branches 2.0 (the <code>branches-merge-requests</code> feature) in the project, for merge requests.</li>
-  <li>Git, for the GitOps recipes and for linking a git branch to a dev branch.</li>
-  <li>For scheduling an AI agent, the agent's own CLI (<code>claude</code>, <code>codex</code> or <code>gemini</code>) on the machine that runs <code>kbagent serve</code> or <code>kbagent agent run</code>.</li>
+  <li><strong>kbagent, installed and connected to your projects:</strong> <a href="/cli/getting-started/">Get started with kbagent</a>.</li>
+  <li><strong>For onboarding a whole organization, a Manage API token of an organization admin</strong> (<code>org setup --org-id</code> requires one).</li>
+  <li><strong>For minting tokens (<code>token create</code>), a master <a href="/management/project/tokens/">token</a>:</strong> the token of your own user account, shown as <strong>Master</strong> in <code>kbagent token list</code>. The tokens <code>org setup</code> mints are not master tokens.</li>
+  <li><strong>Branches 2.0</strong> (the <code>branches-merge-requests</code> feature) in the project, for merge requests.</li>
+  <li><strong>Git,</strong> for the GitOps recipes and for linking a git branch to a dev branch.</li>
+  <li><strong>For scheduling an AI agent, the agent's own CLI</strong> (<code>claude</code>, <code>codex</code> or <code>gemini</code>) on the machine that runs <code>kbagent serve</code> or <code>kbagent agent run</code>.</li>
 </Prereqs>
 
-{/* Checked 2026-11-27 in keboola/cli docs/auth.md, "What works on a session project": branch and workspace work over bearer auth. */}
+{/* Checked 2026-11-30: keboola/cli commands/token.py and services/token_service.py guard a master token only for `token create` (and `config oauth-url`); `branch create` and `workspace` have no such guard. Storage API spec: branch create needs the `canManageDevBranches` right, workspace create write access to an output bucket. */}
+
+{/* VERIFY(Nikita): whether a browser session (`auth login`) passes the `isMasterToken` check for `kbagent token create` (token_service.py reads `isMasterToken` from project info; docs/auth.md does not say). Settle by running `token create` on a session project. */}
 
 {/* Checked 2026-11-27 in keboola/cli: server/agent_runner.py starts claude, codex or gemini as local subprocesses, and services/agent_service.py uses the same runner for `agent run`. */}
 

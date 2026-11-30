@@ -17,13 +17,13 @@ highlighting the steps specific to code patterns.
 {/* How-to-type page. Source: developers.keboola.com port; classified 2026-10-13. */}
 
 <Prereqs id="before-you-start" needs={[]}>
-  <li>Everything in the <a href="/extend/component/tutorial/#before-you-start">component quick start's list</a>, among them a Developer Portal account in a vendor, a Keboola project and a GitHub account.</li>
-  <li>A transformation type the pattern will support in that project, for example <code>keboola.snowflake-transformation</code>; see <a href="/extend/component/code-patterns/interface/#supported-components">Supported Components</a>.</li>
-  <li>A <a href="/management/project/tokens/">Storage API token</a> for the API calls. It needs access to the transformation component and to the code pattern component; a master token has access to all components.</li>
-  <li><code>curl</code> or another HTTP client.</li>
+  <li><strong>Everything in the <a href="/extend/component/tutorial/#before-you-start">component quick start's list</a>,</strong> among them a Developer Portal account in a vendor, a Keboola project and a GitHub account.</li>
+  <li><strong>A transformation type the pattern will support in that project,</strong> for example <code>keboola.snowflake-transformation</code>; see <a href="/extend/component/code-patterns/interface/#supported-components">Supported Components</a>.</li>
+  <li><strong>A <a href="/management/project/tokens/">Storage API token</a> for the API calls:</strong> a master token, or a token with access to the transformation component.</li>
+  <li><strong><code>curl</code> or another HTTP client.</strong></li>
 </Prereqs>
 
-{/* VERIFY(Nikita): whether the sync action that runs the code pattern checks the token's component access; the sync-actions service is not public. */}
+{/* VERIFY(Nikita): whether the sync action that runs the code pattern also needs access to the code pattern component; the sync-actions spec documents only the token header. Settle by calling the generate action with a token that has access to the transformation only. Until then the box recommends a master token. */}
 
 ## Creating Component
 First, follow the common steps for [creating a component](/extend/component/tutorial/):

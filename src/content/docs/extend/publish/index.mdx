@@ -21,20 +21,16 @@ That being said, any Keboola user can use any component, unless
 - the Keboola user (or their token) has a [limited access to the component](/storage/tokens/).
 - the component itself limits where it can run (in what projects and for which users).
 
-If you have not yet created your component, please go through the [tutorial](/extend/component/tutorial/), which will
-navigate you through creating an account in the [Developer Portal](https://components.keboola.com/) and
-[initializing the component](/extend/component/tutorial/).
-
 {/* How-to-type page. Source: developers.keboola.com port; classified 2026-10-13. */}
 
 <Prereqs id="before-you-start" needs={[]}>
-  <li>A component in the <a href="https://components.keboola.com/">Developer Portal</a>, deployed through the <a href="/extend/component/tutorial/">component quick start</a> and tested in a Keboola project.</li>
-  <li>Membership in the component's vendor, so you can request approval from its component list.</li>
-  <li>An icon and these fields filled in on the component: name, type, repository, short description, long description, license URL and documentation URL. The approval dialog below asks for them.</li>
-  <li>Every rule in the <a href="/extend/publish/checklist/">checklist</a> met.</li>
+  <li><strong>A component in the <a href="https://components.keboola.com/">Developer Portal</a>,</strong> deployed through the <a href="/extend/component/tutorial/">component quick start</a> and tested in a Keboola project.</li>
+  <li><strong>Membership in the component's vendor,</strong> so you can request approval from its component list.</li>
+  <li><strong>An icon and these fields filled in on the component:</strong> name, type, repository, short description, long description, license URL and documentation URL.</li>
+  <li><strong>Every rule in the <a href="/extend/publish/checklist/">checklist</a> met.</strong></li>
 </Prereqs>
 
-{/* VERIFY(Nikita): the list comes from the approval dialog screenshot (approve.png, 2017). Check the current Developer Portal dialog for the required fields. */}
+{/* Checked 2026-11-30: keboola/cli services/dev_portal_service.py `_REQUIRED_PUBLISH_FIELDS` lists the same eight (icon, name, type, repository, shortDescription, longDescription, licenseUrl, documentationUrl), checked before the publish call. */}
 
 ## Publishing Component
 A non-published component can be used without limitations, but it is not offered in the Keboola UI. It can only be used via

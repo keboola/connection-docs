@@ -17,7 +17,7 @@ This walkthrough takes you from nothing to browsing a real project with [kbagent
 {/* Tutorial-type page. Source: keboola/cli README + docs/TUTORIAL.md. Terminal output verified locally against demo project 264, 2026-07-13. */}
 
 <Prereqs needs={['project']}>
-  <li><strong>A terminal,</strong> with <code>curl</code> on macOS or Linux, or PowerShell on Windows with <code>winget</code> or uv already installed. You don't need Python: the install sets up uv, which brings its own.</li>
+  <li><strong>A terminal:</strong> on macOS or Linux, one with <code>curl</code>; on Windows, PowerShell, plus <code>winget</code> or uv for the recommended route (the Git for Windows and self-contained zip routes need neither). You don't need Python: the install sets up uv, which brings its own.</li>
   <li><strong>A browser to sign in to Keboola,</strong> or a Storage API token for the project. Step 2 shows where to get one.</li>
   <li><strong>For <a href="#connect-more-projects">Connect more projects</a> only:</strong> a Manage API token. A personal access token covers <code>--project-id</code>; <code>--org-id</code> needs an organization admin's token.</li>
 </Prereqs>
@@ -163,7 +163,9 @@ If you don't see **Agentic CLI** in your project's settings, create the token yo
 
 {/* Step 2's static-token half mirrors the Agentic CLI surface in the product UI (Settings → Developer settings → Agentic CLI): the same `kbagent project add --project <name> --url <stack>` and the read-only token that page can put into the command. Checked 2026-11-23 with kbagent 1.4.1: `project add --project` is gone ("removed in 1.0.0. Use --alias", exit 2). VERIFY(Nikita): check whether the Agentic CLI page now builds the command with `--alias`. That page is feature-flagged, hence the API Tokens fallback. Browser-login half (`auth login` + `auth register-projects`, `--all`, the device-code path, the `Auth` column) and the static-token-only features from keboola/cli docs/auth.md on main; narrowed to Kai and the Python SDK (plus one semantic-layer command) by the v0.94.0 release notes, keboola/cli#759. */}
 
-A Storage API token is enough for browsing. Some commands need an admin (master) token, e.g. creating branches or workspaces needs admin privileges. Token types and scoping options are covered in [API tokens](/management/project/tokens/).
+A Storage API token is enough for browsing. Creating branches needs a token that may manage development branches, and creating workspaces needs write access to an output bucket. Minting tokens with `kbagent token create` needs a master token. Token types and scoping options are covered in [API tokens](/management/project/tokens/).
+
+{/* Checked 2026-11-30: Storage API spec (POST dev-branches 403 without `canManageDevBranches`; POST workspaces 403 without write access to an output bucket); keboola/cli commands/token.py guards a master token for `token create`. */}
 
 :::caution
 kbagent only talks to your Keboola stack, but the config directory stores project credentials. Treat it as sensitive, and never paste tokens into shared terminals or commit them.

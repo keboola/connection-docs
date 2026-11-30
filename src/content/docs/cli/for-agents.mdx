@@ -16,9 +16,9 @@ import Prereqs from '../../../components/Prereqs.astro';
 {/* How-to-type page. Typed 2026-11-27 with its prerequisites and check steps (T4/T5). */}
 
 <Prereqs id="before-you-start" needs={[]}>
-  <li>For the client routes, one of the five AI clients: Claude Code, Claude Desktop, Cursor, VS Code with Copilot, or the ChatGPT app.</li>
-  <li>A Keboola project you can sign in to, or a Storage API token for it: <a href="/cli/getting-started/#step-2--connect-your-project">connect your project</a>.</li>
-  <li>A real terminal, for installing kbagent and signing in. Claude Code is one; the other four clients need a separate one.</li>
+  <li><strong>For the client routes, one of the five AI clients:</strong> Claude Code, Claude Desktop, Cursor, VS Code with Copilot, or the ChatGPT app.</li>
+  <li><strong>A Keboola project you can sign in to,</strong> or a Storage API token for it: <a href="/cli/getting-started/#step-2--connect-your-project">connect your project</a>.</li>
+  <li><strong>A real terminal,</strong> for installing kbagent and signing in. Claude Code is one; the other four clients need a separate one.</li>
 </Prereqs>
 
 {/* Source: keboola/cli README ("For AI agents") + `kbagent context` + `kbagent doctor`. The `/keboola` subagent and `context` sections verified 2026-07-13; the plugin, marketplace and per-client sections below carry their own 2026-08-26 dates. */}
@@ -59,7 +59,7 @@ Every client except Claude Code starts here.
 2. [Connect your project](/cli/getting-started/#step-2--connect-your-project). Sign in with `kbagent auth login`, or register it with a Storage API token.
 3. Check what you have: `kbagent doctor`
 
-Use a real terminal for all three. `auth login` opens a browser you have to finish at, and a tokenless `project add` prompts with hidden input, which needs a TTY an agent's tool-run shell does not have.
+`auth login` opens a browser you have to finish at, and a tokenless `project add` prompts with hidden input, which needs a TTY an agent's tool-run shell does not have.
 
 `kbagent doctor` sits here, with the steps it checks. It looks for a plugin under `~/.claude/plugins/cache`, so it cannot see a Cursor, VS Code or ChatGPT app install, and it cannot confirm the plugin half of your setup.
 

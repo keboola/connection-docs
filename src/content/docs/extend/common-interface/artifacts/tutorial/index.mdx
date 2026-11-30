@@ -15,17 +15,15 @@ This tutorial will show you how to work with artifacts.
 In the following example we will use Python Transformation component to produce and consume artifacts.
 But these principles would work inside any component.
 
-In the examples, we use the `curl` console tool to interact with our APIs.
-
 :::note
 Artifacts configuration can be created or edited only through the [Storage API](https://api.keboola.com/?service=storage), not in the UI.
 :::
 
 <Prereqs id="before-you-start" needs={[]}>
-  <li>The <code>artifacts</code> feature, enabled in your project: contact <a href="mailto:support@keboola.com">support@keboola.com</a> to enable it.</li>
-  <li>A <a href="/management/project/tokens/">Storage API token</a> for the API calls in each example. New tokens have no access to component configurations, so give it access to the Python transformation (<code>keboola.python-transformation-v2</code>), or use a master token.</li>
-  <li><code>curl</code> in a terminal.</li>
-  <li>For example 4, a project that already has <a href="/flows/flows-legacy/">Legacy Flows</a>. Projects where Legacy Flows can no longer be created can't run this example until the Conditional Flows question in step 3 is settled.</li>
+  <li><strong>The <code>artifacts</code> feature, enabled in your project:</strong> contact <a href="mailto:support@keboola.com">support@keboola.com</a> to enable it.</li>
+  <li><strong>A <a href="/management/project/tokens/">Storage API token</a></strong> for the API calls in examples 2 to 4. New tokens have no access to component configurations, so give it access to the Python transformation (<code>keboola.python-transformation-v2</code>), or use a master token.</li>
+  <li><strong><code>curl</code> in a terminal,</strong> for the API calls.</li>
+  <li><strong>For example 4, a project where you can create a <a href="/flows/flows-legacy/">Legacy Flow</a>,</strong> or an existing Legacy Flow you can add tasks to. Newer projects can't create Legacy Flows.</li>
 </Prereqs>
 
 {/* Checked 2026-11-20 in project 264: the UI says "Legacy Flows can no longer be created in this project" (see components/configurations). */}

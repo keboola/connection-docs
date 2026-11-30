@@ -15,11 +15,11 @@ replicated locally, so that you can analyze what is happening if something is no
 {/* Tutorial-type page. Source: developers.keboola.com port; classified 2026-10-13. */}
 
 <Prereqs id="before-you-start" needs={[]}>
-  <li>A component deployed through the <a href="/extend/component/tutorial/">component quick start</a>, and a configuration of it in a Keboola project.</li>
-  <li><a href="https://www.docker.com/">Docker</a> on your computer, to build and run the image locally.</li>
-  <li>A <a href="/management/project/tokens/">Storage API token</a> that can run the component, for the Queue API calls. New tokens have no access to components; a master token has access to all of them.</li>
-  <li><code>curl</code> or an API client such as Postman.</li>
-  <li>For <a href="#running-specific-tags">Running Specific Tags</a>: push access to the component's repository, to commit and tag a test version.</li>
+  <li><strong>A component deployed through the <a href="/extend/component/tutorial/">component quick start</a>.</strong> A saved configuration of it in a Keboola project helps (the examples refer to one by ID), but the debug job also takes the configuration inline as <code>configData</code>.</li>
+  <li><strong><a href="https://www.docker.com/">Docker</a> on your computer,</strong> to build and run the image locally.</li>
+  <li><strong>A <a href="/management/project/tokens/">Storage API token</a> that can run the component,</strong> for the Queue API calls. New tokens have no access to components; a master token has access to all of them.</li>
+  <li><strong><code>curl</code> or an API client such as Postman.</strong></li>
+  <li><strong>For <a href="#running-specific-tags">Running Specific Tags</a>, push access to the component's repository,</strong> to commit and tag a test version.</li>
 </Prereqs>
 
 ## Checking Errors and Version
@@ -28,7 +28,7 @@ application errors, you (or any other end user) will only see a generic error me
 
     Internal Error Something is broken. Our developers were notified about this error and will let you know what went wrong.
 
-At the same moment, you should get a full error message on your vendor [channel for receiving errors](/extend/component/tutorial/#before-you-start) (typically a Slack
+At the same moment, you should get a full error message on your vendor [channel for receiving errors](/extend/component/tutorial/#get-a-developer-portal-account) (typically a Slack
 or email message). If you have not received a message or you don't have a channel for receiving errors, contact us to set it up.
 
 Also, if the component is misbehaving, please double check that you are running the correct version. This can be done in
