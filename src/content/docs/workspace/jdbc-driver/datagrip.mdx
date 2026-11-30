@@ -1,24 +1,29 @@
 ---
 title: DataGrip Installation Guide
-lastUpdated: 2026-11-20
+lastUpdated: 2026-11-27
 sidebar:
   label: Connect DataGrip
 slug: 'workspace/jdbc-driver/datagrip'
 description: Register the Keboola JDBC driver in DataGrip or another JetBrains IDE, create a data source with a Storage API token, and run a first query.
 ---
 
+import Prereqs from '../../../../components/Prereqs.astro';
+
 
 
 This guide walks you through installing the Keboola JDBC driver in [DataGrip](https://www.jetbrains.com/datagrip/) and connecting to a Keboola project. The same flow works for any JetBrains IDE with the **Database Tools and SQL** plugin (IntelliJ Ultimate, PyCharm Professional, etc.).
 
-<!-- How-to-type page. Source: the page as it stood on main; shape only, content unchanged, checked 2026-11-19. -->
+{/* How-to-type page. Source: the page as it stood on main; shape only, content unchanged, checked 2026-11-19. */}
 
 **Goal:** DataGrip connected to your Keboola project through the [Keboola JDBC driver](/workspace/jdbc-driver/), ready to run SQL.
 
-## Prerequisites
+<Prereqs id="before-you-start" needs={[]}>
+  <li><strong>DataGrip 2023.1 or newer.</strong></li>
+  <li><strong>A Keboola Storage API token with workspace access.</strong> <a href="/workspace/jdbc-driver/#prerequisites-storage-api-token">Storage API token</a> shows how to create one.</li>
+  <li><strong>A workspace in the project.</strong> The driver connects to the newest one unless you set <code>workspace</code>; see <a href="/workspace/create/">Create a workspace</a>.</li>
+</Prereqs>
 
-- DataGrip 2023.1 or newer
-- A Keboola Storage API token with workspace access — see [Storage API token](/workspace/jdbc-driver/#prerequisites-storage-api-token) for how to create one
+{/* VERIFY(Nikita): whether the driver needs a Snowflake project. Its metadata uses Snowflake SHOW commands (keboola/jdbc-driver README.md, KeboolaDatabaseMetaData.java); not checked whether the Query Service path also works on BigQuery. If not, add "A project on Snowflake". */}
 
 ## 1. Download the driver
 
@@ -72,7 +77,7 @@ KEBOOLA HELP;
 SELECT * FROM _keboola.buckets LIMIT 10;
 ```
 
-**Result:** the output confirms the driver is wired up correctly. `KEBOOLA HELP` lists every Keboola-specific command. `_keboola.buckets` is one of five virtual tables exposing platform metadata (`components`, `events`, `jobs`, `tables`, `buckets`).
+**Check:** the output confirms the driver is wired up correctly. `KEBOOLA HELP` lists every Keboola-specific command. `_keboola.buckets` is one of five virtual tables exposing platform metadata (`components`, `events`, `jobs`, `tables`, `buckets`).
 
 ## Troubleshooting
 

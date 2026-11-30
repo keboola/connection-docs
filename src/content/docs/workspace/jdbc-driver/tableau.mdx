@@ -1,17 +1,19 @@
 ---
 title: Tableau Desktop Installation Guide
-lastUpdated: 2026-11-20
+lastUpdated: 2026-11-27
 sidebar:
   label: Connect Tableau
 slug: 'workspace/jdbc-driver/tableau'
 description: Put the Keboola JDBC driver in Tableau's drivers folder, connect with a Storage API token in the Password field, and run a first query.
 ---
 
+import Prereqs from '../../../../components/Prereqs.astro';
+
 
 
 This guide walks you through installing the Keboola JDBC driver in [Tableau Desktop](https://www.tableau.com/products/desktop) using the generic **Other Databases (JDBC)** connector.
 
-<!-- How-to-type page. Source: the page as it stood on main; shape only, content unchanged, checked 2026-11-19. -->
+{/* How-to-type page. Source: the page as it stood on main; shape only, content unchanged, checked 2026-11-19. */}
 
 **Goal:** Tableau Desktop connected to your Keboola project through the [Keboola JDBC driver](/workspace/jdbc-driver/).
 
@@ -19,10 +21,13 @@ This guide walks you through installing the Keboola JDBC driver in [Tableau Desk
 Tableau's JDBC connector has no UI for custom driver properties. Supply the Storage API token in the **Password** field — the driver accepts it there so the token stays out of the JDBC URL. (Tableau stores the URL as plaintext in saved/published data sources, but treats the password as a credential.)
 :::
 
-## Prerequisites
+<Prereqs id="before-you-start" needs={[]}>
+  <li><strong>Tableau Desktop 2021.1 or newer.</strong> Older versions have an unreliable JDBC connector.</li>
+  <li><strong>A Keboola Storage API token with workspace access.</strong> <a href="/workspace/jdbc-driver/#prerequisites-storage-api-token">Storage API token</a> shows how to create one.</li>
+  <li><strong>A workspace in the project.</strong> The driver connects to the newest one unless you set <code>workspace</code>; see <a href="/workspace/create/">Create a workspace</a>.</li>
+</Prereqs>
 
-- Tableau Desktop 2021.1 or newer (older versions have an unreliable JDBC connector)
-- A Keboola Storage API token with workspace access — see [Storage API token](/workspace/jdbc-driver/#prerequisites-storage-api-token) for how to create one
+{/* VERIFY(Nikita): whether the driver needs a Snowflake project. Its metadata uses Snowflake SHOW commands (keboola/jdbc-driver README.md, KeboolaDatabaseMetaData.java); not checked whether the Query Service path also works on BigQuery. If not, add "A project on Snowflake". */}
 
 ## 1. Download the driver
 
@@ -70,7 +75,7 @@ In the data source pane, switch to **New Custom SQL** and run:
 SELECT * FROM _keboola.buckets LIMIT 10
 ```
 
-**Result:** this returns one row per bucket in your project and confirms the driver is wired up. `_keboola.buckets` is one of five virtual tables exposing Keboola platform metadata (`components`, `events`, `jobs`, `tables`, `buckets`).
+**Check:** this returns one row per bucket in your project and confirms the driver is wired up. `_keboola.buckets` is one of five virtual tables exposing Keboola platform metadata (`components`, `events`, `jobs`, `tables`, `buckets`).
 
 To browse real Snowflake tables, pick a database and schema from the left-hand pane — Tableau will populate them via standard JDBC metadata calls.
 

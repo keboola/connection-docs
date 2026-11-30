@@ -1,9 +1,11 @@
 ---
 title: Code Patterns
-lastUpdated: 2026-11-18
+lastUpdated: 2026-11-27
 description: 'Generate transformation code from a form with a Code Pattern: where to find patterns, creating a transformation, mapping, parameters, and generated code.'
 slug: 'transformations/code-patterns'
 ---
+
+import Prereqs from '../../../../components/Prereqs.astro';
 
 
 
@@ -11,6 +13,13 @@ Code Pattern is a special type of [component](/components/) that
 
 - generates code based on [parameters](#parameters-form), and
 - can be used in the user interface of [New Transformations](/transformations/).
+
+{/* How-to-type page. Typed 2026-11-27 with its prerequisites and check step (T4/T5). */}
+
+<Prereqs id="before-you-start" needs={[]}>
+  <li><strong>A transformation type that a code pattern supports.</strong> The public SCD code pattern works with Snowflake SQL and Synapse transformations. A pattern shows up in <strong>Use predefined code pattern</strong> only for the transformation types it lists.</li>
+  <li><strong>A project role that can create configurations.</strong> The <strong>ReadOnly</strong> role cannot. In projects with Governed Change Management, Developers and Reviewers work in a development branch and can't edit the production branch. See <a href="/management/project/users/#user-roles">user roles</a>.</li>
+</Prereqs>
 
 ## List of Code Patterns
 
@@ -93,4 +102,7 @@ on the code pattern component with the actual parameters. The result is then sav
 ![Screenshot -- Generated Code](/transformations/code-patterns/overview-6-code.png)
 
 After the code has been generated, you can [run the job](/management/jobs/#running-jobs) the standard way.
+
+**Check:** the generated code shows up read-only in the transformation, next to a **Regenerate Code** button,
+and the job detail of the run shows the status **Success**.
 

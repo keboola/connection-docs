@@ -1,16 +1,25 @@
 ---
 title: Create a workspace and load data
-lastUpdated: 2026-11-20
+lastUpdated: 2026-11-27
 slug: 'workspace/create'
 sidebar:
   label: Create a Workspace
 description: 'Create a Python, R or SQL workspace, load Storage tables and files into it, unload the results, and turn the workspace into a transformation.'
 ---
 
+import Prereqs from '../../../components/Prereqs.astro';
+
 This page has the step-by-step tasks for a [workspace](/workspace/), from creating it to moving its results back to
 Storage. To open the workspace in JupyterLab or a SQL tool, see [Connect to a workspace](/workspace/connect/).
 
-<!-- How-to-type page. Source: the former single Workspace page on main; split by type, text carried over, checked 2026-11-19. -->
+{/* How-to-type page. Source: the former single Workspace page on main; split by type, text carried over, checked 2026-11-19. */}
+
+<Prereqs id="before-you-start" needs={[]}>
+  <li><strong>A project role other than ReadOnly</strong>, which can't create or change configurations. In projects with Governed Change Management, Developers and Reviewers work in a development branch and can't edit the production branch. See <a href="/management/project/users/#user-roles">User roles</a>.</li>
+  <li><strong>To load data:</strong> the tables or files in <a href="/storage/">Storage</a>.</li>
+</Prereqs>
+
+{/* Checked 2026-11-30: workspaces are configurations and jobs of the component keboola.sandboxes (Storage API index), and ReadOnly can't create configurations or run components (User roles). Code-level inference, not a UI test. */}
 
 ## Create a workspace
 
@@ -28,7 +37,7 @@ Storage. To open the workspace in JupyterLab or a SQL tool, see [Connect to a wo
 3. Enter a **Name** and, optionally, a **Description**. The other fields depend on the workspace type and come
    with a default: a Python or R workspace has **Backend Version**, **Backend Size**, **Auto Sleep Timeout** and
    **Share with all project users**; a Snowflake SQL workspace has **Folder** and **Share with all project users**, and no choice of authentication.
-   <!-- Checked 2026-11-20 in the UI of project 264: the New Snowflake SQL Workspace form had Name, Description, Folder, Share with all project users and Create Workspace. VERIFY(Nikita): whether projects with dynamic backends also show Backend Size there. -->
+   {/* Checked 2026-11-20 in the UI of project 264: the New Snowflake SQL Workspace form had Name, Description, Folder, Share with all project users and Create Workspace. VERIFY(Nikita): whether projects with dynamic backends also show Backend Size there. */}
    Where the dialog offers **Grant read-only access to all storage data**, ticking it enables
    [read-only input mapping](/workspace/#read-only-input-mapping); where it shows a **Read-Only Access** note
    instead, the workspace gets read-only access to all project data by default.
@@ -37,7 +46,7 @@ Storage. To open the workspace in JupyterLab or a SQL tool, see [Connect to a wo
 
 4. Click **Create Workspace**.
 
-<!-- Checked 2026-11-20: field and button names from workspace-create-2.png and sql-editor/02-create-workspace-action.jpg. -->
+{/* Checked 2026-11-20: field and button names from workspace-create-2.png and sql-editor/02-create-workspace-action.jpg. */}
 
 Creating the workspace takes a few seconds, so it will take a while before it appears:
 
@@ -46,6 +55,9 @@ Creating the workspace takes a few seconds, so it will take a while before it ap
 **Result:** once the workspace is ready, you'll see it in the workspace list:
 
 ![Workspace - Running](/workspace/workspace-create-4.png)
+
+**Check:** the workspace is listed under **Workspaces** with the status **Active**.
+{/* VERIFY(Nikita): the status label in the current UI. Source: workspace-create-4.png, which shows the old UI (New Workspace button, Orchestrations menu). */}
 
 In the workspace detail, you can
 
@@ -73,13 +85,17 @@ To open the workspace detail, click the workspace name in the **Workspaces** lis
 
 3. In the **Load Data to Workspace** dialog, choose the **Operation**: **Preserve non-conflicting tables** or
    **Clean workspace before loading** (the default). Click **Load data**.
-   <!-- Checked 2026-11-20 in the UI of project 264: right panel Load data (enabled only with an input mapping) opens the dialog Load Data to Workspace; Operation: Preserve non-conflicting tables / Clean workspace before loading (default); button Load data. -->
+   {/* Checked 2026-11-20 in the UI of project 264: right panel Load data (enabled only with an input mapping) opens the dialog Load Data to Workspace; Operation: Preserve non-conflicting tables / Clean workspace before loading (default); button Load data. */}
 
 When loading data into a workspace, you can specify entire buckets, which can be especially
 useful when you are not sure what tables you'll need in your work. You can also take
 advantage of [alias tables](/storage/tables/#aliases) and prepare buckets with the tables you'll need.
 
 **Result:** the tables and files from the input mapping are loaded into the workspace.
+
+**Check:** in a Python or R workspace, JupyterLab shows the tables as CSV files in `in/tables/` and the files in
+`in/files/`; in an SQL workspace, the tables are in the workspace schema under the names set in the input mapping.
+{/* VERIFY(Nikita): the folder names in a JupyterLab workspace. Source: the in/tables and in/files paths of Python transformations (transformations/python-plain/index.md); not checked in a workspace. */}
 
 ### Clean workspace before loading
 
@@ -106,6 +122,8 @@ valuable results, or when you trained a new model which you'd like to use in tra
 
 **Result:** the tables and files from the output mapping are saved to Storage.
 
+**Check:** each table is in Storage under the destination set in the output mapping.
+
 For Snowflake and BigQuery workspaces, you can also export a single table directly from the workspace schema to
 [File Storage](/storage/files/) via the Storage API. See
 [Exporting Workspace Tables to Files](/workspace/table-export/) for details.
@@ -119,7 +137,7 @@ access to the selected table as soon as the mapping is saved, so no **Unload dat
 **Goal:** a new transformation that carries the input and output mapping of the workspace.
 
 Python and Snowflake SQL workspaces both have this action in the workspace detail.
-<!-- Checked 2026-11-20: actions shown for Python (create-transformation-1.png) and Snowflake (sql-editor/03-workspace-details-open-editor.jpg); R and BigQuery not pictured. -->
+{/* Checked 2026-11-20: actions shown for Python (create-transformation-1.png) and Snowflake (sql-editor/03-workspace-details-open-editor.jpg); R and BigQuery not pictured. */}
 
 1. Configure [mappings](/transformations/mappings/) and develop your script in JupyterLab or your queries in the
    [SQL Editor](/workspace/sql-editor/).
@@ -136,6 +154,9 @@ Python and Snowflake SQL workspaces both have this action in the workspace detai
 **Result:** a new transformation with the input and output mapping of the workspace. From a Python or R workspace,
 the notebook script is not copied. From an SQL workspace, the saved queries and variables are copied as well; see
 [Variables](/workspace/sql-editor/#variables).
-<!-- Checked 2026-11-20 in the UI of project 264, Snowflake and Python (temporary workspaces): the Python dialog adds Backend Version (optional, default Python 3.10.10); otherwise dialog Create Transformation ("You are about to create a new transformation from the workspace …"), fields Name* and Description (optional), button Create Transformation. VERIFY(Nikita): the dialog does not say what is copied; confirm the "notebook script is not copied" rule for Python/R (the Python dialog does not say either). -->
+
+**Check:** the new transformation is listed under **Transformations** with the workspace's input and output
+mapping. If you chose **Copy to existing transformation**, that transformation now has them instead.
+{/* Checked 2026-11-20 in the UI of project 264, Snowflake and Python (temporary workspaces): the Python dialog adds Backend Version (optional, default Python 3.10.10); otherwise dialog Create Transformation ("You are about to create a new transformation from the workspace …"), fields Name* and Description (optional), button Create Transformation. VERIFY(Nikita): the dialog does not say what is copied; confirm the "notebook script is not copied" rule for Python/R (the Python dialog does not say either). */}
 
 **Next:** [Connect to a workspace →](/workspace/connect/)

@@ -1,9 +1,11 @@
 ---
 title: n8n Integration
-lastUpdated: 2026-10-13
+lastUpdated: 2026-11-27
 slug: 'external-integrations/n8n'
 description: 'Install the Keboola node in self-hosted n8n, connect it with a Storage API token, and build workflows that read from or write to Keboola tables.'
 ---
+
+import Prereqs from '../../../../components/Prereqs.astro';
 
 
 
@@ -13,14 +15,13 @@ Connect Keboola with n8n to automate workflows, trigger data pipelines, and inte
 
 In this guide, you'll learn how to set up the Keboola node in n8n, connect it to your project, and start building workflows.
 
-<!-- How-to-type page. Source: keboola/connection-docs history; classified 2026-10-13. -->
+{/* How-to-type page. Source: keboola/connection-docs history; classified 2026-10-13. */}
 
-## Prerequisites
-
-Before you begin, make sure you have:
-- A Keboola project (You can create one for [free](https://connection.us-east4.gcp.keboola.com/wizard)).
-- A [Keboola Storage API Token](/management/project/tokens) (with the necessary permissions).
-- An [n8n instance](https://docs.n8n.io/learning-path/) (currently, just the self-hosted variant is supported).
+<Prereqs id="before-you-start" needs={[]}>
+  <li><strong>A Keboola project on a stack the node offers:</strong> <code>connection.keboola.com</code>, <code>connection.eu-central-1.keboola.com</code>, <code>connection.north-europe.azure.keboola.com</code> or <code>connection.us-east4.gcp.keboola.com</code>. You can <a href="https://connection.us-east4.gcp.keboola.com/wizard">create one for free</a>.</li>
+  <li><strong>A <a href="/management/project/tokens/">Storage API token</a></strong> with read access to the buckets you export from and write access to the buckets you import into. If <strong>Data Import</strong> should create a new bucket, the token also needs <strong>Manage buckets</strong> (<code>canManageBuckets</code>).</li>
+  <li><strong>A self-hosted <a href="https://docs.n8n.io/learning-path/">n8n instance</a></strong> where you have the <strong>Owner</strong> or <strong>Admin</strong> role, which installing a community node requires.</li>
+</Prereqs>
 
 ## Install the Keboola Node (Self-hosted)
 
@@ -70,6 +71,8 @@ Once your credential is configured, you can start building workflows with the Ke
 7. Execute the workflow to test and validate your integration.
 
 <img src="./03-workflow-overview.png" alt="Workflow example using Keboola Node in n8n" />
+
+**Check:** the Keboola node's output in n8n shows one item per table row for **Data Export**, or a single item with the message `Uploaded <n> rows to <table ID>` for **Data Import**.
 
 ## Available Operations
 

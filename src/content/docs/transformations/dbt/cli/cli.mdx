@@ -1,12 +1,26 @@
 ---
 title: dbt CLI
-lastUpdated: 2026-10-29
+lastUpdated: 2026-11-27
 description: 'Develop dbt transformations locally with the Keboola CLI: set up the project, run, test and debug models, and use workspaces.'
 slug: 'transformations/dbt/cli'
 ---
 
+import Prereqs from '../../../../../components/Prereqs.astro';
+
 Video:
 <iframe width="560" height="315" src="https://www.youtube.com/embed/q3wZ8gukpnw" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+{/* How-to-type page. Typed 2026-11-27 with its prerequisites and check step (T4/T5). */}
+
+<Prereqs id="before-you-start" needs={[]}>
+  <li><strong>A Keboola project on Snowflake.</strong> <code>kbc dbt init</code> creates a Snowflake workspace in it.</li>
+  <li><strong>A Storage API token</strong> from that project. <code>kbc dbt init</code> asks for the Storage API host and the <a href="/management/project/tokens/">token</a>.</li>
+  <li><strong>A dbt project folder</strong>, with a <code>dbt_project.yml</code> that sets <code>profile</code>. Run the commands from that folder.</li>
+  <li><strong>dbt Core with the Snowflake adapter</strong> (<code>dbt-snowflake</code>), installed locally.</li>
+  <li><strong>The Keboola CLI (<code>kbc</code>).</strong> <a href="#local-development">Local development</a> installs it with Homebrew on a Mac and links the steps for other platforms.</li>
+</Prereqs>
+
+{/* VERIFY(Nikita): which token scopes let kbc dbt init create the workspace and its credentials (keboola-as-code pkg/lib/operation/dbt/init/operation.go, CreateEditorSession and StorageWorkspaceCreateCredentialsRequest). If only some tokens can, name them in the token item, for example your master token. */}
 
 ## Local Development
 
@@ -34,8 +48,6 @@ kbc --version
 ### Steps
 
 **initial setup**
-
-You must have a Keboola project, a cloned git repository with a dbt project, and the dbt binary installed.
 
 The user is in the folder with the cloned dbt project and can run the following commands.
 
@@ -110,6 +122,9 @@ dbt run -t beer_demo  --profiles-dir .
 
 ![](imgs/2769879081.png)
 
+**Check:** the run ends with `Completed successfully` and a `Done.` line with `ERROR=0`, and every model line says
+`OK created`.
+
 ### Other Commands for Future Use
 
 `kbc dbt generate profile`
@@ -164,3 +179,5 @@ dbt run -t beer_demo  --profiles-dir .
 *   **Example** (non-interactive mode)
 
     ![](imgs/2770010139.jpg)
+
+**Next:** [dbt transformation →](/transformations/dbt/transformation/)
