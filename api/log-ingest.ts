@@ -110,9 +110,10 @@ export interface TrafficRecord {
 
 /** Is this a request we count, and as what? Expects a path without the query. */
 export function classifyPath(path: string): RequestKind | null {
-  // the site-wide files and one llms-full.txt per top-level section (page-markdown.mjs)
-  if (/^\/(?:[^/]+\/)?llms(?:-full)?\.txt$/.test(path)) return 'llms';
   if (/^\/(?:api|_astro|_vercel|pagefind)(?:\/|$)/.test(path)) return null;
+  // the site-wide llms.txt and llms-full.txt, and one llms-full.txt per top-level section
+  // (page-markdown.mjs); a section has no llms.txt of its own, so /<section>/llms.txt is a 404
+  if (/^\/(?:llms(?:-full)?|[^/]+\/llms-full)\.txt$/.test(path)) return 'llms';
   if (path.endsWith('.md')) return 'markdown';
   const last = path.slice(path.lastIndexOf('/') + 1);
   if (last === '' || !last.includes('.') || last.endsWith('.html')) return 'page';

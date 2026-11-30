@@ -102,7 +102,7 @@ test('classifyPath keeps pages, twins and llms.txt, drops assets and api', async
   assert.equal(classifyPath('/llms.txt'), 'llms');
   assert.equal(classifyPath('/llms-full.txt'), 'llms');
   assert.equal(classifyPath('/storage/llms-full.txt'), 'llms');
-  for (const p of ['/storage/tables/llms-full.txt', '/_astro/page.js', '/pagefind/x.pf_meta', '/api/chat', '/api/log-ingest', '/favicon.ico', '/storage/shot.png', '/components/ip-addresses/kbc-public-ip.json']) {
+  for (const p of ['/storage/llms.txt', '/storage/tables/llms-full.txt', '/api/llms-full.txt', '/_astro/llms-full.txt', '/_astro/page.js', '/pagefind/x.pf_meta', '/api/chat', '/api/log-ingest', '/favicon.ico', '/storage/shot.png', '/components/ip-addresses/kbc-public-ip.json']) {
     assert.equal(classifyPath(p), null, p);
   }
 });
