@@ -18,7 +18,7 @@ Any official OpenTelemetry SDK or collector can export to an OTLP data stream; t
   <li><strong>The Admin or Share role in the project.</strong> Only the master token of a user with one of those roles may create a data stream; see the <a href="/storage/data-streams/reference/">Data Streams reference</a>.</li>
   {/* Checked 2026-11-27: keboola-as-code stream service canWrite() accepts the admin and share roles. */}
   <li><strong>An application that uses an OpenTelemetry SDK, or an OpenTelemetry Collector,</strong> and a place to set its environment variables. The tabs below cover Python, Node.js, Go and the Collector.</li>
-  <li><strong>For the header form of the secret:</strong> <code>curl</code>, a Storage API token of the project (it does not have to be an admin's) and the source ID.</li>
+  <li><strong>For the header form of the secret:</strong> the source's base URL and secret. The Endpoint URL ends in <code>/&lt;secret&gt;</code>; without that segment it is the base URL. To read both from the API instead, use <code>curl</code>, any Storage API token of the project and the source ID.</li>
 </Prereqs>
 
 ## Create an OTLP data stream

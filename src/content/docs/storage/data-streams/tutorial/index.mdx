@@ -20,15 +20,12 @@ In this tutorial, we will set up a [data stream](/storage/data-streams/) for the
 The request shapes below follow the current [Stream API OpenAPI spec](https://stream.keboola.com/v1/documentation/openapi3.json) (sources + sinks model). The JSON response snippets are illustrative — copy the actual values (e.g. the ingest URL) from your own API responses.
 :::
 
-## Prerequisites
-
-- The **master token** of a project user with the **admin** role (**Users & Settings → API Tokens → your
-  own token**). Write operations on streams are restricted to admin tokens — a custom
-  [Storage API token](/management/project/tokens/), or the master token of a user with the guest or
-  read-only role, is rejected with `403 only admin token can do write operations on streams`.
-- A GitHub repository where you have the `Admin` role.
-- Your stack's Stream API host. The examples use `stream.keboola.com` (AWS US); on other [stacks](/overview/#stacks) replace the host accordingly.
-- A branch ID. The examples use `default`, which refers to the production branch.
+<Prereqs id="before-you-start" needs={[]}>
+  <li><strong>The master token of a project user with the Admin or Share role</strong> (<strong>Users &amp; Settings → API Tokens → your own token</strong>). Write operations on streams need such a token: a custom <a href="/management/project/tokens/">Storage API token</a>, or the master token of a Guest or ReadOnly user, is rejected with <code>403 only admin token can do write operations on streams</code>.</li>
+  <li><strong>A GitHub repository that you own or where you have admin access,</strong> so you can add a webhook.</li>
+  <li><strong>Your stack's Stream API host.</strong> The examples use <code>stream.keboola.com</code> (AWS US); on other <a href="/overview/#stacks">stacks</a>, replace the host.</li>
+  <li><strong><code>curl</code> and a shell,</strong> because every step is a <code>curl</code> call.</li>
+</Prereqs>
 
 The destination bucket and table are created for you, so there is nothing to set up in Storage beforehand.
 
@@ -44,6 +41,8 @@ curl --request POST "https://stream.keboola.com/v1/branches/default/sources" \
      --header "X-StorageApi-Token: YOUR_TOKEN" \
      --data '{"type": "http", "sourceId": "github-issues", "name": "GitHub Issues"}'
 ```
+
+`default` in the URL is the production branch.
 
 :::note
 `sourceId` is optional — if you omit it, one is derived from `name`, but the derivation splits on capital letters, so `"GitHub Issues"` becomes `git-hub-issues`, not `github-issues`. Setting it explicitly avoids the guesswork. If you do omit it, read the real value from `outputs.sourceId` in the finished task rather than assuming.

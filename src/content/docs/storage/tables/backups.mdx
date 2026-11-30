@@ -18,16 +18,19 @@ There are two methods available for backing up and restoring data: time travel r
 {/* TODO(human-review, Nikita): this screenshot shows the "Snapshot and Restore" tab, which no longer exists (checked 2026-11-20 in project 264: the table detail has a Snapshots tab, and time travel is under ⋮ → Restore). Replace or drop it. */}
 
 <Prereqs id="before-you-start" needs={[]}>
-  <li><strong>The table you want to restore or copy</strong>, and a bucket for the new table.</li>
+  <li><strong>The table you want to restore or copy.</strong></li>
   <li><strong>A project role that can change data in Storage.</strong> The ReadOnly role can't; see <a href="/management/project/users/#user-roles">User roles</a>.</li>
-  <li><strong>For time travel only:</strong> a project on Snowflake or BigQuery that is not a <a href="/management/payg-project/">Pay As You Go</a> project. Snapshots work on every backend, but not on external buckets.</li>
+  <li><strong>For time travel:</strong> a project on Snowflake or BigQuery that is not a <a href="/management/payg-project/">Pay As You Go</a> project.</li>
+  <li><strong>For a snapshot:</strong> a table that is not in an external bucket.</li>
 </Prereqs>
+
+{/* VERIFY(Nikita, Storage team): that time travel is not available on Pay As You Go projects. The sentence comes from main and is not in the Storage API spec; confirm with the Storage team or in a PAYG project. */}
 
 ## Restore a table with time travel
 
 **Goal:** a new table that is an exact replica of an existing table as it was at a point in time you choose.
 
-Projects with a Snowflake or BigQuery backend can create an exact replica of a table at any point in time up to the [limit set](/management/project/) for the project.
+You can restore a table as it was at any point in time up to the [limit set](/management/project/) for the project.
 {/* VERIFY(Nikita, Storage team): how far back time travel reaches differs by backend. On Snowflake it follows the project's data-retention setting; on BigQuery the ceiling is the dataset's own time-travel window, which BigQuery caps at 7 days (2-7 configurable). Confirm what a BigQuery project is actually allowed before documenting a number here. */}
 
 1. Open the table detail, click **⋮** (**More actions**, top right) and select **Restore**. The dialog

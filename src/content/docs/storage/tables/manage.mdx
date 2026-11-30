@@ -21,13 +21,14 @@ The first four tasks start the same way: open **Storage → Tables & Buckets**, 
 **table detail** opens at the top of the screen, with a three-dots menu on the right.
 
 <Prereqs id="before-you-start" needs={[]}>
-  <li><strong>The table in Storage</strong> you want to change. See <a href="/storage/tables/">Tables in Storage</a>.</li>
+  <li><strong>The table you want to change.</strong> For <a href="#keep-the-lengths-and-precisions-of-a-typed-table">Keep the lengths and precisions</a>, the bucket you create it in instead.</li>
   <li><strong>A project role that can change data in Storage.</strong> The ReadOnly role can't; see <a href="/management/project/users/#user-roles">User roles</a>.</li>
   <li><strong>For the data type tasks that call the Storage API:</strong> a <a href="/management/project/tokens/">Storage API token</a> with write access to the table's bucket. Your master token has it.</li>
+  <li><strong>For the typed table tasks:</strong> a project on Snowflake or BigQuery. The Table Definition API and column definition updates work only there.</li>
   <li><strong>For the transformation examples:</strong> a Snowflake SQL transformation. The queries on this page are written for Snowflake.</li>
 </Prereqs>
 
-{/* VERIFY(Nikita): that write access to the bucket is enough for the Table Definition, add column, delete column and update column definition endpoints (no canManageBuckets); check the permission checks in keboola/connection or the Storage API OpenAPI spec. */}
+{/* Checked 2026-11-30: Storage API OpenAPI spec (api.keboola.com/specs/storage.json). The 403 responses of tables-definition, delete column and update column definition ask for bucket or table write access, not bucket management; add column lists no 403. */}
 
 ## Create an alias table
 

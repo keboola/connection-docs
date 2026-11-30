@@ -19,9 +19,8 @@ When creating a new bucket, select one of the stages. If the dialog also asks fo
 For information on how to load data into Storage, see the corresponding part of our [tutorial](/getting-started/load/).
 {/* VERIFY(Jordan Burger): the Create Bucket dialog in project 264 (2026-10-20) has only Name and Stage, no backend choice. Does a backend field appear in projects with more than one backend? If not, drop the backend sentence above. */}
 
-<Prereqs id="before-you-start" needs={[]}>
-  <li><strong>A Keboola project.</strong> No project yet? <a href="/getting-started/project/">Create or join a project</a>.</li>
-  <li><strong>A project role that can change Storage.</strong> The ReadOnly role cannot import or modify data in Storage: see <a href="/management/project/users/#user-roles">User roles</a>.</li>
+<Prereqs id="before-you-start" needs={['project']}>
+  <li><strong>To create a bucket, a project role that can change Storage:</strong> Admin, Share or Guest. ReadOnly cannot, and in projects with Governed Change Management, Developer and Reviewer cannot change the production branch: see <a href="/management/project/users/#user-roles">User roles</a>.</li>
 </Prereqs>
 
 ## Create a bucket

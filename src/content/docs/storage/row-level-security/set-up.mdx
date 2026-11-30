@@ -21,7 +21,7 @@ Row-level and column-level security is in free public beta until 28 February 202
   <li><strong>A project on Snowflake or BigQuery</strong>, the two backends row-level security supports.</li>
   <li><strong>The project admin role</strong>, to turn on the <code>row-level-security</code> feature in <strong>Project settings → Features</strong> (step 1).</li>
   <li><strong>A project administrator's master Storage token</strong> to write policies. Sharing a policy with other projects or applying it to the whole organization also needs the <a href="/management/organization/">organization administrator</a> role.</li>
-  <li><strong>For the CLI path:</strong> <a href="/cli/getting-started/">kbagent</a>, connected to the project. The commands below were checked with kbagent 1.4.1.</li>
+  <li><strong><a href="/cli/getting-started/">kbagent</a> 1.4.1 or later, connected to the project.</strong> Step 2 creates the governed workspace with it, step 4 queries through it, and it is one of the ways to write policies in step 3.</li>
   <li><strong>For a Data App:</strong> an app that users sign in to through single sign-on (OIDC). See <a href="/data-apps/authentication/">Data Apps authentication</a>.</li>
 </Prereqs>
 
@@ -151,7 +151,7 @@ curl -sS "https://metastore.<stack>.keboola.com/api/v1/repository/rls-policy" \
 
 A rule that selects by email is rejected by the schema validation (HTTP `422`), and a second policy of the same kind for the same table is rejected as a duplicate (HTTP `409`).
 
-`"branch": "main"` is a fixed value: kbagent sends it with every policy it creates, and it is not a branch ID. `$KBC_STORAGE_TOKEN` is the master Storage token of a project administrator; target projects and `organization` scope also need the organization administrator role. A created policy returns HTTP `201` with `{"data": {"type": "rls-policy", "id": "<policy-id>", "attributes": {…}, "meta": {…}}}`. `data.id` is the ID a Data App lists in `rlsPolicies` or `clsPolicies`.
+`"branch": "main"` is a fixed value: kbagent sends it with every policy it creates, and it is not a branch ID. `$KBC_STORAGE_TOKEN` is the token named in [Before you start](#before-you-start). A created policy returns HTTP `201` with `{"data": {"type": "rls-policy", "id": "<policy-id>", "attributes": {…}, "meta": {…}}}`. `data.id` is the ID a Data App lists in `rlsPolicies` or `clsPolicies`.
 
 {/* VERIFY(Nikita): can `"branch"` be omitted from the request? */}
 

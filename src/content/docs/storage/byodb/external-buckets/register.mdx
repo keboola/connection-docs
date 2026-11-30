@@ -14,13 +14,13 @@ These are the tasks around an [external dataset](/storage/byodb/external-buckets
 
 {/* How-to-type page. Source: the "Creating", "Using", "Sharing" and "Removing" sections of the External Datasets page as it stood on main before the split. Structure checked 2026-11-19, facts not re-verified. */}
 
-<Prereqs needs={[]}>
+<Prereqs id="before-you-start" needs={[]}>
   <li><strong>A project on your own Snowflake or BigQuery,</strong> because external datasets need <a href="/storage/byodb/">BYODB</a>.</li>
   <li><strong>The project features <code>external-buckets</code> and <code>input-mapping-read-only-storage</code>,</strong> which the Storage API requires for registration. Ask <a href="/management/support/">Keboola Support</a> about them.</li>
   <li><strong>The production branch.</strong> Registration works in the default branch only, not in a development branch.</li>
-  <li><strong>A project role that can change Storage;</strong> ReadOnly cannot. See <a href="/management/project/users/#user-roles">User roles</a>.</li>
-  <li><strong>The schema or dataset</strong> in your warehouse, with the tables and views you want to read.</li>
-  <li><strong>Rights in your warehouse to grant Keboola read access:</strong> on Snowflake, a role that can grant <code>USAGE</code> on the database and schema and <code>SELECT</code> on all and future tables and views (future grants need the <code>MANAGE GRANTS</code> privilege, which <code>SECURITYADMIN</code> and <code>ACCOUNTADMIN</code> have by default; schema ownership is enough only in a managed access schema); on BigQuery, access to Analytics Hub in your GCP project.</li>
+  <li><strong>A project role that can create buckets in the production branch,</strong> such as Admin, Share or Guest. ReadOnly cannot, and neither can Developer or Reviewer. See <a href="/management/project/users/#user-roles">User roles</a>.</li>
+  <li><strong>The schema or dataset</strong> in your warehouse, with the tables and views you want to read. On BigQuery, the dataset must be in the same region or multi-region as the Keboola project, and a dataset's region can't be changed after it is created.</li>
+  <li><strong>Rights in your warehouse to grant Keboola read access:</strong><ul><li>On Snowflake, a role that can grant <code>USAGE</code> on the database and schema and <code>SELECT</code> on all and future tables and views. Future grants need the <code>MANAGE GRANTS</code> privilege, which <code>SECURITYADMIN</code> and <code>ACCOUNTADMIN</code> have by default; schema ownership is enough only in a managed access schema.</li><li>On BigQuery, the Analytics Hub Admin role (<code>roles/analyticshub.admin</code>) in your GCP project, to create the exchange and listing and add Keboola's service account as a subscriber, and the Analytics Hub API enabled (or the right to enable it).</li></ul></li>
 </Prereqs>
 
 {/* VERIFY(Nikita): the two feature names come from the Storage API spec (POST /v2/storage/buckets/register). Check whether BYODB projects get them by default or whether Support turns them on. */}
@@ -35,7 +35,7 @@ An external dataset can be registered in the Storage of a project. The dialog wi
   <TabItem label="Snowflake">
     1. Go to **Storage > Register External Data**.
     2. Fill in the **name** of the new bucket, **database** name, and **schema** name. Click **Next Step**.
-    3. Keboola then shows `GRANT` statements for your database and schema. Log in to Snowflake (for example, open a worksheet) with a role that can grant `USAGE` on the database and schema and `SELECT` on all and future tables and views in the schema, and run the statements.
+    3. Keboola then shows `GRANT` statements for your database and schema. Log in to Snowflake (for example, open a worksheet) with the role named in [Before you start](#before-you-start), and run the statements.
     4. Once access has been granted, click **Register Dataset** to start using it.
 
     {/* Checked 2026-11-20: role and statements from the registration dialog screenshot 3-snflk.png (older dialog; re-check against the current one). */}
@@ -54,7 +54,7 @@ An external dataset can be registered in the Storage of a project. The dialog wi
     3. Keboola then shows how to share the dataset with it through Analytics Hub. In your GCP project, open **BigQuery → Analytics Hub** (enable the Analytics Hub API if needed). Create an exchange in the same region or multi-region as the Keboola project, using the display name the dialog gives, and add the Keboola service account the dialog shows as a subscriber. In that exchange, create a listing whose shared dataset is the dataset you are registering. Open the listing detail, copy its URL from the browser and paste it into the dialog's **URL** field.
     4. Once access has been granted, click **Register Dataset** to start using it.
 
-    {/* VERIFY(Nikita): name the GCP role the reader needs to create the Analytics Hub exchange and listing. */}
+    {/* Checked 2026-11-30: roles/analyticshub.admin creates exchanges (https://docs.cloud.google.com/bigquery/docs/analytics-hub-manage-exchanges); the API and subscriber steps are in the registration dialog screenshot 3-bq.png. Now in Before you start. */}
 
     :::note
     **Note:** By adding the Keboola service account as a subscriber, you enable read-only access to the data.

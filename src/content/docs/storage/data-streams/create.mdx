@@ -17,13 +17,13 @@ Work through these tasks in order for a new HTTP stream, or jump to the one you 
   <li><strong>The Admin or Share role in the project.</strong> Creating a stream and changing its settings are write operations, which need the master token of a user with one of those roles; see the <a href="/storage/data-streams/reference/">reference</a> and <a href="/management/project/users/#user-roles">User roles</a>.</li>
   <li><strong>Data Streams available in the project.</strong></li>
   <li><strong>An application or service that can send HTTP POST requests</strong>, such as a webhook, to deliver the events.</li>
-  <li><strong>For a delivery guarantee:</strong> <code>curl</code> or another HTTP client, your master token, the source ID and your <a href="/overview/#stacks">stack's</a> Stream API host.</li>
+  <li><strong>For a delivery guarantee:</strong> <code>curl</code> or another HTTP client, the master token of an Admin or Share user, the source ID (the segment after the project ID in the Data Stream URL) and your <a href="/overview/#stacks">stack's</a> Stream API host.</li>
   <li><strong>For Kafka:</strong> a Kafka Connect cluster with an HTTP Sink connector installed.</li>
 </Prereqs>
 
 {/* Checked 2026-11-27: keboola/keboola-as-code internal/pkg/service/stream/api/service/service.go canWrite() accepts the admin and share roles. */}
 
-{/* VERIFY(Nikita): in project 264, Storage → Data Streams shows an "Unlock Data Streams" placeholder instead of the create flow (see the comment under the first task). Confirm what unlocking takes and say it here. */}
+{/* VERIFY(Nikita): in project 264, Storage → Data Streams shows an "Unlock Data Streams" placeholder instead of the create flow (see the comment under the first task). The Stream API has no feature gate (keboola-as-code stream service, checked 2026-11-30), so any gate is in the UI. To settle it, read the placeholder's condition in keboola/ui or press Unlock Data Streams. If it is UI-only, the item reads: "Data Streams unlocked in the app (Storage → Data Streams, Unlock Data Streams). The Stream API works without it." If not, drop the item. */}
 
 ## Create a data stream
 
@@ -82,7 +82,7 @@ Both settings are changed with one request. For example, to turn off the wait fo
 ```bash
 curl --request PATCH "https://stream.keboola.com/v1/branches/default/sources/<sourceId>/settings" \
      --header "Content-Type: application/json" \
-     --header "X-StorageApi-Token: <master token of an admin user>" \
+     --header "X-StorageApi-Token: <master token of an Admin or Share user>" \
      --data '{"settings": [{"key": "storage.level.local.encoding.sync.wait", "value": false}]}'
 ```
 

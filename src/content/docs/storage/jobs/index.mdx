@@ -11,7 +11,7 @@ search_keywords: [storage jobs, waiting for storage jobs, job detail, file id, t
 import Prereqs from '../../../../components/Prereqs.astro';
 
 Storage jobs are not to be confused with [component jobs](/management/jobs/). Storage jobs represent a low level view of
-all data loaded to and unloaded from the [Table Storage](/storage/tables/). This page shows how to open that view and find the file a job loaded.
+all data loaded to and unloaded from the [Table Storage](/storage/tables/). This page shows how to open that view and find the file a job loaded. Any project role can open this view.
 
 {/* How-to-type page. Source: the former Storage jobs page on main; text carried over and checked against it 2026-11-19. */}
 
@@ -29,8 +29,7 @@ tables, and then, for example, adjust flow triggers to avoid concurrency issues.
 :::
 
 <Prereqs id="before-you-start" needs={[]}>
-  <li><strong>Access to the project.</strong> Even the ReadOnly and Guest <a href="/management/project/users/#user-roles">project roles</a> can view project data.</li>
-  <li><strong>A table that has had data loaded into it</strong>, so that the list has a <strong>tableImport</strong> job to open.</li>
+  <li><strong>A table with a recent data load,</strong> so that the list has a <strong>tableImport</strong> job to open. To open the file it loaded, the load must be less than 15 days old: Files deletes import files after 15 days (see <a href="/storage/files/#limits">Files limits</a>).</li>
 </Prereqs>
 
 ## Open the Storage jobs view

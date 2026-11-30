@@ -15,10 +15,9 @@ Share a bucket through [Bucket Exposure](/storage/bucket-exposure/) from the buc
 
 <Prereqs id="before-you-start" needs={[]}>
   <li><strong>Bucket Exposure enabled for the project.</strong> It is in beta; Keboola Support turns it on, as the note at the top of the <a href="/storage/bucket-exposure/">Bucket Exposure overview</a> says.</li>
-  <li><strong>A project on BigQuery for the dialog fields below.</strong> A Snowflake bucket opens the same dialog with other fields: see <a href="/storage/bucket-exposure/snowflake-grant/">grant mode</a> or <a href="/storage/bucket-exposure/snowflake-share/">share mode</a>, which link back here for the shared tasks.</li>
-  <li><strong>An organization member, or a project admin with the Share role</strong>, the same people who can <a href="/catalog/share-and-link/">share a bucket</a> inside Keboola, using a token that can manage the bucket (your master token can).</li>
-  <li><strong>The bucket</strong> you want to share, in <strong>Storage</strong>.</li>
-  <li><strong>The subscribers' Google accounts or Google Groups</strong>, if you want to add them now. You can also add them later.</li>
+  <li><strong>A project with a BigQuery backend.</strong></li>
+  <li><strong>An organization member, or a project user with the Share role</strong>: the same people who can <a href="/catalog/share-and-link/">share a bucket</a> inside Keboola.</li>
+  <li><strong>A bucket of this project</strong> that has no exposure yet. Linked buckets (shared from another project) and <a href="/storage/byodb/external-buckets/">external datasets</a> cannot be exposed.</li>
 </Prereqs>
 
 {/* Checked 2026-11-27 in the Storage API spec: POST /v2/storage/buckets/{bucketId}/listing serves BigQuery and Snowflake exposures with one gate (MANAGE privilege on the bucket, and an admin in the bucket's organization or with the share role), also on PATCH and DELETE. */}

@@ -16,9 +16,9 @@ Read this page when you call the Storage API yourself. [Storage API](/storage/ap
 
 <Prereqs id="before-you-start" needs={[]}>
   <li><strong>A project on an AWS stack.</strong> The S3 steps below use the <code>uploadParams</code> the file prepare call returns there. On Azure and Google Cloud <a href="/overview/#stacks">stacks</a>, the call returns <code>absUploadParams</code> or <code>gcsUploadParams</code> instead. The examples use the AWS US stack, <code>connection.keboola.com</code>; on another AWS stack, use its URL.</li>
-  <li><strong>A Storage API token</strong> with write access to the destination bucket: see <a href="/management/project/tokens/#limited-tokens">API tokens</a>.</li>
+  <li><strong>A Storage API token</strong> with write access to the destination bucket for an import, or read access to the table for an export. See <a href="/management/project/tokens/#limited-tokens">API tokens</a>.</li>
   <li><strong>The destination bucket</strong>, such as <code>in.c-main</code>. For a new table, the table must not exist yet; to load into an existing table, it must.</li>
-  <li><strong>A CSV file</strong> that follows the <a href="https://tools.ietf.org/html/rfc4180">RFC 4180 specification</a>.</li>
+  <li><strong>A CSV file</strong> in the format Storage accepts: UTF-8, with a header row, comma-delimited and double-quote-enclosed as in <a href="https://tools.ietf.org/html/rfc4180">RFC 4180</a> unless you set <code>delimiter</code> and <code>enclosure</code>. It can be gzipped. See <a href="/storage/tables/csv-files/">CSV files</a>.</li>
   <li><strong>An S3 client</strong>, such as the <a href="https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-install.html">AWS CLI</a>, or Python with the Requests and Boto 3 libraries for the <a href="#python-example">Python example</a>.</li>
 </Prereqs>
 

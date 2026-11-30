@@ -30,7 +30,7 @@ The client docker image is available in the [Quay repository](https://quay.io/re
   <li><strong>Docker</strong> on the machine where you run the client: <a href="https://docs.docker.com/get-docker/">install Docker</a>.</li>
   <li><strong>A Storage API token</strong> with write access to the bucket you load into; exporting needs read access. Create one in <a href="/management/project/tokens/#limited-tokens">API tokens</a>.</li>
   <li><strong>An existing bucket</strong>, such as <code>in.c-main</code>. <code>create-table</code> stops if the bucket does not exist or the token cannot access it. To create one, see <a href="/storage/buckets/">Buckets</a>.</li>
-  <li><strong>The CSV file</strong> in the local folder you mount into the container (the examples mount the current directory as <code>/data</code>).</li>
+  <li><strong>The CSV file</strong> you import, in the <a href="/storage/tables/csv-files/">format Storage accepts</a> (UTF-8, with a header row), in the local folder you mount into the container (the examples mount the current directory as <code>/data</code>). Exporting needs no file.</li>
   <li><strong>Your stack's URL</strong> if your project is not on <code>connection.keboola.com</code>. The list is in <a href="/overview/#stacks">Stacks</a>.</li>
 </Prereqs>
 
