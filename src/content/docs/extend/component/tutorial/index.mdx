@@ -227,19 +227,17 @@ On this URL, you can create a configuration and run it.
 
 ![Screenshot -- Component Configuration](/extend/component/tutorial/component-configuration.png)
 
-What the run needs depends on the template:
+This run step uses the component-generator `python-simple` template. Run it without any settings. The
+events show the "Hello world from python" message:
 
-- **Generator `python-simple` template:** run it without any settings. The events show the
-  "Hello world from python" message:
+![Screenshot -- Component Events](/extend/component/tutorial/hello-world.png)
 
-  ![Screenshot -- Component Events](/extend/component/tutorial/hello-world.png)
-
-- **Cookiecutter [Python](#python) template:** an empty configuration fails. `src/configuration.py` requires
-  `print_hello` and an `#api_token` in uppercase, and `src/component.py` stops with "No input tables found"
-  when the job has no input table. The configuration form shows only the fields in
-  `component_config/configSchema.json`, which are **Print Hello** and **Debug**, so add `#api_token` to the
-  schema or drop it from `src/configuration.py` before you run the component.
-  {/* VERIFY(Nikita): how a reader gives a new component an input table in the UI (input mapping on a custom component). */}
+If you started from the cookiecutter [Python](#python) template, your template needs an input mapping and the
+`#api_token` parameter before the run can succeed: `src/configuration.py` requires `print_hello` and an
+uppercase `#api_token`, the configuration form shows only **Print Hello** and **Debug** from
+`component_config/configSchema.json`, and `src/component.py` stops with "No input tables found" when the job
+has no input table.
+{/* VERIFY(Nikita): how a reader gives a new component an input table in the UI (input mapping on a custom component). */}
 
 **Check:**
 
@@ -251,14 +249,15 @@ Show the latest job of my component my-vendor.my-component: its status and when 
 ```
 
 Use your component ID, for example `keboola-test.ex-docs-tutorial`, in place of `my-vendor.my-component`.
-Kai only reads here, so it asks for no approval, and its answer links to what it found in your project.
-The answer shows the job with the status **Success**, and its events include the "Hello world" message.
+Kai only reads here, so by default it asks for no approval, and its answer links to what it found in your project.
+For the generator template, the answer shows the job with the status **Success**, and its events include the
+"Hello world from python" message.
 
 </TabItem>
 <TabItem label="UI">
 
-The job ends with the status **Success**. Its events include "Hello world from python" for the
-generator template, or "Hello World" for the cookiecutter template with **Print Hello** turned on.
+For the generator template, the job ends with the status **Success** and its events include
+"Hello world from python".
 
 </TabItem>
 <TabItem label="CLI / API">
@@ -271,6 +270,9 @@ Replace `my-vendor.my-component` with your component ID. The **Status** column s
 
 </TabItem>
 </Tabs>
+
+For an unchanged cookiecutter template, the job fails with one of the errors above; that is expected until the
+template has an input mapping and `#api_token`.
 {/* TODO(human-review, Nikita): rewrite this run step for the cookiecutter path with a ready configuration and input table, or keep the generator template as the example. Facts checked 2026-11-27 against keboola/cookiecutter-python-component main (src/configuration.py, src/component.py, component_config/configSchema.json) and keboola/component-generator templates/python-simple/main.py; hello-world.png (2020) shows the generator template. */}
 
 When you create a component, it will have assigned a memory limit of **256MB** and
