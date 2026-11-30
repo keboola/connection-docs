@@ -1,6 +1,6 @@
 ---
 title: Database Data Source Connectors
-lastUpdated: 2026-11-12
+lastUpdated: 2026-11-30
 slug: 'components/extractors/database'
 description: 'Choose query-based or log-based connectors for SQL and NoSQL databases, connect over an SSH tunnel, and fetch changes with CDC or incremental fetching.'
 redirect_from:
@@ -192,17 +192,10 @@ There are two typical scenarios:
 To enable incremental fetching, you have to specify the ordering column. When incremental fetching is
 enabled, the rows in the table are extracted in the order determined by the ordering column. The last
 fetched value is recorded in the configuration state. Only new rows are fetched from the sourced database when the extraction runs again. 
-To configure incremental fetching, go to table details:
+To configure incremental fetching, go to table details and select the ordering column.
+The last fetched value is displayed in the configuration.
 
-![Screenshot - Configuration Detail](/components/extractors/database/db-detail.png)
-
-Then select the ordering column:
-
-![Screenshot - Incremental Fetching](/components/extractors/database/incremental-fetching-1.png)
-
-The last fetched value is displayed in the configuration:
-
-![Screenshot - Incremental Fetching](/components/extractors/database/incremental-fetching-2.png)
+<!-- VERIFY(Nikita): this task has no picture. It needs a ringed still of a table row in a database connector's table list (the step that opens the table details), and that list appears only after the connector has working credentials to a reachable test database, which project 264 lacks. Also name the control: "go to table details" does not say what to click. -->
 
 The rows are fetched from the source table, including the last fetched value. Therefore, it is
 ideal to set the ordering column as a primary key so you don't receive duplicated rows in

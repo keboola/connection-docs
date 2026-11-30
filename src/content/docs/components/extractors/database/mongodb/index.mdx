@@ -1,6 +1,6 @@
 ---
 title: MongoDB
-lastUpdated: 2026-11-27
+lastUpdated: 2026-11-30
 slug: 'components/extractors/database/mongodb'
 description: 'Export MongoDB collections into Keboola tables with a query, sort and limit, in raw mode or with a mapping, and fetch only new or changed records.'
 redirect_from:
@@ -26,15 +26,16 @@ Follow these steps to configure it.
 </Prereqs>
 
 ## Set Up Database Credentials
-[Create a new configuration](/components/configurations/#create-a-configuration), click **Set Up Database Credentials**, and complete the form. 
+[Create a new configuration](/components/configurations/#create-a-configuration), click **Set Up Credentials**, and complete the form. 
 Then test the credentials and save them. Optionally, set up an [SSH tunnel](/components/extractors/database/#connecting-to-database).
 
-![MongoDB new credentials](/components/extractors/database/mongodb/mongodb-1.png)
+![MongoDB configuration with the Set Up Credentials button ringed](/components/extractors/database/mongodb/mongodb-set-up-credentials.png)
 
 ## Configure Exports
-Click the **New Export** button to configure your first export, using the following options:
+Click **Add row** to configure your first export, using the following options:
+{/* VERIFY(Nikita): the page said "New Export"; on 2026-11-30 a new MongoDB configuration without credentials showed only **Add row**. Check that the button is the same once credentials are set. */}
 
-![MongoDB new export](/components/extractors/database/mongodb/mongodb-2.png)
+![MongoDB configuration with the Add row button ringed](/components/extractors/database/mongodb/mongodb-add-row.png)
 
 - **Name:** Identifies your export; this value must be unique across all exports and exported tables in
 your configuration. The main exported table will be named after the value in the Name field.
@@ -112,8 +113,6 @@ A strict format requires standard valid JSON, so MongoDB objects typically used 
 
 ## Configure Mapping
 By defining mapping, you specify the structure and content of your output tables, including their columns and relationships.
-
-![MongoDB new export filled](/components/extractors/database/mongodb/mongodb-3.png)
 
 ***Tip:** Export a few documents using the [Raw Export Mode](#raw-export-mode) first -- it will help you see
 the document structure (in Strict Format) needed for writing your mapping.*

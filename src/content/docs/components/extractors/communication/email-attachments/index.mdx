@@ -1,6 +1,6 @@
 ---
 title: Email Attachments
-lastUpdated: 2026-11-27
+lastUpdated: 2026-11-30
 slug: 'components/extractors/communication/email-attachments'
 description: 'Import CSV files sent as email attachments to a generated address into Keboola tables, one attachment per email, on AWS multitenant stacks only.'
 redirect_from:
@@ -35,7 +35,7 @@ to import emails into different tables, it is advisable to create more configura
 An email address for sending attachments will be generated when the configuration is created. Use it to send 
 files with the extension `.csv`.
 
-![Screenshot - Configuration](/components/extractors/communication/email-attachments/email-attachments-1.png)
+{/* VERIFY(Nikita): this task has no picture. It needs a ringed still of the control that copies the generated e-mail address on the configuration page. The old shot (2019 UI with a photo avatar) was removed; Email Attachments runs only on connection.keboola.com and eu-central-1, so project 264 (GCP europe-west3) cannot show it. */}
 
 If needed, specify the primary key and CSV options under **Import Settings**.
 
@@ -90,8 +90,6 @@ Replace `123456789` with your configuration ID: `status` shows whether the job s
 
 There may be a delay between sending the email and the connector
 picking it up, so if the job imports nothing, wait a few minutes and run it again.
-
-![Screenshot - Job Detail](/components/extractors/communication/email-attachments/email-attachments-2.png)
 
 ***Note:** When multiple valid emails are received between the data source connector runs, they are imported into separate tables 
 (`data`, `data1`, `data2`, …). If this is not desired, time the sending of the emails and configure the connector flow 

@@ -1,6 +1,6 @@
 ---
 title: Google BigQuery
-lastUpdated: 2026-11-27
+lastUpdated: 2026-11-30
 description: Run queries in Google BigQuery and load the results into Storage tables, or as Avro files with the files variant.
 slug: 'components/extractors/database/bigquery'
 redirect_from:
@@ -63,32 +63,22 @@ Do not set a retention policy on the bucket. The bucket contains only temporary 
 [Create a new configuration](/components/configurations/#create-a-configuration) of the BigQuery connector.
 Click **Set Service Account Key**.
 
-![Screenshot - Set Service Account Key](/components/extractors/database/bigquery/bigquery-1.png)
+![BigQuery configuration with the Set Service Account Key button ringed](/components/extractors/database/bigquery/bigquery-set-key.png)
 
 Open the downloaded key in a text editor, copy & paste it in the input field, and click **Submit**. 
-
-![Screenshot - Copy & Paste Service Account Key](/components/extractors/database/bigquery/bigquery-2.png)
 
 Click **Save** to store the credentials.
 
 **Important:** The private key is stored in an **encrypted** form and only the non-sensitive parts are visible in the UI
 for your verification. The key can be deleted or replaced by a new one at any time.
 
-![Screenshot - Save Service Account Key](/components/extractors/database/bigquery/bigquery-3.png)
-
 In the section **Unload Configuration**, enter `Cloud Storage Bucket Name` as the name of the bucket 
 you [have created earlier](#bucket), and select the correct *Dataset Location*. Click **Save**.
-
-![Screenshot - Configure Bucket](/components/extractors/database/bigquery/bigquery-4.png)
 
 ### Configure Queries
 Start by clicking the button **Add Query**.
 
-![Screenshot - Add Query](/components/extractors/database/bigquery/bigquery-5.png)
-
 Name the query and click **Create**.  
-
-![Screenshot - Name Query](/components/extractors/database/bigquery/bigquery-6.png)
 
 To learn how to modify your configuration, go to the [SQL databases section](/components/extractors/database/sqldb/#modify-configuration).
 

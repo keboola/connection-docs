@@ -1,6 +1,6 @@
 ---
 title: Shoptet Permalink
-lastUpdated: 2026-11-27
+lastUpdated: 2026-11-30
 slug: 'components/extractors/marketing-sales/shoptet'
 description: 'Download Shoptet orders, products, customers and stock from permanent CSV export links, add other exports, and set the date period, load type and chunks.'
 redirect_from:
@@ -47,16 +47,12 @@ You can find more information on how to set up the export in [Shoptet documentat
 - Set the Customers URL so that it contains the hash in the URL.
 - Set the Stock URL so that it contains the hash in the URL.
 
-![Screenshot - Config](/components/extractors/marketing-sales/shoptet/config1.png)
+If you have any additional data to download, add the additional data with the **Add Additional data** button.
 
-If you have any additional data to download, add the additional data with the **Add Additional Data** button.
+![Shoptet Permalink configuration with the Add Additional data button ringed](/components/extractors/marketing-sales/shoptet/shoptet-add-additional-data.png)
 
-
-![Screenshot - Config](/components/extractors/marketing-sales/shoptet/add1.png)
 
 Add the additional data name and URL, along with a primary key if needed.
-
-![Screenshot - Config](/components/extractors/marketing-sales/shoptet/add2.png)
 
 Add the File charset of the file to be downloaded and the delimiter.
 
@@ -69,8 +65,6 @@ For loading options:
     - `Full Load` -- overwrites the destination table each time.
 - If needed, set the data to be downloaded in chunks and specify the chunk size in days.
     
-
-![Screenshot - Config](/components/extractors/marketing-sales/shoptet/loading.png)
 
 Save the configuration and click **Run Component**.
 

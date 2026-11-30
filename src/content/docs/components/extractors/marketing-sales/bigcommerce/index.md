@@ -1,6 +1,6 @@
 ---
 title: BigCommerce
-lastUpdated: 2026-11-19
+lastUpdated: 2026-11-30
 slug: 'components/extractors/marketing-sales/bigcommerce'
 description: 'Download brands, customers, orders and products from your BigCommerce store with an API path and read-only access token, as full or incremental loads.'
 redirect_from:
@@ -23,20 +23,16 @@ You need a V2/V3 API access token with read-only OAuth scope and know your API p
 
 First open the global configuration:
 
-![Global Configuration opening](/components/extractors/marketing-sales/bigcommerce/global_config_collapsed.png)
+![BigCommerce configuration with the Open BigCommerce Extractor Configuration settings button ringed](/components/extractors/marketing-sales/bigcommerce/bigcommerce-open-settings.png)
 
 Here you must provide your **API path** and **access token**.
-
-![API Path and Access Token entry](/components/extractors/marketing-sales/bigcommerce/global_config.png)
 
 Validate the connection using the **Test Connection** button.
 
 Don't forget to **save**.
 
 ### Configuration Rows
-Now you can configure the reports to extract as configuration rows. First, click **Add Row**.
-
-![Add Row](/components/extractors/marketing-sales/bigcommerce/add_row.png)
+Now you can configure the reports to extract as configuration rows. First, click **Add row**.
 
 You must select one of the **endpoints** to select the data you wish to download:
 - `Brands` to download [data about brands](https://developer.bigcommerce.com/api-reference/c2610608c20c8-get-all-brands#response-body)
@@ -49,8 +45,6 @@ If you are extracting *time-bound* data (i.e., anything **except** `Brands`), yo
 - **Date To**: only data modified before this date are downloaded. Use the `YYYY-MM-DD` format or a a human readable description, e.g., `5 days ago`, `1 week ago`, `today`, etc.
 
 Finally, in the **Destination** part of the row configuration, you must choose the **Load Type**; i. e., whether you want to use [incremental loading](/storage/tables/incremental-loading/#incremental-loading) (by selecting `Incremental Load`) or full loading (by selecting `Full Load`).
-
-![Row configuration entry](/components/extractors/marketing-sales/bigcommerce/row_config.png)
 
 Once again, don't forget to **save**.
 

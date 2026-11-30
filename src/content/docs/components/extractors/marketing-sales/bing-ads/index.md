@@ -1,6 +1,6 @@
 ---
 title: Microsoft Advertising (Bing Ads)
-lastUpdated: 2026-11-19
+lastUpdated: 2026-11-30
 slug: 'components/extractors/marketing-sales/bing-ads'
 description: 'Extract Microsoft Advertising (Bing Ads) campaign entities or reports with your account and customer IDs, using report presets or your own columns.'
 redirect_from:
@@ -31,30 +31,22 @@ connector.
 
 First log into your account using the **Authorize Account** button in the Keboola interface.
 
-![OAuth Authorization](/components/extractors/marketing-sales/bing-ads/config_oauth.png)
-
 Then open the global configuration:
 
-![Global Configuration opening](/components/extractors/marketing-sales/bing-ads/global_config_collapsed.png)
+![Microsoft Advertising configuration with the Open BingAds extractor configuration settings button ringed](/components/extractors/marketing-sales/bing-ads/bing-ads-open-settings.png)
 
-Enter your Account ID and Customer ID into the component's global configuration, as shown in the screenshot below.
+Enter your **Account ID** and **Customer ID** into the component's global configuration.
 Don't forget to **save** the configuration.
-
-![Global Configuration](/components/extractors/marketing-sales/bing-ads/config_global.png)
 
 ### Configure Reports (Configuration Rows)
 
-Now you can configure the reports to extract as configuration rows. First, click **Add Row**:
-
-![Add Row](/components/extractors/marketing-sales/bing-ads/add_row.png)
+Now you can configure the reports to extract as configuration rows. First, click **Add row**.
 
 Next, select the **object type**:
 
 - **Entity** to extract campaign entities (Ads, Ad Groups, Campaigns, etc.).
 - **Report (Prebuilt)** to extract reports using one of the presets.
 - **Report (Custom)** to extract reports using your own set of columns and the primary key.
-
-![Row object type entry](/components/extractors/marketing-sales/bing-ads/row_object_type.png)
 
 The rest of the configuration depends on which **Object Type** is selected.
 
@@ -71,8 +63,6 @@ you must set these options:
 - **Return only complete data** (return_only_complete_data) – Determines whether the service must ensure that all
   the data has been processed and is available. If checked and the requested data are (partially) incomplete or
   unavailable, an error will be raised.
-
-![Prebuilt reports configuration entry](/components/extractors/marketing-sales/bing-ads/row_reports_prebuilt.png)
 
 #### Custom reports
 
@@ -91,8 +81,6 @@ must set these options:
 - **Primary Key Columns** (primary_key) – List of columns to be used as the primary key. The list will contain only columns
   that have been selected in the `columns` field. We recommend using dimension columns only and using ID columns
   where possible to avoid ambiguity in case the dimension name is changed.
-
-![Custom reports configuration entry](/components/extractors/marketing-sales/bing-ads/row_reports_custom.png)
 
 #### Specifying time range
 
@@ -128,8 +116,6 @@ To download entities, select `Entity` **Object Type** and configure the followin
   component run will be downloaded. If checked for the first run of this component row, it will be ignored (i.e. all
   data will be downloaded).
 
-![Entities configuration entry](/components/extractors/marketing-sales/bing-ads/row_entities.png)
-
 #### Destination
 
 Finally, you must set how the extracted data will be saved in Keboola Storage.
@@ -138,8 +124,6 @@ Finally, you must set how the extracted data will be saved in Keboola Storage.
   Load is used, data will be "upserted" into the destination table.
 - **Storage Table Name** (output_table_name) – Name of the table stored in Storage. Defaults are used if left empty (see
   the [Output section](/components/extractors/marketing-sales/bing-ads/#output) for details).
-
-![Destination configuration entry](/components/extractors/marketing-sales/bing-ads/row_destination.png)
 
 Once again, don't forget to **save**.
 

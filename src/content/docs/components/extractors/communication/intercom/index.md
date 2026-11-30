@@ -1,6 +1,6 @@
 ---
 title: Intercom
-lastUpdated: 2026-11-19
+lastUpdated: 2026-11-30
 slug: 'components/extractors/communication/intercom'
 description: 'See which tables and columns the Intercom connector creates from users, leads, companies, notes and conversations with the Basic or Conversations template.'
 redirect_from:
@@ -19,7 +19,7 @@ Then click **Authorize Account** to [authorize the configuration](/components/au
 Choose one of the configuration templates available: **Basic** or **Conversations** and **Save** the configuration.
 You can also [switch to the JSON editor](/components/extractors/generic-extractor/#template-mode).
 
-![Screenshot - Intercom configuration](/components/extractors/communication/intercom/intercom-1.png)
+<!-- VERIFY(Nikita): this task has no picture. It needs a ringed still of **Authorize Account** on a new Intercom configuration. The old shot (2019 UI, a person's e-mail and avatar) was removed; project 264 (GCP europe-west3) has no Intercom component to shoot. -->
 
 ### Basic
 

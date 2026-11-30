@@ -1,6 +1,6 @@
 ---
 title: Relational Sync Data Source Connectors for SQL Databases
-lastUpdated: 2026-11-27
+lastUpdated: 2026-11-30
 slug: 'components/extractors/database/sqldb'
 description: 'Set up a query-based SQL database connector, select tables or write an advanced-mode query, and read the notes for MySQL, SQL Server, Snowflake and others.'
 redirect_from:
@@ -35,25 +35,19 @@ in the section [Server Specific Notes](#server-specific-notes).
 </Prereqs>
 
 ## Initial Setup
-After you [create a configuration](/components/configurations/#create-a-configuration), the first step is to configure database credentials using the **Set Up Credentials First** button:
+After you [create a configuration](/components/configurations/#create-a-configuration), the first step is to configure database credentials using the **Set Up Credentials** button:
 
-![Screenshot - Configure Credentials Start](/components/extractors/database/sqldb/sqldb-1.png)
+![MySQL configuration with the Set Up Credentials button ringed](/components/extractors/database/sqldb/sqldb-set-up-credentials.png)
 
 Fill in the credentials to the database. See the section [Server Specific Notes](#server-specific-notes) for a description of non-standard fields.
-After testing the credentials, click **Save**:
-
-![Screenshot - Configure Credentials](/components/extractors/database/sqldb/sqldb-2.png)
+After testing the credentials, click **Save**.
 
 After you save the credentials, the connector will automatically fetch the list of all database tables accessible by the provided credentials.
-Select the tables you want to extract and click the **Create** button:
-
-![Screenshot - Select Tables](/components/extractors/database/sqldb/sqldb-3.png)
+Select the tables you want to extract and click the **Create** button.
 
 You can modify the configured tables by clicking on the appropriate row or adding new tables via the **New Table** button.
 Each table may also be extracted individually or disabled so that it is not extracted when the entire configuration is run.
 Existing credentials can be changed using the **Database Credentials** link.
-
-![Screenshot - Table list](/components/extractors/database/sqldb/sqldb-4.png)
 
 Click **Run Component** to extract all enabled tables.
 
@@ -88,9 +82,8 @@ Replace `123456789` with your configuration ID, and for another database use you
 </Tabs>
 
 ## Modify Configuration
-If you want to modify the table extraction setup, click on the corresponding row. You'll get to the table detail view:
-
-![Screenshot - Table Detail](/components/extractors/database/sqldb/sqldb-5.png)
+If you want to modify the table extraction setup, click on the corresponding row. You'll get to the table detail view.
+{/* VERIFY(Nikita): this task has no picture. It needs a ringed still of a table row in the configuration's table list; the list appears only after the connector has working credentials to a reachable test database, which project 264 lacks. The old sqldb-4.png (2019 UI) was removed. */}
 
 You can modify the source table, limit the extraction to specific columns, or change the destination table name in
 [Storage](/storage/). The table detail also allows you to define a [**primary key**](/storage/tables/incremental-loading/#primary-keys)
@@ -100,9 +93,8 @@ speed up the data loads and further table processing. Also, [incremental loading
 Both options require knowledge of the source table, so don't turn them on blindly.
 
 ### Advanced Mode
-The table detail also allows you to switch to the **advanced mode**:
-
-![Screenshot - Table Detail Advanced](/components/extractors/database/sqldb/sqldb-6.png)
+The table detail also allows you to switch to the **advanced mode**.
+{/* VERIFY(Nikita): name the control that switches to the advanced mode. The 2019 screenshot called it "Create your own query using an SQL editor"; not checked in today's UI (it needs a configuration with working credentials). */}
 
 In the advanced mode, you can write an arbitrary `SELECT` query. Its result will be imported into a
 [Storage](/storage/) table. The SQL query is executed on the source server without any processing. That means you must 

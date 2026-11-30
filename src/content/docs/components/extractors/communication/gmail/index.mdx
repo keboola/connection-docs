@@ -1,6 +1,6 @@
 ---
 title: Gmail Messages
-lastUpdated: 2026-11-27
+lastUpdated: 2026-11-30
 slug: 'components/extractors/communication/gmail'
 description: 'Fetch Gmail messages, headers and message parts into Keboola with read-only access, a search query, and your own OAuth credentials if Google blocks the app.'
 redirect_from:
@@ -29,7 +29,7 @@ Setting it up takes two steps: authorize the Gmail account, then write the queri
 Then click **Authorize Account** to [authorize the configuration](/components/authorization/). 
 **Your inbox is accessed as read only.**
 
-![Gmail - authorize account](/components/extractors/communication/gmail/gmail-1.png)
+![Gmail Messages configuration with the Authorize Account button ringed](/components/extractors/communication/gmail/gmail-authorize.png)
 
 Reading email messages is considered very sensitive by Google. This means that authorization may often be rejected and 
 the app may show as blocked or not-verified. In such a case, we recommend that you use Custom OAuth Credentials. Generally using
@@ -63,12 +63,8 @@ then see it in the list of enabled APIs.
 6. Click **Create** and a pop-up window will display your new client ID and client secret credentials.
 7. You can now use these credentials in the **Custom Authorization** tab when authorizing the Gmail Messages connector.
  
-![Screenshot - Custom Authorization](/components/extractors/communication/gmail/custom-credentials.png)
-
 ## Configuration
 Fill in the form to fit your needs.
-
-![Gmail - configure queries](/components/extractors/communication/gmail/gmail-2.png)
 
 - **Query** -- Query to filter your messages. To speed up the extraction, be as specific as possible. 
 For more detailed information about querying, follow Google's [Advanced Search](https://support.google.com/mail/answer/7190?hl=en) help site.
