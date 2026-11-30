@@ -7,6 +7,7 @@ redirect_from:
     - /writers/storage/dropbox/
 ---
 
+import { Tabs, TabItem } from '@astrojs/starlight/components';
 import Prereqs from '../../../../../../components/Prereqs.astro';
 
 
@@ -15,9 +16,10 @@ This data destination connector sends tables as CSV or other files into a single
 
 {/* How-to-type page. Source: keboola/connection-docs history; classified 2026-10-13. */}
 
-<Prereqs id="before-you-start" needs={[]}>
+<Prereqs id="before-you-start" needs={[]} tabs={3}>
   <li><strong>A Dropbox account</strong> you can <a href="/components/authorization/">authorize</a>.</li>
   <li><strong>The Storage <a href="/storage/tables/">tables</a> or <a href="/storage/files/">files</a> to send.</strong> For files, know their tag.</li>
+  <span slot="cli"><a href="/cli/getting-started/">kbagent</a>, connected to your project. The checks only read.</span>
 </Prereqs>
 
 ## Configuration
@@ -37,5 +39,30 @@ The written files will be available in the **Apps/Keboola Connection Writer V2**
 an additional subfolder in this folder in the `Destination folder` setting. In the above screenshot, the files would be saved 
 in the folder `Apps/Keboola Connection Writer V2/samples/monthly`. The configuration can write as many tables and files as you wish.
 
-**Check:** click **Run Component**. The job ends with **Success**, and the files appear in Dropbox in
-**Apps/Keboola Connection Writer V2**, or in the destination folder you set inside it.
+**Check:**
+
+<Tabs syncKey="howto">
+<TabItem label="Prompt">
+
+```text title="Prompt" wrap
+Did the last job of the Dropbox data destination configuration my-dropbox-config end with success? Give its end time.
+```
+
+Kai only reads here, so it asks for no approval, and its answer links to what it found in your project.
+
+</TabItem>
+<TabItem label="UI">
+
+Click **Run Component**. The job ends with **Success**, and the files appear in Dropbox in **Apps/Keboola Connection Writer V2**, or in the destination folder you set inside it.
+
+</TabItem>
+<TabItem label="CLI / API">
+
+```bash
+kbagent job list --component-id keboola.wr-dropbox-v2 --limit 1
+```
+
+If you have several configurations, add `--config-id` with yours; the job's `status` shows `success`, and then check the destination as in the UI tab.
+
+</TabItem>
+</Tabs>

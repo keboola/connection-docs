@@ -7,6 +7,7 @@ redirect_from:
     - /writers/bi-tools/looker/
 ---
 
+import { Tabs, TabItem } from '@astrojs/starlight/components';
 import Prereqs from '../../../../../../components/Prereqs.astro';
 
 
@@ -17,7 +18,7 @@ The connector currently uses Snowflake as its backend.
 
 {/* How-to-type page. Source: keboola/connection-docs history; classified 2026-10-13. */}
 
-<Prereqs id="before-you-start" needs={[]}>
+<Prereqs id="before-you-start" needs={[]} tabs={3}>
   <li><strong>A Keboola project on an AWS or Azure stack.</strong> The connector loads the data with the Snowflake connector for Azure staging on an Azure stack and with the one for S3 staging on any other stack, so a GCP stack gets the S3 one.</li>
   <li><strong>A Looker instance</strong> and its API host.</li>
   <li><strong>Looker API credentials</strong> (<code>Client ID</code> and <code>Client secret</code>) of a Looker user with the <strong>Admin</strong> role, which an admin creates in Looker administration (<a href="https://cloud.google.com/looker/docs/api-auth">Looker documentation</a>). The connector creates a global Looker connection, and only the Admin role can do that.</li>
@@ -25,6 +26,7 @@ The connector currently uses Snowflake as its backend.
   <li><strong>A Snowflake database for the data:</strong> a Keboola-generated workspace, or your own Snowflake database with a user that can sign in with a password. The connector has no key-pair option, and Snowflake no longer accepts password-only sign-in for service users or, after its <a href="https://docs.snowflake.com/en/user-guide/security-mfa-rollout">MFA rollout</a>, for other users.</li>
   <li><strong>If your own Snowflake account has a network policy,</strong> allow Looker's IP addresses in it too, because Looker connects to the database directly.</li>
   <li><strong>Run the connector in the production branch:</strong> its jobs are blocked in <a href="/components/branches/">development branches</a>.</li>
+  <span slot="cli"><a href="/cli/getting-started/">kbagent</a>, connected to your project. The checks only read.</span>
 </Prereqs>
 
 {/* Checked 2026-11-30: keboola/components wr-looker-v2 SnowflakeBackend.php createDbConnectionApiObject sets no project, so the Looker connection is global (Looker API create_connection); the non-admin permissions manage_project_connections(_restricted) cover project connections only (https://docs.cloud.google.com/looker/docs/admin-panel-users-roles). Stack: SnowflakeBackend.php:62-65 runs keboola.wr-snowflake-blob-storage on azure and keboola.wr-db-snowflake (S3 staging) for any other KBC_STAGING_FILE_PROVIDER. Password only: DbNodeDefinition.php validateSnowflakeDriver, no key-pair field. */}
@@ -77,5 +79,31 @@ In Looker, when creating a new LookML project, you select the connection name fr
 
 You're done. The LookML project with automatically created relations is prepared for you. 
 
-**Check:** the job ends with **Success** and its log names the Looker connection. In Looker, the new LookML project
+**Check:**
+
+<Tabs syncKey="howto">
+<TabItem label="Prompt">
+
+```text title="Prompt" wrap
+Did the last job of the Looker data destination configuration my-looker-config end with success? Give its end time.
+```
+
+Kai only reads here, so it asks for no approval, and its answer links to what it found in your project.
+
+</TabItem>
+<TabItem label="UI">
+
+The job ends with **Success** and its log names the Looker connection. In Looker, the new LookML project
 generated from that connection has a view for each table you added, with the relations from your foreign keys.
+
+</TabItem>
+<TabItem label="CLI / API">
+
+```bash
+kbagent job list --component-id keboola.wr-looker-v2 --limit 1
+```
+
+If you have several configurations, add `--config-id` with yours; the job's `status` shows `success`, and then check the destination as in the UI tab.
+
+</TabItem>
+</Tabs>

@@ -7,6 +7,7 @@ redirect_from:
     - /writers/storage/google-drive/
 ---
 
+import { Tabs, TabItem } from '@astrojs/starlight/components';
 import Prereqs from '../../../../../../components/Prereqs.astro';
 
 
@@ -18,8 +19,9 @@ is not bound by [Google Sheets limits](https://spreadsheetpoint.com/google-sheet
 
 {/* How-to-type page. Source: keboola/connection-docs history; classified 2026-10-13. */}
 
-<Prereqs id="before-you-start" needs={[]}>
+<Prereqs id="before-you-start" needs={[]} tabs={3}>
   <li><strong>A Google account</strong> you can <a href="/components/authorization/">authorize</a>, with edit access to the Google Drive folder you want to write to. The authorization grants the connector access to that account's Google Drive.</li>
+  <span slot="cli"><a href="/cli/getting-started/">kbagent</a>, connected to your project. The checks only read.</span>
 </Prereqs>
 
 {/* VERIFY(Nikita): the README of keboola.wr-google-drive shows the OAuth scopes drive, userinfo.profile, userinfo.email and spreadsheets.readonly in its development setup, but the production registration lives in the OAuth broker. To settle it, read the Google consent screen during a real authorization, or GET /v2/components/keboola.wr-google-drive on the OAuth API with a Storage token. If drive is confirmed, add: "The authorization gives the connector full access to that account's Google Drive (drive scope)." */}
@@ -50,5 +52,31 @@ If these are exceeded, the table load will fail.
 When done, click the **Save** button to finish the table configuration. 
 Configured tables are stored as [configuration rows](/components/#configuration-rows).
 
-**Check:** click **Run Component**. The job ends with **Success**, and the file appears in the Google Drive folder you
+**Check:**
+
+<Tabs syncKey="howto">
+<TabItem label="Prompt">
+
+```text title="Prompt" wrap
+Did the last job of the Google Drive data destination configuration my-google-drive-config end with success? Give its end time.
+```
+
+Kai only reads here, so it asks for no approval, and its answer links to what it found in your project.
+
+</TabItem>
+<TabItem label="UI">
+
+Click **Run Component**. The job ends with **Success**, and the file appears in the Google Drive folder you
 selected: a CSV file, or a Google Sheets file if you turned on the conversion.
+
+</TabItem>
+<TabItem label="CLI / API">
+
+```bash
+kbagent job list --component-id keboola.wr-google-drive --limit 1
+```
+
+If you have several configurations, add `--config-id` with yours; the job's `status` shows `success`, and then check the destination as in the UI tab.
+
+</TabItem>
+</Tabs>

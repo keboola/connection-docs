@@ -8,6 +8,7 @@ redirect_from:
 
 ---
 
+import { Tabs, TabItem } from '@astrojs/starlight/components';
 import Prereqs from '../../../../../../components/Prereqs.astro';
 
 
@@ -16,10 +17,11 @@ This data destination connector sends data to a [PostgreSQL](https://www.postgre
 
 {/* How-to-type page. Source: keboola/connection-docs history; classified 2026-10-13. */}
 
-<Prereqs id="before-you-start" needs={[]}>
+<Prereqs id="before-you-start" needs={[]} tabs={3}>
   <li><strong>A PostgreSQL database and a schema in it</strong> to write to.</li>
   <li><strong>A user for the connector</strong> that can create, drop and write tables in that schema. <a href="#create-a-dedicated-user">Create a dedicated user</a> has the SQL that creates a schema and makes the new user its owner.</li>
   <li><strong>Network access from Keboola to the database:</strong> allow the <a href="/components/ip-addresses/">Keboola IP addresses</a> of your stack in your firewall, or connect through an <a href="/components/extractors/database/#connecting-to-database">SSH tunnel</a>.</li>
+  <span slot="cli"><a href="/cli/getting-started/">kbagent</a>, connected to your project. The checks only read.</span>
 </Prereqs>
 
 ## Create a dedicated user
@@ -84,5 +86,31 @@ Table "account" is locked by 1 transactions, waiting for them to finish
 Additionally, you can specify a **Primary key** of the table, a simple column **Data filter**, and a filter for
 [incremental processing](/storage/tables/incremental-loading/#incremental-processing).
 
-**Check:** click **Run Component**. The job ends with **Success**, and the table appears in the target schema with the
+**Check:**
+
+<Tabs syncKey="howto">
+<TabItem label="Prompt">
+
+```text title="Prompt" wrap
+Did the last job of the PostgreSQL data destination configuration my-postgresql-config end with success? Give its end time.
+```
+
+Kai only reads here, so it asks for no approval, and its answer links to what it found in your project.
+
+</TabItem>
+<TabItem label="UI">
+
+Click **Run Component**. The job ends with **Success**, and the table appears in the target schema with the
 rows from the Storage table.
+
+</TabItem>
+<TabItem label="CLI / API">
+
+```bash
+kbagent job list --component-id keboola.wr-db-pgsql --limit 1
+```
+
+If you have several configurations, add `--config-id` with yours; the job's `status` shows `success`, and then check the destination as in the UI tab.
+
+</TabItem>
+</Tabs>

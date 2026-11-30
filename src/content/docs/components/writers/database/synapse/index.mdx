@@ -7,6 +7,7 @@ redirect_from:
     - /writers/database/synapse/
 ---
 
+import { Tabs, TabItem } from '@astrojs/starlight/components';
 import Prereqs from '../../../../../../components/Prereqs.astro';
 
 
@@ -16,11 +17,12 @@ database and is **only available on the Azure [Keboola stacks](/overview/#stacks
 
 {/* How-to-type page. Source: keboola/connection-docs history; classified 2026-10-13. */}
 
-<Prereqs id="before-you-start" needs={[]}>
+<Prereqs id="before-you-start" needs={[]} tabs={3}>
   <li><strong>A Keboola project on an Azure stack.</strong></li>
   <li><strong>An Azure Synapse dedicated SQL pool and a schema in it</strong> to write to. A serverless pool doesn't work: the connector creates regular tables and loads them with <code>COPY INTO</code>.</li>
   <li><strong>A login and a database user for the connector</strong> with <code>EXECUTE</code>, <code>CREATE TABLE</code>, <code>ADMINISTER DATABASE BULK OPERATIONS</code>, and <code>ALTER</code>, <code>SELECT</code>, <code>INSERT</code>, <code>UPDATE</code> and <code>DELETE</code> on the schema. <a href="#create-a-dedicated-user">Create a dedicated user</a> has the steps.</li>
   <li><strong>Network access from Keboola to the database:</strong> allow the <a href="/components/ip-addresses/">Keboola IP addresses</a> of your stack in the <a href="https://learn.microsoft.com/en-us/azure/synapse-analytics/security/synapse-workspace-ip-firewall">Synapse workspace firewall</a>, or in the <a href="https://learn.microsoft.com/en-us/azure/azure-sql/database/firewall-configure">server firewall</a> for a dedicated SQL pool outside a workspace.</li>
+  <span slot="cli"><a href="/cli/getting-started/">kbagent</a>, connected to your project. The checks only read.</span>
 </Prereqs>
 
 {/* VERIFY(Nikita): EXECUTE looks unused (the only EXEC is sys.sp_set_session_context, a system procedure, SynapseWriter.php:404), same as on SQL Server; drop it from the list and the SQL if the owner agrees. */}
@@ -108,5 +110,31 @@ freeze waiting for the locks to be released.
 Additionally, you can specify a **Primary key** of the table, a simple column **Data filter**, and a filter for
 [incremental processing](/storage/tables/incremental-loading/#incremental-processing).
 
-**Check:** click **Run Component**. The job ends with **Success**, and the table appears in the target schema with the
+**Check:**
+
+<Tabs syncKey="howto">
+<TabItem label="Prompt">
+
+```text title="Prompt" wrap
+Did the last job of the Synapse data destination configuration my-synapse-config end with success? Give its end time.
+```
+
+Kai only reads here, so it asks for no approval, and its answer links to what it found in your project.
+
+</TabItem>
+<TabItem label="UI">
+
+Click **Run Component**. The job ends with **Success**, and the table appears in the target schema with the
 rows from the Storage table.
+
+</TabItem>
+<TabItem label="CLI / API">
+
+```bash
+kbagent job list --component-id keboola.wr-synapse --limit 1
+```
+
+If you have several configurations, add `--config-id` with yours; the job's `status` shows `success`, and then check the destination as in the UI tab.
+
+</TabItem>
+</Tabs>

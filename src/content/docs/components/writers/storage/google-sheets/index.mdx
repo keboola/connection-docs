@@ -7,6 +7,7 @@ redirect_from:
     - /writers/storage/google-sheets/
 ---
 
+import { Tabs, TabItem } from '@astrojs/starlight/components';
 import Prereqs from '../../../../../../components/Prereqs.astro';
 
 
@@ -17,9 +18,10 @@ For tables too large for a spreadsheet, use the [Google Drive data destination c
 
 {/* How-to-type page. Source: keboola/connection-docs history; classified 2026-10-13. */}
 
-<Prereqs id="before-you-start" needs={[]}>
+<Prereqs id="before-you-start" needs={[]} tabs={3}>
   <li><strong>A Google account</strong> you can <a href="/components/authorization/">authorize</a>. To write into an existing spreadsheet, the account needs edit access to it.</li>
   <li><strong>A table that fits within the <a href="https://spreadsheetpoint.com/google-sheets-limitations/">Google Sheets limits</a>.</strong></li>
+  <span slot="cli"><a href="/cli/getting-started/">kbagent</a>, connected to your project. The checks only read.</span>
 </Prereqs>
 
 {/* VERIFY(Nikita): the README of keboola.wr-google-sheets shows the OAuth scopes drive, userinfo.profile, userinfo.email and spreadsheets.readonly in its development setup, but the production registration lives in the OAuth broker. To settle it, read the Google consent screen during a real authorization, or GET /v2/components/keboola.wr-google-sheets on the OAuth API with a Storage token, then name the access here. */}
@@ -44,5 +46,31 @@ worksheet rows. When worksheet rows are appended, the table header is written on
 When done, click the **Save Sheet** button to finish the table configuration. 
 Configured tables are stored as [configuration rows](/components/#configuration-rows).
 
-**Check:** click **Run Component**. The job ends with **Success**, and the worksheet holds the table's rows: the
+**Check:**
+
+<Tabs syncKey="howto">
+<TabItem label="Prompt">
+
+```text title="Prompt" wrap
+Did the last job of the Google Sheets data destination configuration my-google-sheets-config end with success? Give its end time.
+```
+
+Kai only reads here, so it asks for no approval, and its answer links to what it found in your project.
+
+</TabItem>
+<TabItem label="UI">
+
+Click **Run Component**. The job ends with **Success**, and the worksheet holds the table's rows: the
 header and all rows when you overwrite, or the new rows below the existing ones when you append.
+
+</TabItem>
+<TabItem label="CLI / API">
+
+```bash
+kbagent job list --component-id keboola.wr-google-sheets --limit 1
+```
+
+If you have several configurations, add `--config-id` with yours; the job's `status` shows `success`, and then check the destination as in the UI tab.
+
+</TabItem>
+</Tabs>

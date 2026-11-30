@@ -7,6 +7,7 @@ redirect_from:
     - /writers/database/exasol/
 ---
 
+import { Tabs, TabItem } from '@astrojs/starlight/components';
 import Prereqs from '../../../../../../components/Prereqs.astro';
 
 
@@ -15,7 +16,7 @@ This data destination connector sends data to a [Exasol](https://www.exasol.com/
 
 {/* How-to-type page. Source: keboola/connection-docs history; classified 2026-10-13. */}
 
-<Prereqs id="before-you-start" needs={[]}>
+<Prereqs id="before-you-start" needs={[]} tabs={3}>
   <li><strong>An Exasol database:</strong> <a href="https://cloud.exasol.com/">Exasol SaaS</a> or a self-hosted (on-premise) Exasol.</li>
   <li><strong>The host name and port of the database.</strong> The default port is <code>8563</code>.</li>
   <li><strong>On Exasol SaaS, a user name and a <a href="https://docs.exasol.com/saas/administration/access_mngt/access_token.htm">personal access token</a></strong> to log in with.</li>
@@ -23,6 +24,7 @@ This data destination connector sends data to a [Exasol](https://www.exasol.com/
   <li><strong>The schema to write to.</strong> It must exist; the connector creates tables in it but not the schema itself.</li>
   <li><strong>A user that owns the schema</strong> and has the system privileges <a href="https://docs.exasol.com/db/latest/sql/create_table.htm"><code>CREATE TABLE</code></a>, and <code>IMPORT</code> and <code>INSERT</code> for the <a href="https://docs.exasol.com/db/latest/sql/import.htm"><code>IMPORT</code> statement</a>. The connector loads through staging tables: a full load renames and drops them, an incremental load merges from one and drops it; as the schema owner, the user can do that to the tables in it.</li>
   <li><strong>Network access from Keboola to the database.</strong> On Exasol SaaS, add the <a href="/components/ip-addresses/">Keboola IP addresses</a> of your stack to the allow list on the <strong>Security</strong> page of the web console (<a href="https://docs.exasol.com/saas/connect_exasol.htm">Exasol docs</a>); on a self-hosted Exasol, allow them in your firewall.</li>
+  <span slot="cli"><a href="/cli/getting-started/">kbagent</a>, connected to your project. The checks only read.</span>
 </Prereqs>
 
 ## Configuration
@@ -84,6 +86,32 @@ The Case sensitivity of the table can be set using the drop down selector in the
 
 ![Screenshot - case sensitive](/components/writers/database/exasol/case_sensitive_and_db_name.png)
 
-**Check:** click **Run Component**. The job ends with **Success**, and the table appears in the Exasol schema with the
+**Check:**
+
+<Tabs syncKey="howto">
+<TabItem label="Prompt">
+
+```text title="Prompt" wrap
+Did the last job of the Exasol data destination configuration my-exasol-config end with success? Give its end time.
+```
+
+Kai only reads here, so it asks for no approval, and its answer links to what it found in your project.
+
+</TabItem>
+<TabItem label="UI">
+
+Click **Run Component**. The job ends with **Success**, and the table appears in the Exasol schema with the
 rows from the Storage table.
+
+</TabItem>
+<TabItem label="CLI / API">
+
+```bash
+kbagent job list --component-id kds-team.wr-exasol --limit 1
+```
+
+If you have several configurations, add `--config-id` with yours; the job's `status` shows `success`, and then check the destination as in the UI tab.
+
+</TabItem>
+</Tabs>
 

@@ -7,6 +7,7 @@ redirect_from:
     - /writers/bi-tools/thoughtspot/
 ---
 
+import { Tabs, TabItem } from '@astrojs/starlight/components';
 import Prereqs from '../../../../../../components/Prereqs.astro';
 
 
@@ -15,11 +16,12 @@ This data destination connector sends data to the [ThoughtSpot](https://www.thou
 
 {/* How-to-type page. Source: keboola/connection-docs history; classified 2026-10-13. */}
 
-<Prereqs id="before-you-start" needs={[]}>
+<Prereqs id="before-you-start" needs={[]} tabs={3}>
   <li><strong>A ThoughtSpot instance backed by Falcon.</strong> For ThoughtSpot Embrace, write to the underlying database with its own connector instead (for example <a href="/components/writers/database/snowflake/">Snowflake</a> or <a href="/components/writers/database/bigquery/">BigQuery</a>).</li>
   <li><strong>A ThoughtSpot database user and password,</strong> and the name of the database to write to. The connector creates the database and schema if they don't exist; without a schema name, it uses <code>falcon_default_schema</code>.</li>
   <li><strong>An SSH user and password (no key) on the ThoughtSpot server</strong> that can run <code>tql</code> and <code>tsload</code>, because the connector copies the data there and loads it with them.</li>
   <li><strong>Network access from Keboola to the server</strong> on port 22 (SSH) and port 12345 (database): allow the <a href="/components/ip-addresses/">Keboola IP addresses</a> of your stack in your firewall.</li>
+  <span slot="cli"><a href="/cli/getting-started/">kbagent</a>, connected to your project. The checks only read.</span>
 </Prereqs>
 
 ## Configuration
@@ -73,5 +75,31 @@ using the [`DROP`](https://docs.thoughtspot.com/software/latest/tql-cli-commands
 Additionally, you can specify a **primary key** for the table, a simple column **data filter**, and a filter for
 [incremental processing](/storage/tables/incremental-loading/#incremental-processing).
 
-**Check:** click **Run Component**. The job ends with **Success**, and the table appears in the ThoughtSpot schema
+**Check:**
+
+<Tabs syncKey="howto">
+<TabItem label="Prompt">
+
+```text title="Prompt" wrap
+Did the last job of the ThoughtSpot data destination configuration my-thoughtspot-config end with success? Give its end time.
+```
+
+Kai only reads here, so it asks for no approval, and its answer links to what it found in your project.
+
+</TabItem>
+<TabItem label="UI">
+
+Click **Run Component**. The job ends with **Success**, and the table appears in the ThoughtSpot schema
 with the rows from the Storage table.
+
+</TabItem>
+<TabItem label="CLI / API">
+
+```bash
+kbagent job list --component-id keboola.wr-thoughtspot --limit 1
+```
+
+If you have several configurations, add `--config-id` with yours; the job's `status` shows `success`, and then check the destination as in the UI tab.
+
+</TabItem>
+</Tabs>

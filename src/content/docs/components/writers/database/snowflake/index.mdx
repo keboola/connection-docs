@@ -7,6 +7,7 @@ redirect_from:
     - /writers/database/snowflake/
 ---
 
+import { Tabs, TabItem } from '@astrojs/starlight/components';
 import Prereqs from '../../../../../../components/Prereqs.astro';
 
 
@@ -18,13 +19,14 @@ Projects using [Multi-tenant](/storage/#multi-tenant-mt) Snowflake backend can u
 
 {/* How-to-type page. Source: keboola/connection-docs history; classified 2026-10-13. */}
 
-<Prereqs id="before-you-start" needs={[]} groupLabel="For your own Snowflake database">
+<Prereqs id="before-you-start" needs={[]} groupLabel="For your own Snowflake database" tabs={3}>
   <li><strong>The mode you need,</strong> one of the <a href="#configuration">two</a>. A <strong>Keboola Snowflake database</strong> needs nothing outside Keboola, but the project must use its own Snowflake backend (<a href="/storage/#keboola-brings-database-kbdb">KBDB</a>/<a href="/storage/#bring-your-own-database-byodb">BYODB</a>). Your <strong>own Snowflake database</strong> needs the items below.</li>
   <li slot="group"><strong>A Snowflake account, and a database, schema and <a href="https://docs.snowflake.com/en/user-guide/warehouses">warehouse</a></strong> for the data.</li>
   <li slot="group"><strong>A user for the connector</strong> whose default role has <code>USAGE</code> on the database and the warehouse and all privileges on the schema. The connector runs as the user's default role unless the configuration names another one. <a href="#create-a-dedicated-user">Create a dedicated user</a> has the SQL for such a role and user.</li>
   <li slot="group"><strong>A <a href="https://docs.snowflake.com/en/user-guide/key-pair-auth">key pair</a> for that user:</strong> the SQL in <a href="#create-a-dedicated-user">Create a dedicated user</a> registers the public key, and the connector gets the private key. The private key must be unencrypted (generated with <code>-nocrypt</code>): the connector has no passphrase setting. Snowflake blocks password sign-in for service users and no longer accepts <code>TYPE = LEGACY_SERVICE</code> (<a href="https://docs.snowflake.com/en/user-guide/security-mfa-rollout">Snowflake MFA rollout</a>).</li>
   <li slot="group"><strong>On AWS and Azure stacks, the account parameters <a href="https://docs.snowflake.com/en/sql-reference/parameters#require-storage-integration-for-stage-creation"><code>REQUIRE_STORAGE_INTEGRATION_FOR_STAGE_CREATION</code></a> and <a href="https://docs.snowflake.com/en/sql-reference/parameters#require-storage-integration-for-stage-operation"><code>REQUIRE_STORAGE_INTEGRATION_FOR_STAGE_OPERATION</code></a> left at their default, <code>FALSE</code>.</strong> There the connector creates an external stage with temporary credentials for Keboola's staging storage on every run, which Snowflake refuses when either parameter is <code>TRUE</code>.</li>
   <li slot="group"><strong>If your account restricts access with <a href="https://docs.snowflake.com/en/user-guide/network-policies">network policies</a>,</strong> allow the <a href="/components/ip-addresses/">Keboola IP addresses</a> of your stack.</li>
+  <span slot="cli"><a href="/cli/getting-started/">kbagent</a>, connected to your project. The checks only read.</span>
 </Prereqs>
 
 {/* VERIFY(Nikita): check which app a GCP-stack project uses (keboola.wr-db-snowflake-gcs PUTs into the user's internal stage, where the two parameters don't apply; keboola.wr-db-snowflake-gcs-s3 unloads through S3 with credentials, S3TableExport.php:42-50, so it may be affected too). The UI's app selection per stack settles it. */}
@@ -120,8 +122,34 @@ Additionally, you can specify a **Primary key** of the table, a simple column **
 
 **Data changed in last** filter is not available when using **Automatic incremental load**, as the component will use the last run date to determine the data to be loaded.
 
-**Check:** click **Run Component**. The job ends with **Success**, and the table appears in the target schema with the
+**Check:**
+
+<Tabs syncKey="howto">
+<TabItem label="Prompt">
+
+```text title="Prompt" wrap
+Did the last job of the Snowflake data destination configuration my-snowflake-config end with success? Give its end time.
+```
+
+Kai only reads here, so it asks for no approval, and its answer links to what it found in your project.
+
+</TabItem>
+<TabItem label="UI">
+
+Click **Run Component**. The job ends with **Success**, and the table appears in the target schema with the
 rows from the Storage table.
+
+</TabItem>
+<TabItem label="CLI / API">
+
+```bash
+kbagent job list --component-id keboola.wr-db-snowflake --limit 1
+```
+
+This is the component ID on AWS stacks; on another stack, use the `component_id` that `kbagent config list` shows for your configuration, look for `status` `success`, and then check the destination as in the UI tab.
+
+</TabItem>
+</Tabs>
 
 ## Using Keboola Snowflake Database
 The connector offers the option to create a [Keboola-provisioned database](#keboola-snowflake-database) for you. You can

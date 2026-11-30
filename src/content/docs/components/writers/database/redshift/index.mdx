@@ -8,6 +8,7 @@ redirect_from:
 
 ---
 
+import { Tabs, TabItem } from '@astrojs/starlight/components';
 import Prereqs from '../../../../../../components/Prereqs.astro';
 
 
@@ -19,13 +20,14 @@ data to [Tableau](https://www.tableau.com/) or [PowerBI](https://powerbi.microso
 
 {/* How-to-type page. Source: keboola/connection-docs history; classified 2026-10-13. */}
 
-<Prereqs id="before-you-start" needs={[]} groupLabel="For your own Redshift database">
+<Prereqs id="before-you-start" needs={[]} groupLabel="For your own Redshift database" tabs={3}>
   <li><strong>A Keboola project on an AWS stack,</strong> for both modes: the connector loads every table with a Redshift <code>COPY</code> from the S3 staging files Keboola provides.</li>
   <li><strong>The mode you need,</strong> one of the <a href="#configuration">two</a>. A <strong>Keboola Redshift database</strong> needs nothing outside Keboola, but only projects with the Redshift <a href="/storage/#storage-data">Storage backend</a> have it; for a provisioned database in other projects, use the <a href="/components/writers/database/snowflake/#keboola-snowflake-database">Snowflake data destination connector</a>. Your <strong>own Redshift database</strong> needs the items below.</li>
   <li slot="group"><strong>A Redshift provisioned cluster or Serverless workgroup,</strong> and its host name, database and a schema to write to.</li>
   <li slot="group"><strong>A route to Amazon S3 for <code>COPY</code>,</strong> if the cluster or workgroup uses <a href="https://docs.aws.amazon.com/redshift/latest/mgmt/enhanced-vpc-routing.html">enhanced VPC routing</a>: a VPC endpoint works only for S3 buckets in its region; for another region, use a NAT or internet gateway.</li>
   <li slot="group"><strong>A user for the connector that owns the schema.</strong> <a href="#create-a-dedicated-user">Create a dedicated user</a> has the SQL for the schema, the user and a group.</li>
   <li slot="group"><strong>Network access from Keboola to the cluster or workgroup:</strong> allow the <a href="/components/ip-addresses/">Keboola IP addresses</a> of your stack in its <a href="https://docs.aws.amazon.com/redshift/latest/mgmt/rs-security-group-public-private.html">security group</a>, or connect through an <a href="/components/extractors/database/#connecting-to-database">SSH tunnel</a>.</li>
+  <span slot="cli"><a href="/cli/getting-started/">kbagent</a>, connected to your project. The checks only read.</span>
 </Prereqs>
 
 ## Create a dedicated user
@@ -108,8 +110,34 @@ for more details.
 Additionally, you can specify a **Primary key** of the table, a simple column **Data filter**, and a filter for
 [incremental processing](/storage/tables/incremental-loading/#incremental-processing).
 
-**Check:** click **Run Component**. The job ends with **Success**, and the table appears in the target schema with the
+**Check:**
+
+<Tabs syncKey="howto">
+<TabItem label="Prompt">
+
+```text title="Prompt" wrap
+Did the last job of the Redshift data destination configuration my-redshift-config end with success? Give its end time.
+```
+
+Kai only reads here, so it asks for no approval, and its answer links to what it found in your project.
+
+</TabItem>
+<TabItem label="UI">
+
+Click **Run Component**. The job ends with **Success**, and the table appears in the target schema with the
 rows from the Storage table.
+
+</TabItem>
+<TabItem label="CLI / API">
+
+```bash
+kbagent job list --component-id keboola.wr-redshift-v2 --limit 1
+```
+
+If you have several configurations, add `--config-id` with yours; the job's `status` shows `success`, and then check the destination as in the UI tab.
+
+</TabItem>
+</Tabs>
 
 ## Using Keboola Provisioned Database
 The connector offers the option to create a [Keboola Provisioned database](#keboola-redshift-database) for you. You can
