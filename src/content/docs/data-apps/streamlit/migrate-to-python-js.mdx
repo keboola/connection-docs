@@ -9,8 +9,10 @@ import Prereqs from '../../../../components/Prereqs.astro';
 
 New Keboola apps run on [Python/JS](/data-apps/what-are-apps/#the-stack-pythonjs). If you have an existing **Streamlit** app, Kai can migrate it for you — it rebuilds the same dashboard as a Python/JS app (React UI, server-side data access) while leaving your original Streamlit app untouched until you're ready to switch.
 
-<Prereqs needs={['kai']}>
+<Prereqs id="before-you-start" needs={['kai']}>
   <li><strong>An existing Streamlit app</strong> in your project.</li>
+  <li><strong>A stack that offers Python/JS apps.</strong> The migration button is shown only there. See <a href="/data-apps/reference/#app-actions">App actions</a>.</li>
+  <li><strong>A project role other than ReadOnly</strong>, since the button is shown only to users who can edit the app.</li>
 </Prereqs>
 
 {/* How-to-type page. Source: keboola/connection-docs history; classified 2026-10-13. */}

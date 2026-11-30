@@ -17,11 +17,11 @@ The settings panel has two tabs: **Tool Permissions** and **System Instructions*
 
 <Prereqs id="before-you-start" needs={[]}>
   <li><strong>Kai switched on in the project.</strong> An organization admin can turn it on from the chat screen, and it can also be enabled in <strong>Settings → Features</strong> in the project. See <a href="/kai/#getting-started">Kai</a>.</li>
-  <li><strong>A project role that can edit Settings → Kai Agent.</strong> Project admins and managers can edit <a href="#project-level-instructions">project-level instructions</a>. The same page holds context files and skill files.</li>
-  <li><strong>A Storage API token with file write permissions</strong>, to manage the files through the API or a sync job. For the CLI commands, install <a href="/cli/">kbagent</a> and connect it to the project (a browser sign-in works too).</li>
+  <li><strong>For <a href="#project-level-instructions">project-level instructions</a>, context files and skill files:</strong> a project role that can change project settings, so not Guest or ReadOnly. Your own tool permissions and instructions need no special role.</li>
+  <li><strong>To manage the files through the API or a sync job:</strong> a Storage API token with access to all file uploads (<code>canReadAllFileUploads</code>). Without it, the token lists and deletes only the files it uploaded itself. For the CLI commands, install <a href="/cli/">kbagent</a> and connect it to the project (a browser sign-in works too).</li>
 </Prereqs>
 
-{/* VERIFY(Nikita): which project roles can edit project-level instructions and upload or delete context and skill files in Settings → Kai Agent. "Managers" probably means Production Manager (Governed Change Management projects only); no other project role is called manager. Check keboola/ui. */}
+{/* VERIFY(Nikita): which project roles can edit project-level instructions and upload or delete context and skill files in Settings → Kai Agent. The User roles page says Guest and ReadOnly can't change project settings, which points to Admin and Share, plus Production Manager in Governed Change Management projects. Check keboola/ui. */}
 
 ## Tool Permissions
 
@@ -76,8 +76,6 @@ Project-level instructions apply to **all users** in the project. They are manag
 3. The instructions auto-save.
 
 **Check:** reopen **Settings → Kai Agent**. Your text is still in the **System instructions** field.
-
-Project-level instructions can be edited by project admins and managers.
 
 Use project-level instructions for team-wide standards such as:
 
@@ -330,3 +328,5 @@ is the one the job just uploaded.
 - **File uploaded but Kai doesn't see it** — check that the tag is exactly `kai-context` or `kai-skill`, the file is under 50 KB, there are at most 10 tagged files, and the conversation was started *after* the upload.
 - **Skill shows without a description, under a wrong name, or Kai doesn't invoke it** — add `name` and `description` to the `.md` frontmatter. Uploads from the Settings UI enforce the frontmatter, but API uploads don't — a file without it still appears in the `/` menu under a name derived from its file name, with no description to tell Kai when to use it. A `.skill` archive must contain `SKILL.md` at its root (or at the root of a single top-level directory).
 - **File expired or disappeared** — it was uploaded without the permanent flag; re-upload it as permanent (uploads from the Settings UI are always permanent).
+
+**Next:** [Kai Use Cases & Examples →](/kai/use-cases/)

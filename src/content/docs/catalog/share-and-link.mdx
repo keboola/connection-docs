@@ -12,10 +12,11 @@ Each recipe on this page is self-contained: a goal, the steps and the result. Fo
 {/* How-to-type page. Source: the former single Data Catalog page (keboola/connection-docs history), checked 2026-11-19. Steps are carried over from that page and not re-run in the product. */}
 
 <Prereqs id="before-you-start" needs={[]}>
-  <li><strong>To share a bucket, edit it or stop sharing it:</strong> your user account must be an <a href="/management/organization/">organization member</a> or a project administrator with the <a href="/management/project/users/#user-roles">share role</a> assigned.</li>
+  <li><strong>To share a bucket, change its sharing or stop sharing it:</strong> the <a href="/management/project/users/#user-roles">Share</a> project role, or membership in the project's <a href="/management/organization/">organization</a>. The Admin role alone can't share.</li>
   <li><strong>To link a bucket:</strong> a project role other than <strong>ReadOnly</strong>, which can't use the Data Catalog, and a <a href="/catalog/#sharing-types">sharing type</a> on the bucket that includes you or your project. In projects with Governed Change Management, linking and unlinking a bucket is the Production Manager's right.</li>
   <li><strong>Both projects in one organization:</strong> source and destination projects must belong to the same organization (and region).</li>
   <li><strong>The data to share</strong> in <a href="/storage/">Storage</a>: the bucket you want to share, or the tables to put in a new one.</li>
+  <li><strong>To stop sharing:</strong> no project links the bucket any more. Each linking project removes its link, or you force-unlink it from the source project. See <a href="#stop-sharing-a-bucket">Stop sharing a bucket</a>.</li>
 </Prereqs>
 
 {/* VERIFY(Nikita): the labels on this page come from the 2019 to 2020 UI. Checked 2026-11-20 in the UI of project 264: the section is called Data Catalog, and the list has the filter buttons All, Linked and Mine (there is no Shared with you tab). The start button is Share bucket (Data Catalog top right, and in the bucket's ⋮ menu), disabled with "You don't have permission to share data" for a project Admin without Organization admin; the bucket detail shows Sharing: Disabled (click to enable). + Create alias table and Synchronize columns with the source table were seen on a non-shared bucket. Still unknown, because sharing is disabled for that role and nothing is shared with or from project 264: Share existing bucket, Select tables, the button that confirms the share in both variants, Link and the control that opens it, Edit Sharing and a save step after it, Disable and where it sits, and where each result can be checked. Needs a user with the right to share, or another project. */}
@@ -144,7 +145,7 @@ You can see the detail of the shared bucket with a link to the source project (i
 
    ![Screenshot -- Disable Sharing](/catalog/catalog-14.png)
 
-**Result:** the bucket is no longer shared. While other projects still link the bucket, sharing cannot be disabled: the links have to be removed first. See also the [constraints](/catalog/#constraints). {/* Checked 2026-11-20: unsharing fails while linked buckets exist, per the Keboola CLI (kbagent sharing unshare) docs; whether the UI offers to remove the links itself was not checked. */}
+**Result:** the bucket is no longer shared. See also the [constraints](/catalog/#constraints). {/* Checked 2026-11-20: unsharing fails while linked buckets exist, per the Keboola CLI (kbagent sharing unshare) docs; whether the UI offers to remove the links itself was not checked. */}
 
 **Check:** the bucket's detail page in **Storage** shows **Sharing: Disabled**.
 

@@ -24,8 +24,8 @@ This guide explains how to lock package versions in Streamlit applications in Ke
 
 <Prereqs id="before-you-start" needs={[]}>
   <li><strong>A Streamlit app</strong> in your project, deployed from code or from a Git repository: <a href="/data-apps/streamlit/#deployment-methods">Streamlit</a> explains both.</li>
-  <li><strong>Python with <code>venv</code> and <code>pip</code></strong> on your computer, to run <code>pip freeze</code>. With code deployment you can also write <code>requirements.txt</code> by hand.</li>
-  <li><strong>For Git repository deployment:</strong> the repository and branch the app deploys from, where <code>requirements.txt</code> goes.</li>
+  <li><strong>A project role other than ReadOnly</strong>, which can't upload packages, turn on <strong>Freeze Version</strong> or redeploy the app.</li>
+  <li><strong>For Git repository deployment:</strong> Python 3 with <code>venv</code> and <code>pip</code> on your computer, to generate <code>requirements.txt</code> with <code>pip freeze</code>, and push access to the repository and branch the app deploys from, where the file goes. Code deployment needs nothing local: you can write the file by hand, and <strong>Freeze Version</strong> runs <code>pip freeze</code> in the app.</li>
 </Prereqs>
 
 ## Why lock package versions?

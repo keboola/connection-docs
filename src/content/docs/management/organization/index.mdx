@@ -25,9 +25,6 @@ This distinction is important, for example, when [sharing buckets](/catalog/#sha
 
 ![Screenshot - Organizations](/management/organization/organization-1.png)
 
-*Note: If you do not see the `Organizations` section in your account settings,
-you are not a member of any organization.*
-
 To see the organization a project is assigned to, go to **Users & Settings** — the tab
 [**Settings**](/management/project/).
 <br /> To see all organizations you are a member of, go to [**Account Settings**](/management/account/).
@@ -64,8 +61,7 @@ We recommend keeping the number of organization admins small (typically 2-4 peop
 For regular project work, users should be added directly to the relevant projects with appropriate [project roles](/management/project/users/#user-roles) rather than being made organization admins.
 
 <Prereqs id="before-you-start" needs={[]}>
-  <li><strong>The <code>Organizations</code> feature.</strong> Depending on your contract details and permissions, it may or may not be available to you.</li>
-  <li><strong>Organization admin (member) status</strong> in the organization, to manage its members, projects and settings. See <a href="#organization-admins">Organization admins</a>.</li>
+  <li><strong>Organization admin (member) status</strong> in the organization, to manage its members, projects and settings. If <strong>Account Settings</strong> has no <strong>Organizations</strong> section, you are not a member of any. See <a href="#organization-admins">Organization admins</a>.</li>
   <li><strong>To connect GitHub</strong>, you also need to be an owner of the GitHub organization (on github.com or a GitHub Enterprise host).</li>
 </Prereqs>
 
@@ -173,3 +169,5 @@ fails to clone it.
 If your GitHub organization installed the App before it asked for write access, GitHub asks an owner of
 the GitHub organization to approve the new permissions. Until an owner approves them, the App keeps read-only
 access to the repositories, and cloning works as before.
+
+**Next:** [Global Search →](/management/global-search/)

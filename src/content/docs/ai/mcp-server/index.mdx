@@ -52,13 +52,15 @@ Keboola's MCP Server brings powerful AI agents like Claude and Cursor directly i
 ![Claude debug error flow in MCP Server](/ai/mcp-server/mcp-claude-debug-error.gif)
 
 <Prereqs id="before-you-start" needs={[]}>
-  <li><strong>A Keboola account</strong> with access to a project. The remote server runs on the multi-tenant stacks; a <a href="#running-the-mcp-server-locally">local server</a> works with any stack. Your assistant gets the permissions of your role in that project.</li>
+  <li><strong>A Keboola account</strong> with access to a project. The remote server runs on the multi-tenant stacks; a <a href="#running-the-mcp-server-locally">local server</a> works with any stack.</li>
   <li><strong>An MCP client</strong> that supports remote Streamable HTTP connections with OAuth, such as Claude, ChatGPT, Cursor, Windsurf, VS Code or Make. A client without it can connect through the <a href="#via-mcp-remote-adapter-fallback"><code>mcp-remote</code></a> adapter, which needs Node.js.</li>
-  <li><strong>A client plan that allows custom connectors</strong>, where the client requires one: see the sections for <a href="#using-with-claude-desktop">Claude</a>, <a href="#using-with-chatgpt">ChatGPT</a> and <a href="#using-with-vs-code">VS Code</a>.</li>
-  <li><strong>To run the server locally:</strong> Docker, or Python 3.11+ and <code>uv</code>, plus your stack URL and a way to sign in (a browser login or a token). See <a href="#running-the-mcp-server-locally">Running the MCP Server Locally</a>.</li>
+  <li><strong>A client plan that allows custom MCP servers</strong>, where the client requires one. In Claude Team or Enterprise and in ChatGPT Business or Enterprise, an owner or admin adds the Keboola connector for the workspace first. See the sections for <a href="#using-with-claude-desktop">Claude</a>, <a href="#using-with-chatgpt">ChatGPT</a> and <a href="#using-with-vs-code">VS Code</a>.</li>
+  <li><strong>To run the server locally:</strong> Docker (<a href="https://docs.docker.com/engine/install/">install</a>), or Python 3.11+ and <code>uv</code>, plus your stack URL and a way to sign in (a browser login or a token). See <a href="#running-the-mcp-server-locally">Running the MCP Server Locally</a>.</li>
 </Prereqs>
 
 {/* Checked 2026-11-27: keboola/mcp-server pyproject.toml (1.120.5) requires-python >=3.11; the README lists the stack URL and an authentication method as required and the workspace schema as optional. */}
+
+{/* VERIFY(Nikita): keboola/mcp-server src/keboola_mcp_server/oauth.py pre-registers OAuth callbacks only for claude.ai, chatgpt.com, Cursor web and loopback addresses; other clients are refused unless Connection has them registered. Whether Windsurf and Make are registered is unknown. Connecting each once, or reading Connection's oauth2_client migrations, settles it. */}
 
 ## Connecting to Keboola's MCP Server
 
@@ -387,8 +389,6 @@ While MCP clients like Cursor or Claude typically manage the MCP server automati
 
 For a consistent and isolated environment, running the Keboola MCP Server via [Docker](https://docker.com/get-started/) is often the recommended approach for local execution, especially if you don't want to manage Python environments directly or are integrating with clients that can manage Docker containers.
 
-Before proceeding, ensure you have Docker installed on your system. You can find installation guides on the [official Docker website](https://docs.docker.com/engine/install/).
-
 1.  **Pull the latest image:**
     ```bash
     docker pull keboola/mcp-server:latest
@@ -447,7 +447,7 @@ Before proceeding, ensure you have Docker installed on your system. You can find
 
 ### Using the uv command
 
-The primary way to run the server locally without Docker is by using `uv` or `uvx` to execute the `keboola_mcp_server` package. More information about the server is available in its [Keboola MCP Server GitHub repository](https://github.com/keboola/mcp-server). Make sure you have Python 3.11+ and `uv` installed.
+The primary way to run the server locally without Docker is by using `uv` or `uvx` to execute the `keboola_mcp_server` package. More information about the server is available in its [Keboola MCP Server GitHub repository](https://github.com/keboola/mcp-server).
 
 1. **Sign in and set up environment variables:**  
    Sign in once with `login` (see [Signing in to the Local Server](#signing-in-to-the-local-server)); the server needs no token in its environment. Then configure the following environment variables:
@@ -621,3 +621,5 @@ We’d love your ideas, fixes, and feedback to make MCP even better.
 :::caution
 Don't forget to give us a [star on GitHub!](https://github.com/keboola/mcp-server)
 :::
+
+**Next:** [Semantic Layer →](/ai/semantic-layer/)

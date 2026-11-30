@@ -17,10 +17,10 @@ detail, click **Open SQL Editor**. The SQL Editor page explains the panes, sessi
   <li><strong>A project on Snowflake or Google BigQuery.</strong> The SQL Editor works with workspaces on those two backends.</li>
   <li><strong>A project role other than ReadOnly</strong>, which can't create or change configurations. In projects with Governed Change Management, Developers and Reviewers work in a development branch and can't edit the production branch. See <a href="/management/project/users/#user-roles">User roles</a>.</li>
   <li><strong>For <a href="#reuse-shared-code">Reuse shared code</a>:</strong> the shared code must exist already. To create it, see <a href="/transformations/shared-code/">Shared Code</a>.</li>
-  <li><strong>For <a href="#write-directly-to-storage-direct-mode">Direct Mode</a>:</strong> Direct Mode output mapping is a private beta. The <a href="/transformations/mappings/direct-mode/">Direct Mode page</a> says to ask <a href="/management/support/">Keboola Support</a> to enable it for your project.</li>
+  <li><strong>For <a href="#write-directly-to-storage-direct-mode">Direct Mode</a>:</strong> Direct Mode enabled for the project (a private beta; the <a href="/transformations/mappings/direct-mode/">Direct Mode page</a> says to ask <a href="/management/support/">Keboola Support</a>), and a target bucket that is not read-only, external or linked.</li>
 </Prereqs>
 
-{/* VERIFY(Nikita): that a ReadOnly user can't create an SQL workspace; the roles list names configurations, not workspaces. */}
+{/* Checked 2026-11-30: workspaces are configurations and jobs of the component keboola.sandboxes (Storage API index), and ReadOnly can't create configurations or run components (User roles). Code-level inference, not a UI test. */}
 
 {/* VERIFY(Nikita): same open question as on direct-mode/set-up.md: the toggle was seen in a new Free Plan project with no Support request. */}
 
@@ -225,8 +225,7 @@ Once temporary working tables are created, you must map them to a destination in
 **Goal:** a Storage table the workspace writes to directly, with no copy step.
 
 On Snowflake and BigQuery workspaces, you can skip the copy step altogether and let the workspace write straight
-into a Storage table using [Direct Mode output mapping](/transformations/mappings/direct-mode/). It is a private
-beta; see [Before you start](#before-you-start).
+into a Storage table using [Direct Mode output mapping](/transformations/mappings/direct-mode/).
 
 1.  In the **Working Tables** section, click the three dots next to a working table and select
     **Create writable table**.

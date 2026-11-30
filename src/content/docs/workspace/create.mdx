@@ -16,12 +16,10 @@ Storage. To open the workspace in JupyterLab or a SQL tool, see [Connect to a wo
 
 <Prereqs id="before-you-start" needs={[]}>
   <li><strong>A project role other than ReadOnly</strong>, which can't create or change configurations. In projects with Governed Change Management, Developers and Reviewers work in a development branch and can't edit the production branch. See <a href="/management/project/users/#user-roles">User roles</a>.</li>
-  <li><strong>A workspace type your project offers.</strong> Which types you can pick depends on the project: see <a href="/workspace/#workspace-types">Workspace types</a>.</li>
   <li><strong>To load data:</strong> the tables or files in <a href="/storage/">Storage</a>.</li>
-  <li><strong>To unload data:</strong> a Python or R workspace. Snowflake and BigQuery workspaces write to Storage in other ways, described under <a href="#unload-data-from-a-workspace">Unload data from a workspace</a>.</li>
 </Prereqs>
 
-{/* VERIFY(Nikita): that a ReadOnly user can't create a workspace or load data into it; the roles list names configurations, not workspaces. */}
+{/* Checked 2026-11-30: workspaces are configurations and jobs of the component keboola.sandboxes (Storage API index), and ReadOnly can't create configurations or run components (User roles). Code-level inference, not a UI test. */}
 
 ## Create a workspace
 

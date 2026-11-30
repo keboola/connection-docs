@@ -21,8 +21,10 @@ Flows allow you to build automated data pipelines with conditional logic, branch
 <Prereqs id="before-you-start" needs={[]}>
   <li><strong>A project role other than ReadOnly</strong>, which can't create or run flows. The Guest role can build and run a flow but can't change an existing flow's name, schedule or disabled status. In projects with Governed Change Management, Developers and Reviewers change flows only in a development branch, and the Production Manager manages them in production. See <a href="/management/project/users/#user-roles">User roles</a>.</li>
   <li><strong>The configurations the flow runs</strong>, such as connectors, transformations and <a href="#start-an-app">apps</a>.</li>
-  <li><strong>For notifications:</strong> the email addresses or webhook URLs to send them to.</li>
+  <li><strong>For a webhook notification:</strong> the webhook URL of the receiving service, for example a Slack incoming webhook.</li>
 </Prereqs>
+
+{/* VERIFY(Nikita): whether + → Component in the flow builder can create a new configuration, or only adds an existing one. Kai can build a flow and its configurations from a prompt, so on that route they are not a prerequisite. Settled by the component picker in keboola/ui, or by opening the picker in a project without saving. */}
 
 ## Access Flows
 
@@ -291,4 +293,4 @@ You can use this overview to validate whether your conditions behaved as expecte
 
 **Check:** the run you started is listed in **All Runs**, and its detail shows a status for each task that ran.
 
-
+**Next:** [Legacy Flows →](/flows/flows-legacy/)

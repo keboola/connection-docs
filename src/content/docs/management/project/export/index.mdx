@@ -25,12 +25,14 @@ This can come in handy when
 Takeout data **cannot** be automatically imported into Keboola (recovering a project must be done by Keboola Support).
 
 <Prereqs id="before-you-start" needs={[]}>
-  <li><strong>A project role that can change project settings.</strong> Guest and ReadOnly users can't (see <a href="/management/project/users/#user-roles">User roles</a>).</li>
+  <li><strong>A project role that can run components.</strong> ReadOnly users can't (see <a href="/management/project/users/#user-roles">User roles</a>).</li>
   <li><strong>Amazon S3 bucket</strong> in any region.</li>
-  <li><strong>Amazon IAM user's API keys</strong> with proper access to the S3 bucket. <a href="#prepare-project">Prepare project</a> shows how to create the bucket, the user and its policy.</li>
+  <li><strong>An IAM user's access key ID and secret access key</strong>, with <code>s3:ListBucket</code>, <code>s3:GetObject</code>, <code>s3:PutObject</code> and <code>s3:DeleteObject</code> on that bucket. <a href="#prepare-project">Prepare project</a> shows how to create the bucket, the user and its policy.</li>
 </Prereqs>
 
-{/* VERIFY(Nikita): which project roles see the Data Takeout button in Users & Settings → Settings; check keboola/ui or try with a Guest user. */}
+{/* VERIFY(Nikita): whether Guest users can use Data Takeout in Users & Settings → Settings. It runs the component keboola.project-backup, so running components is the known gate (ReadOnly can't), and nothing shows that Guest is blocked. Check keboola/ui or try with a Guest user. */}
+
+{/* VERIFY(Nikita): whether the Data Takeout button shows in a development branch. keboola.project-backup has the features dev-branch-job-blocked and dev-branch-configuration-unsafe (Storage API index), so the export job can't run in a branch. If the button shows there, add the item "Run it from the production branch". */}
 
 ## Prepare Project
 We strongly recommend that you create a dedicated user with a dedicated bucket to
@@ -138,3 +140,5 @@ Make sure your S3 bucket is **empty**, or use an appropriate **S3 path**.
 values will be exported encrypted. **Exported encrypted values cannot be decrypted**.
 
 3. Once the files are written to your S3 bucket, make sure they are kept safely and only **authorized** persons can access them. Also, **deactivate** the AWS Key.
+
+**Next:** [Migration between stacks →](/management/project/migration/)

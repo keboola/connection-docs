@@ -17,7 +17,6 @@ In [Legacy Flows](/flows/flows-legacy/), enabling **Continue on Failure** on a t
 <Prereqs id="before-you-start" needs={[]}>
   <li><strong>A Conditional Flow</strong> with the phase you want to change, migrated from a Legacy Flow or built in the <a href="/flows/">Builder</a>.</li>
   <li><strong>A project role other than ReadOnly</strong>, which can't modify flows. In projects with Governed Change Management, Developers and Reviewers change flows only in a development branch, and the Production Manager manages them in production. See <a href="/management/project/users/#user-roles">User roles</a>.</li>
-  <li><strong>For the notification example:</strong> the email address or webhook that the <strong>Notification</strong> task sends to.</li>
 </Prereqs>
 
 ## What the migration produces
@@ -76,3 +75,5 @@ If you also want to be notified, branch on the failing task's status and route t
 :::caution
 A per-task branch like this only covers the task it is attached to. Any other task of the phase - such as the Google Sheets extractor in this example - still fails the whole Flow if it finishes with an error. Use the **Continue on Failure** subject to allow several tasks to fail at once.
 :::
+
+**Next:** [Migration Guide →](/flows/flow-migration-guide/)

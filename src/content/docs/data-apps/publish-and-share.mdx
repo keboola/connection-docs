@@ -13,9 +13,11 @@ Once your app is ready, publish it and share the link with the people who need i
 
 <Prereqs id="before-you-start" needs={[]}>
   <li><strong>An app in your project</strong>, built with Kai (<a href="/data-apps/getting-started/">Build your first app with Kai</a>) or from your own code (<a href="/data-apps/build-locally/">Build locally</a>).</li>
-  <li><strong>A project role that can edit the app</strong>, to deploy it and change its authentication.</li>
-  <li><strong>For OIDC, GitHub, GitLab or JumpCloud sign-in:</strong> an OAuth app in that provider's console (for OIDC, admin rights there). <strong>Basic (Password)</strong>, the default, needs nothing outside Keboola. See <a href="/data-apps/authentication/">Authentication</a>.</li>
+  <li><strong>A project role other than ReadOnly</strong>, which can't deploy an app or change its configuration.</li>
+  <li><strong>For OIDC, GitHub, GitLab or JumpCloud sign-in:</strong> an OAuth app registered in that provider's console, so you need the right to register applications there (for Google, the <strong>Owner</strong> or <strong>OAuth Config Editor</strong> role on a Google Cloud project). <strong>Basic (Password)</strong>, the default, and <strong>None</strong> need nothing outside Keboola. See <a href="/data-apps/authentication/">Authentication</a>.</li>
 </Prereqs>
+
+{/* VERIFY(Nikita): which roles can deploy an app and change its authentication under Governed Change Management. Only keboola/ui, or a walk in such a project, settles it. */}
 
 ## Publish the app
 

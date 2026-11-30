@@ -17,7 +17,7 @@ This page shows how to open a [workspace](/workspace/) once it exists, by worksp
 <Prereqs needs={[]}>
   <li><strong>A workspace,</strong> listed under <strong>Workspaces</strong>. If you have no workspace yet, <a href="/workspace/create/">create one</a> first.</li>
   <li><strong>For direct access to a Snowflake workspace,</strong> a project with a dedicated Snowflake backend. <a href="/workspace/#snowflake">Workspace types</a> says which projects have one; the others use the SQL Editor.</li>
-  <li><strong>For key-pair authentication,</strong> a Snowflake workspace whose <strong>Workspace Credentials</strong> show <strong>Key Pair</strong>, a client or BI tool that supports Snowflake key pairs, and <a href="https://www.openssl.org/">OpenSSL</a> if you encrypt, convert or create the key yourself.</li>
+  <li><strong>For key-pair authentication,</strong> a <strong>Person</strong> type Snowflake workspace (its <strong>Workspace Credentials</strong> show <strong>Key Pair</strong>) and a client or BI tool that supports Snowflake key pairs. To encrypt, convert or create a key yourself, <a href="https://www.openssl.org/">OpenSSL</a> (on Windows via <a href="https://learn.microsoft.com/en-us/windows/wsl/install">WSL</a> or the <a href="https://slproweb.com/products/Win32OpenSSL.html">Windows binaries</a>).</li>
 </Prereqs>
 
 ## Connect to a workspace
@@ -43,7 +43,7 @@ Open the workspace detail, then follow the tab for your workspace type or tool:
     The built-in [SQL Editor](/workspace/sql-editor/) lets you work with **Snowflake** and **Google BigQuery** workspaces directly in your browser, without connecting any external tools.
 
     :::note[Multi-tenant and Pay-As-You-Go projects (Snowflake backend)]
-    If your project uses Keboola's shared Snowflake backend (Multi-tenant or Pay-As-You-Go), the **SQL Editor is your primary tool** for SQL development, as direct Snowflake workspace access is not available.
+    On a shared Snowflake backend, use the SQL Editor.
     :::
 
     :::tip[Use SQL Editor for Safe Testing]
@@ -51,11 +51,6 @@ Open the workspace detail, then follow the tab for your workspace type or tool:
     :::
   </TabItem>
   <TabItem label="Snowflake">
-    :::caution[Direct access needs a dedicated backend]
-    Direct access to Snowflake workspaces is only available for projects with dedicated Snowflake backends.
-    [Workspace types](/workspace/#snowflake) says which projects those are and what to use otherwise.
-    :::
-
     We provide two versions of [Snowflake](https://www.snowflake.com/) workspaces with different authentication options for projects with dedicated Snowflake backends.
 
     **Person** type workspace uses `SSO` and `Key Pair` authentication methods. To connect using:
@@ -133,7 +128,7 @@ authentication, with the private key in the form the tool needs.
 When Keboola generates the key pair, the private key is unencrypted, so we recommend using password management tools like [Keepass](https://keepass.info/) or [1Password](https://1password.com/) to store your private key for better security.
 In case you need to store the private key locally and want to protect it from unauthorized access, encrypt it using [OpenSSL](https://www.openssl.org/).
 
-1. Open a terminal. On Windows, make sure OpenSSL is installed (e.g., via [WSL](https://learn.microsoft.com/en-us/windows/wsl/install) or [Windows binaries](https://slproweb.com/products/Win32OpenSSL.html)), and open PowerShell or Command Prompt.
+1. Open a terminal.
 2. Run:
 
    ```bash
@@ -174,7 +169,7 @@ Registering a public key replaces the one currently on the workspace, so the pre
 
 Some third-party BI tools (such as Metabase) require private keys in `.p8` format instead of the default `.pem` format provided by Keboola. You can convert your private key using OpenSSL.
 
-1. Open a terminal. On Windows, make sure OpenSSL is installed (e.g., via [WSL](https://learn.microsoft.com/en-us/windows/wsl/install) or [Windows binaries](https://slproweb.com/products/Win32OpenSSL.html)), and open PowerShell or Command Prompt.
+1. Open a terminal.
 2. Run:
 
    ```bash

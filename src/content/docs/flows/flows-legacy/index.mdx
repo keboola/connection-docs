@@ -29,6 +29,8 @@ import Prereqs from '../../../../components/Prereqs.astro';
   <li><strong>The configurations the flow runs</strong>, such as data source connectors, transformations and data destination connectors. You pick each one from a drop-down when you add a step.</li>
 </Prereqs>
 
+{/* VERIFY(Nikita): whether the Legacy Flow builder can create a configuration from the step, or only picks an existing one from the drop-down. If it can create one, the second item becomes "The components the flow runs. You can pick an existing configuration of each or create one from the step." Settled by the step picker in keboola/ui, or by opening the picker in a project without saving. */}
+
 ## Migration to Conditional Flows
 
 We're planning an automatic migration from Legacy Flows to [Conditional Flows](/flows/) to ensure a smooth transition without requiring manual intervention from users. This migration will preserve the logic, scheduling, and component configurations of existing flows while upgrading them to support conditional branching, retries, and other advanced features. In most cases, the migrated flows will look and behave the same — but with added flexibility under the hood.

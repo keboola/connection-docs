@@ -15,10 +15,12 @@ Deploying, starting, stopping, deleting and setting secrets also work from a ter
 
 <Prereqs id="before-you-start" needs={[]}>
   <li><strong>A deployed app</strong> under <strong>Apps</strong>. To deploy one, see <a href="/data-apps/publish-and-share/">Publish and share</a>.</li>
-  <li><strong>A project role that can edit the app.</strong> Which actions the header and the <strong>⋮</strong> menu offer depends on your role; see <a href="/data-apps/reference/#app-actions">App actions</a>.</li>
+  <li><strong>A project role other than ReadOnly</strong>, which can't change or run an app. <strong>Automate</strong> is shown only to the Admin and Share roles. See <a href="/data-apps/reference/#app-actions">App actions</a>.</li>
   <li><strong>For Edit with Kai:</strong> a project where <a href="/kai/getting-started/#enabling-kai">Kai can build apps</a>.</li>
   <li><strong>For the terminal commands:</strong> <a href="/cli/getting-started/">kbagent</a>, with the project connected.</li>
 </Prereqs>
+
+{/* VERIFY(Nikita): whether the Guest role sees every other app action, and how apps behave under Governed Change Management. Only keboola/ui, or a walk with those roles, settles it. */}
 
 ## Read the app's state
 

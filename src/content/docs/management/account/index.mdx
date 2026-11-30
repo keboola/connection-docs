@@ -36,16 +36,20 @@ On the **Account Settings** page, you can do the following:
 <Prereqs id="before-you-start" needs={[]}>
   <li><strong>Your current password</strong>, to set a new one.</li>
   <li><strong>For TOTP</strong>, a device with the <a href="https://support.google.com/accounts/answer/1066447?hl=en">Google Authenticator app</a> or a compatible MFA application. MFA using SMS is not supported.</li>
-  <li><strong>For U2F</strong>, a security key that uses the <a href="https://fidoalliance.org/">FIDO U2F</a> standard, and a browser from the <a href="#u2f">supported list</a>.</li>
+  <li><strong>For a security key</strong>, a FIDO2/WebAuthn or FIDO U2F key, and a browser that supports WebAuthn.</li>
   <li><strong>For a new project from a promo code</strong>, the code you received.</li>
 </Prereqs>
+
+{/* VERIFY(Nikita): which browsers can register a security key. keboola/cli docs/auth.md says the second factor is WebAuthn/passkey, not the legacy U2F API, so the browser table in the U2F section may be out of date. Settle it in keboola/ui (navigator.credentials.create or u2f.register) or by trying a key in Safari and Edge. */}
+
+{/* VERIFY(Nikita): whether creating or revoking personal access tokens, changing MFA and revoking sessions need a recent sign-in. keboola/cli docs/auth.md describes a 3-hour sudo window for these. If the UI just asks you to sign in again, no item is needed; check with a session older than 3 hours. */}
 
 ## Changing Password
 To change your password, go to your account settings — the **Account & Security** section.
 
 ![Screenshot -- Account Settings](/management/account/change-password.png)
 
-First you need to enter your old password. Remember you cannot change your email address
+Enter your current password, then the new one. Remember you cannot change your email address
 because it is considered an identifier; you have to create a new account.
 
 ## Multi-Factor Authentication
@@ -203,3 +207,5 @@ if you loose your computer or detect any suspicious activity.
 
 **Check:** the revoked session is no longer listed on the **User Sessions** page.
 {/* VERIFY(Nikita): that a revoked session disappears from the User Sessions list right away (not after a reload or with a "revoked" label); try it on a test account. */}
+
+**Next:** [Jobs →](/management/jobs/)
