@@ -5,18 +5,20 @@ description: 'Share a Storage bucket or selected tables through the Data Catalog
 slug: 'catalog/share-and-link'
 ---
 
+import { Tabs, TabItem } from '@astrojs/starlight/components';
 import Prereqs from '../../../components/Prereqs.astro';
 
 Each recipe on this page is self-contained: a goal, the steps and the result. For what shared and linked buckets are, and for the full list of [constraints](/catalog/#constraints), read the [Data Catalog](/catalog/) overview.
 
 {/* How-to-type page. Source: the former single Data Catalog page (keboola/connection-docs history), checked 2026-11-19. Steps are carried over from that page and not re-run in the product. */}
 
-<Prereqs id="before-you-start" needs={[]}>
+<Prereqs id="before-you-start" needs={[]} tabs={3}>
   <li><strong>To share a bucket, change its sharing or stop sharing it:</strong> the <a href="/management/project/users/#user-roles">Share</a> project role, or membership in the project's <a href="/management/organization/">organization</a>. The Admin role alone can't share.</li>
   <li><strong>To link a bucket:</strong> a project role other than <strong>ReadOnly</strong>, which can't use the Data Catalog, and a <a href="/catalog/#sharing-types">sharing type</a> on the bucket that includes you or your project. In projects with Governed Change Management, linking and unlinking a bucket is the Production Manager's right.</li>
   <li><strong>Both projects in one organization:</strong> source and destination projects must belong to the same organization (and region).</li>
   <li><strong>The data to share</strong> in <a href="/storage/">Storage</a>: the bucket you want to share, or the tables to put in a new one.</li>
   <li><strong>To stop sharing:</strong> no project links the bucket any more. Each linking project removes its link, or you force-unlink it from the source project. See <a href="#stop-sharing-a-bucket">Stop sharing a bucket</a>.</li>
+  <span slot="cli"><a href="/cli/getting-started/">kbagent</a>, connected to your project. The checks only read.</span>
 </Prereqs>
 
 {/* VERIFY(Nikita): the labels on this page come from the 2019 to 2020 UI. Checked 2026-11-20 in the UI of project 264: the section is called Data Catalog, and the list has the filter buttons All, Linked and Mine (there is no Shared with you tab). The start button is Share bucket (Data Catalog top right, and in the bucket's ⋮ menu), disabled with "You don't have permission to share data" for a project Admin without Organization admin; the bucket detail shows Sharing: Disabled (click to enable). + Create alias table and Synchronize columns with the source table were seen on a non-shared bucket. Still unknown, because sharing is disabled for that role and nothing is shared with or from project 264: Share existing bucket, Select tables, the button that confirms the share in both variants, Link and the control that opens it, Edit Sharing and a save step after it, Disable and where it sits, and where each result can be checked. Needs a user with the right to share, or another project. */}
@@ -50,7 +52,24 @@ you have chosen.
 
 ![Screenshot -- View sharing](/catalog/catalog-4.png)
 
-**Check:** the bucket is listed in **Data Catalog**, and its **Who can use it** column matches the sharing type you chose.
+**Check:**
+
+<Tabs syncKey="howto">
+<TabItem label="Prompt">
+
+```text title="Prompt" wrap
+Is the bucket out.c-my-bucket shared with other projects, and with which sharing type?
+```
+
+Kai only reads here, so it asks for no approval, and its answer links to what it found in your project.
+
+</TabItem>
+<TabItem label="UI">
+
+The bucket is listed in **Data Catalog**, and its **Who can use it** column matches the sharing type you chose.
+
+</TabItem>
+</Tabs>
 {/* VERIFY(Nikita): that Who can use it shows the sharing type of a bucket shared from this project. Seen on 2026-11-20 only as a column name in project 264, where nothing is shared; check with a user who has the share role. */}
 
 ### Share selected tables
@@ -71,7 +90,34 @@ you have chosen.
 
 ![Screenshot -- Bucket Result](/catalog/catalog-9.png)
 
-**Check:** the new bucket is listed in **Data Catalog**, and in **Storage** it holds an alias of each table you selected.
+**Check:**
+
+<Tabs syncKey="howto">
+<TabItem label="Prompt">
+
+```text title="Prompt" wrap
+Which tables does the bucket out.c-my-shared-bucket hold, and is each one an alias?
+```
+
+Kai only reads here, so it asks for no approval, and its answer links to what it found in your project.
+
+</TabItem>
+<TabItem label="UI">
+
+The new bucket is listed in **Data Catalog**, and in **Storage** it holds an alias of each table you selected.
+
+</TabItem>
+<TabItem label="CLI / API">
+
+```bash
+kbagent storage bucket-detail --bucket-id out.c-my-shared-bucket
+kbagent storage table-detail --table-id out.c-my-shared-bucket.my-table
+```
+
+Use the ID of the new bucket and of one of its tables. `tables` lists the bucket's tables, and `is_alias` is `true` for an alias.
+
+</TabItem>
+</Tabs>
 
 To change sharing settings, share the newly [created bucket again](#share-an-existing-bucket). The newly selected settings will overwrite the old ones. For the **Edit Sharing** button, see [Edit a shared bucket's metadata](#edit-a-shared-buckets-metadata). {/* VERIFY(Nikita): the old page contradicts itself here. This sentence says to share the bucket again to change its sharing settings, while the Edit Sharing sentence, now in "Edit a shared bucket's metadata", says that button changes them. Confirm which holds for a bucket created with Select tables. Not checkable in project 264 on 2026-11-20: nothing is shared from that project and Share bucket is disabled for that role, so Edit Sharing does not appear. */}
 
@@ -90,7 +136,33 @@ create an [alias](/storage/tables/#aliases) of the table and set the shared buck
 
 **Result:** once created in the shared bucket, the alias will immediately appear in all linked projects.
 
-**Check:** the alias table is listed in the shared bucket in **Storage**, and in the linked bucket of a project that links it.
+**Check:**
+
+<Tabs syncKey="howto">
+<TabItem label="Prompt">
+
+```text title="Prompt" wrap
+Is there an alias table my-alias in the bucket out.c-my-shared-bucket? Give its source table.
+```
+
+Kai only reads here, so it asks for no approval, and its answer links to what it found in your project.
+
+</TabItem>
+<TabItem label="UI">
+
+The alias table is listed in the shared bucket in **Storage**, and in the linked bucket of a project that links it.
+
+</TabItem>
+<TabItem label="CLI / API">
+
+```bash
+kbagent storage table-detail --table-id out.c-my-shared-bucket.my-alias
+```
+
+Use your alias table's ID. `is_alias` is `true`.
+
+</TabItem>
+</Tabs>
 
 ## Link a shared bucket
 
@@ -114,7 +186,33 @@ You can see the detail of the shared bucket with a link to the source project (i
 
 ![Screenshot -- Link Bucket Tables](/catalog/catalog-13.png)
 
-**Check:** the bucket is listed in your project's **Storage** under the name you entered, and in **Data Catalog** when you click the **Linked** filter.
+**Check:**
+
+<Tabs syncKey="howto">
+<TabItem label="Prompt">
+
+```text title="Prompt" wrap
+Is there a linked bucket named my-linked-bucket in Storage? Give its ID and the project it comes from.
+```
+
+Kai only reads here, so it asks for no approval, and its answer links to what it found in your project.
+
+</TabItem>
+<TabItem label="UI">
+
+The bucket is listed in your project's **Storage** under the name you entered, and in **Data Catalog** when you click the **Linked** filter.
+
+</TabItem>
+<TabItem label="CLI / API">
+
+```bash
+kbagent storage bucket-detail --bucket-id in.c-my-linked-bucket
+```
+
+Use the ID of the linked bucket. The output shows its `bucket_id` and the `tables` it links.
+
+</TabItem>
+</Tabs>
 {/* VERIFY(Nikita): that the Linked filter in Data Catalog lists buckets linked into the current project. Only the filter's name was seen (project 264, 2026-11-20), with nothing linked there. */}
 
 ## Edit a shared bucket's metadata
@@ -147,7 +245,24 @@ You can see the detail of the shared bucket with a link to the source project (i
 
 **Result:** the bucket is no longer shared. See also the [constraints](/catalog/#constraints). {/* Checked 2026-11-20: unsharing fails while linked buckets exist, per the Keboola CLI (kbagent sharing unshare) docs; whether the UI offers to remove the links itself was not checked. */}
 
-**Check:** the bucket's detail page in **Storage** shows **Sharing: Disabled**.
+**Check:**
+
+<Tabs syncKey="howto">
+<TabItem label="Prompt">
+
+```text title="Prompt" wrap
+Is the bucket out.c-my-bucket still shared with other projects?
+```
+
+Kai only reads here, so it asks for no approval, and its answer links to what it found in your project.
+
+</TabItem>
+<TabItem label="UI">
+
+The bucket's detail page in **Storage** shows **Sharing: Disabled**.
+
+</TabItem>
+</Tabs>
 
 ---
 

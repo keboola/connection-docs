@@ -8,6 +8,7 @@ description: 'Turn on Direct Mode output mapping in a Snowflake or BigQuery tran
 search_keywords: [direct mode, unload_strategy, direct-grant, create writable table, writable tables, idempotent SQL, MERGE]
 ---
 
+import { Tabs, TabItem } from '@astrojs/starlight/components';
 import Prereqs from '../../../../../components/Prereqs.astro';
 
 How to switch an output mapping to Direct Mode in a transformation, a workspace or the SQL Editor, and how to write
@@ -16,11 +17,12 @@ SQL that stays correct without Keboola's deduplication. What Direct Mode is and 
 
 {/* How-to-type page. Split from the former single mappings page (PRDCT-376), text carried over from main 2026-11-12. */}
 
-<Prereqs id="before-you-start" needs={[]}>
+<Prereqs id="before-you-start" needs={[]} tabs={3}>
   <li><strong>Direct Mode enabled for the project.</strong> It is a private beta: ask <a href="/management/support/">Keboola Support</a> to enable it.</li>
   <li><strong>A project on Snowflake or BigQuery.</strong> Direct Mode supports only these backends.</li>
   <li><strong>In a transformation or workspace, an existing destination table</strong> in Storage (the SQL Editor can create it for you). Its bucket must not be read-only, external or linked from another project.</li>
   <li><strong>On a development branch, <a href="/components/branches/">Branched storage</a></strong> in the project. Without it, Direct Mode writes from a branch change production data on Snowflake.</li>
+  <span slot="cli"><a href="/cli/getting-started/">kbagent</a>, connected to your project. The checks only read.</span>
 </Prereqs>
 
 {/* VERIFY(Nikita): same open question as on direct-mode/index.md: the toggle was seen in a new Free Plan project with no Support request. Settle it with the feature list (Storage API GET /v2/storage/tokens/verify, owner.features) of a project that has the toggle. */}
@@ -37,7 +39,33 @@ The mode cannot be switched on an existing mapping — delete the mapping and cr
 
 **Result:** on the next run, your SQL writes to the Storage table, and Keboola refreshes the table metadata afterwards.
 
-**Check:** after the next run, the destination table in Storage shows the rows your SQL wrote and a new last-change time.
+**Check:**
+
+<Tabs syncKey="howto">
+<TabItem label="Prompt">
+
+```text title="Prompt" wrap
+How many rows does the table out.c-my-bucket.my-table have, and when did it last change?
+```
+
+Kai only reads here, so it asks for no approval, and its answer links to what it found in your project.
+
+</TabItem>
+<TabItem label="UI">
+
+After the next run, the destination table in Storage shows the rows your SQL wrote and a new last-change time.
+
+</TabItem>
+<TabItem label="CLI / API">
+
+```bash
+kbagent storage table-detail --table-id out.c-my-bucket.my-table
+```
+
+Use your destination table ID. `rows_count` shows the rows in the table after the run.
+
+</TabItem>
+</Tabs>
 
 Under the hood, Direct Mode is the `unload_strategy` field on the output table in the configuration JSON:
 

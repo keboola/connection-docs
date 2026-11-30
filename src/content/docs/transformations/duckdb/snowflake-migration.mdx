@@ -5,6 +5,7 @@ description: 'Migrate Snowflake transformations to DuckDB: the SQL dialect diffe
 slug: 'transformations/duckdb/snowflake-migration'
 ---
 
+import { Tabs, TabItem } from '@astrojs/starlight/components';
 import Prereqs from '../../../../components/Prereqs.astro';
 
 
@@ -14,9 +15,10 @@ for migrating your Snowflake transformations to DuckDB in Keboola.
 
 {/* Mixed page: dialect reference plus one migration procedure, so no type marker until the structure pass (T6) splits it. Prerequisites and check step added 2026-11-27 (T4/T5). */}
 
-<Prereqs id="before-you-start" needs={[]}>
+<Prereqs id="before-you-start" needs={[]} tabs={3}>
   <li><strong>Snowflake SQL transformations</strong> to migrate, in the source branch (production by default).</li>
   <li><strong>A project role that can create and run component configurations</strong> (not ReadOnly; see <a href="/management/project/users/#user-roles">User roles</a>). If you let the component create the destination branch, your role must also be able to create <a href="/components/branches/">development branches</a>.</li>
+  <span slot="cli"><a href="/cli/getting-started/">kbagent</a>, connected to your project. The checks only read.</span>
 </Prereqs>
 
 {/* Checked 2026-11-30: the Developer Portal (apps-api.keboola.com/apps) and the Storage API index on connection.keboola.com list keboola.duckdb-transformation as public with no features, gated only by the beta UI flag; the migration component creates the DuckDB configurations itself. Other stacks not checked. */}
@@ -87,8 +89,35 @@ Snowflake and DuckDB (see the sections below for common differences).
 
 ![Migrated DuckDB Transformation](/transformations/duckdb/migration-result.png)
 
-**Check:** in the destination branch, the migrated DuckDB transformations are listed under **Transformations** with the
+**Check:**
+
+<Tabs syncKey="howto">
+<TabItem label="Prompt">
+
+```text title="Prompt" wrap
+Which DuckDB transformations are in the branch my-branch, and what are their input and output mappings?
+```
+
+Kai only reads here, so it asks for no approval, and its answer links to what it found in your project.
+
+</TabItem>
+<TabItem label="UI">
+
+In the destination branch, the migrated DuckDB transformations are listed under **Transformations** with the
 input and output mappings of the originals. Run one there: the job detail shows the status **Success** once its SQL works.
+
+</TabItem>
+<TabItem label="CLI / API">
+
+```bash
+kbagent branch list
+kbagent config list --component-id keboola.duckdb-transformation --branch 12345
+```
+
+Replace `12345` with the destination branch's `id` from the first command; each migrated transformation is listed by its `config_name`.
+
+</TabItem>
+</Tabs>
 
 ### What the Component Does
 

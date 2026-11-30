@@ -8,15 +8,17 @@ description: >-
   what the migration produces and how to build or extend it yourself.
 ---
 
+import { Tabs, TabItem } from '@astrojs/starlight/components';
 import Prereqs from '../../../../components/Prereqs.astro';
 
 In [Legacy Flows](/flows/flows-legacy/), enabling **Continue on Failure** on a task made the task finish with a **warning** status instead of failing the whole Flow. [Conditional Flows](/flows/) have no per-task toggle - the same rule is expressed with a [condition](/flows/#conditions) on the phase.
 
 {/* How-to-type page. Typed 2026-11-27 with its prerequisites and check step (T4/T5). */}
 
-<Prereqs id="before-you-start" needs={[]}>
+<Prereqs id="before-you-start" needs={[]} tabs={3}>
   <li><strong>A Conditional Flow</strong> with the phase you want to change, migrated from a Legacy Flow or built in the <a href="/flows/">Builder</a>.</li>
   <li><strong>A project role other than ReadOnly</strong>, which can't modify flows. In projects with Governed Change Management, Developers and Reviewers change flows only in a development branch, and the Production Manager manages them in production. See <a href="/management/project/users/#user-roles">User roles</a>.</li>
+  <span slot="cli"><a href="/cli/getting-started/">kbagent</a>, connected to your project. The checks only read.</span>
 </Prereqs>
 
 ## What the migration produces
@@ -69,8 +71,34 @@ If you also want to be notified, branch on the failing task's status and route t
 
    ![The resulting Flow: the Notification branch rejoins Phase 2](/flows/flow-migration-guide/continue-on-failure-6.png)
 
-**Check:** run the Flow and open the run in **All Runs**: it shows which branch was taken after **Extract Data**. When
+**Check:**
+
+<Tabs syncKey="howto">
+<TabItem label="Prompt">
+
+```text title="Prompt" wrap
+In the latest run of the flow my-flow, did the task My GitHub fail, and did the Notification task and Phase 2 still run?
+```
+
+Kai only reads here, so it asks for no approval, and its answer links to what it found in your project.
+
+</TabItem>
+<TabItem label="UI">
+
+Run the Flow and open the run in **All Runs**: it shows which branch was taken after **Extract Data**. When
 **My GitHub** fails, the **Notification** task sends its message and **Phase 2** still runs.
+
+</TabItem>
+<TabItem label="CLI / API">
+
+```bash
+kbagent job list --limit 10
+```
+
+The jobs of the run's tasks are listed with their `component`, `config` and `status`.
+
+</TabItem>
+</Tabs>
 
 :::caution
 A per-task branch like this only covers the task it is attached to. Any other task of the phase - such as the Google Sheets extractor in this example - still fails the whole Flow if it finishes with an error. Use the **Continue on Failure** subject to allow several tasks to fail at once.

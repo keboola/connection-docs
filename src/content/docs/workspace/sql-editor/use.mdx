@@ -5,6 +5,7 @@ slug: 'workspace/sql-editor/use'
 description: 'Tasks in the SQL Editor: create an SQL workspace, run queries, export results, add table mappings, reuse shared code, and save queries as a transformation.'
 ---
 
+import { Tabs, TabItem } from '@astrojs/starlight/components';
 import Prereqs from '../../../../components/Prereqs.astro';
 
 This page has the step-by-step tasks in the [SQL Editor](/workspace/sql-editor/), from the first workspace to a saved
@@ -13,11 +14,12 @@ detail, click **Open SQL Editor**. The SQL Editor page explains the panes, sessi
 
 {/* How-to-type page. Source: the former single SQL Editor page on main; split by type, text carried over, checked 2026-11-19. */}
 
-<Prereqs id="before-you-start" needs={[]}>
+<Prereqs id="before-you-start" needs={[]} tabs={3}>
   <li><strong>A project on Snowflake or Google BigQuery.</strong> The SQL Editor works with workspaces on those two backends.</li>
   <li><strong>A project role other than ReadOnly</strong>, which can't create or change configurations. In projects with Governed Change Management, Developers and Reviewers work in a development branch and can't edit the production branch. See <a href="/management/project/users/#user-roles">User roles</a>.</li>
   <li><strong>For <a href="#reuse-shared-code">Reuse shared code</a>:</strong> the shared code must exist already. To create it, see <a href="/transformations/shared-code/">Shared Code</a>.</li>
   <li><strong>For <a href="#write-directly-to-storage-direct-mode">Direct Mode</a>:</strong> Direct Mode enabled for the project (a private beta; the <a href="/transformations/mappings/direct-mode/">Direct Mode page</a> says to ask <a href="/management/support/">Keboola Support</a>), and a target bucket that is not read-only, external or linked.</li>
+  <span slot="cli"><a href="/cli/getting-started/">kbagent</a>, connected to your project. The checks only read.</span>
 </Prereqs>
 
 {/* Checked 2026-11-30: workspaces are configurations and jobs of the component keboola.sandboxes (Storage API index), and ReadOnly can't create configurations or run components (User roles). Code-level inference, not a UI test. */}
@@ -257,6 +259,33 @@ validation on direct writes. Read the
 2.  To add a note to the version, open the arrow next to the button and select **Save with description** instead.
 3.  Close the editor and, in the workspace detail, click **Create new transformation**, or **Copy to existing transformation** to update one you have. See [Create a transformation from a workspace](/workspace/create/#create-a-transformation-from-a-workspace).
 
-**Check:** the new transformation is listed under **Transformations**, with your saved queries, the input and output mapping and the variables of the workspace. If you chose **Copy to existing transformation**, that transformation now has them instead.
+**Check:**
+
+<Tabs syncKey="howto">
+<TabItem label="Prompt">
+
+```text title="Prompt" wrap
+Is there a transformation named my-transformation? Give its queries and its input and output mapping.
+```
+
+Kai only reads here, so it asks for no approval, and its answer links to what it found in your project.
+
+</TabItem>
+<TabItem label="UI">
+
+The new transformation is listed under **Transformations**, with your saved queries, the input and output mapping and the variables of the workspace. If you chose **Copy to existing transformation**, that transformation now has them instead.
+
+</TabItem>
+<TabItem label="CLI / API">
+
+```bash
+kbagent config list --component-type transformation
+kbagent config detail --component-id keboola.snowflake-transformation --config-id 12345
+```
+
+Use the transformation's `component_id` and `config_id` from the first command; the second shows its configuration with the queries and the input and output mapping.
+
+</TabItem>
+</Tabs>
 
 **Next:** [Keboola JDBC driver →](/workspace/jdbc-driver/)

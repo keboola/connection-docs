@@ -7,6 +7,7 @@ sidebar:
 description: 'Create a Python, R or SQL workspace, load Storage tables and files into it, unload the results, and turn the workspace into a transformation.'
 ---
 
+import { Tabs, TabItem } from '@astrojs/starlight/components';
 import Prereqs from '../../../components/Prereqs.astro';
 
 This page has the step-by-step tasks for a [workspace](/workspace/), from creating it to moving its results back to
@@ -14,9 +15,10 @@ Storage. To open the workspace in JupyterLab or a SQL tool, see [Connect to a wo
 
 {/* How-to-type page. Source: the former single Workspace page on main; split by type, text carried over, checked 2026-11-19. */}
 
-<Prereqs id="before-you-start" needs={[]}>
+<Prereqs id="before-you-start" needs={[]} tabs={3}>
   <li><strong>A project role other than ReadOnly</strong>, which can't create or change configurations. In projects with Governed Change Management, Developers and Reviewers work in a development branch and can't edit the production branch. See <a href="/management/project/users/#user-roles">User roles</a>.</li>
   <li><strong>To load data:</strong> the tables or files in <a href="/storage/">Storage</a>.</li>
+  <span slot="cli"><a href="/cli/getting-started/">kbagent</a>, connected to your project. The checks only read.</span>
 </Prereqs>
 
 {/* Checked 2026-11-30: workspaces are configurations and jobs of the component keboola.sandboxes (Storage API index), and ReadOnly can't create configurations or run components (User roles). Code-level inference, not a UI test. */}
@@ -56,7 +58,33 @@ Creating the workspace takes a few seconds, so it will take a while before it ap
 
 ![Workspace - Running](/workspace/workspace-create-4.png)
 
-**Check:** the workspace is listed under **Workspaces** with the status **Active**.
+**Check:**
+
+<Tabs syncKey="howto">
+<TabItem label="Prompt">
+
+```text title="Prompt" wrap
+Is there a workspace named my-workspace? Give its ID, backend and status.
+```
+
+Kai only reads here, so it asks for no approval, and its answer links to what it found in your project.
+
+</TabItem>
+<TabItem label="UI">
+
+The workspace is listed under **Workspaces** with the status **Active**.
+
+</TabItem>
+<TabItem label="CLI / API">
+
+```bash
+kbagent workspace list
+```
+
+The workspace is listed with its `id`, `name` and `backend`.
+
+</TabItem>
+</Tabs>
 {/* VERIFY(Nikita): the status label in the current UI. Source: workspace-create-4.png, which shows the old UI (New Workspace button, Orchestrations menu). */}
 
 In the workspace detail, you can
@@ -122,7 +150,33 @@ valuable results, or when you trained a new model which you'd like to use in tra
 
 **Result:** the tables and files from the output mapping are saved to Storage.
 
-**Check:** each table is in Storage under the destination set in the output mapping.
+**Check:**
+
+<Tabs syncKey="howto">
+<TabItem label="Prompt">
+
+```text title="Prompt" wrap
+List the tables in the bucket out.c-my-bucket with their row counts and last import dates.
+```
+
+Kai only reads here, so it asks for no approval, and its answer links to what it found in your project.
+
+</TabItem>
+<TabItem label="UI">
+
+Each table is in Storage under the destination set in the output mapping.
+
+</TabItem>
+<TabItem label="CLI / API">
+
+```bash
+kbagent storage tables --bucket-id out.c-my-bucket
+```
+
+Use the destination bucket of the output mapping. Each table is listed by its `id`, with `rows_count` and `last_import_date`.
+
+</TabItem>
+</Tabs>
 
 For Snowflake and BigQuery workspaces, you can also export a single table directly from the workspace schema to
 [File Storage](/storage/files/) via the Storage API. See
@@ -155,8 +209,35 @@ Python and Snowflake SQL workspaces both have this action in the workspace detai
 the notebook script is not copied. From an SQL workspace, the saved queries and variables are copied as well; see
 [Variables](/workspace/sql-editor/#variables).
 
-**Check:** the new transformation is listed under **Transformations** with the workspace's input and output
+**Check:**
+
+<Tabs syncKey="howto">
+<TabItem label="Prompt">
+
+```text title="Prompt" wrap
+Is there a transformation named my-transformation? Give its input and output mapping.
+```
+
+Kai only reads here, so it asks for no approval, and its answer links to what it found in your project.
+
+</TabItem>
+<TabItem label="UI">
+
+The new transformation is listed under **Transformations** with the workspace's input and output
 mapping. If you chose **Copy to existing transformation**, that transformation now has them instead.
+
+</TabItem>
+<TabItem label="CLI / API">
+
+```bash
+kbagent config list --component-type transformation
+kbagent config detail --component-id keboola.snowflake-transformation --config-id 12345
+```
+
+Use the transformation's `component_id` and `config_id` from the first command; the second shows its configuration with the input and output mapping.
+
+</TabItem>
+</Tabs>
 {/* Checked 2026-11-20 in the UI of project 264, Snowflake and Python (temporary workspaces): the Python dialog adds Backend Version (optional, default Python 3.10.10); otherwise dialog Create Transformation ("You are about to create a new transformation from the workspace …"), fields Name* and Description (optional), button Create Transformation. VERIFY(Nikita): the dialog does not say what is copied; confirm the "notebook script is not copied" rule for Python/R (the Python dialog does not say either). */}
 
 **Next:** [Connect to a workspace →](/workspace/connect/)

@@ -10,6 +10,7 @@ redirect_from:
     - /integrate/orchestrator/
 ---
 
+import { Tabs, TabItem } from '@astrojs/starlight/components';
 import Prereqs from '../../../components/Prereqs.astro';
 
 Flows allow you to build automated data pipelines with conditional logic, branching, retries, and robust error handling. You can define flows that react to the outcome of previous steps, dynamically control their next action, or even skip tasks entirely.
@@ -18,10 +19,11 @@ Flows allow you to build automated data pipelines with conditional logic, branch
 
 {/* How-to-type page. Typed 2026-11-27 with its prerequisites and check step (T4/T5). */}
 
-<Prereqs id="before-you-start" needs={[]}>
+<Prereqs id="before-you-start" needs={[]} tabs={3}>
   <li><strong>A project role other than ReadOnly</strong>, which can't create or run flows. The Guest role can build and run a flow but can't change an existing flow's name, schedule or disabled status. In projects with Governed Change Management, Developers and Reviewers change flows only in a development branch, and the Production Manager manages them in production. See <a href="/management/project/users/#user-roles">User roles</a>.</li>
   <li><strong>The configurations the flow runs</strong>, such as connectors, transformations and <a href="#start-an-app">apps</a>.</li>
   <li><strong>For a webhook notification:</strong> the webhook URL of the receiving service, for example a Slack incoming webhook.</li>
+  <span slot="cli"><a href="/cli/getting-started/">kbagent</a>, connected to your project. The checks only read.</span>
 </Prereqs>
 
 {/* VERIFY(Nikita): whether + → Component in the flow builder can create a new configuration, or only adds an existing one. Kai can build a flow and its configurations from a prompt, so on that route they are not a prerequisite. Settled by the component picker in keboola/ui, or by opening the picker in a project without saving. */}
@@ -241,7 +243,33 @@ What runs:
 - Disabled tasks and tasks with a missing, invalid, or deleted configuration cannot be selected.
 - A failed task does not stop the run — every selected task runs, and the flow's status is the status of its last phase, so check the individual tasks in the run.
 
-**Check:** in **All Runs**, the run shows the tasks you selected with their own status; tasks you did not select did not run.
+**Check:**
+
+<Tabs syncKey="howto">
+<TabItem label="Prompt">
+
+```text title="Prompt" wrap
+In the latest run of the flow my-flow, which tasks ran, and what status did each end with?
+```
+
+Kai only reads here, so it asks for no approval, and its answer links to what it found in your project.
+
+</TabItem>
+<TabItem label="UI">
+
+In **All Runs**, the run shows the tasks you selected with their own status; tasks you did not select did not run.
+
+</TabItem>
+<TabItem label="CLI / API">
+
+```bash
+kbagent job list --limit 10
+```
+
+The jobs of the tasks that ran are listed with their `component`, `config` and `status`.
+
+</TabItem>
+</Tabs>
 
 ### Re-run failed tasks
 
@@ -265,7 +293,33 @@ click **Set Up Schedule**. The dialog works in UTC and previews the next runs be
 
 ![The Create Schedule dialog: schedule type, predefined intervals, a custom interval, and the Set Up Schedule button](/flows/create-schedule.png)
 
-**Check:** the new schedule is listed on the **Schedules** tab.
+**Check:**
+
+<Tabs syncKey="howto">
+<TabItem label="Prompt">
+
+```text title="Prompt" wrap
+Which schedules does the flow my-flow have? Give when each one runs and whether it is enabled.
+```
+
+Kai only reads here, so it asks for no approval, and its answer links to what it found in your project.
+
+</TabItem>
+<TabItem label="UI">
+
+The new schedule is listed on the **Schedules** tab.
+
+</TabItem>
+<TabItem label="CLI / API">
+
+```bash
+kbagent schedule list
+```
+
+A **Date & Time** schedule is listed with its `schedule_name`, `cron` and `enabled`.
+
+</TabItem>
+</Tabs>
 
 **Scheduling:** Commonly, flows are set to run at specific times. To avoid busy periods in a shared environment, consider scheduling slightly off-peak for smoother execution.
 
@@ -291,6 +345,33 @@ You can use this overview to validate whether your conditions behaved as expecte
 
 ![](/flows/conditional-flows-all-runs.png)
 
-**Check:** the run you started is listed in **All Runs**, and its detail shows a status for each task that ran.
+**Check:**
+
+<Tabs syncKey="howto">
+<TabItem label="Prompt">
+
+```text title="Prompt" wrap
+What is the status of the latest run of the flow my-flow, and of each task in it?
+```
+
+Kai only reads here, so it asks for no approval, and its answer links to what it found in your project.
+
+</TabItem>
+<TabItem label="UI">
+
+The run you started is listed in **All Runs**, and its detail shows a status for each task that ran.
+
+</TabItem>
+<TabItem label="CLI / API">
+
+```bash
+kbagent flow list
+kbagent job list --component-id keboola.flow --config-id 12345 --limit 1
+```
+
+Replace `12345` with your flow's `config_id` from the first command; the run shows its `status` and `endTime`.
+
+</TabItem>
+</Tabs>
 
 **Next:** [Legacy Flows →](/flows/flows-legacy/)
