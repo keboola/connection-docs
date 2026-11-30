@@ -59,7 +59,9 @@ docker run --volume=$("pwd"):/data quay.io/keboola/storage-api-cli:latest create
 
 or on Windows:
 
-    docker run --volume=C:\Users\name\some-dir:/data quay.io/keboola/storage-api-cli:latest create-table in.c-main new-table /data/new-table.csv --token=storage_token
+```
+docker run --volume=C:\Users\name\some-dir:/data quay.io/keboola/storage-api-cli:latest create-table in.c-main new-table /data/new-table.csv --token=storage_token
+```
 
 or when using other than the [default US region](/overview/#stacks), you need to provide the Storage API address:
 
@@ -70,12 +72,13 @@ docker run --volume=$("pwd"):/data quay.io/keboola/storage-api-cli:latest create
 Any of the above commands will import the contents of `new-table.csv` in the current directory into the newly
 created table. You should see an output similar to this one:
 
-    Authorized as: ondrej.popelka@keboola.com (Odinuv Sandbox)
-    Bucket found ok
-    Table create start
-    Table create end
-    Table id: in.c-main.new-table
-    
+```
+Authorized as: ondrej.popelka@keboola.com (Odinuv Sandbox)
+Bucket found ok
+Table create start
+Table create end
+Table id: in.c-main.new-table
+```
 *Please note that the Docker container can only access folders within the container, so you need to mount a local folder. 
 In the example above, the local folder `$("pwd")` (replaced by the absolute path at runtime) is mounted as `/data` into the container. 
 The table is then accessible in this folder. The same approach applies to all other commands working with local files.*
@@ -94,19 +97,21 @@ The above command will import the contents of the `new-data.csv` file into the e
 `--incremental` parameter is supplied, the table contents will be appended. If the parameter is not
 supplied, the table contents will be overwritten. You should see an output similar to this one:
 
-    Authorized as: ondrej.popelka@keboola.com (Tutorial)
-    Table found ok
-    Import start
-    Import done in 17 secs.
+```
+Authorized as: ondrej.popelka@keboola.com (Tutorial)
+Table found ok
+Import start
+Import done in 17 secs.
 
-    Results:
-    transaction:
-    warnings:
-    importedColumns:
-        - id
-        - secondCol
-    totalRowsCount: 8
-    totalDataSizeBytes: 4096
+Results:
+transaction:
+warnings:
+importedColumns:
+    - id
+    - secondCol
+totalRowsCount: 8
+totalDataSizeBytes: 4096
+```
 
 ### Example --- Exporting Data
 If you want to export a table from Storage, use the `export-table` command. Provide
@@ -121,8 +126,10 @@ docker run --volume=$("pwd"):/data quay.io/keboola/storage-api-cli:latest export
 The above command will export the table from Storage and save it as `old-data.csv` in
 the current directory. You should see an output similar to this one:
 
-    Authorized as: ondrej.popelka@keboola.com (Tutorial)
-    Table found ok
-    Export done in 17 secs.
+```
+Authorized as: ondrej.popelka@keboola.com (Tutorial)
+Table found ok
+Export done in 17 secs.
+```
 
 **Check:** `old-data.csv` is in the current directory, and its first line holds the table's column names.

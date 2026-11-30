@@ -401,18 +401,20 @@ Take great care to pass **only the contents** of the `configuration` node as in 
 receive the configuration it expects. Also take care to properly escape the JSON using [URL encoding](https://en.wikipedia.org/wiki/Percent-encoding),
 otherwise it may be misinterpreted. The raw HTTP request should look similar to this:
 
-    curl --request PUT \
-    --url https://connection.keboola.com/v2/storage/components/keboola.ex-aws-s3/configs/364479526 \
-    --header "Content-Type: application/json" \
-    --header 'X-StorageAPI-Token: \{\{token\}\}' \
-    --data-binary "\{
-        \"configuration\": \{
-            \"parameters\": \{
-                \"accessKeyId\": \"a\",
-                \"#secretAccessKey\": \"b\"
-            \}
-        \}
-    \}"
+```
+curl --request PUT \
+--url https://connection.keboola.com/v2/storage/components/keboola.ex-aws-s3/configs/364479526 \
+--header "Content-Type: application/json" \
+--header 'X-StorageAPI-Token: {{token}}' \
+--data-binary "{
+    \"configuration\": {
+        \"parameters\": {
+            \"accessKeyId\": \"a\",
+            \"#secretAccessKey\": \"b\"
+        }
+    }
+}"
+```
 
 Also note that the entire configuration must be always sent, there is no way to patch only part of it.
 The same way the `configuration` is modified, other properties can be modified too. For example, you may want to
