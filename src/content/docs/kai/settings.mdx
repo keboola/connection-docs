@@ -1,6 +1,6 @@
 ---
 title: Kai Settings
-lastUpdated: 2026-11-27
+lastUpdated: 2026-11-30
 slug: 'kai/settings'
 description: Configure Kai's tool permissions, system instructions, context files (knowledge files), and skill files — in the UI or programmatically via the Storage Files API.
 ---
@@ -31,8 +31,6 @@ Tool Permissions let you control which tools Kai is allowed to use. This elimina
 
 These are your own settings. They apply to your Kai in this project and change nothing for your teammates, who set their own.
 
-![Kai Settings — Tool Permissions](/kai/kai-settings-tool-permissions.png)
-
 ### Tool Categories
 
 Tools are organized into two categories:
@@ -54,10 +52,14 @@ For each tool, you can set one of three permission levels:
 
 You can configure permissions in two ways:
 
-- **From the Settings panel** — Open **Settings → Tool Permissions**, find the tool, and select the desired permission level.
+- **From the Settings panel** — In the Kai panel, click **Settings** (the gear icon) and open the **Tools** tab. Find the tool and select the desired permission level.
 - **From the approval dialog** — When Kai requests approval for a tool, click **Always allow** to automatically approve that tool for all future uses.
 
 Your permissions persist across all conversations within the same project.
+
+![The Kai panel with Settings open on the Tools tab and a ring on the Settings gear](/kai/kai-settings-tool-permissions.png)
+
+{/* VERIFY(Nikita): Project Settings → Kai Agent also has a Tool permissions page (/settings/kai/tool-permissions), and the Tools tab has a Project button. The intro above says tool permissions are per user only. Check whether that page sets project defaults. */}
 
 ## System Instructions
 
