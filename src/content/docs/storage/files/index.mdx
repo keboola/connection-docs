@@ -1,6 +1,6 @@
 ---
 title: Files in Storage
-lastUpdated: 2026-11-20
+lastUpdated: 2026-11-27
 slug: 'storage/files'
 sidebar:
   label: Files
@@ -11,19 +11,27 @@ redirect_from:
     - /storage/tables/uploads/
 ---
 
+import Prereqs from '../../../../components/Prereqs.astro';
+
 The *File Storage* is available in the **Files** section of Storage and contains all raw files uploaded to your project. This page shows how to upload a file, pass it on with a link and export a table as one file, and lists the limits.
 
-<!-- How-to-type page. Source: the former Files and Table import and export pages on main; text carried over and checked against them 2026-11-19. -->
+{/* How-to-type page. Source: the former Files and Table import and export pages on main; text carried over and checked against them 2026-11-19. */}
 
 Files also keeps the CSV files behind table imports and exports, so it holds a history of the data loaded into your
 tables. How tables pass through Files is explained in the [Storage overview](/storage/#how-tables-pass-through-file-storage).
+
+<Prereqs id="before-you-start" needs={[]}>
+  <li><strong>A project role that can change data in Storage</strong>, to upload or delete files. The ReadOnly role can't; see <a href="/management/project/users/#user-roles">User roles</a>.</li>
+  <li><strong>A file to upload,</strong> up to 2 GB in the upload dialog. See <a href="#limits">Limits</a>.</li>
+  <li><strong>A table in Storage</strong>, to export it as one file.</li>
+</Prereqs>
 
 ## Upload a file
 
 **Goal:** an arbitrary file stored in your project, with the tags and the retention you choose.
 
 1. Select the **Files** tab in Storage and then click **Upload Files** in the top right corner.
-   <!-- Checked 2026-11-20: button "Upload Files", dialog "Upload new files", checkbox "Store permanently", button "Start upload" (active once a file is selected), read from the Aug 2024 screenshots files.png and files-detail.png. -->
+   {/* Checked 2026-11-20: button "Upload Files", dialog "Upload new files", checkbox "Store permanently", button "Start upload" (active once a file is selected), read from the Aug 2024 screenshots files.png and files-detail.png. */}
 
    ![Screenshot - File uploads](/storage/files/files.png)
 
@@ -41,6 +49,8 @@ tables. How tables pass through Files is explained in the [Storage overview](/st
 
 **Result:** the file is listed in Files under the ID it got on upload.
 
+**Check:** the file is in the Files list. If you tagged it, searching for `tags:<your tag>` in the box above the list finds it.
+
 **Important:** The name of an uploaded file does not have to be unique because
 files are identified by their ID assigned on upload.
 
@@ -55,7 +65,7 @@ they uploaded themselves.
 **Goal:** download a file from Files, get a link to it that you can pass on, or delete it.
 
 1. Select the **Files** tab in Storage and find the file in the list. The search box above the list filters it; its placeholder, `tags:tag`, shows how to search by tag.
-   <!-- Checked 2026-11-20: search box "Search: tags:tag" above the Files list, Aug 2024 screenshot files.png. -->
+   {/* Checked 2026-11-20: search box "Search: tags:tag" above the Files list, Aug 2024 screenshot files.png. */}
 2. For each file in Files, you can
 
    - *copy* its download link with the copy icon next to the file name,
@@ -64,17 +74,21 @@ they uploaded themselves.
 
    The download and bin icons appear when you point at the row.
 
-   <!-- Checked 2026-11-20: copy icon by the file name, download and bin icons at the row end on hover, Aug 2024 screenshot files-download-file.png; tooltip names not read. -->
+   {/* Checked 2026-11-20: copy icon by the file name, download and bin icons at the row end on hover, Aug 2024 screenshot files-download-file.png; tooltip names not read. */}
 
    ![Screenshot - File upload detail](/storage/files/files-download-file.png)
 
 **Result:** the file is downloaded or deleted, or its link is copied. What the link looks like and how long it works depends on whether the file is public.
 
+**Check:** paste a copied link into a browser: it downloads the file (for a sliced file, its JSON manifest). A link to a non-public file works for one hour from the moment the list was shown.
+
 ### File links
 
 If you copy a link of a non-public file, you will obtain a URL in the following format:
 
-    https://s3.amazonaws.com/kbc-sapi-files/exp-15/1134/files/2016/06/12/191341241.private.csv?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAJ2N244XSWYVVYVLQ%2F20160617%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20160617T174909Z&X-Amz-SignedHeaders=host&X-Amz-Expires=3600&X-Amz-Signature=30007ae706388816aaf3bd9ad585d9a30df6ab50dcc126881efbe6423ef57909
+```
+https://s3.amazonaws.com/kbc-sapi-files/exp-15/1134/files/2016/06/12/191341241.private.csv?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAJ2N244XSWYVVYVLQ%2F20160617%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20160617T174909Z&X-Amz-SignedHeaders=host&X-Amz-Expires=3600&X-Amz-Signature=30007ae706388816aaf3bd9ad585d9a30df6ab50dcc126881efbe6423ef57909
+```
 
 Such a URL is valid for only one hour from the time of its generation — the time when the File upload list 
 was shown to you, not when you clicked the link.
@@ -86,7 +100,9 @@ or guess the link themselves.
 
 If you copy a link to a public file, you will obtain a URL in the following format:
 
-    https://s3.amazonaws.com/kbc-sapi-files/exp-15/1134/files/2016/06/17/192119408.public.csv
+```
+https://s3.amazonaws.com/kbc-sapi-files/exp-15/1134/files/2016/06/17/192119408.public.csv
+```
 
 Such a URL is valid for the entire validity of the file itself (either 15 days or forever).
 
@@ -107,16 +123,17 @@ The [Storage overview](/storage/#how-tables-pass-through-file-storage) explains 
    merged files, always export them this way.
 3. In the **Export table** dialog, choose the **File Format**: **GZIP (CSV)** (the default), **CSV** or **XLSX**, and
    click **Export**.
-   <!-- Checked 2026-11-20 in the UI of project 264: ⋮ (More actions) → Export table → dialog Export table with File Format GZIP (CSV) / CSV / XLSX → Export. The table list also has a bulk Export button. -->
+   {/* Checked 2026-11-20 in the UI of project 264: ⋮ (More actions) → Export table → dialog Export table with File Format GZIP (CSV) / CSV / XLSX → Export. The table list also has a bulk Export button. */}
 
    ![Screenshot - Export table](/storage/tables/table-export.png)
-   <!-- TODO(human-review, Nikita): this screenshot shows the older UI with an "Actions" menu; replace it with the current ⋮ → Export table dialog. -->
+   {/* TODO(human-review, Nikita): this screenshot shows the older UI with an "Actions" menu; replace it with the current ⋮ → Export table dialog. */}
 4. Wait while the table header shows **Preparing export**. When the toast "Table … is ready to download." appears,
    click **Download Now**.
 
-**Result:** one merged file with the table data, downloaded in the format you chose. The export is also kept in
-**Storage → Files** as a `.csv.gz` file.
-<!-- Checked 2026-11-20 in the UI of project 264: after Export the header shows Preparing export, then the toast "Table … is ready to download." with Download Now / Dismiss. Storage → Files then lists two .csv.gz files: one tagged table-export (expires in 1 day) and one storage-merged-export (expires in 14 days). Earlier API check: a table export through the Storage API creates a file in Files, sliced on Snowflake even for a 3-row table. -->
+**Result:** one merged file with the table data, downloaded in the format you chose.
+
+**Check:** **Storage → Files** also lists the merged export, tagged `storage-merged-export`, which Keboola keeps for 14 days. The raw export tagged `table-export` expires after a day.
+{/* Checked 2026-11-20 in the UI of project 264: after Export the header shows Preparing export, then the toast "Table … is ready to download." with Download Now / Dismiss. Storage → Files then lists two .csv.gz files: one tagged table-export (expires in 1 day) and one storage-merged-export (expires in 14 days). Earlier API check: a table export through the Storage API creates a file in Files, sliced on Snowflake even for a 3-row table. */}
 
 ## Limits
 
@@ -128,7 +145,8 @@ sliced upload.
 In that case, the limit applies to the chunk size.
 
 As stated above, unless marked as permanent, each file will be automatically deleted 15 days after its creation. 
-This also applies to automatically generated files as a result of table imports and exports. 
+This also applies to automatically generated files as a result of table imports and exports, 
+except that a table exported from the table detail (see [Export a table as one file](#export-a-table-as-one-file) above) keeps its merged file for 14 days and its raw `table-export` file for 1 day. 
 In addition, because the majority of Keboola File Storage contains duplicates of your table data, 
 the whole Files storage does not count towards your project quota.
 

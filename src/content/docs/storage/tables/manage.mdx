@@ -1,6 +1,6 @@
 ---
 title: Manage tables
-lastUpdated: 2026-11-20
+lastUpdated: 2026-11-27
 slug: 'storage/tables/manage'
 sidebar:
   label: Manage Tables
@@ -8,15 +8,27 @@ description: 'Manage Storage tables: create an alias, set or remove a primary ke
 search_keywords: [create alias, alias table, primary key, set primary key, truncate table, delete rows, empty table, change column type, change data type, typed table, non-typed table, precision, length]
 ---
 
+import Prereqs from '../../../../components/Prereqs.astro';
+
 Step-by-step tasks for an existing Storage table. The first four start from its table detail; the last three deal with
 column data types. What tables, aliases and primary keys are is explained in [Tables in Storage](/storage/tables/) and
 [Primary keys and incremental loading](/storage/tables/incremental-loading/), and typed tables in
 [Native data types](/storage/tables/data-types/).
 
-<!-- How-to-type page. Split from the former single tables page. The Storage tab and Delete rows labels were checked live in #1010; the rest is carried over from main 2026-11-12. The three data type tasks come from the former data types page, carried over 2026-11-19. -->
+{/* How-to-type page. Split from the former single tables page. The Storage tab and Delete rows labels were checked live in #1010; the rest is carried over from main 2026-11-12. The three data type tasks come from the former data types page, carried over 2026-11-19. */}
 
 The first four tasks start the same way: open **Storage → Tables & Buckets**, open the bucket, and select the table. Its
 **table detail** opens at the top of the screen, with a three-dots menu on the right.
+
+<Prereqs id="before-you-start" needs={[]}>
+  <li><strong>The table you want to change.</strong> For <a href="#keep-the-lengths-and-precisions-of-a-typed-table">Keep the lengths and precisions</a>, the bucket you create it in instead.</li>
+  <li><strong>A project role that can change data in Storage.</strong> The ReadOnly role can't; see <a href="/management/project/users/#user-roles">User roles</a>.</li>
+  <li><strong>For the data type tasks that call the Storage API:</strong> a <a href="/management/project/tokens/">Storage API token</a> with write access to the table's bucket. Your master token has it.</li>
+  <li><strong>For the typed table tasks:</strong> a project on Snowflake or BigQuery. The Table Definition API and column definition updates work only there.</li>
+  <li><strong>For the transformation examples:</strong> a Snowflake SQL transformation. The queries on this page are written for Snowflake.</li>
+</Prereqs>
+
+{/* Checked 2026-11-30: Storage API OpenAPI spec (api.keboola.com/specs/storage.json). The 403 responses of tables-definition, delete column and update column definition ask for bucket or table write access, not bucket management; add column lists no 403. */}
 
 ## Create an alias table
 
@@ -32,6 +44,8 @@ The first four tasks start the same way: open **Storage → Tables & Buckets**, 
 
 **Result:** the table detail of the alias contains a reference to the source table and the filters applied. You can
 adjust the alias filters even after the alias table has been created.
+
+**Check:** open the alias table from its bucket. Its table detail names the source table and the filter you set.
 
 ![Screenshot - Simple alias result](/storage/tables/create-simple-alias-result.png)
 
@@ -65,6 +79,8 @@ To remove an existing primary key, click the **bin** icon:
 **Result:** the table has the new primary key, or none. Be aware that creating or removing the primary key can take
 some time on large tables.
 
+**Check:** the table detail shows the primary key columns you selected, or no primary key after you removed it.
+
 ## Truncate a table
 
 **Goal:** an empty table that keeps its schema.
@@ -79,6 +95,8 @@ duplication, or to automate scheduled table resets (e.g., overwriting temporary 
 3. Confirm by clicking the **Truncate table** button.
 
 **Result:** the table has no rows; its columns, primary key and metadata are unchanged.
+
+**Check:** the table's data sample is empty, and its columns are the same as before.
 
 ## Delete rows
 
@@ -97,6 +115,8 @@ synchronizing data with external systems (e.g., deleting stale records).
 4. Click **Delete rows** to confirm.
 
 **Result:** the matching rows are gone from the table.
+
+**Check:** the table's data sample no longer has rows that match your filters.
 
 To delete rows before each incremental load of a transformation instead, use the
 **Delete rows** option of the [transformation output mapping](/transformations/mappings/output/), with Incremental
@@ -124,6 +144,8 @@ Be cautious when dropping and recreating tables. If a job creates a table, it wi
 
 **Result:** the table keeps the lengths and precisions you defined, as long as the data written to it matches that structure.
 
+**Check:** after the jobs run, the **Schema** tab of the table still shows the lengths and precisions you defined.
+
 ## Change a column type in a typed table
 
 **Goal:** a column of a typed table holds its data in a different data type.
@@ -138,10 +160,10 @@ You can still [widen a text column](#widen-a-text-column) and make the other alt
 Assume you have a column `date` of type `VARCHAR` in a typed table, and you want to change it to `TIMESTAMP`.
 
 1. Add a new column named `date_timestamp` of type `TIMESTAMP` to the table ([Add column to table](https://api.keboola.com/?service=storage#post-/v2/storage/branch/-branchId-/tables/-id-/columns), with `definition` and `basetype`).
-   <!-- Checked 2026-11-20: add column, delete column and table definition endpoints, Storage API OpenAPI. UI controls not checked. -->
+   {/* Checked 2026-11-20: add column, delete column and table definition endpoints, Storage API OpenAPI. UI controls not checked. */}
 2. Update all jobs filling the table to populate both the new column (`date_timestamp`) and the existing column (`date`).
 3. Run an ad-hoc transformation that reads the table, fills `date_timestamp` from `date` for the existing rows, and writes every column back to the same table: in its output mapping, set the table as **Destination**, check **Incremental**, and set the table's **Primary key**, so each row replaces the row with the same key. Without a primary key, the rows are appended instead.
-   <!-- Checked 2026-11-20: write-back via incremental output mapping with primary key, transformations/mappings and incremental-loading pages. SQL not given. -->
+   {/* Checked 2026-11-20: write-back via incremental output mapping with primary key, transformations/mappings and incremental-loading pages. SQL not given. */}
 4. Gradually update all configurations and references to use `date_timestamp` instead of `date`.
 5. Once all references are updated and the old column is no longer in use, you can safely remove the `date` column ([Delete column from table](https://api.keboola.com/?service=storage#delete-/v2/storage/branch/-branchId-/tables/-tableId-/columns/-columnName-)).
 
@@ -153,13 +175,15 @@ Assume you have a column `date` of type `VARCHAR` in a typed table, and you want
 the `date_timestamp` column of type `TIMESTAMP` holds the data of every row, all configurations use it, and the `date`
 column is removed.
 
+**Check:** on the **Schema** tab, the new full-load table shows the types you defined. For the incremental table, `date_timestamp` is listed as a timestamp column and `date` is gone.
+
 ## Widen a text column
 
 **Goal:** a text column of a typed table holds longer values than it was created for.
 
 You can increase the length of a text column (`VARCHAR` on Snowflake, `STRING(n)` on BigQuery) in place. When a Snowflake transformation redefines an existing column with a longer length, for example `VARCHAR(2)` as `VARCHAR(50)`, Storage widens the column and the load succeeds. Only the column's metadata changes, so the existing rows stay, in full and incremental loads alike. The column's type still cannot change this way.
 
-<!-- VERIFY(Storage owner): that the load path widens the column (not only the column definition endpoint), for full and incremental loads, and on BigQuery transformations too; and whether a load that declares STRING with no length (as the DuckDB transformation does) widens a typed VARCHAR(n) column to full width or fails, which decides whether the DuckDB page's create-it-typed-first tip holds. Reproduced by a customer on production Snowflake; the widen-only rule is in php-table-backend-utils (SnowflakeTableQueryBuilder, CANNOT_DECREASE_LENGTH), the load path is not in public code. -->
+{/* VERIFY(Storage owner): that the load path widens the column (not only the column definition endpoint), for full and incremental loads, and on BigQuery transformations too; and whether a load that declares STRING with no length (as the DuckDB transformation does) widens a typed VARCHAR(n) column to full width or fails, which decides whether the DuckDB page's create-it-typed-first tip holds. Reproduced by a customer on production Snowflake; the widen-only rule is in php-table-backend-utils (SnowflakeTableQueryBuilder, CANNOT_DECREASE_LENGTH), the load path is not in public code. */}
 
 :::caution
 Widening is one-way. Once a column is `VARCHAR(50)`, a load that declares it as `VARCHAR(2)` fails, because Storage cannot decrease a column's length.
@@ -171,6 +195,8 @@ To change the length without running a transformation, call the Storage API's [u
 
 **Result:** the column accepts the longer values, and the rows already in the table are unchanged.
 
+**Check:** the **Schema** tab shows the column with its new length.
+
 ## Create a typed table from a non-typed table
 
 **Goal:** a new typed table with the data of an existing non-typed table.
@@ -181,7 +207,7 @@ If you have a non-typed table, `non_typed_table`, with undefined data types and 
    - Create a new transformation in Keboola. The query in step 2 is for a Snowflake SQL transformation.
    - Choose `non_typed_table` as the input table in the input mapping section (you can also rely on [read-only input mapping](/transformations/#read-only-input-mapping)).
    - In the output mapping section, add a table output with `typed_table` (the table your query creates) as the output table, and a Storage destination table that does not exist yet; otherwise, it will not be created as a typed table. In the screenshot, the destination is `typed_table` in the bucket `typed-table-transformation`.
-     <!-- Checked 2026-11-20: output table typed_table → destination typed-table-transformation / typed_table, screenshot typed-table-transformation.png. -->
+     {/* Checked 2026-11-20: output table typed_table → destination typed-table-transformation / typed_table, screenshot typed-table-transformation.png. */}
 
    ![Screenshot - Typed Table Transformation](/storage/tables/data-types/typed-table-transformation.png)
 
@@ -202,9 +228,11 @@ If you have a non-typed table, `non_typed_table`, with undefined data types and 
 3. **Run the transformation.** Execute the transformation and wait for it to complete.
 4. **Verify the schema.** Once the transformation is finished, open the table detail of `typed_table` and go to the
    **Schema** tab. The **Data type** column shows each column's type, for example `STRING (19), Nullable`.
-   <!-- Checked 2026-11-20 in the UI of project 264: a typed table's detail has the tabs Overview / Schema / Events / Data Sample / Snapshots / Usage; Schema lists Column / Data type / Description and has an Add column button. -->
+   {/* Checked 2026-11-20 in the UI of project 264: a typed table's detail has the tabs Overview / Schema / Events / Data Sample / Snapshots / Usage; Schema lists Column / Data type / Description and has an Add column button. */}
 
 **Result:** `typed_table` is a new typed table. It should now include the appropriate data types.
+
+**Check:** the **Schema** tab of `typed_table` shows a data type for each of its four columns.
 
 ***Note:** [Incremental loading](/storage/tables/incremental-loading/#incremental-loading) cannot be used when creating a typed table in this manner.*
 

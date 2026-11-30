@@ -1,6 +1,6 @@
 ---
 title: Storage jobs
-lastUpdated: 2026-11-20
+lastUpdated: 2026-11-27
 slug: 'storage/jobs'
 sidebar:
   label: Jobs
@@ -8,10 +8,12 @@ description: 'Open the Storage jobs view, read the detail of a job, find the fil
 search_keywords: [storage jobs, waiting for storage jobs, job detail, file id, table import, concurrency]
 ---
 
-Storage jobs are not to be confused with [component jobs](/management/jobs/). Storage jobs represent a low level view of
-all data loaded to and unloaded from the [Table Storage](/storage/tables/). This page shows how to open that view and find the file a job loaded.
+import Prereqs from '../../../../components/Prereqs.astro';
 
-<!-- How-to-type page. Source: the former Storage jobs page on main; text carried over and checked against it 2026-11-19. -->
+Storage jobs are not to be confused with [component jobs](/management/jobs/). Storage jobs represent a low level view of
+all data loaded to and unloaded from the [Table Storage](/storage/tables/). This page shows how to open that view and find the file a job loaded. Any project role can open this view.
+
+{/* How-to-type page. Source: the former Storage jobs page on main; text carried over and checked against it 2026-11-19. */}
 
 Working with the Storage jobs is rarely necessary
 for end-users. We provide this view mainly to maintain complete transparency of what is happening in your project.
@@ -26,6 +28,10 @@ check the Storage Jobs to understand what is happening. You can see how many job
 tables, and then, for example, adjust flow triggers to avoid concurrency issues.
 :::
 
+<Prereqs id="before-you-start" needs={[]}>
+  <li><strong>A table with a recent data load,</strong> so that the list has a <strong>tableImport</strong> job to open. To open the file it loaded, the load must be less than 15 days old: Files deletes import files after 15 days (see <a href="/storage/files/#limits">Files limits</a>).</li>
+</Prereqs>
+
 ## Open the Storage jobs view
 
 **Goal:** the list of every load into and unload from your tables, and the detail of one job.
@@ -33,7 +39,7 @@ tables, and then, for example, adjust flow triggers to avoid concurrency issues.
 Keboola records all data uploaded into your project.
 
 1. Go to **Storage** and click the **Storage Jobs** tab:
-   <!-- Checked 2026-11-20: tab "Storage Jobs", Aug 2024 screenshot storage/files/files.png and getting-started/project. The screenshots on this page date from 2019. -->
+   {/* Checked 2026-11-20: tab "Storage Jobs", Aug 2024 screenshot storage/files/files.png and getting-started/project. The screenshots on this page date from 2019. */}
 
    ![Screenshot - Storage Jobs](/storage/jobs/storage-jobs.png)
 
@@ -42,6 +48,8 @@ Keboola records all data uploaded into your project.
    ![Screenshot - Storage Job Detail](/storage/jobs/storage-jobs-detail.png)
 
 **Result:** the job detail is open, with the status, times, operation, table and file of the job.
+
+**Check:** the detail of the **tableImport** job shows a **File ID** you can click.
 
 ## Find the file a job loaded
 
@@ -53,6 +61,8 @@ Keboola records all data uploaded into your project.
    ![Screenshot - Files](/storage/jobs/storage-file-uploads.png)
 
 **Result:** the file is listed in [Files](/storage/files/). You can download the data and import it into other tables, or you can revert to an older table version.
+
+**Check:** the file in the Files list has the ID that the job detail shows as **File ID**.
 
 A comprehensive [video guide](https://www.youtube.com/watch?v=qIkSgzVmJa0) on this subject is available on our YouTube channel.
 
