@@ -61,7 +61,7 @@ but without using any non-standard Windows tools, the quickest is this:
 Show the columns and the first rows of the table in.c-my-bucket.my-sheet.
 ```
 
-Kai only reads here, so it asks for no approval, and its answer links to what it found in your project.
+Kai only reads here, so by default it asks for no approval, and its answer links to what it found in your project.
 
 </TabItem>
 <TabItem label="UI">
@@ -72,10 +72,11 @@ The new table is in the bucket, with the sheet's columns, and its data shows acc
 <TabItem label="CLI / API">
 
 ```bash
-kbagent storage table-detail --table-id in.c-my-bucket.my-sheet
+kbagent --json storage table-detail --table-id in.c-my-bucket.my-sheet
 ```
 
-Use your table ID. `columns` lists the sheet's columns; the Prompt and UI tabs also show the characters in the data.
+Use your table ID. In the output's `data`, `columns` lists the sheet's columns; the Prompt and UI tabs also show the characters in the data.
+{/* VERIFY(Nikita): key names against kbagent 1.4.1 --json output */}
 
 </TabItem>
 </Tabs>

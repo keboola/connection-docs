@@ -56,7 +56,7 @@ adjust the alias filters even after the alias table has been created.
 Is the table in.c-my-bucket.my-alias an alias? Which table is its source, and which filter does it use?
 ```
 
-Kai only reads here, so it asks for no approval, and its answer links to what it found in your project.
+Kai only reads here, so by default it asks for no approval, and its answer links to what it found in your project.
 
 </TabItem>
 <TabItem label="UI">
@@ -67,10 +67,11 @@ Open the alias table from its bucket. Its table detail names the source table an
 <TabItem label="CLI / API">
 
 ```bash
-kbagent storage table-detail --table-id in.c-my-bucket.my-alias
+kbagent --json storage table-detail --table-id in.c-my-bucket.my-alias
 ```
 
-Use your alias table's ID. `is_alias` is `true` for an alias table.
+Use your alias table's ID. In the output's `data`, `is_alias` is `true` for an alias table.
+{/* VERIFY(Nikita): key names against kbagent 1.4.1 --json output */}
 
 </TabItem>
 </Tabs>
@@ -116,7 +117,7 @@ some time on large tables.
 What is the primary key of the table in.c-my-bucket.my-table?
 ```
 
-Kai only reads here, so it asks for no approval, and its answer links to what it found in your project.
+Kai only reads here, so by default it asks for no approval, and its answer links to what it found in your project.
 
 </TabItem>
 <TabItem label="UI">
@@ -127,10 +128,10 @@ The table detail shows the primary key columns you selected, or no primary key a
 <TabItem label="CLI / API">
 
 ```bash
-kbagent storage table-detail --table-id in.c-my-bucket.my-table
+kbagent --json storage table-detail --table-id in.c-my-bucket.my-table
 ```
 
-Use your table ID. `primary_key` lists the key columns, or is empty after you removed it.
+Use your table ID. In the output's `data`, `primary_key` lists the key columns, or is empty after you removed it.
 
 </TabItem>
 </Tabs>
@@ -159,7 +160,7 @@ duplication, or to automate scheduled table resets (e.g., overwriting temporary 
 How many rows does the table in.c-my-bucket.my-table have now, and which columns?
 ```
 
-Kai only reads here, so it asks for no approval, and its answer links to what it found in your project.
+Kai only reads here, so by default it asks for no approval, and its answer links to what it found in your project.
 
 </TabItem>
 <TabItem label="UI">
@@ -170,10 +171,10 @@ The table's data sample is empty, and its columns are the same as before.
 <TabItem label="CLI / API">
 
 ```bash
-kbagent storage table-detail --table-id in.c-my-bucket.my-table
+kbagent --json storage table-detail --table-id in.c-my-bucket.my-table
 ```
 
-`rows_count` is `0`, and `columns` lists the same columns as before.
+In the output's `data`, `rows_count` is `0`, and `columns` lists the same columns as before.
 
 </TabItem>
 </Tabs>
@@ -205,7 +206,7 @@ synchronizing data with external systems (e.g., deleting stale records).
 Does the table in.c-my-bucket.my-table still have rows where my-column is my-value? How many rows does it have now?
 ```
 
-Kai only reads here, so it asks for no approval, and its answer links to what it found in your project.
+Kai only reads here, so by default it asks for no approval, and its answer links to what it found in your project.
 
 </TabItem>
 <TabItem label="UI">
@@ -216,10 +217,10 @@ The table's data sample no longer has rows that match your filters.
 <TabItem label="CLI / API">
 
 ```bash
-kbagent storage table-detail --table-id in.c-my-bucket.my-table
+kbagent --json storage table-detail --table-id in.c-my-bucket.my-table
 ```
 
-Use your table ID. `rows_count` is lower than before by the number of rows you deleted.
+Use your table ID. In the output's `data`, `rows_count` is lower than before by the number of rows you deleted.
 
 </TabItem>
 </Tabs>
@@ -259,7 +260,7 @@ Be cautious when dropping and recreating tables. If a job creates a table, it wi
 Show the columns of the table in.c-my-bucket.my-table with the data type, length and precision of each.
 ```
 
-Kai only reads here, so it asks for no approval, and its answer links to what it found in your project.
+Kai only reads here, so by default it asks for no approval, and its answer links to what it found in your project.
 
 </TabItem>
 <TabItem label="UI">
@@ -270,10 +271,10 @@ After the jobs run, the **Schema** tab of the table still shows the lengths and 
 <TabItem label="CLI / API">
 
 ```bash
-kbagent storage table-detail --table-id in.c-my-bucket.my-table
+kbagent --json storage table-detail --table-id in.c-my-bucket.my-table
 ```
 
-Use your table ID. `definition` lists each column with its type and length.
+Use your table ID. In the output's `data`, `definition` lists each column with its type and length.
 
 </TabItem>
 </Tabs>
@@ -316,7 +317,7 @@ column is removed.
 Show the columns of the table in.c-my-bucket.my-table and the data type of each. Is there still a column named date?
 ```
 
-Kai only reads here, so it asks for no approval, and its answer links to what it found in your project.
+Kai only reads here, so by default it asks for no approval, and its answer links to what it found in your project.
 
 </TabItem>
 <TabItem label="UI">
@@ -327,10 +328,10 @@ On the **Schema** tab, the new full-load table shows the types you defined. For 
 <TabItem label="CLI / API">
 
 ```bash
-kbagent storage table-detail --table-id in.c-my-bucket.my-table
+kbagent --json storage table-detail --table-id in.c-my-bucket.my-table
 ```
 
-Use your table ID. `definition` lists each column with its type; for the incremental table, `date_timestamp` is a timestamp and `columns` no longer has `date`.
+Use your table ID. In the output's `data`, `definition` lists each column with its type; for the incremental table, `date_timestamp` is a timestamp and `columns` no longer has `date`.
 
 </TabItem>
 </Tabs>
@@ -362,7 +363,7 @@ To change the length without running a transformation, call the Storage API's [u
 What is the data type and length of each column in the table in.c-my-bucket.my-table?
 ```
 
-Kai only reads here, so it asks for no approval, and its answer links to what it found in your project.
+Kai only reads here, so by default it asks for no approval, and its answer links to what it found in your project.
 
 </TabItem>
 <TabItem label="UI">
@@ -373,10 +374,10 @@ The **Schema** tab shows the column with its new length.
 <TabItem label="CLI / API">
 
 ```bash
-kbagent storage table-detail --table-id in.c-my-bucket.my-table
+kbagent --json storage table-detail --table-id in.c-my-bucket.my-table
 ```
 
-Use your table ID. `definition` shows the column with its new length.
+Use your table ID. In the output's `data`, `definition` shows the column with its new length.
 
 </TabItem>
 </Tabs>
@@ -425,7 +426,7 @@ If you have a non-typed table, `non_typed_table`, with undefined data types and 
 Show the columns of the table typed_table and the data type of each.
 ```
 
-Kai only reads here, so it asks for no approval, and its answer links to what it found in your project.
+Kai only reads here, so by default it asks for no approval, and its answer links to what it found in your project.
 
 </TabItem>
 <TabItem label="UI">
@@ -436,10 +437,10 @@ The **Schema** tab of `typed_table` shows a data type for each of its four colum
 <TabItem label="CLI / API">
 
 ```bash
-kbagent storage table-detail --table-id out.c-my-bucket.typed_table
+kbagent --json storage table-detail --table-id out.c-my-bucket.typed_table
 ```
 
-Use the bucket you wrote it to. `definition` lists each column with its type.
+Use the bucket you wrote it to. In the output's `data`, `definition` lists each column with its type.
 
 </TabItem>
 </Tabs>

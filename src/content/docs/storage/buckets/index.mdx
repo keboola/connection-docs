@@ -42,7 +42,7 @@ To create a bucket, click **Create bucket** on the **Storage** page, enter a nam
 Is there a bucket named my-tutorial-bucket in Storage? Give its ID and stage.
 ```
 
-Kai only reads here, so it asks for no approval, and its answer links to what it found in your project.
+Kai only reads here, so by default it asks for no approval, and its answer links to what it found in your project.
 
 </TabItem>
 <TabItem label="UI">
@@ -53,10 +53,11 @@ The **Storage** page lists the new bucket with an **In** or **Out** badge for it
 <TabItem label="CLI / API">
 
 ```bash
-kbagent storage bucket-detail --bucket-id in.c-my-tutorial-bucket
+kbagent --json storage bucket-detail --bucket-id in.c-my-tutorial-bucket
 ```
 
-Use your bucket ID. The output shows `bucket_id` and `stage` (`in` or `out`).
+Use your bucket ID. The output's `data` shows `bucket_id` and `stage` (`in` or `out`).
+{/* VERIFY(Nikita): key names against kbagent 1.4.1 --json output */}
 
 </TabItem>
 </Tabs>
@@ -76,7 +77,7 @@ To review information about an existing bucket, hover over the bucket name and s
 What is the ID of the bucket my-tutorial-bucket, and which tables does it hold?
 ```
 
-Kai only reads here, so it asks for no approval, and its answer links to what it found in your project.
+Kai only reads here, so by default it asks for no approval, and its answer links to what it found in your project.
 
 </TabItem>
 <TabItem label="UI">
@@ -87,10 +88,10 @@ The bucket detail shows the bucket's **ID**, made of the stage, `c-` and the nam
 <TabItem label="CLI / API">
 
 ```bash
-kbagent storage bucket-detail --bucket-id in.c-my-tutorial-bucket
+kbagent --json storage bucket-detail --bucket-id in.c-my-tutorial-bucket
 ```
 
-The output shows `bucket_id`, `stage` and the bucket's `tables`.
+The output's `data` shows `bucket_id`, `stage` and the bucket's `tables`.
 
 </TabItem>
 </Tabs>

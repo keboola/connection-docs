@@ -46,10 +46,10 @@ Work through these tasks in order for a new HTTP stream, or jump to the one you 
 <TabItem label="Prompt">
 
 ```text title="Prompt" wrap
-Is there a data stream named my-first-data-stream? Show its Data Stream URL.
+Is there a data stream named my-first-data-stream? Which destination tables does it write to?
 ```
 
-Kai only reads here, so it asks for no approval, and its answer links to what it found in your project.
+Kai only reads here, so by default it asks for no approval, and its answer links to what it found in your project.
 
 </TabItem>
 <TabItem label="UI">
@@ -106,7 +106,7 @@ Use your stream's name. The output shows the stream's endpoint, without its secr
 How many rows does the destination table of the data stream my-first-data-stream have?
 ```
 
-Kai only reads here, so it asks for no approval, and its answer links to what it found in your project.
+Kai only reads here, so by default it asks for no approval, and its answer links to what it found in your project.
 
 </TabItem>
 <TabItem label="UI">
@@ -118,10 +118,11 @@ Once the import has run, the destination table in Storage has a row for each eve
 
 ```bash
 kbagent stream detail --name my-first-data-stream
-kbagent storage table-detail --table-id in.c-my-bucket.my-table
+kbagent --json storage table-detail --table-id in.c-my-bucket.my-table
 ```
 
-Use your stream's name, and put the destination table that the first command shows into the second; its `rows_count` grows by one for each event you sent.
+Use your stream's name, and put the destination table that the first command shows into the second; in its `data`, `rows_count` grows by one for each event you sent.
+{/* VERIFY(Nikita): key names against kbagent 1.4.1 --json output */}
 
 </TabItem>
 </Tabs>
@@ -181,7 +182,7 @@ To connect Keboola with [Apache Kafka®](https://kafka.apache.org/) and ingest d
 How many rows does the destination table of the data stream my-first-data-stream have?
 ```
 
-Kai only reads here, so it asks for no approval, and its answer links to what it found in your project.
+Kai only reads here, so by default it asks for no approval, and its answer links to what it found in your project.
 
 </TabItem>
 <TabItem label="UI">
@@ -193,10 +194,10 @@ The stream's **Table statistics** shows the records as waiting for import. Once 
 
 ```bash
 kbagent stream detail --name my-first-data-stream
-kbagent storage table-detail --table-id in.c-my-bucket.my-table
+kbagent --json storage table-detail --table-id in.c-my-bucket.my-table
 ```
 
-Use your stream's name, and put the destination table that the first command shows into the second; its `rows_count` grows by one for each Kafka record.
+Use your stream's name, and put the destination table that the first command shows into the second; in its `data`, `rows_count` grows by one for each Kafka record.
 
 </TabItem>
 </Tabs>

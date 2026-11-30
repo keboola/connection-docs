@@ -39,10 +39,10 @@ Any official OpenTelemetry SDK or collector can export to an OTLP data stream; t
 <TabItem label="Prompt">
 
 ```text title="Prompt" wrap
-Show the data stream production-telemetry: its endpoint URL and its destination tables for logs, metrics and traces.
+Is there a data stream named production-telemetry? Which destination tables does it write to for logs, metrics and traces?
 ```
 
-Kai only reads here, so it asks for no approval, and its answer links to what it found in your project.
+Kai only reads here, so by default it asks for no approval, and its answer links to what it found in your project.
 
 </TabItem>
 <TabItem label="UI">
@@ -267,7 +267,7 @@ For anything beyond a quick test, prefer the header form:
 How many rows do the destination tables of the data stream production-telemetry have?
 ```
 
-Kai only reads here, so it asks for no approval, and its answer links to what it found in your project.
+Kai only reads here, so by default it asks for no approval, and its answer links to what it found in your project.
 
 </TabItem>
 <TabItem label="UI">
@@ -279,10 +279,11 @@ The destination tables in Storage have rows for the signals your application sen
 
 ```bash
 kbagent stream detail --name production-telemetry
-kbagent storage tables --bucket-id in.c-my-bucket
+kbagent --json storage tables --bucket-id in.c-my-bucket
 ```
 
-Use your stream's name, and replace `in.c-my-bucket` with the bucket of the destination tables that the first command shows; `rows_count` is above `0` for each signal your application sends.
+Use your stream's name, and replace `in.c-my-bucket` with the bucket of the destination tables that the first command shows; in the second command's `data`, `rows_count` is above `0` for each signal your application sends.
+{/* VERIFY(Nikita): key names against kbagent 1.4.1 --json output */}
 
 </TabItem>
 </Tabs>

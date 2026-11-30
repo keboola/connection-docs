@@ -142,7 +142,7 @@ the schema present in this database. When registering, don't forget to check the
 Is there a bucket named my-external-bucket in Storage? List its tables.
 ```
 
-Kai only reads here, so it asks for no approval, and its answer links to what it found in your project.
+Kai only reads here, so by default it asks for no approval, and its answer links to what it found in your project.
 
 </TabItem>
 <TabItem label="UI">
@@ -153,10 +153,11 @@ The new bucket is in Storage and lists the tables and views of the shared schema
 <TabItem label="CLI / API">
 
 ```bash
-kbagent storage bucket-detail --bucket-id in.c-my-external-bucket
+kbagent --json storage bucket-detail --bucket-id in.c-my-external-bucket
 ```
 
-Use your bucket ID. `tables` lists the tables and views of the shared schema.
+Use your bucket ID. In the output's `data`, `tables` lists the tables and views of the shared schema.
+{/* VERIFY(Nikita): key names against kbagent 1.4.1 --json output */}
 
 </TabItem>
 </Tabs>

@@ -141,24 +141,27 @@ Then [poll for the job results](/storage/jobs/), or review its status in the UI.
 Is there a table in.c-main.new-table in Storage? How many rows does it have?
 ```
 
-Kai only reads here, so it asks for no approval, and its answer links to what it found in your project.
+Kai only reads here, so by default it asks for no approval, and its answer links to what it found in your project.
 
 </TabItem>
 <TabItem label="UI">
 
-The job ends with the status `success`, and the table `in.c-main.new-table` is listed in **Storage** with the rows of your CSV file.
+The table `in.c-main.new-table` is listed in **Storage** with the rows of your CSV file.
 
 </TabItem>
 <TabItem label="CLI / API">
 
 ```bash
-kbagent storage tables --bucket-id in.c-main
+kbagent --json storage tables --bucket-id in.c-main
 ```
 
-Use your bucket ID. The table is listed with the `id` `in.c-main.new-table`, and its `rows_count` matches the rows of your CSV file.
+Use your bucket ID. In the output's `data`, the table is listed with the `id` `in.c-main.new-table`, and its `rows_count` matches the rows of your CSV file.
+{/* VERIFY(Nikita): key names against kbagent 1.4.1 --json output */}
 
 </TabItem>
 </Tabs>
+
+The import job ends with the status `success`.
 
 #### Python Example
 The above process is implemented in the following example script in Python. This script uses the

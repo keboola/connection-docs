@@ -57,7 +57,7 @@ not carried over: re-create them on the new table.
 List the tables in bucket in.c-my-bucket with their row counts.
 ```
 
-Kai only reads here, so it asks for no approval, and its answer links to what it found in your project.
+Kai only reads here, so by default it asks for no approval, and its answer links to what it found in your project.
 
 </TabItem>
 <TabItem label="UI">
@@ -68,10 +68,11 @@ The destination bucket lists the new table under the name you set in **Table Nam
 <TabItem label="CLI / API">
 
 ```bash
-kbagent storage tables --bucket-id in.c-my-bucket
+kbagent --json storage tables --bucket-id in.c-my-bucket
 ```
 
-Use the destination bucket. The new table is listed with its `rows_count`.
+Use the destination bucket. In the output's `data`, the new table is listed with its `rows_count`.
+{/* VERIFY(Nikita): key names against kbagent 1.4.1 --json output */}
 
 </TabItem>
 </Tabs>

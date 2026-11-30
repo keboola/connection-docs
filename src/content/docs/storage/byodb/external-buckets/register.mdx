@@ -10,7 +10,7 @@ description: 'Register a Snowflake schema or BigQuery dataset as an external dat
 import { Tabs, TabItem } from '@astrojs/starlight/components';
 import Prereqs from '../../../../../components/Prereqs.astro';
 
-These are the tasks around an [external dataset](/storage/byodb/external-buckets/): register a schema or dataset from your own warehouse, refresh it, query it, share it and remove it. Where Snowflake and BigQuery differ, pick your backend in a tab. The other tab groups on the page switch with it.
+These are the tasks around an [external dataset](/storage/byodb/external-buckets/): register a schema or dataset from your own warehouse, refresh it, query it, share it and remove it. Where Snowflake and BigQuery differ, pick your backend in a tab. The other backend tab groups on the page switch with it.
 
 {/* How-to-type page. Source: the "Creating", "Using", "Sharing" and "Removing" sections of the External Datasets page as it stood on main before the split. Structure checked 2026-11-19, facts not re-verified. */}
 
@@ -77,24 +77,27 @@ An external dataset can be registered in the Storage of a project. The dialog wi
 Is there a bucket named my-external-bucket in Storage? List its tables.
 ```
 
-Kai only reads here, so it asks for no approval, and its answer links to what it found in your project.
+Kai only reads here, so by default it asks for no approval, and its answer links to what it found in your project.
 
 </TabItem>
 <TabItem label="UI">
 
-The new bucket is listed in **Storage**, and its tables match the tables and views of the schema or dataset. Tables whose names break the [naming limits](/storage/byodb/external-buckets/#limitations) are left out.
+The new bucket is listed in **Storage**, and its tables match the tables and views of the schema or dataset.
 
 </TabItem>
 <TabItem label="CLI / API">
 
 ```bash
-kbagent storage bucket-detail --bucket-id in.c-my-external-bucket
+kbagent --json storage bucket-detail --bucket-id in.c-my-external-bucket
 ```
 
-Use your bucket ID. `tables` lists the bucket's tables, to compare with the schema or dataset, and `table_count` counts them.
+Use your bucket ID. In the output's `data`, `tables` lists the bucket's tables, to compare with the schema or dataset, and `table_count` counts them.
+{/* VERIFY(Nikita): key names against kbagent 1.4.1 --json output */}
 
 </TabItem>
 </Tabs>
+
+Tables whose names break the [naming limits](/storage/byodb/external-buckets/#limitations) are left out.
 
 ## Refresh an external dataset
 
@@ -118,7 +121,7 @@ If you later add additional tables or views, you must manually **refresh** the S
 List the tables of the bucket my-external-bucket.
 ```
 
-Kai only reads here, so it asks for no approval, and its answer links to what it found in your project.
+Kai only reads here, so by default it asks for no approval, and its answer links to what it found in your project.
 
 </TabItem>
 <TabItem label="UI">
@@ -129,10 +132,10 @@ The bucket detail lists the tables and views you added in the warehouse.
 <TabItem label="CLI / API">
 
 ```bash
-kbagent storage bucket-detail --bucket-id in.c-my-external-bucket
+kbagent --json storage bucket-detail --bucket-id in.c-my-external-bucket
 ```
 
-Use your bucket ID. `tables` now includes the tables and views you added.
+Use your bucket ID. In the output's `data`, `tables` now includes the tables and views you added.
 
 </TabItem>
 </Tabs>

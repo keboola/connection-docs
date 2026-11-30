@@ -548,7 +548,7 @@ It will return the ID of the newly created configuration:
 List the configurations of the keboola.ex-aws-s3 component. Is test-copy among them, and what is the current version of the configuration 364479526?
 ```
 
-Kai only reads here, so it asks for no approval, and its answer links to what it found in your project.
+Kai only reads here, so by default it asks for no approval, and its answer links to what it found in your project.
 
 </TabItem>
 <TabItem label="UI">
@@ -559,10 +559,11 @@ Open the component in the Keboola UI. Its list of configurations shows the copy 
 <TabItem label="CLI / API">
 
 ```bash
-kbagent config list --component-id keboola.ex-aws-s3
+kbagent --json config list --component-id keboola.ex-aws-s3
 ```
 
-Use your component ID. `config_name` lists `test-copy`, with its new ID in `config_id`.
+Use your component ID. In the output's `data`, `config_name` lists `test-copy`, with its new ID in `config_id`.
+{/* VERIFY(Nikita): key names against kbagent 1.4.1 --json output */}
 
 </TabItem>
 </Tabs>

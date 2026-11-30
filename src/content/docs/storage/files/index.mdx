@@ -60,7 +60,7 @@ tables. How tables pass through Files is explained in the [Storage overview](/st
 List the files in Storage tagged my-tag, with their names and upload dates.
 ```
 
-Kai only reads here, so it asks for no approval, and its answer links to what it found in your project.
+Kai only reads here, so by default it asks for no approval, and its answer links to what it found in your project.
 
 </TabItem>
 <TabItem label="UI">
@@ -71,10 +71,11 @@ The file is in the Files list. If you tagged it, searching for `tags:<your tag>`
 <TabItem label="CLI / API">
 
 ```bash
-kbagent storage files --tag my-tag --limit 10
+kbagent --json storage files --tag my-tag --limit 10
 ```
 
-Use your tag. Each file in the output shows its `name`, `tags` and `created` time.
+Use your tag. In the output's `data`, each file shows its `name`, `tags` and `created` time.
+{/* VERIFY(Nikita): key names against kbagent 1.4.1 --json output; maxAgeDays looks camelCase where the other keys are snake_case */}
 
 </TabItem>
 </Tabs>
@@ -169,24 +170,26 @@ The [Storage overview](/storage/#how-tables-pass-through-file-storage) explains 
 Show the latest file in Storage tagged storage-merged-export: its name and how long it is kept.
 ```
 
-Kai only reads here, so it asks for no approval, and its answer links to what it found in your project.
+Kai only reads here, so by default it asks for no approval, and its answer links to what it found in your project.
 
 </TabItem>
 <TabItem label="UI">
 
-**Storage → Files** also lists the merged export, tagged `storage-merged-export`, which Keboola keeps for 14 days. The raw export tagged `table-export` expires after a day.
+**Storage → Files** also lists the merged export, tagged `storage-merged-export`, and its expiry.
 
 </TabItem>
 <TabItem label="CLI / API">
 
 ```bash
-kbagent storage files --tag storage-merged-export --limit 1
+kbagent --json storage files --tag storage-merged-export --limit 1
 ```
 
-The file's `tags` include the table and the run, and `maxAgeDays` says how long it is kept.
+In the output's `data`, the file's `maxAgeDays` says how long it is kept.
 
 </TabItem>
 </Tabs>
+
+Keboola keeps the merged export for 14 days; the raw export tagged `table-export` expires after a day.
 {/* Checked 2026-11-20 in the UI of project 264: after Export the header shows Preparing export, then the toast "Table … is ready to download." with Download Now / Dismiss. Storage → Files then lists two .csv.gz files: one tagged table-export (expires in 1 day) and one storage-merged-export (expires in 14 days). Earlier API check: a table export through the Storage API creates a file in Files, sliced on Snowflake even for a 3-row table. */}
 
 ## Limits
