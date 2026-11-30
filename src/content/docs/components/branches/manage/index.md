@@ -1,6 +1,6 @@
 ---
 title: Manage development branches
-lastUpdated: 2026-11-20
+lastUpdated: 2026-11-30
 slug: 'components/branches/manage'
 sidebar:
   label: Manage Branches
@@ -17,9 +17,11 @@ This page has the steps for the life of a [development branch](/components/branc
 
 1. Branched Storage is enabled per project in [Project Settings](/management/project/): click your avatar icon at the upper right corner and select **Project Settings**.
 
-2. Look for the **Branched storage** toggle under the Features section and turn it on.
+   <!-- VERIFY(Nikita): on 2026-11-30 the project 264 UI had no avatar in the left sidebar; check how Project settings is reached today (the page itself opens at /settings/features). -->
 
-   ![Screenshot - Branched Storage Toggle](/components/branches/feature-branched-storage.png)
+2. Look for the **Branched storage** toggle under the **Features** section and turn it on.
+
+   ![Screenshot - Branched storage on the Features list of Project settings](/components/branches/branched-storage-feature.png)
 
 **Result:** once enabled, all new branches in that project will automatically use the isolated storage model. What that model does is explained in [Branched storage](/components/branches/#branched-storage).
 
@@ -52,6 +54,8 @@ If you want to learn more about working in a branch, follow our [tutorial](/gett
 1. Open the branch switcher: in the top bar, click the control to the right of the project name. In production it reads **Production** ⌄; inside a branch it shows the branch name ⌄. If the project has no branches yet, the control is a plain **New Development Branch** button and there is nothing to switch to.
 2. Under **Switch To**, select **Production** or the branch you want.
 
+<!-- VERIFY(Nikita): this task has no screenshot. The branch switcher sits in the top bar next to the organization and project names, which a shot from project 264 would publish; it needs a plan that hides them (top below 52 plus a CSS redact of the top bar breadcrumbs). -->
+
 **Result:** the project opens in what you selected, and the switcher lists it under **Current**.
 
 <!-- Checked 2026-11-20 in the UI of project 264: in production with at least one branch the control reads Production, and its menu has Current: Production, Switch To: <branch> and + New Development Branch; with no branches it is a plain New Development Branch button. -->
@@ -69,6 +73,8 @@ If you want to learn more about working in a branch, follow our [tutorial](/gett
 3. To delete a branch: inside the branch, open the branch switcher, hover over the branch under **Current** and click **Delete branch** (the trash icon). In the **Delete Development Branch** dialog, click **YES, delete**. The **Branch diff** page has no delete action; it offers only **Merge to production**.
 
    <!-- Checked 2026-11-20 in the UI of project 264: hovering the Current row in the switcher shows Edit branch, Delete branch, Branch Diff and Pull from Prod; the Delete Development Branch dialog warns that the changes are deleted permanently and has Cancel and YES, delete. -->
+
+   <!-- VERIFY(Nikita): this step has no screenshot, for the same reason as the switch task above: the switcher opens from the top bar, next to the organization and project names. -->
 
 **Result:** a deleted branch takes its data with it. A merged branch leaves new versions of the changed configurations in production; what else a merge leaves behind is described in [After a merge](/components/branches/#after-a-merge).
 

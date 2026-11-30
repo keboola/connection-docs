@@ -1,6 +1,6 @@
 ---
 title: Exasol Cluster Starter
-lastUpdated: 2026-11-19
+lastUpdated: 2026-11-30
 description: 'Start or stop an Exasol Cloud cluster from Keboola: get a personal access token and the cluster host, then create the configuration.'
 slug: 'components/applications/triggers/exasol-cluster-starter'
 ---
@@ -33,8 +33,6 @@ Fill in the Token name with a descriptive name, select the **use & operate scope
 
 Now just save the token to a secure location or just to the component configuration.
 
-![Exasol CLuster Starter - Getting a token pt4](/components/applications/triggers/exasol-cluster-starter/token_generated.png)
-
 **Result:** you have a token with the **use & operate scope for Database** to enter in the configuration.
 
 ## Getting the cluster host
@@ -55,7 +53,9 @@ There you can see the host of the cluster.
 Then fill in your Personal Access token, your Account ID, the host of the cluster that you wish to start/stop, and select the 
 action you wish to perform on the cluster; either **Start** or **Stop**. Then save the configuration and run it.
 
-![Exasol CLuster Starter - Configuration](/components/applications/triggers/exasol-cluster-starter/exas_config.png)
+![Screenshot - Personal Access Token field of an Exasol Cluster Starter configuration](/components/applications/triggers/exasol-cluster-starter/exasol-config.png)
+
+<!-- Checked 2026-11-30 in the UI of project 264: the form fields are Personal Access Token, Account ID, Database host and Cluster Action. -->
 
 **Result:** when the configuration runs, the cluster starts or stops, as you selected.
 

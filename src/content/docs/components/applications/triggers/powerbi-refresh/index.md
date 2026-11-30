@@ -1,6 +1,6 @@
 ---
 title: Power BI Refresh
-lastUpdated: 2026-11-19
+lastUpdated: 2026-11-30
 description: 'Refresh Power BI datasets at the end of a flow: authorize, find the dataset ID, and create one configuration per Power BI workspace.'
 slug: 'components/applications/triggers/powerbi-refresh'
 ---
@@ -20,13 +20,15 @@ The Power BI Refresh application automatically triggers dataset refreshes in you
 
 ## Authorization
 
-[Create a new configuration](/components/configurations/#create-a-configuration) of the **Power BI Refresh** application and authorize it using OAuth2. Click **Authorize** and sign in with the Microsoft account that has access to the Power BI workspace you want to refresh.
+[Create a new configuration](/components/configurations/#create-a-configuration) of the **Power BI Refresh** application and authorize it using OAuth2. Click **Authorize Account** and sign in with the Microsoft account that has access to the Power BI workspace you want to refresh.
+
+![Screenshot - Authorize Account in a PowerBI Refresh configuration](/components/applications/triggers/powerbi-refresh/powerbi-authorize.png)
 
 ## Create New Configuration
 
-Once authorized, fill in the configuration parameters:
+Once authorized, fill in the configuration parameters.
 
-![Power BI Refresh - Configuration](/components/applications/triggers/powerbi-refresh/powerbi-refresh-config.png)
+<!-- VERIFY(Nikita): on 2026-11-30 the form in project 264 (component listed as PowerBI Refresh) also had the field Tenant ID (optional, external/B2B guest accounts only), which this list does not describe. -->
 
 - **PowerBI workspace** — Enter the workspace ID (UUID) or use the **Load workspaces** button to select from available workspaces. Leave it blank, or set it to `Default Workspace`, to refresh a dataset that is not assigned to a workspace.
 - **PowerBI datasets** — Enter the dataset ID (UUID) of the dataset to refresh. Use the **Reload dataset names** button to select from datasets available in the selected workspace. You can add multiple datasets to refresh them in sequence.

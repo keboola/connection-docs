@@ -1,6 +1,6 @@
 ---
 title: Custom Python
-lastUpdated: 2026-11-19
+lastUpdated: 2026-11-30
 description: 'Run your own Python code in Keboola: pick the Python version, write code in the UI or load it from Git, and add dependencies and encrypted parameters.'
 slug: 'components/applications/custom-python'
 ---
@@ -12,8 +12,6 @@ process files, push data to third-party systems, or build any integration that i
 all without leaving Keboola.
 
 <!-- Reference-type page. Type declared in the 2026-11-19 section rework; the content is unchanged and was not re-checked against the component. -->
-
-![Screenshot - Custom Python Component Overview](/components/applications/custom-python/custom-python-0.png)
 
 ## When to Use Custom Python
 
@@ -37,14 +35,14 @@ all without leaving Keboola.
 
 ### Python Version
 
-![Screenshot - Python Version Selection](/components/applications/custom-python/custom-python-1.png)
+Select the Python version for your code under **Python Version & Environment Isolation**:
 
-Select the Python version for your code:
+- **Python 3.14** *(recommended)* — Isolated environment with only the packages you install.
+- **Python 3.13** — Isolated environment.
+- **Python 3.12** — Isolated environment.
+- **Python 3.10** — Shared environment with many pre-installed packages in legacy versions; it used to be the default. Not recommended; will be deprecated in the future.
 
-- **3.14** *(recommended)* — Isolated environment with only the packages you install.
-- **3.13** — Isolated environment.
-- **3.12** — Isolated environment.
-- **base** — Shared environment (Python 3.10) with many pre-installed packages in legacy versions. Not recommended; will be deprecated in the future.
+<!-- Checked 2026-11-30 in the UI of project 264: the options read Python 3.14 – Isolated environment (just the packages of your choice) – This is the recommended choice; Python 3.13 / 3.12 – Isolated environment; Python 3.10 – Shared environment (contains many pre-installed packages in legacy versions) – This used to be the default choice. The source options are Enter manually into text areas below and Get from Git repository. -->
 
 :::tip
 Use an isolated environment (Python 3.12 or newer) to avoid package version conflicts and keep your code maintainable.
@@ -56,8 +54,6 @@ Choose where your Python code comes from:
 
 **Enter manually into text areas below** *(default)*
 
-![Screenshot - Inline Code Source](/components/applications/custom-python/custom-python-3-code.png)
-
 Write or paste your code directly in the Keboola UI. Use the **Python Packages** field to list any extra packages to install.
 
 **Get from Git repository**
@@ -66,10 +62,15 @@ Load code from a public or private Git repository. See [Git Configuration](#git-
 
 ### User Parameters
 
-![Screenshot - User Parameters](/components/applications/custom-python/custom-python-2.png)
-
 Use **User Parameters** to pass configuration values to your code — for example an API base URL,
-a target table name, or debug flags. Enter them as a JSON object.
+a target table name, or debug flags. Enter them as a JSON object:
+
+```json
+{
+  "base_url": "https://api.example.com",
+  "#api_key": "YOUR_API_KEY"
+}
+```
 
 Any key starting with `#` (e.g., `#api_key`) will be **encrypted** when you save the configuration.
 The decrypted value is available to your code at runtime via `CommonInterface`.
@@ -80,7 +81,7 @@ The decrypted value is available to your code at runtime via `CommonInterface`.
 
 When using **Get from Git repository** as your code source, fill in the repository settings:
 
-![Screenshot - Git Repository Configuration](/components/applications/custom-python/custom-python-3-git.png)
+![Screenshot - Get from Git repository under Source Code & Dependencies](/components/applications/custom-python/custom-python-git.png)
 
 - **Repository URL** — Supports both HTTPS and SSH formats.
 - **Repository Visibility & Authentication** — Choose one of:

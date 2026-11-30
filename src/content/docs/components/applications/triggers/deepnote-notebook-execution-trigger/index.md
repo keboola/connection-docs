@@ -1,6 +1,6 @@
 ---
 title: Deepnote Notebook Execution Trigger
-lastUpdated: 2026-11-19
+lastUpdated: 2026-11-30
 description: 'Trigger a Deepnote notebook run from Keboola: create an API key, find the notebook and project IDs, and configure the trigger. It does not monitor the run.'
 slug: 'components/applications/triggers/deepnote-notebook-execution-trigger'
 ---
@@ -34,11 +34,11 @@ The project ID is a UUID with dashes (e.g. 25fcb3b2-cf3d-4c08-9b24-4306f1518caa)
 
 **Goal:** run the notebook in Deepnote from Keboola.
 
-[Create a new configuration](/components/configurations/#create-a-configuration) of the **Deepnote Notebook Execution Trigger** Application.
-Fill in your Deepnote **API key**, the **Notebook ID** of the notebook you wish to execute and the **Project ID** of 
-the project the notebook is in. Once filled in click **Save** to save the configuration and click **Run Component** to execute the trigger.
+[Create a new configuration](/components/configurations/#create-a-configuration) of the **Deepnote Notebook Trigger** application (its name in the component list).
+Fill in your Deepnote **API Key**, the **Notebook ID** of the notebook you wish to execute and the **Project ID** of 
+the project the notebook is in. Once filled in click **Save** to save the configuration and click **Run component** to execute the trigger.
 
-![Deepnote Notebook Execution Trigger](/components/applications/triggers/deepnote-notebook-execution-trigger/deepnote_config.png)
+![Screenshot - API Key field of a Deepnote Notebook Trigger configuration](/components/applications/triggers/deepnote-notebook-execution-trigger/deepnote-config.png)
 
 **Result:** running the configuration starts the notebook in Deepnote. The application does not monitor the run.
 
