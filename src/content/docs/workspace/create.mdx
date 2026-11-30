@@ -78,10 +78,10 @@ The workspace is listed under **Workspaces** with the status **Active**.
 <TabItem label="CLI / API">
 
 ```bash
-kbagent workspace list
+kbagent --json workspace list
 ```
 
-The workspace is listed with its `id`, `name` and `backend`.
+Under `data`, the workspace is listed with its `id`, `name` and `backend`. {/* VERIFY(Nikita): key names against kbagent 1.4.1 --json output */}
 
 </TabItem>
 </Tabs>
@@ -170,10 +170,10 @@ Each table is in Storage under the destination set in the output mapping.
 <TabItem label="CLI / API">
 
 ```bash
-kbagent storage tables --bucket-id out.c-my-bucket
+kbagent --json storage tables --bucket-id out.c-my-bucket
 ```
 
-Use the destination bucket of the output mapping. Each table is listed by its `id`, with `rows_count` and `last_import_date`.
+Use the destination bucket of the output mapping; add `--branch <id>` if you worked in a development branch. Under `data`, each table is listed by its `id`, with `rows_count` and `last_import_date`.
 
 </TabItem>
 </Tabs>
@@ -230,11 +230,11 @@ mapping. If you chose **Copy to existing transformation**, that transformation n
 <TabItem label="CLI / API">
 
 ```bash
-kbagent config list --component-type transformation
+kbagent --json config list --component-type transformation
 kbagent config detail --component-id keboola.snowflake-transformation --config-id 12345
 ```
 
-Use the transformation's `component_id` and `config_id` from the first command; the second shows its configuration with the input and output mapping.
+Use the transformation's `component_id` and `config_id`, under `data` in the first command's output; the second shows its configuration with the input and output mapping.
 
 </TabItem>
 </Tabs>

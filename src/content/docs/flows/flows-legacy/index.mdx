@@ -189,11 +189,11 @@ The run you started is listed in **All Runs**, and its tasks run in the order of
 <TabItem label="CLI / API">
 
 ```bash
-kbagent config list --component-id keboola.orchestrator
-kbagent job list --component-id keboola.orchestrator --config-id 12345 --limit 1
+kbagent --json config list --component-id keboola.orchestrator
+kbagent job list --component-id keboola.orchestrator --config-id 12345 --limit 5
 ```
 
-Replace `12345` with your flow's `config_id` from the first command; the run's `status` is `success`.
+Replace `12345` with your flow's `config_id`, under `data` in the first command's output. The list shows the run's own job and one job per phase: the run's own job is the row with the flow's component and the earliest **Created**, the others are its phases. The run's **Status** is `success`. {/* VERIFY(Nikita): key names against kbagent 1.4.1 --json output */}
 
 </TabItem>
 </Tabs>

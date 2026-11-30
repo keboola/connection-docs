@@ -59,10 +59,10 @@ After the next run, the destination table in Storage shows the rows your SQL wro
 <TabItem label="CLI / API">
 
 ```bash
-kbagent storage table-detail --table-id out.c-my-bucket.my-table
+kbagent --json storage table-detail --table-id out.c-my-bucket.my-table
 ```
 
-Use your destination table ID. `rows_count` shows the rows in the table after the run.
+Use your destination table ID; add `--branch <id>` if you worked in a development branch. Under `data`, `rows_count` shows the rows in the table after the run. {/* VERIFY(Nikita): key names against kbagent 1.4.1 --json output */}
 
 </TabItem>
 </Tabs>

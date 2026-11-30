@@ -110,11 +110,11 @@ input and output mappings of the originals. Run one there: the job detail shows 
 <TabItem label="CLI / API">
 
 ```bash
-kbagent branch list
-kbagent config list --component-id keboola.duckdb-transformation --branch 12345
+kbagent --json branch list
+kbagent --json config list --component-id keboola.duckdb-transformation --branch 12345
 ```
 
-Replace `12345` with the destination branch's `id` from the first command; each migrated transformation is listed by its `config_name`.
+Replace `12345` with the destination branch's `id`, under `data` in the first command's output; each migrated transformation is listed under `data` by its `config_name`. {/* VERIFY(Nikita): key names against kbagent 1.4.1 --json output */}
 
 </TabItem>
 </Tabs>

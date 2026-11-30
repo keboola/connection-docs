@@ -155,10 +155,10 @@ The file is listed on the **Context files** card.
 <TabItem label="CLI / API">
 
 ```bash
-kbagent storage files --tag kai-context
+kbagent --json storage files --project myproj --tag kai-context
 ```
 
-Your file is listed by its `name`, with `kai-context` in its `tags`.
+Under `data`, your file is listed by its `name`, with `kai-context` in its `tags`. To list files uploaded in the UI, the token needs `canReadAllFileUploads` (or use a browser sign-in); otherwise it lists only the files it uploaded itself. {/* VERIFY(Nikita): key names against kbagent 1.4.1 --json output */}
 
 </TabItem>
 </Tabs>

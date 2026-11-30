@@ -110,11 +110,11 @@ The new bucket is listed in **Data Catalog**, and in **Storage** it holds an ali
 <TabItem label="CLI / API">
 
 ```bash
-kbagent storage bucket-detail --bucket-id out.c-my-shared-bucket
-kbagent storage table-detail --table-id out.c-my-shared-bucket.my-table
+kbagent --json storage bucket-detail --bucket-id out.c-my-shared-bucket
+kbagent --json storage table-detail --table-id out.c-my-shared-bucket.my-table
 ```
 
-Use the ID of the new bucket and of one of its tables. `tables` lists the bucket's tables, and `is_alias` is `true` for an alias.
+Use the ID of the new bucket and of one of its tables. Under `data`, `tables` lists the bucket's tables, and `is_alias` is `true` for an alias. {/* VERIFY(Nikita): key names against kbagent 1.4.1 --json output */}
 
 </TabItem>
 </Tabs>
@@ -156,10 +156,10 @@ The alias table is listed in the shared bucket in **Storage**, and in the linked
 <TabItem label="CLI / API">
 
 ```bash
-kbagent storage table-detail --table-id out.c-my-shared-bucket.my-alias
+kbagent --json storage table-detail --table-id out.c-my-shared-bucket.my-alias
 ```
 
-Use your alias table's ID. `is_alias` is `true`.
+Use your alias table's ID. Under `data`, `is_alias` is `true`.
 
 </TabItem>
 </Tabs>
@@ -206,10 +206,10 @@ The bucket is listed in your project's **Storage** under the name you entered, a
 <TabItem label="CLI / API">
 
 ```bash
-kbagent storage bucket-detail --bucket-id in.c-my-linked-bucket
+kbagent --json storage bucket-detail --bucket-id in.c-my-linked-bucket
 ```
 
-Use the ID of the linked bucket. The output shows its `bucket_id` and the `tables` it links.
+Use the ID of the linked bucket. Under `data`, the output shows its `bucket_id` and the `tables` it links.
 
 </TabItem>
 </Tabs>

@@ -279,11 +279,11 @@ The new transformation is listed under **Transformations**, with your saved quer
 <TabItem label="CLI / API">
 
 ```bash
-kbagent config list --component-type transformation
+kbagent --json config list --component-type transformation
 kbagent config detail --component-id keboola.snowflake-transformation --config-id 12345
 ```
 
-Use the transformation's `component_id` and `config_id` from the first command; the second shows its configuration with the queries and the input and output mapping.
+Use the transformation's `component_id` and `config_id`, under `data` in the first command's output; the second shows its configuration with the queries and the input and output mapping. {/* VERIFY(Nikita): key names against kbagent 1.4.1 --json output */}
 
 </TabItem>
 </Tabs>
