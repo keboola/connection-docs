@@ -26,7 +26,9 @@ replicated locally, so that you can analyze what is happening if something is no
 There are two [types of errors](/extend/common-interface/environment/#return-values). In the case of
 application errors, you (or any other end user) will only see a generic error message in the job result:
 
-    Internal Error Something is broken. Our developers were notified about this error and will let you know what went wrong.
+```
+Internal Error Something is broken. Our developers were notified about this error and will let you know what went wrong.
+```
 
 At the same moment, you should get a full error message on your vendor [channel for receiving errors](/extend/component/tutorial/#get-a-developer-portal-account) (typically a Slack
 or email message). If you have not received a message or you don't have a channel for receiving errors, contact us to set it up.
@@ -112,11 +114,15 @@ The above request corresponds to the following setting in the UI:
 ### Step 2 -- Build Image
 Then you can build your component code locally:
 
-    docker build path/to/component/code --tag=my-component
+```
+docker build path/to/component/code --tag=my-component
+```
 
 or
 
-    docker build . --tag=my-component
+```
+docker build . --tag=my-component
+```
 
 in the component directory. It should produce an output similar to the one below:
 
@@ -129,13 +135,17 @@ In addition to the options shown in the example, there are many [other options](
 When you run an image, a **container** is created in which the component is running isolated.
 Use the following command to run the image:
 
-    docker run --volume=physicalhostpath:/data/ imageTag
+```
+docker run --volume=physicalhostpath:/data/ imageTag
+```
 
 An image tag is the tag you supplied in the `--tag` parameter for `docker build` (`my-component` in the above example).
 The physical host path depends on the system you are running. In our example image with default Windows
 installation of Docker, this would be:
 
-    docker run --volume=C:\Users\JohnDoe\data\:/data/ my-component
+```
+docker run --volume=C:\Users\JohnDoe\data\:/data/ my-component
+```
 
 Where the contents of the sample data folder are put in the user's home directory. If you have set everything correctly,
 you should see **Hello world from python**, and a `destination.csv` file will appear in the `data/out/tables/` folder.
@@ -152,11 +162,15 @@ them to be.
 
 To work with the component container interactively, use the following command:
 
-    docker run --volume=physicalhostpath:/data/ -i -t --entrypoint=/bin/bash imageTag
+```
+docker run --volume=physicalhostpath:/data/ -i -t --entrypoint=/bin/bash imageTag
+```
 
 For instance:
 
-    docker run --volume=C:\Users\JohnDoe\data\:/data/ -i -t --entrypoint=/bin/bash my-component
+```
+docker run --volume=C:\Users\JohnDoe\data\:/data/ -i -t --entrypoint=/bin/bash my-component
+```
 
 This will override the default command specified in the `Dockerfile` -- `CMD ["python", "-u", "/code/main.py"]`
 to launch [Bash](https://en.wikipedia.org/wiki/Bash_(Unix_shell)) instead. The [`-i` and `-t` flags](https://docs.docker.com/engine/reference/commandline/run/)
@@ -167,11 +181,15 @@ You can then inspect the container contents: 'ls /data/'.
 Chances are that you want to modify the component code often. If you modify the component code, you have to rebuild the
 docker image. To avoid the slow and tedious work, run the image with the following command:
 
-    docker run --volume=physicalhostpathtodata:/data/ --volume=physicalhostpathtocode:/code/ -i -t my-component
+```
+docker run --volume=physicalhostpathtodata:/data/ --volume=physicalhostpathtocode:/code/ -i -t my-component
+```
 
 For instance:
 
-    docker run --volume=C:\Users\JohnDoe\data\:/data/ --volume=D:\wwwroot\ex-docs-tutorial\:/code/ -i -t my-component
+```
+docker run --volume=C:\Users\JohnDoe\data\:/data/ --volume=D:\wwwroot\ex-docs-tutorial\:/code/ -i -t my-component
+```
 
 This means that the directory with the component code will shadow the one inside the image (defined by the `COPY . /code/`
 instruction in `Dockerfile`) and you will run the current code in the image environment.
@@ -205,16 +223,18 @@ If you added the above debug code to the component `keboola-test.ex-docs-tutoria
 tagged the release `0.0.7-test`, you can run the configuration `354678919` by issuing the
 following API call:
 
-    curl -X POST \
-    https://queue.keboola.com/jobs \
-    -H 'Content-Type: application/json' \
-    -H 'X-StorageApi-Token: your-token' \
-    -d '\{
-    "component": "keboola-test.ex-docs-tutorial",
-    "config": "354678919",
-    "tag": "0.0.7-test",
-    "mode": "run"
-    \}'
+```
+curl -X POST \
+https://queue.keboola.com/jobs \
+-H 'Content-Type: application/json' \
+-H 'X-StorageApi-Token: your-token' \
+-d '{
+"component": "keboola-test.ex-docs-tutorial",
+"config": "354678919",
+"tag": "0.0.7-test",
+"mode": "run"
+}'
+```
 
 **Check:** in the job detail, under **Parameters & Results**, you'll see that a specific tag was requested. In the job events, you can then
 see that it was indeed used and that the script printed out all files in the `/data/in/tables/` folder.
