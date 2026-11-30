@@ -5,6 +5,8 @@ description: 'Manage your own Keboola account: password, multi-factor authentica
 slug: 'management/account'
 ---
 
+import Prereqs from '../../../../components/Prereqs.astro';
+
 
 
 Account management allows you to configure your own account.
@@ -29,16 +31,14 @@ On the **Account Settings** page, you can do the following:
 - Create management [tokens](#tokens)
 - Work with [organizations and maintainers](/management/organization/)
 
-<!-- How-to-type page. Typed 2026-11-27 with its prerequisites and check steps (T4/T5). -->
+{/* How-to-type page. Typed 2026-11-27 with its prerequisites and check steps (T4/T5). */}
 
-## Before you start
-
-- **Your current password**, to set a new one.
-- **For TOTP**, a device with the [Google Authenticator app](https://support.google.com/accounts/answer/1066447?hl=en) or
-  a compatible MFA application. MFA using SMS is not supported.
-- **For U2F**, a security key that uses the [FIDO U2F](https://fidoalliance.org/) standard, and a browser from the
-  [supported list](#u2f).
-- **For a new project from a promo code**, the code you received.
+<Prereqs id="before-you-start" needs={[]}>
+  <li><strong>Your current password</strong>, to set a new one.</li>
+  <li><strong>For TOTP</strong>, a device with the <a href="https://support.google.com/accounts/answer/1066447?hl=en">Google Authenticator app</a> or a compatible MFA application. MFA using SMS is not supported.</li>
+  <li><strong>For U2F</strong>, a security key that uses the <a href="https://fidoalliance.org/">FIDO U2F</a> standard, and a browser from the <a href="#u2f">supported list</a>.</li>
+  <li><strong>For a new project from a promo code</strong>, the code you received.</li>
+</Prereqs>
 
 ## Changing Password
 To change your password, go to your account settings — the **Account & Security** section.
@@ -202,4 +202,4 @@ Revoke your sessions if you forgot to log out on a computer you don't have acces
 if you loose your computer or detect any suspicious activity.
 
 **Check:** the revoked session is no longer listed on the **User Sessions** page.
-<!-- VERIFY(Nikita): that a revoked session disappears from the User Sessions list right away (not after a reload or with a "revoked" label); try it on a test account. -->
+{/* VERIFY(Nikita): that a revoked session disappears from the User Sessions list right away (not after a reload or with a "revoked" label); try it on a test account. */}

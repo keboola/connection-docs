@@ -5,21 +5,24 @@ description: 'Migrate Snowflake transformations to DuckDB: the SQL dialect diffe
 slug: 'transformations/duckdb/snowflake-migration'
 ---
 
+import Prereqs from '../../../../components/Prereqs.astro';
+
 
 
 This guide covers the key differences between Snowflake and DuckDB SQL dialects and provides practical advice
 for migrating your Snowflake transformations to DuckDB in Keboola.
 
-<!-- Mixed page: dialect reference plus one migration procedure, so no type marker until the structure pass (T6) splits it. Prerequisites and check step added 2026-11-27 (T4/T5). -->
+{/* Mixed page: dialect reference plus one migration procedure, so no type marker until the structure pass (T6) splits it. Prerequisites and check step added 2026-11-27 (T4/T5). */}
 
-## Before you start
+<Prereqs id="before-you-start" needs={[]}>
+  <li><strong>Snowflake SQL transformations</strong> to migrate, in the source branch (production by default).</li>
+  <li><strong>DuckDB transformations</strong> in your project. They are in beta; see <a href="/transformations/duckdb/">DuckDB transformation</a>.</li>
+  <li><strong>A project role that can create configurations and development branches</strong> (not confirmed which roles). The component writes the migrated configurations to a <a href="/components/branches/">development branch</a>, an existing one or one it creates.</li>
+</Prereqs>
 
-- **Snowflake SQL transformations** to migrate, in the source branch (production by default).
-- **DuckDB transformations** in your project. They are in beta; see [DuckDB transformation](/transformations/duckdb/).
-  <!-- VERIFY(Nikita): the Developer Portal lists keboola.duckdb-transformation as public with no component feature and the beta flag; confirm no project-level feature or Support request is needed. -->
-- **A project role that can create configurations and development branches** (not confirmed which roles). The component writes the migrated
-  configurations to a [development branch](/components/branches/), an existing one or one it creates.
-  <!-- VERIFY(Nikita): which project roles can run the Transformation Migration component and let it create a branch (the ReadOnly role cannot create configurations). -->
+{/* VERIFY(Nikita): the Developer Portal lists keboola.duckdb-transformation as public with no component feature and the beta flag; confirm no project-level feature or Support request is needed. */}
+
+{/* VERIFY(Nikita): which project roles can run the Transformation Migration component and let it create a branch (the ReadOnly role cannot create configurations). */}
 
 ## Automatic SQL Transpilation
 

@@ -5,20 +5,20 @@ description: 'Develop dbt transformations locally with the Keboola CLI: set up t
 slug: 'transformations/dbt/cli'
 ---
 
+import Prereqs from '../../../../../components/Prereqs.astro';
+
 Video:
 <iframe width="560" height="315" src="https://www.youtube.com/embed/q3wZ8gukpnw" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
-<!-- How-to-type page. Typed 2026-11-27 with its prerequisites and check step (T4/T5). -->
+{/* How-to-type page. Typed 2026-11-27 with its prerequisites and check step (T4/T5). */}
 
-## Before you start
-
-- **A Keboola project on Snowflake.** `kbc dbt init` creates a Snowflake workspace in it.
-- **A Storage API token** from that project. `kbc dbt init` asks for the Storage API host and the
-  [token](/management/project/tokens/).
-- **A cloned Git repository with a dbt project**, with `dbt_project.yml` in the folder you run the commands from.
-- **The dbt binary**, installed locally.
-- **The Keboola CLI (`kbc`).** [Local development](#local-development) installs it with Homebrew on a Mac
-  and links the steps for other platforms.
+<Prereqs id="before-you-start" needs={[]}>
+  <li><strong>A Keboola project on Snowflake.</strong> <code>kbc dbt init</code> creates a Snowflake workspace in it.</li>
+  <li><strong>A Storage API token</strong> from that project. <code>kbc dbt init</code> asks for the Storage API host and the <a href="/management/project/tokens/">token</a>.</li>
+  <li><strong>A cloned Git repository with a dbt project</strong>, with <code>dbt_project.yml</code> in the folder you run the commands from.</li>
+  <li><strong>The dbt binary</strong>, installed locally.</li>
+  <li><strong>The Keboola CLI (<code>kbc</code>).</strong> <a href="#local-development">Local development</a> installs it with Homebrew on a Mac and links the steps for other platforms.</li>
+</Prereqs>
 
 ## Local Development
 

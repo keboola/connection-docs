@@ -5,23 +5,23 @@ slug: 'kai/settings'
 description: Configure Kai's tool permissions, system instructions, context files (knowledge files), and skill files — in the UI or programmatically via the Storage Files API.
 ---
 
+import Prereqs from '../../../components/Prereqs.astro';
+
 
 
 Kai's settings let you personalize how Kai behaves in your project. Open the Kai chat panel and click the **Settings** icon (gear) to access them. Settings are **per-user and per-project**, so each team member can configure their own preferences independently.
 
 The settings panel has two tabs: **Tool Permissions** and **System Instructions**. Project-wide customization — project-level instructions, [context files](#context-files), and [skill files](#skill-files) — is managed in **Settings → Kai Agent** in the main Keboola navigation (the tab is labeled **Kai Assistant** in projects not yet upgraded to the new Kai engine).
 
-<!-- How-to-type page. Typed 2026-11-27 with its prerequisites and check steps (T4/T5). -->
+{/* How-to-type page. Typed 2026-11-27 with its prerequisites and check steps (T4/T5). */}
 
-## Before you start
+<Prereqs id="before-you-start" needs={[]}>
+  <li><strong>Kai switched on in the project.</strong> An organization admin can turn it on from the chat screen, and it can also be enabled in <strong>Settings → Features</strong> in the project. See <a href="/kai/#getting-started">Kai</a>.</li>
+  <li><strong>A project role that can edit Settings → Kai Agent.</strong> Project admins and managers can edit <a href="#project-level-instructions">project-level instructions</a>. The same page holds context files and skill files.</li>
+  <li><strong>A Storage API token with file write permissions</strong>, to manage the files through the API or a sync job. For the CLI commands, install <a href="/cli/">kbagent</a> and connect it to the project (a browser sign-in works too).</li>
+</Prereqs>
 
-- **Kai switched on in the project.** An organization admin can turn it on from the chat screen, and it can also
-  be enabled in **Settings → Features** in the project. See [Kai](/kai/#getting-started).
-- **A project role that can edit Settings → Kai Agent.** Project admins and managers can edit
-  [project-level instructions](#project-level-instructions). The same page holds context files and skill files.
-  <!-- VERIFY(Nikita): which project roles can edit project-level instructions and upload or delete context and skill files in Settings → Kai Agent. "Managers" probably means Production Manager (Governed Change Management projects only); no other project role is called manager. Check keboola/ui. -->
-- **A Storage API token with file write permissions**, to manage the files through the API or a sync job.
-  For the CLI commands, install [kbagent](/cli/) and connect it to the project (a browser sign-in works too).
+{/* VERIFY(Nikita): which project roles can edit project-level instructions and upload or delete context and skill files in Settings → Kai Agent. "Managers" probably means Production Manager (Governed Change Management projects only); no other project role is called manager. Check keboola/ui. */}
 
 ## Tool Permissions
 

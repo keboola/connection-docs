@@ -16,16 +16,18 @@ redirect_from:
     - /flows/orchestrator/tasks/nesting/
 ---
 
+import Prereqs from '../../../../components/Prereqs.astro';
+
 :::caution
 **Important:** This is the Legacy Flow Builder. It is being replaced by [Conditional Flows](/flows/), which offer conditional logic, branching, retries, and more robust error handling. We recommend using [Conditional Flows](/flows/) for all new workflows. An automatic migration from Legacy Flows to Conditional Flows is planned.
 :::
 
-<!-- How-to-type page. Source: keboola/connection-docs history; classified 2026-10-13. -->
+{/* How-to-type page. Source: keboola/connection-docs history; classified 2026-10-13. */}
 
-## Before you start
-
-- **A project role other than ReadOnly**, which can't create or run flows. The Guest role can build and run a flow but can't change an existing flow's name, schedule or disabled status. In projects with Governed Change Management, Developers and Reviewers change flows only in a development branch, and the Production Manager manages them in production. See [User roles](/management/project/users/#user-roles).
-- **The configurations the flow runs**, such as data source connectors, transformations and data destination connectors. You pick each one from a drop-down when you add a step.
+<Prereqs id="before-you-start" needs={[]}>
+  <li><strong>A project role other than ReadOnly</strong>, which can't create or run flows. The Guest role can build and run a flow but can't change an existing flow's name, schedule or disabled status. In projects with Governed Change Management, Developers and Reviewers change flows only in a development branch, and the Production Manager manages them in production. See <a href="/management/project/users/#user-roles">User roles</a>.</li>
+  <li><strong>The configurations the flow runs</strong>, such as data source connectors, transformations and data destination connectors. You pick each one from a drop-down when you add a step.</li>
+</Prereqs>
 
 ## Migration to Conditional Flows
 

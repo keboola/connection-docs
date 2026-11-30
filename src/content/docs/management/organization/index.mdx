@@ -5,6 +5,8 @@ description: 'Manage a Keboola organization: its admins, members, projects and s
 slug: 'management/organization'
 ---
 
+import Prereqs from '../../../../components/Prereqs.astro';
+
 
 
 Keboola projects are grouped into **organizations**. Each organization is assigned to a **maintainer** (either Keboola or
@@ -14,7 +16,7 @@ and maintainers are therefore organized into a hierarchy:
 
 ![Screenshot - Project Hierarchy](/management/organization/organizations-maintainers.png)
 
-<!-- How-to-type page. Typed 2026-11-27 with its prerequisites and check step (T4/T5). -->
+{/* How-to-type page. Typed 2026-11-27 with its prerequisites and check step (T4/T5). */}
 
 Although projects, organizations, and maintainers form a hierarchy, their users do not. Each unit has a completely
 independent set of users. That means organization users are not automatically users of the projects
@@ -28,7 +30,7 @@ you are not a member of any organization.*
 
 To see the organization a project is assigned to, go to **Users & Settings** — the tab
 [**Settings**](/management/project/).
-<br> To see all organizations you are a member of, go to [**Account Settings**](/management/account/).
+<br /> To see all organizations you are a member of, go to [**Account Settings**](/management/account/).
 
 ![Screenshot - Project Settings](/management/organization/project-detail.png)
 
@@ -61,14 +63,11 @@ We recommend keeping the number of organization admins small (typically 2-4 peop
 
 For regular project work, users should be added directly to the relevant projects with appropriate [project roles](/management/project/users/#user-roles) rather than being made organization admins.
 
-## Before you start
-
-- **The `Organizations` feature.** Depending on your contract details and permissions, it may or may not be available
-  to you.
-- **Organization admin (member) status** in the organization, to manage its members, projects and settings. See
-  [Organization admins](#organization-admins).
-- **To connect GitHub**, you also need to be an owner of the GitHub organization (on github.com or a GitHub Enterprise
-  host).
+<Prereqs id="before-you-start" needs={[]}>
+  <li><strong>The <code>Organizations</code> feature.</strong> Depending on your contract details and permissions, it may or may not be available to you.</li>
+  <li><strong>Organization admin (member) status</strong> in the organization, to manage its members, projects and settings. See <a href="#organization-admins">Organization admins</a>.</li>
+  <li><strong>To connect GitHub</strong>, you also need to be an owner of the GitHub organization (on github.com or a GitHub Enterprise host).</li>
+</Prereqs>
 
 ## Manage Members
 All organization members are full members and as such can **add and remove** other members.

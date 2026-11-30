@@ -5,15 +5,17 @@ slug: 'data-apps/publish-and-share'
 description: Publish a Keboola app and share it with your team or external users.
 ---
 
+import Prereqs from '../../../components/Prereqs.astro';
+
 Once your app is ready, publish it and share the link with the people who need it.
 
-<!-- How-to-type page. Typed 2026-11-27 with its prerequisites and check step (T4/T5). -->
+{/* How-to-type page. Typed 2026-11-27 with its prerequisites and check step (T4/T5). */}
 
-## Before you start
-
-- **An app in your project**, built with Kai ([Build your first app with Kai](/data-apps/getting-started/)) or from your own code ([Build locally](/data-apps/build-locally/)).
-- **A project role that can edit the app**, to deploy it and change its authentication.
-- **For OIDC, GitHub, GitLab or JumpCloud sign-in:** an OAuth app in that provider's console (for OIDC, admin rights there). **Basic (Password)**, the default, needs nothing outside Keboola. See [Authentication](/data-apps/authentication/).
+<Prereqs id="before-you-start" needs={[]}>
+  <li><strong>An app in your project</strong>, built with Kai (<a href="/data-apps/getting-started/">Build your first app with Kai</a>) or from your own code (<a href="/data-apps/build-locally/">Build locally</a>).</li>
+  <li><strong>A project role that can edit the app</strong>, to deploy it and change its authentication.</li>
+  <li><strong>For OIDC, GitHub, GitLab or JumpCloud sign-in:</strong> an OAuth app in that provider's console (for OIDC, admin rights there). <strong>Basic (Password)</strong>, the default, needs nothing outside Keboola. See <a href="/data-apps/authentication/">Authentication</a>.</li>
+</Prereqs>
 
 ## Publish the app
 
@@ -28,7 +30,7 @@ An app is "published" once it's deployed and reachable at its URL, with the righ
 
 **Check:** the app's status badge reads **Running**, and the **App access** card on its **Overview** tab shows the **App URL**
 with an **Open** button. Open the URL: with **Basic (Password)**, the app asks for the password before it opens.
-<!-- Source for Running: operate.md, checked 2026-10-14 (Start shows Starting, then Deploying, then Running). VERIFY(Nikita): the badge after a first deploy, and whether the Apps list uses the same label. -->
+{/* Source for Running: operate.md, checked 2026-10-14 (Start shows Starting, then Deploying, then Running). VERIFY(Nikita): the badge after a first deploy, and whether the Apps list uses the same label. */}
 
 ## Share with your team
 

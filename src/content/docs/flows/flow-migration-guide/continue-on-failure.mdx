@@ -8,15 +8,17 @@ description: >-
   what the migration produces and how to build or extend it yourself.
 ---
 
+import Prereqs from '../../../../components/Prereqs.astro';
+
 In [Legacy Flows](/flows/flows-legacy/), enabling **Continue on Failure** on a task made the task finish with a **warning** status instead of failing the whole Flow. [Conditional Flows](/flows/) have no per-task toggle - the same rule is expressed with a [condition](/flows/#conditions) on the phase.
 
-<!-- How-to-type page. Typed 2026-11-27 with its prerequisites and check step (T4/T5). -->
+{/* How-to-type page. Typed 2026-11-27 with its prerequisites and check step (T4/T5). */}
 
-## Before you start
-
-- **A Conditional Flow** with the phase you want to change, migrated from a Legacy Flow or built in the [Builder](/flows/).
-- **A project role other than ReadOnly**, which can't modify flows. In projects with Governed Change Management, Developers and Reviewers change flows only in a development branch, and the Production Manager manages them in production. See [User roles](/management/project/users/#user-roles).
-- **For the notification example:** the email address or webhook that the **Notification** task sends to.
+<Prereqs id="before-you-start" needs={[]}>
+  <li><strong>A Conditional Flow</strong> with the phase you want to change, migrated from a Legacy Flow or built in the <a href="/flows/">Builder</a>.</li>
+  <li><strong>A project role other than ReadOnly</strong>, which can't modify flows. In projects with Governed Change Management, Developers and Reviewers change flows only in a development branch, and the Production Manager manages them in production. See <a href="/management/project/users/#user-roles">User roles</a>.</li>
+  <li><strong>For the notification example:</strong> the email address or webhook that the <strong>Notification</strong> task sends to.</li>
+</Prereqs>
 
 ## What the migration produces
 

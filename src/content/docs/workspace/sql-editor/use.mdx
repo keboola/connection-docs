@@ -5,21 +5,24 @@ slug: 'workspace/sql-editor/use'
 description: 'Tasks in the SQL Editor: create an SQL workspace, run queries, export results, add table mappings, reuse shared code, and save queries as a transformation.'
 ---
 
+import Prereqs from '../../../../components/Prereqs.astro';
+
 This page has the step-by-step tasks in the [SQL Editor](/workspace/sql-editor/), from the first workspace to a saved
 transformation. Each task after the first starts with the SQL Editor open on your workspace: in the workspace
 detail, click **Open SQL Editor**. The SQL Editor page explains the panes, sessions and workspace sharing.
 
-<!-- How-to-type page. Source: the former single SQL Editor page on main; split by type, text carried over, checked 2026-11-19. -->
+{/* How-to-type page. Source: the former single SQL Editor page on main; split by type, text carried over, checked 2026-11-19. */}
 
-## Before you start
+<Prereqs id="before-you-start" needs={[]}>
+  <li><strong>A project on Snowflake or Google BigQuery.</strong> The SQL Editor works with workspaces on those two backends.</li>
+  <li><strong>A project role other than ReadOnly</strong>, which can't create or change configurations. In projects with Governed Change Management, Developers and Reviewers work in a development branch and can't edit the production branch. See <a href="/management/project/users/#user-roles">User roles</a>.</li>
+  <li><strong>For <a href="#reuse-shared-code">Reuse shared code</a>:</strong> the shared code must exist already. To create it, see <a href="/transformations/shared-code/">Shared Code</a>.</li>
+  <li><strong>For <a href="#write-directly-to-storage-direct-mode">Direct Mode</a>:</strong> Direct Mode output mapping is a private beta. The <a href="/transformations/mappings/direct-mode/">Direct Mode page</a> says to ask <a href="/management/support/">Keboola Support</a> to enable it for your project.</li>
+</Prereqs>
 
-- **A project on Snowflake or Google BigQuery.** The SQL Editor works with workspaces on those two backends.
-- **A project role other than ReadOnly**, which can't create or change configurations. In projects with Governed Change Management, Developers and Reviewers work in a development branch and can't edit the production branch. See [User roles](/management/project/users/#user-roles).
-  <!-- VERIFY(Nikita): that a ReadOnly user can't create an SQL workspace; the roles list names configurations, not workspaces. -->
-- **For [Reuse shared code](#reuse-shared-code):** the shared code must exist already. To create it, see [Shared Code](/transformations/shared-code/).
-- **For [Direct Mode](#write-directly-to-storage-direct-mode):** Direct Mode output mapping is a private beta. The [Direct Mode page](/transformations/mappings/direct-mode/)
-  says to ask [Keboola Support](/management/support/) to enable it for your project.
-  <!-- VERIFY(Nikita): same open question as on direct-mode/set-up.md: the toggle was seen in a new Free Plan project with no Support request. -->
+{/* VERIFY(Nikita): that a ReadOnly user can't create an SQL workspace; the roles list names configurations, not workspaces. */}
+
+{/* VERIFY(Nikita): same open question as on direct-mode/set-up.md: the toggle was seen in a new Free Plan project with no Support request. */}
 
 ## Create an SQL workspace and open the editor
 
@@ -119,7 +122,7 @@ If you need to make modifications to the code for a specific transformation, you
 
 1.  Click **Run**.
 2.  In the results panel toolbar, click **Export Results** and choose a format:
-    <!-- Checked 2026-11-20 in the UI of project 264: after Run, the results panel toolbar has the icon Export Results (next to Query Details, Query history and Close results panel), with Export as CSV / Export as CSV (Gzip). -->
+    {/* Checked 2026-11-20 in the UI of project 264: after Run, the results panel toolbar has the icon Export Results (next to Query Details, Query history and Close results panel), with Export as CSV / Export as CSV (Gzip). */}
     *   **Export as CSV**: standard comma-separated values
     *   **Export as CSV (Gzip)**: compressed CSV for large exports
 

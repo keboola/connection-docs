@@ -12,19 +12,21 @@ redirect_from:
   - /data-apps/lock-streamlit-version/git-deployment/
 ---
 
+import Prereqs from '../../../../components/Prereqs.astro';
+
 :::note[Streamlit apps only]
 This page applies to [Streamlit](/data-apps/streamlit/) apps only. New apps run on [Python/JS](/data-apps/build-locally/).
 :::
 
 This guide explains how to lock package versions in Streamlit applications in Keboola, covering both deployment methods: from code and from a Git repository.
 
-<!-- How-to-type page. Source: keboola/connection-docs history; classified 2026-10-13. -->
+{/* How-to-type page. Source: keboola/connection-docs history; classified 2026-10-13. */}
 
-## Before you start
-
-- **A Streamlit app** in your project, deployed from code or from a Git repository: [Streamlit](/data-apps/streamlit/#deployment-methods) explains both.
-- **Python with `venv` and `pip`** on your computer, to run `pip freeze`. With code deployment you can also write `requirements.txt` by hand.
-- **For Git repository deployment:** the repository and branch the app deploys from, where `requirements.txt` goes.
+<Prereqs id="before-you-start" needs={[]}>
+  <li><strong>A Streamlit app</strong> in your project, deployed from code or from a Git repository: <a href="/data-apps/streamlit/#deployment-methods">Streamlit</a> explains both.</li>
+  <li><strong>Python with <code>venv</code> and <code>pip</code></strong> on your computer, to run <code>pip freeze</code>. With code deployment you can also write <code>requirements.txt</code> by hand.</li>
+  <li><strong>For Git repository deployment:</strong> the repository and branch the app deploys from, where <code>requirements.txt</code> goes.</li>
+</Prereqs>
 
 ## Why lock package versions?
 
@@ -113,7 +115,7 @@ When this option is enabled:
 - The new package versions will be frozen in the app state
 
 **Check:** after the redeploy, the "Click Here" link in the "Packages" card lists the new versions.
-<!-- VERIFY(Nikita): that the Click Here link shows the versions frozen by the latest redeploy with Update packages dependencies on. Source so far: the lock-freeze-version-toggle.png alt text and the "frozen in the app state" bullet; not run in the product. -->
+{/* VERIFY(Nikita): that the Click Here link shows the versions frozen by the latest redeploy with Update packages dependencies on. Source so far: the lock-freeze-version-toggle.png alt text and the "frozen in the app state" bullet; not run in the product. */}
 
 ## Git repository deployment
 

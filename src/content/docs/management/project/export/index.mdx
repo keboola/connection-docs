@@ -7,6 +7,8 @@ redirect_from:
   - /management/project-export/
 ---
 
+import Prereqs from '../../../../../components/Prereqs.astro';
+
 
 
 Using the **Data Takeout** feature in **Users & Settings**, it is possible to export the entire contents of your project.
@@ -17,19 +19,18 @@ This can come in handy when
 - doing project POCs and keeping them for reference after they have ended.
 - leaving us.
 
-<!-- How-to-type page. Typed 2026-11-27 with its prerequisites and check step (T4/T5). -->
+{/* How-to-type page. Typed 2026-11-27 with its prerequisites and check step (T4/T5). */}
 
 **Important**: Do not confuse this feature with the project backup.
 Takeout data **cannot** be automatically imported into Keboola (recovering a project must be done by Keboola Support).
 
-## Before you start
+<Prereqs id="before-you-start" needs={[]}>
+  <li><strong>A project role that can change project settings.</strong> Guest and ReadOnly users can't (see <a href="/management/project/users/#user-roles">User roles</a>).</li>
+  <li><strong>Amazon S3 bucket</strong> in any region.</li>
+  <li><strong>Amazon IAM user's API keys</strong> with proper access to the S3 bucket. <a href="#prepare-project">Prepare project</a> shows how to create the bucket, the user and its policy.</li>
+</Prereqs>
 
-- **A project role that can change project settings.** Guest and ReadOnly users can't (see
-  [User roles](/management/project/users/#user-roles)).
-  <!-- VERIFY(Nikita): which project roles see the Data Takeout button in Users & Settings → Settings; check keboola/ui or try with a Guest user. -->
-- **Amazon S3 bucket** in any region.
-- **Amazon IAM user's API keys** with proper access to the S3 bucket. [Prepare project](#prepare-project) shows how
-  to create the bucket, the user and its policy.
+{/* VERIFY(Nikita): which project roles see the Data Takeout button in Users & Settings → Settings; check keboola/ui or try with a Guest user. */}
 
 ## Prepare Project
 We strongly recommend that you create a dedicated user with a dedicated bucket to
