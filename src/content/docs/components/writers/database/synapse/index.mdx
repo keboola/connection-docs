@@ -16,17 +16,16 @@ database and is **only available on the Azure [Keboola stacks](/overview/#stacks
 
 {/* How-to-type page. Source: keboola/connection-docs history; classified 2026-10-13. */}
 
-## Before you start
+<Prereqs id="before-you-start" needs={[]}>
+  <li><strong>A Keboola project on an Azure stack.</strong></li>
+  <li><strong>An Azure Synapse dedicated SQL pool and a schema in it</strong> to write to. A serverless pool doesn't work: the connector creates regular tables and loads them with <code>COPY INTO</code>.</li>
+  <li><strong>A login and a database user for the connector</strong> with <code>EXECUTE</code>, <code>CREATE TABLE</code>, <code>ADMINISTER DATABASE BULK OPERATIONS</code>, and <code>ALTER</code>, <code>SELECT</code>, <code>INSERT</code>, <code>UPDATE</code> and <code>DELETE</code> on the schema. <a href="#create-a-dedicated-user">Create a dedicated user</a> has the steps.</li>
+  <li><strong>Network access from Keboola to the database:</strong> allow the <a href="/components/ip-addresses/">Keboola IP addresses</a> of your stack in the <a href="https://learn.microsoft.com/en-us/azure/synapse-analytics/security/synapse-workspace-ip-firewall">Synapse workspace firewall</a>, or in the <a href="https://learn.microsoft.com/en-us/azure/azure-sql/database/firewall-configure">server firewall</a> for a dedicated SQL pool outside a workspace.</li>
+</Prereqs>
 
-- A Keboola project on an Azure stack.
-- An Azure Synapse dedicated SQL pool and a schema in it to write to. A serverless pool doesn't work: the connector
-  creates regular tables and loads them with `COPY INTO`.
-- A login and a database user for the connector with `EXECUTE`, `CREATE TABLE`, `ADMINISTER DATABASE BULK OPERATIONS`,
-  and `ALTER`, `SELECT`, `INSERT`, `UPDATE` and `DELETE` on the schema. The steps below create them.
-- Network access from Keboola to the database: allow the [Keboola IP addresses](/components/ip-addresses/) of your stack
-  in the [Synapse workspace firewall](https://learn.microsoft.com/en-us/azure/synapse-analytics/security/synapse-workspace-ip-firewall),
-  or in the [server firewall](https://learn.microsoft.com/en-us/azure/azure-sql/database/firewall-configure) for a
-  dedicated SQL pool outside a workspace.
+{/* VERIFY(Nikita): EXECUTE looks unused (the only EXEC is sys.sp_set_session_context, a system procedure, SynapseWriter.php:404), same as on SQL Server; drop it from the list and the SQL if the owner agrees. */}
+
+## Create a dedicated user
 
 We highly recommend that you create dedicated credentials for the connector.
 

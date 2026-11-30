@@ -16,9 +16,9 @@ This data destination connector allows you to write tables and files to a remote
 {/* How-to-type page. Source: keboola/connection-docs history; classified 2026-10-13. */}
 
 <Prereqs id="before-you-start" needs={[]}>
-  <li>An SFTP server and a user on it, with a password or an SSH key. For a key, you can paste a private key or let the connector generate a key pair; the user's account on the server must accept the public key.</li>
-  <li>Write access to the remote destination path. Make sure the remote destination path exists on the server.</li>
-  <li>Network access from Keboola to the server (port 22 by default): allow the <a href="/components/ip-addresses/">Keboola IP addresses</a> of your stack in your firewall.</li>
+  <li><strong>An SFTP server and a user on it,</strong> with a password or an SSH key. For a key, you can paste a private key or let the connector generate a key pair; the user's account on the server must accept the public key.</li>
+  <li><strong>Write access to the remote destination path.</strong> Make sure the remote destination path exists on the server.</li>
+  <li><strong>The <a href="/components/ip-addresses/">Keboola IP addresses</a> of your stack allowed on the SFTP port</strong> (22 by default), if your server accepts connections only from known addresses.</li>
 </Prereqs>
 
 ## Configuration

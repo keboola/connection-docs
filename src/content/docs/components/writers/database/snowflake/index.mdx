@@ -12,32 +12,24 @@ import Prereqs from '../../../../../../components/Prereqs.astro';
 
 
 This data destination connector sends data to a [Snowflake](https://www.snowflake.com/) database. It can either write data
-to an existing Snowflake database, or to a new database it provisions to you. The latter case is available **only for projects using own Snowflake backend** ([KBDB](/storage/#keboola-brings-database-kbdb)/[BYODB](/storage/#bring-your-own-database-byodb)) and is useful for sharing your data in form of an SQL database with some service.
+to an existing Snowflake database, or to a new database it provisions to you. The latter case is useful for sharing your data in form of an SQL database with some service.
 For example, you can use it to send data to [Tableau](https://www.tableau.com/), [PowerBI](https://powerbi.microsoft.com/en-us/), etc.
 Projects using [Multi-tenant](/storage/#multi-tenant-mt) Snowflake backend can use [Data Gateway](/components/applications/data-gateway/) component instead.
 
 {/* How-to-type page. Source: keboola/connection-docs history; classified 2026-10-13. */}
 
-## Before you start
+<Prereqs id="before-you-start" needs={[]} groupLabel="For your own Snowflake database">
+  <li><strong>The mode you need,</strong> one of the <a href="#configuration">two</a>. A <strong>Keboola Snowflake database</strong> needs nothing outside Keboola, but the project must use its own Snowflake backend (<a href="/storage/#keboola-brings-database-kbdb">KBDB</a>/<a href="/storage/#bring-your-own-database-byodb">BYODB</a>). Your <strong>own Snowflake database</strong> needs the items below.</li>
+  <li slot="group"><strong>A Snowflake account, and a database, schema and <a href="https://docs.snowflake.com/en/user-guide/warehouses">warehouse</a></strong> for the data.</li>
+  <li slot="group"><strong>A user for the connector</strong> whose default role has <code>USAGE</code> on the database and the warehouse and all privileges on the schema. The connector runs as the user's default role unless the configuration names another one. <a href="#create-a-dedicated-user">Create a dedicated user</a> has the SQL for such a role and user.</li>
+  <li slot="group"><strong>A <a href="https://docs.snowflake.com/en/user-guide/key-pair-auth">key pair</a> for that user:</strong> the SQL in <a href="#create-a-dedicated-user">Create a dedicated user</a> registers the public key, and the connector gets the private key. The private key must be unencrypted (generated with <code>-nocrypt</code>): the connector has no passphrase setting. Snowflake blocks password sign-in for service users and no longer accepts <code>TYPE = LEGACY_SERVICE</code> (<a href="https://docs.snowflake.com/en/user-guide/security-mfa-rollout">Snowflake MFA rollout</a>).</li>
+  <li slot="group"><strong>On AWS and Azure stacks, the account parameters <a href="https://docs.snowflake.com/en/sql-reference/parameters#require-storage-integration-for-stage-creation"><code>REQUIRE_STORAGE_INTEGRATION_FOR_STAGE_CREATION</code></a> and <a href="https://docs.snowflake.com/en/sql-reference/parameters#require-storage-integration-for-stage-operation"><code>REQUIRE_STORAGE_INTEGRATION_FOR_STAGE_OPERATION</code></a> left at their default, <code>FALSE</code>.</strong> There the connector creates an external stage with temporary credentials for Keboola's staging storage on every run, which Snowflake refuses when either parameter is <code>TRUE</code>.</li>
+  <li slot="group"><strong>If your account restricts access with <a href="https://docs.snowflake.com/en/user-guide/network-policies">network policies</a>,</strong> allow the <a href="/components/ip-addresses/">Keboola IP addresses</a> of your stack.</li>
+</Prereqs>
 
-Decide which of the [two modes](#configuration) you need. For your **own Snowflake database**:
+{/* VERIFY(Nikita): check which app a GCP-stack project uses (keboola.wr-db-snowflake-gcs PUTs into the user's internal stage, where the two parameters don't apply; keboola.wr-db-snowflake-gcs-s3 unloads through S3 with credentials, S3TableExport.php:42-50, so it may be affected too). The UI's app selection per stack settles it. */}
 
-- A Snowflake account, and a database, schema and [warehouse](https://docs.snowflake.com/en/user-guide/warehouses)
-  for the data.
-- A user for the connector whose default role has `USAGE` on the database and the warehouse and all privileges on the
-  schema. The connector runs as the user's default role unless the configuration names another one. The SQL below
-  creates such a role and user.
-- A [key pair](https://docs.snowflake.com/en/user-guide/key-pair-auth) for that user: the SQL below registers the
-  public key, and the connector gets the private key. The private key must be unencrypted (generated with
-  `-nocrypt`): the connector has no passphrase setting. Snowflake blocks password sign-in for service users and no
-  longer accepts `TYPE = LEGACY_SERVICE` ([Snowflake MFA rollout](https://docs.snowflake.com/en/user-guide/security-mfa-rollout)).
-- The account parameters
-  [`REQUIRE_STORAGE_INTEGRATION_FOR_STAGE_CREATION`](https://docs.snowflake.com/en/sql-reference/parameters#require-storage-integration-for-stage-creation)
-  and [`REQUIRE_STORAGE_INTEGRATION_FOR_STAGE_OPERATION`](https://docs.snowflake.com/en/sql-reference/parameters#require-storage-integration-for-stage-operation)
-  left at their default, `FALSE`. On every run the connector creates an external stage with temporary credentials for
-  Keboola's staging storage and loads from it, which Snowflake refuses when either parameter is `TRUE`.
-- If your account restricts access with [network policies](https://docs.snowflake.com/en/user-guide/network-policies),
-  allow the [Keboola IP addresses](/components/ip-addresses/) of your stack.
+## Create a dedicated user
 
 We highly recommend that you create a dedicated user for the connector in your Snowflake database. You can use the following SQL code to get started:
 
@@ -57,9 +49,6 @@ CREATE USER WRITER_SAMPLE
 			DEFAULT_NAMESPACE = WRITER_SAMPLE.WRITER_SAMPLE;
 GRANT ROLE WRITER_SAMPLE TO USER WRITER_SAMPLE;
 ```
-
-For a **Keboola Snowflake database**, nothing has to exist outside Keboola, but the project must use its own Snowflake
-backend ([KBDB](/storage/#keboola-brings-database-kbdb)/[BYODB](/storage/#bring-your-own-database-byodb)).
 
 ## Configuration
 [Create a new configuration](/components/configurations/#create-a-configuration) of the **Snowflake** data destination connector.

@@ -15,13 +15,13 @@ This data destination connector sends data to an [Oracle](https://www.oracle.com
 
 {/* How-to-type page. Source: keboola/connection-docs history; classified 2026-10-13. */}
 
-## Before you start
+<Prereqs id="before-you-start" needs={[]}>
+  <li><strong>An Oracle database</strong> and its host name, port and service name.</li>
+  <li><strong>A user for the connector</strong> with <code>CREATE SESSION</code>, <code>CREATE TABLE</code> and enough tablespace quota for the data. <a href="#create-a-dedicated-user">Create a dedicated user</a> has the SQL for one with <code>UNLIMITED TABLESPACE</code>.</li>
+  <li><strong>Network access from Keboola to the database:</strong> allow the <a href="/components/ip-addresses/">Keboola IP addresses</a> of your stack in your firewall, or connect through an <a href="/components/extractors/database/#connecting-to-database">SSH tunnel</a>.</li>
+</Prereqs>
 
-- An Oracle database and its host name, port and service name.
-- A user for the connector with `CREATE SESSION`, `CREATE TABLE` and enough tablespace quota for the data. The SQL
-  below creates one with `UNLIMITED TABLESPACE`.
-- Network access from Keboola to the database: allow the [Keboola IP addresses](/components/ip-addresses/) of your stack
-  in your firewall, or connect through an [SSH tunnel](/components/extractors/database/#connecting-to-database).
+## Create a dedicated user
 
 We highly recommend that you create dedicated credentials for the connector in your database. You can use the following SQL code to get started:
 

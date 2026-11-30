@@ -19,20 +19,16 @@ data to [Tableau](https://www.tableau.com/) or [PowerBI](https://powerbi.microso
 
 {/* How-to-type page. Source: keboola/connection-docs history; classified 2026-10-13. */}
 
-## Before you start
+<Prereqs id="before-you-start" needs={[]} groupLabel="For your own Redshift database">
+  <li><strong>A Keboola project on an AWS stack,</strong> for both modes: the connector loads every table with a Redshift <code>COPY</code> from the S3 staging files Keboola provides.</li>
+  <li><strong>The mode you need,</strong> one of the <a href="#configuration">two</a>. A <strong>Keboola Redshift database</strong> needs nothing outside Keboola, but only projects with the Redshift <a href="/storage/#storage-data">Storage backend</a> have it; for a provisioned database in other projects, use the <a href="/components/writers/database/snowflake/#keboola-snowflake-database">Snowflake data destination connector</a>. Your <strong>own Redshift database</strong> needs the items below.</li>
+  <li slot="group"><strong>A Redshift provisioned cluster or Serverless workgroup,</strong> and its host name, database and a schema to write to.</li>
+  <li slot="group"><strong>A route to Amazon S3 for <code>COPY</code>,</strong> if the cluster or workgroup uses <a href="https://docs.aws.amazon.com/redshift/latest/mgmt/enhanced-vpc-routing.html">enhanced VPC routing</a>: a VPC endpoint works only for S3 buckets in its region; for another region, use a NAT or internet gateway.</li>
+  <li slot="group"><strong>A user for the connector that owns the schema.</strong> <a href="#create-a-dedicated-user">Create a dedicated user</a> has the SQL for the schema, the user and a group.</li>
+  <li slot="group"><strong>Network access from Keboola to the cluster or workgroup:</strong> allow the <a href="/components/ip-addresses/">Keboola IP addresses</a> of your stack in its <a href="https://docs.aws.amazon.com/redshift/latest/mgmt/rs-security-group-public-private.html">security group</a>, or connect through an <a href="/components/extractors/database/#connecting-to-database">SSH tunnel</a>.</li>
+</Prereqs>
 
-Both modes need a Keboola project on an AWS stack: the connector loads every table with a Redshift `COPY` from the
-S3 staging files Keboola provides. Decide which of the [two modes](#configuration) you need. For your **own Redshift database**:
-
-- A Redshift cluster and its host name, database and a schema to write to.
-- A route from the cluster to Amazon S3 for `COPY`. With
-  [enhanced VPC routing](https://docs.aws.amazon.com/redshift/latest/mgmt/enhanced-vpc-routing.html) turned on, that
-  takes a VPC endpoint, which works only for S3 buckets in the cluster's region, or a NAT or internet gateway for
-  buckets in another region.
-- A user for the connector that owns the schema. The SQL below creates the schema, the user and a group.
-- Network access from Keboola to the cluster: allow the [Keboola IP addresses](/components/ip-addresses/) of your stack
-  in the cluster's [security group](https://docs.aws.amazon.com/redshift/latest/mgmt/rs-security-group-public-private.html),
-  or connect through an [SSH tunnel](/components/extractors/database/#connecting-to-database).
+## Create a dedicated user
 
 We highly recommend that you create dedicated credentials for the connector in your Redshift database. You can use the following SQL code to get started:
 
@@ -45,10 +41,6 @@ ALTER SCHEMA writer_sample OWNER TO writer_sample;
 ALTER USER writer_sample SET search_path TO writer_sample;
 ALTER GROUP writer_sample ADD USER writer_sample;
 ```
-
-For a **Keboola Redshift database**, nothing has to exist outside Keboola, but the mode is available only for projects
-with the Redshift [Storage backend](/storage/#storage-data). If you need a provisioned database in non-Redshift
-projects, use the [Snowflake data destination connector](/components/writers/database/snowflake/#keboola-snowflake-database) for the purpose.
 
 ## Configuration
 [Create a new configuration](/components/configurations/#create-a-configuration) of the **Redshift** data destination connector.

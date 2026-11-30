@@ -12,14 +12,14 @@ import Prereqs from '../../../../../../components/Prereqs.astro';
 
 
 This data destination connector allows you to write CSV files into a single AWS S3 bucket. After creating a new configuration, select the files
-you want to write to AWS S3. You also need to set up the proper permissions on AWS. You can set up AWS credentials or create an AWS role.
+you want to write to AWS S3.
 The connector supports additional [processor configuration](https://developers.keboola.com/extend/component/processors/) via the JSON editor.
 
 {/* How-to-type page. Source: keboola/connection-docs history; classified 2026-10-13. */}
 
 <Prereqs id="before-you-start" needs={[]}>
-  <li>An S3 bucket to write to. The connector detects the bucket's region itself.</li>
-  <li>AWS credentials with <code>s3:PutObject</code> on the target bucket and paths and <code>s3:GetBucketLocation</code> on the bucket, either as an <a href="#obtain-aws-credentials">IAM user's access key</a> or as an <a href="#authentication-with-aws-role">AWS role</a> that Keboola assumes. Both are described below.</li>
+  <li><strong>An existing S3 bucket</strong> to write to.</li>
+  <li><strong>AWS credentials</strong> with <code>s3:PutObject</code> on the target bucket and paths and <code>s3:GetBucketLocation</code> on the bucket (the connector uses it to find the bucket's region), either as an <a href="#obtain-aws-credentials">IAM user's access key</a> or as an <a href="#authentication-with-aws-role">AWS role</a> that Keboola assumes. Both are described below.</li>
 </Prereqs>
 
 ### Obtain AWS Credentials

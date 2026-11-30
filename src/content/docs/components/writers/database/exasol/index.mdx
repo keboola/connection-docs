@@ -16,12 +16,12 @@ This data destination connector sends data to a [Exasol](https://www.exasol.com/
 {/* How-to-type page. Source: keboola/connection-docs history; classified 2026-10-13. */}
 
 <Prereqs id="before-you-start" needs={[]}>
-  <li>An Exasol database: <a href="https://cloud.exasol.com/">Exasol SaaS</a> or a self-hosted (on-premise) Exasol.</li>
-  <li>The host name and port of the database. The default port is <code>8563</code>.</li>
-  <li>A user to log in with:<ul><li>on Exasol SaaS, a user name and a <a href="https://docs.exasol.com/saas/administration/access_mngt/access_token.htm">personal access token</a>;</li><li>on a self-hosted Exasol, a user name and password.</li></ul></li>
-  <li>The schema to write to. It must exist; the connector creates tables in it but not the schema itself.</li>
-  <li>A user that owns the schema or can create, rename, drop and merge into tables in it, because the connector loads through staging tables: a full load renames and drops them, an incremental load merges from one and drops it. The user also needs the <code>IMPORT</code> and <code>INSERT</code> privileges that the <a href="https://docs.exasol.com/db/latest/sql/import.htm"><code>IMPORT</code> statement</a> requires.</li>
-  <li>Network access from Keboola to the database. On Exasol SaaS, add the <a href="/components/ip-addresses/">Keboola IP addresses</a> of your stack to the allow list on the <strong>Security</strong> page of the web console (<a href="https://docs.exasol.com/saas/connect_exasol.htm">Exasol docs</a>); on a self-hosted Exasol, allow them in your firewall.</li>
+  <li><strong>An Exasol database:</strong> <a href="https://cloud.exasol.com/">Exasol SaaS</a> or a self-hosted (on-premise) Exasol.</li>
+  <li><strong>The host name and port of the database.</strong> The default port is <code>8563</code>.</li>
+  <li><strong>A user to log in with:</strong><ul><li>on Exasol SaaS, a user name and a <a href="https://docs.exasol.com/saas/administration/access_mngt/access_token.htm">personal access token</a>;</li><li>on a self-hosted Exasol, a user name and password.</li></ul></li>
+  <li><strong>The schema to write to.</strong> It must exist; the connector creates tables in it but not the schema itself.</li>
+  <li><strong>A user that owns the schema</strong> and has the system privileges <a href="https://docs.exasol.com/db/latest/sql/create_table.htm"><code>CREATE TABLE</code></a>, and <code>IMPORT</code> and <code>INSERT</code> for the <a href="https://docs.exasol.com/db/latest/sql/import.htm"><code>IMPORT</code> statement</a>. The connector loads through staging tables: a full load renames and drops them, an incremental load merges from one and drops it; as the schema owner, the user can do that to the tables in it.</li>
+  <li><strong>Network access from Keboola to the database.</strong> On Exasol SaaS, add the <a href="/components/ip-addresses/">Keboola IP addresses</a> of your stack to the allow list on the <strong>Security</strong> page of the web console (<a href="https://docs.exasol.com/saas/connect_exasol.htm">Exasol docs</a>); on a self-hosted Exasol, allow them in your firewall.</li>
 </Prereqs>
 
 ## Configuration

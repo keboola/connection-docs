@@ -18,13 +18,12 @@ cannot, e.g., moving data between two different [organizations](/management/orga
 {/* How-to-type page. Source: keboola/connection-docs history; classified 2026-10-13. */}
 
 <Prereqs id="before-you-start" needs={[]}>
-  <li>Access to the <em>target project</em>, in any organization or region, and the bucket there to write to.</li>
-  <li>A Storage API token from the target project with <strong>write</strong> access to that one bucket only. The next section shows how to create it.</li>
+  <li><strong>The Admin or Share role in the <em>target project</em></strong> (any organization or region), so you can create an API token there, or someone with that role who creates it for you. The bucket to write to must already exist in that project.</li>
+  <li><strong>A Storage API token</strong> from the target project with <strong>write</strong> access to that one bucket only. The next section shows how to create it.</li>
 </Prereqs>
 
 ### Prepare API Token
-The data destination connector requires an [API Token](/management/project/tokens/) with **write** access to a **single bucket** only. 
-This limits the potential risks of token misuse.
+An [API token](/management/project/tokens/) scoped to a single bucket limits the potential risks of token misuse.
 
 To create such a token, go to **Users & Settings** in the *target project* and create a new token. Use a name that will
 help you identify the token later, and set the **write** access to the desired bucket.

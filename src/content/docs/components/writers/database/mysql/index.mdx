@@ -16,18 +16,14 @@ This data destination connector sends data to a [MySQL](https://www.mysql.com/pr
 
 {/* How-to-type page. Source: keboola/connection-docs history; classified 2026-10-13. */}
 
-## Before you start
+<Prereqs id="before-you-start" needs={[]}>
+  <li><strong>A MySQL or MariaDB database</strong> to write to.</li>
+  <li><strong>A user for the connector</strong> with <code>CREATE</code>, <code>DROP</code>, <code>CREATE TEMPORARY TABLES</code>, <code>SELECT</code>, <code>INSERT</code> and <code>UPDATE</code> on that database. <a href="#create-a-dedicated-user">Create a dedicated user</a> has the SQL for the database and the user. Without <code>ALTER</code>, the connector can't write Storage descriptions as table and column comments; the job logs a warning and still succeeds.</li>
+  <li><strong>The server variable <code>local_infile</code> turned on,</strong> because the connector loads data with <code>LOAD DATA LOCAL INFILE</code> and stops with <code>local_infile is disabled on server</code> otherwise. It is <a href="https://dev.mysql.com/doc/refman/8.0/en/server-system-variables.html#sysvar_local_infile">off by default on MySQL 8</a> (turn it on with <code>SET GLOBAL local_infile = 1</code> or your managed service's parameter) and on by default on MariaDB.</li>
+  <li><strong>Network access from Keboola to the database:</strong> allow the <a href="/components/ip-addresses/">Keboola IP addresses</a> of your stack in your firewall, or connect through an <a href="/components/extractors/database/#connecting-to-database">SSH tunnel</a>.</li>
+</Prereqs>
 
-- A MySQL or MariaDB database to write to.
-- A user for the connector with `CREATE`, `DROP`, `CREATE TEMPORARY TABLES`, `SELECT`, `INSERT` and `UPDATE` on that
-  database. The SQL below creates the database and the user. Without `ALTER`, the connector can't write Storage
-  descriptions as table and column comments; the job logs a warning and still succeeds.
-- The server variable `local_infile` turned on, because the connector loads data with `LOAD DATA LOCAL INFILE` and
-  stops with `local_infile is disabled on server` otherwise. It is
-  [off by default on MySQL 8](https://dev.mysql.com/doc/refman/8.0/en/server-system-variables.html#sysvar_local_infile)
-  (turn it on with `SET GLOBAL local_infile = 1` or your managed service's parameter) and on by default on MariaDB.
-- Network access from Keboola to the database: allow the [Keboola IP addresses](/components/ip-addresses/) of your stack
-  in your firewall, or connect through an [SSH tunnel](/components/extractors/database/#connecting-to-database).
+## Create a dedicated user
 
 We highly recommend that you create dedicated credentials for the connector in your database. You can use the following SQL code to get started:
 

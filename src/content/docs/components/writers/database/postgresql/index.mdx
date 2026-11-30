@@ -16,13 +16,13 @@ This data destination connector sends data to a [PostgreSQL](https://www.postgre
 
 {/* How-to-type page. Source: keboola/connection-docs history; classified 2026-10-13. */}
 
-## Before you start
+<Prereqs id="before-you-start" needs={[]}>
+  <li><strong>A PostgreSQL database and a schema in it</strong> to write to.</li>
+  <li><strong>A user for the connector</strong> that can create, drop and write tables in that schema. <a href="#create-a-dedicated-user">Create a dedicated user</a> has the SQL that creates a schema and makes the new user its owner.</li>
+  <li><strong>Network access from Keboola to the database:</strong> allow the <a href="/components/ip-addresses/">Keboola IP addresses</a> of your stack in your firewall, or connect through an <a href="/components/extractors/database/#connecting-to-database">SSH tunnel</a>.</li>
+</Prereqs>
 
-- A PostgreSQL database and a schema in it to write to.
-- A user for the connector that can create, drop and write tables in that schema. The SQL below creates a schema and
-  makes the new user its owner.
-- Network access from Keboola to the database: allow the [Keboola IP addresses](/components/ip-addresses/) of your stack
-  in your firewall, or connect through an [SSH tunnel](/components/extractors/database/#connecting-to-database).
+## Create a dedicated user
 
 We highly recommend that you create dedicated credentials for the connector in your database. You can use the following SQL code to get started:
 

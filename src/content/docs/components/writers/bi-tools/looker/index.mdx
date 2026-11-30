@@ -18,14 +18,18 @@ The connector currently uses Snowflake as its backend.
 {/* How-to-type page. Source: keboola/connection-docs history; classified 2026-10-13. */}
 
 <Prereqs id="before-you-start" needs={[]}>
-  <li>A Looker instance and its API host.</li>
-  <li>Looker API credentials: the <code>Client ID</code> and <code>Client secret</code> of a Looker user, which an admin creates in Looker administration (<a href="https://cloud.google.com/looker/docs/api-auth">Looker documentation</a>). The connector creates a Looker connection with them, so the user needs a role that can manage connections.</li>
-  <li>If your Looker instance accepts API calls only from known addresses, allow the <a href="/components/ip-addresses/">Keboola IP addresses</a> of your stack.</li>
-  <li>A Snowflake database for the data: a Keboola-generated workspace or your own Snowflake database (see below).</li>
-  <li>Run the connector in the production branch: its jobs are blocked in <a href="/components/branches/">development branches</a>.</li>
+  <li><strong>A Keboola project on an AWS or Azure stack.</strong> The connector loads the data with the Snowflake connector for Azure staging on an Azure stack and with the one for S3 staging on any other stack, so a GCP stack gets the S3 one.</li>
+  <li><strong>A Looker instance</strong> and its API host.</li>
+  <li><strong>Looker API credentials</strong> (<code>Client ID</code> and <code>Client secret</code>) of a Looker user with the <strong>Admin</strong> role, which an admin creates in Looker administration (<a href="https://cloud.google.com/looker/docs/api-auth">Looker documentation</a>). The connector creates a global Looker connection, and only the Admin role can do that.</li>
+  <li><strong>If your Looker instance accepts API calls only from known addresses,</strong> allow the <a href="/components/ip-addresses/">Keboola IP addresses</a> of your stack.</li>
+  <li><strong>A Snowflake database for the data:</strong> a Keboola-generated workspace, or your own Snowflake database with a user that can sign in with a password. The connector has no key-pair option, and Snowflake no longer accepts password-only sign-in for service users or, after its <a href="https://docs.snowflake.com/en/user-guide/security-mfa-rollout">MFA rollout</a>, for other users.</li>
+  <li><strong>If your own Snowflake account has a network policy,</strong> allow Looker's IP addresses in it too, because Looker connects to the database directly.</li>
+  <li><strong>Run the connector in the production branch:</strong> its jobs are blocked in <a href="/components/branches/">development branches</a>.</li>
 </Prereqs>
 
-{/* VERIFY(Nikita): check which Looker permission the API user needs for the connector to create the connection (for example manage_connections or the Admin role). */}
+{/* Checked 2026-11-30: keboola/components wr-looker-v2 SnowflakeBackend.php createDbConnectionApiObject sets no project, so the Looker connection is global (Looker API create_connection); the non-admin permissions manage_project_connections(_restricted) cover project connections only (https://docs.cloud.google.com/looker/docs/admin-panel-users-roles). Stack: SnowflakeBackend.php:62-65 runs keboola.wr-snowflake-blob-storage on azure and keboola.wr-db-snowflake (S3 staging) for any other KBC_STAGING_FILE_PROVIDER. Password only: DbNodeDefinition.php validateSnowflakeDriver, no key-pair field. */}
+
+{/* VERIFY(Nikita): one run with a non-admin API user that has manage_project_connections would settle the Admin role for good; one run on a GCP stack would settle the AWS or Azure stack item; the product owner should confirm whether the own-Snowflake-database mode still works at all, since the connector signs in with a password only. */}
 
 ## Configuration
 

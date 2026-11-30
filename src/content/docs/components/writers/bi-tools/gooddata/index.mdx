@@ -17,18 +17,19 @@ Before configuring the GoodData connector, it is important to understand that Go
 [Logical Data Model (LDM)](https://help.gooddata.com/doc/enterprise/en/data-integration/data-modeling-in-gooddata) of your dataset.
 The GoodData data destination connector creates the LDM for you so that you don't have to use CloudConnect or other tools
 provided by GoodData. However, you need to provide all the required information in the configuration. This makes
-the configuration non-trivial, and you should have the data model designed before you start configuring
-the connector.
+the configuration non-trivial.
 
 {/* How-to-type page. Source: keboola/connection-docs history; classified 2026-10-13. */}
 
 <Prereqs id="before-you-start" needs={[]}>
-  <li>A GoodData user (login and password). The connector logs in to GoodData as this user.</li>
-  <li>A GoodData project to write to, preferably an empty one (see <a href="#project-setup">Project Setup</a>). Because the connector changes the project's LDM, the user needs a role in the project that allows changing the model.</li>
-  <li>A design of your logical data model: which columns are facts, attributes, connection points, references and dates, and which date dimensions you need.</li>
+  <li><strong>A GoodData Platform user</strong> (login and password). The connector logs in to GoodData as this user and uses the GoodData Platform API, so it doesn't work with GoodData Cloud.</li>
+  <li><strong>A GoodData project to write to</strong> (see <a href="#project-setup">Project Setup</a>). The user needs the <strong>Administrator</strong> role in it: only that role can change the project's logical data model, which the connector does on every run.</li>
+  <li><strong>A design of your logical data model:</strong> which columns are facts, attributes, connection points, references and dates, and which date dimensions you need.</li>
 </Prereqs>
 
-{/* VERIFY(Nikita): the README of keboola.gooddata-writer shows only `user.login`, `user.#password` and `project.pid`; check which GoodData role the user needs, whether the project setup dialog can create a new project (and whether that needs a GoodData authorization token), and whether the connector works with GoodData Cloud or only the GoodData Platform. */}
+{/* Checked 2026-11-30: keboola/components wr-gooddata logs in with user.login and #password (ConfigDefinition.php, Component.php) and calls only the GoodData Platform /gdc API (App.php, ModelReader.php), so not GoodData Cloud. It updates the LDM on every run unless the mode is Load data only (App.php createDateDimension, updateProject); only the Administrator role can change the LDM (https://help.gooddata.com/doc/enterprise/en/workspace-and-user-administration/managing-users-in-workspaces/user-roles/). */}
+
+{/* VERIFY(Nikita): check whether the Project Setup dialog can still create a new GoodData project, and whether that needs a GoodData authorization token (keboola/ui not reachable). */}
 
 ## Configuration
 

@@ -16,13 +16,13 @@ This data destination connector allows you to publish events to the [Azure Event
 {/* How-to-type page. Source: keboola/connection-docs history; classified 2026-10-13. */}
 
 <Prereqs id="before-you-start" needs={[]}>
-  <li>An Event Hubs namespace with the event hub to publish to. The connector takes the name of the event hub, not of the namespace.</li>
-  <li>A <a href="https://learn.microsoft.com/en-us/azure/event-hubs/event-hubs-get-connection-string">connection string</a> from a shared access policy (<a href="https://learn.microsoft.com/en-us/azure/event-hubs/authorize-access-shared-access-signature">Azure docs</a>). The connector reads the event hub's properties and then sends the events.</li>
-  <li>If the namespace accepts traffic only from selected networks, allow the <a href="/components/ip-addresses/">Keboola IP addresses</a> of your stack in its <a href="https://learn.microsoft.com/en-us/azure/event-hubs/event-hubs-ip-filtering">IP firewall</a>.</li>
-  <li>A Storage table with the data to send: one message per row.</li>
+  <li><strong>An Event Hubs namespace with the event hub to publish to.</strong> The connector takes the name of the event hub, not of the namespace.</li>
+  <li><strong>A <a href="https://learn.microsoft.com/en-us/azure/event-hubs/event-hubs-get-connection-string">connection string</a></strong> from a shared access policy on the namespace or on that event hub, with at least the <strong>Send</strong> right (<a href="https://learn.microsoft.com/en-us/azure/event-hubs/authorize-access-shared-access-signature">Azure docs</a>). The connector reads the event hub's properties and then sends the events. If the string ends with <code>EntityPath=&lt;name&gt;</code>, that name must match the <strong>Event Hub Name</strong> you enter.</li>
+  <li><strong>The <a href="/components/ip-addresses/">Keboola IP addresses</a> of your stack in the namespace's <a href="https://learn.microsoft.com/en-us/azure/event-hubs/event-hubs-ip-filtering">IP firewall</a>,</strong> if the namespace accepts traffic only from selected networks.</li>
+  <li><strong>A Storage table with the data to send,</strong> one message per row.</li>
 </Prereqs>
 
-{/* VERIFY(Nikita): check with a live run which rights the policy needs. Writer.js calls getEventHubProperties before sending, so a Send-only policy may not be enough; name the minimum rights here once confirmed. */}
+{/* VERIFY(Nikita): which rights the policy needs. Writer.js calls getEventHubProperties before sending. To settle it without sending data, run Test Connection (the testConnection sync action calls only getEventHubProperties) with a Send-only connection string; if it fails, add Listen. Then name the right in the box and drop the sentence about reading the properties. */}
 
 ## Mapping Mode
 

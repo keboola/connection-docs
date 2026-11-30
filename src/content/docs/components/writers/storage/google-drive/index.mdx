@@ -19,11 +19,10 @@ is not bound by [Google Sheets limits](https://spreadsheetpoint.com/google-sheet
 {/* How-to-type page. Source: keboola/connection-docs history; classified 2026-10-13. */}
 
 <Prereqs id="before-you-start" needs={[]}>
-  <li>A Google account you can <a href="/components/authorization/">authorize</a>, with edit access to the Google Drive folder you want to write to. The authorization grants the connector access to that account's Google Drive.</li>
-  <li>For a file converted to Google Sheets, a table within the <a href="https://spreadsheetpoint.com/google-sheets-limitations/">Google Sheets limits</a>.</li>
+  <li><strong>A Google account</strong> you can <a href="/components/authorization/">authorize</a>, with edit access to the Google Drive folder you want to write to. The authorization grants the connector access to that account's Google Drive.</li>
 </Prereqs>
 
-{/* VERIFY(Nikita): the README of keboola.wr-google-drive shows the OAuth scopes drive, userinfo.profile, userinfo.email and spreadsheets.readonly in its development setup; check that the production authorization asks for the same and name the access here. */}
+{/* VERIFY(Nikita): the README of keboola.wr-google-drive shows the OAuth scopes drive, userinfo.profile, userinfo.email and spreadsheets.readonly in its development setup, but the production registration lives in the OAuth broker. To settle it, read the Google consent screen during a real authorization, or GET /v2/components/keboola.wr-google-drive on the OAuth API with a Storage token. If drive is confirmed, add: "The authorization gives the connector full access to that account's Google Drive (drive scope)." */}
 
 ## Configuration
 [Create a new configuration](/components/configurations/#create-a-configuration) of the **Google Drive** data destination connector.

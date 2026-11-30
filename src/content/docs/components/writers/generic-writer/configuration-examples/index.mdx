@@ -15,10 +15,10 @@ These sample [Generic Writer](/components/writers/generic-writer/) configuration
 {/* How-to-type page. Source: keboola/connection-docs history; classified 2026-10-13. */}
 
 <Prereqs id="before-you-start" needs={[]}>
-  <li>A <a href="/components/configurations/#create-a-configuration">configuration</a> of the Generic data destination connector to paste the JSON into.</li>
-  <li>One Storage table in its input mapping, with the columns the example's placeholders and mapping use, for example <code>id</code> for the iterations example, <code>user_id</code> for Customer.io, and <code>channel</code> and <code>text</code> for Slack.</li>
-  <li>Credentials for the target API, with the secrets in encrypted <code>#</code> parameters:<ul><li>Bloomreach Engagement: an API key ID and secret joined as <code>key_id:secret</code> (the example base64-encodes it for Basic authentication), and your project token for the endpoint path.</li><li>Customer.io: a site ID and API key for the Track API.</li><li>Slack: a bot token (<code>xoxb-</code>) with the <a href="https://docs.slack.dev/reference/methods/chat.postMessage"><code>chat:write</code></a> scope, and the app added to each target channel (or the <code>chat:write.public</code> scope for public channels).</li></ul></li>
-  <li>If the target API accepts calls only from known addresses, the <a href="/components/ip-addresses/">Keboola IP addresses</a> of your stack on its allow list.</li>
+  <li><strong>A <a href="/components/configurations/#create-a-configuration">configuration</a> of the Generic data destination connector</strong> to paste the JSON into.</li>
+  <li><strong>Exactly one Storage table in the configuration's input mapping,</strong> with the columns the example's placeholders and mapping use, for example <code>id</code> for the iterations example, <code>user_id</code> for Customer.io, and <code>channel</code> and <code>text</code> for Slack. With more than one table, the writer uses only the first.</li>
+  <li><strong>Credentials for the target API,</strong> with the secrets in encrypted <code>#</code> parameters:<ul><li>Bloomreach Engagement: your project's API base URL and project token (<strong>Project settings &gt; Access management &gt; API</strong>), and a private API key ID and secret whose group can set events (<strong>Events &gt; Set</strong>). The example joins them as <code>key_id:secret</code> and base64-encodes the pair for <a href="https://documentation.bloomreach.com/engagement/reference/authentication">Basic authentication</a>.</li><li>Customer.io: a site ID and <a href="https://docs.customer.io/integrations/api/track/">Track API</a> key (the example sends them with Basic authentication). For an account in the EU region, change <code>base_url</code> to <code>https://track-eu.customer.io</code>.</li><li>Slack: a bot token (<code>xoxb-</code>) with the <a href="https://docs.slack.dev/reference/methods/chat.postMessage"><code>chat:write</code></a> scope, and the app added to each target channel (or the <code>chat:write.public</code> scope for public channels).</li></ul></li>
+  <li><strong>The <a href="/components/ip-addresses/">Keboola IP addresses</a> of your stack on the API's allow list,</strong> if the target API accepts calls only from known addresses.</li>
 </Prereqs>
 
 ## Examples
@@ -256,8 +256,7 @@ POST `https://track.customer.io/api/v1/customers/a@test.com/events`
 
 ### Slack Notification
 
-Send notifications to Slack channels via an API. Note that you need to create an app with appropriate permissions
-at [api.slack.com/apps](https://api.slack.com/apps) and retrieve the API token.
+Send notifications to Slack channels through the Slack API.
 
 **Input Table:**
 

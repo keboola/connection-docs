@@ -15,17 +15,15 @@ This data destination connector sends data to a [Microsoft SQL Server](https://w
 
 {/* How-to-type page. Source: keboola/connection-docs history; classified 2026-10-13. */}
 
-## Before you start
+<Prereqs id="before-you-start" needs={[]}>
+  <li><strong>A SQL Server database and a SQL Server login for the connector,</strong> with a user in that database whose default schema is the schema to write to. The user needs <code>CREATE TABLE</code>, and <code>ALTER</code>, <code>SELECT</code>, <code>INSERT</code>, <code>UPDATE</code> and <code>DELETE</code> on the schema. <a href="#create-a-dedicated-user">Create a dedicated user</a> has the SQL for such a login.</li>
+  <li><strong>On Azure SQL, SQL authentication turned on,</strong> because the connector logs in with a SQL login and password.</li>
+  <li><strong>Network access from Keboola to the database:</strong> allow the <a href="/components/ip-addresses/">Keboola IP addresses</a> of your stack in your firewall (on Azure SQL, a server firewall rule), or connect through an <a href="/components/extractors/database/#connecting-to-database">SSH tunnel</a>.</li>
+</Prereqs>
 
-- A SQL Server database and a SQL Server login for the connector, with a user in that database whose default schema
-  is the schema to write to (`WITH DEFAULT_SCHEMA`, as in the SQL below). The credentials form has no schema field, so
-  table names without a schema land in the user's default schema; to write elsewhere, give the table name as
-  `schema.table`. The user needs `EXECUTE`, `CREATE TABLE`, and `ALTER`, `SELECT`, `INSERT`, `UPDATE` and `DELETE` on the schema; the SQL
-  below creates such a login.
-- On Azure SQL, SQL authentication must be enabled, because the connector logs in with a SQL login and password.
-- Network access from Keboola to the database: allow the [Keboola IP addresses](/components/ip-addresses/) of your stack
-  in your firewall (on Azure SQL, a server firewall rule), or connect through an
-  [SSH tunnel](/components/extractors/database/#connecting-to-database).
+{/* VERIFY(Nikita): the SQL below grants EXECUTE, but the connector runs no stored procedure of its own (only sp_addextendedproperty, a system procedure); drop EXECUTE from the SQL if the owner agrees. */}
+
+## Create a dedicated user
 
 We highly recommend that you create dedicated credentials for the connector in your database. You can use the following SQL code to get started:
 
@@ -53,6 +51,9 @@ You need to provide a *host name*, *user name*, *password*, *database name*, and
 The next step is to configure the tables to write. Click the **Add new table** button and select an existing table from Storage:
 
 ![Screenshot - Select Table](/components/writers/database/mssql/mssql-3.png)
+
+The credentials form has no schema field, so table names without a schema land in the user's default schema
+(`WITH DEFAULT_SCHEMA` in the SQL above). To write elsewhere, give the table name as `schema.table`.
 
 The next step is to specify table configuration. Use the **preview** icon to peek at the column contents.
 

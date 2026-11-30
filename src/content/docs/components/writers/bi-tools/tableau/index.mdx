@@ -29,11 +29,12 @@ Getting Started walks through the pattern on a simpler destination first. You ca
 {/* How-to-type page. Source: keboola/connection-docs history; classified 2026-10-13. */}
 
 <Prereqs id="before-you-start" needs={[]}>
-  <li>To create and download TDE files, you need nothing outside Keboola.</li>
-  <li>To upload them, one of: a Tableau Server account (you enter its credentials in the connector), or a Dropbox or Google Drive account you can <a href="/components/authorization/">authorize</a>.</li>
-  <li>If your Tableau Server accepts connections only from known addresses, allow the <a href="/components/ip-addresses/">Keboola IP addresses</a> of your stack.</li>
-  <li>Run the connector in the production branch: its jobs are blocked in <a href="/components/branches/">development branches</a>.</li>
+  <li><strong>To upload the files, one of these accounts</strong> (creating and downloading them needs nothing outside Keboola):<ul><li>a Tableau Server user name and password (personal access tokens aren't supported) for a user that can publish data sources to the target project;</li><li>a Dropbox or Google Drive account you can <a href="/components/authorization/">authorize</a>.</li></ul></li>
+  <li><strong>If your Tableau Server accepts connections only from known addresses,</strong> allow the <a href="/components/ip-addresses/">Keboola IP addresses</a> of your stack.</li>
+  <li><strong>Run the connector in the production branch:</strong> its jobs are blocked in <a href="/components/branches/">development branches</a>.</li>
 </Prereqs>
+
+{/* VERIFY(Nikita): check whether user name and password sign-in still works on Tableau Cloud with MFA enforced; Tableau's MFA page doesn't say, one live sign-in settles it. */}
 
 ## Configuration
 [Create a new configuration](/components/configurations/#create-a-configuration) of the **Tableau** connector.
