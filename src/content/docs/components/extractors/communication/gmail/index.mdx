@@ -7,6 +7,7 @@ redirect_from:
     - /extractors/communication/gmail/
 ---
 
+import { Tabs, TabItem } from '@astrojs/starlight/components';
 import Prereqs from '../../../../../../components/Prereqs.astro';
 
 
@@ -15,9 +16,10 @@ Setting it up takes two steps: authorize the Gmail account, then write the queri
 
 {/* How-to-type page. Source: keboola/connection-docs history; classified 2026-10-13. */}
 
-<Prereqs id="before-you-start" needs={[]}>
+<Prereqs id="before-you-start" needs={[]} tabs={3}>
   <li><strong>A Google account with the Gmail mailbox you want to read.</strong> You sign in with it when you authorize the configuration.</li>
   <li><strong>A Google Cloud project, if Google blocks Keboola's app for your account.</strong> In it, you enable the Gmail API, configure the OAuth consent screen (for an External app, add yourself as a test user) and create an OAuth client ID. See <a href="#custom-oauth-credentials">Custom OAuth credentials</a>.</li>
+  <span slot="cli"><a href="/cli/getting-started/">kbagent</a>, connected to your project. The checks only read.</span>
 </Prereqs>
 
 {/* VERIFY(Nikita): the exact OAuth scope the connector requests (gmail.readonly?); it is set in the OAuth broker, not in keboola/gmail-extractor. */}
@@ -74,8 +76,35 @@ For more detailed information about querying, follow Google's [Advanced Search](
 
 Don't forget to **Save** the configuration, then click **Run Component**.
 
-**Check:** the job ends with status **Success** and Storage has four new tables: `queries`, `messages`,
+**Check:**
+
+<Tabs syncKey="howto">
+<TabItem label="Prompt">
+
+```text title="Prompt" wrap
+Did the latest job of my Gmail Messages configuration succeed, and which tables did it load, with row counts?
+```
+
+Kai only reads here, so it asks for no approval, and its answer links to what it found in your project.
+
+</TabItem>
+<TabItem label="UI">
+
+The job ends with status **Success** and Storage has four new tables: `queries`, `messages`,
 `headers` and `parts`, described below.
+
+</TabItem>
+<TabItem label="CLI / API">
+
+```bash
+kbagent job list --component-id keboola.ex-gmail --config-id 123456789 --limit 1
+kbagent storage tables --bucket-id in.c-keboola-ex-gmail-123456789
+```
+
+Replace `123456789` with your configuration ID: `status` shows whether the job succeeded, and `id` lists the `queries`, `messages`, `headers` and `parts` tables it loaded, with their `rows_count`.
+
+</TabItem>
+</Tabs>
 
 ## Produced Tables
 Data are always imported incrementally. The data source connector produces several tables that can be joined together.

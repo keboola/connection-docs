@@ -7,6 +7,7 @@ redirect_from:
     - /extractors/communication/email-attachments/
 ---
 
+import { Tabs, TabItem } from '@astrojs/starlight/components';
 import Prereqs from '../../../../../../components/Prereqs.astro';
 
 
@@ -21,9 +22,10 @@ Therefore, it is a good idea to set up the data source connector in a [**schedul
 
 {/* How-to-type page. Source: keboola/connection-docs history; classified 2026-10-13. */}
 
-<Prereqs id="before-you-start" needs={[]}>
+<Prereqs id="before-you-start" needs={[]} tabs={3}>
   <li><strong>A Keboola project on <a href="https://connection.keboola.com">connection.keboola.com</a> or <a href="https://connection.eu-central-1.keboola.com">connection.eu-central-1.keboola.com</a>.</strong> The connector isn't available on other stacks.</li>
   <li><strong>A system or a person</strong> that will email the CSV files to the generated address.</li>
+  <span slot="cli"><a href="/cli/getting-started/">kbagent</a>, connected to your project. The checks only read.</span>
 </Prereqs>
 
 ## Configuration
@@ -56,8 +58,37 @@ The following conditions must be met:
 
 Click **Run** and confirm.
 
-**Check:** the job ends with status **Success**, and its detail links to a new table named `data` in Storage.
-Click the link to see the imported rows. There may be a delay between sending the email and the connector
+**Check:**
+
+<Tabs syncKey="howto">
+<TabItem label="Prompt">
+
+```text title="Prompt" wrap
+Did the latest job of my Email Attachments configuration succeed, and which tables did it load, with row counts?
+```
+
+Kai only reads here, so it asks for no approval, and its answer links to what it found in your project.
+
+</TabItem>
+<TabItem label="UI">
+
+The job ends with status **Success**, and its detail links to a new table named `data` in Storage.
+Click the link to see the imported rows.
+
+</TabItem>
+<TabItem label="CLI / API">
+
+```bash
+kbagent job list --component-id keboola.ex-email-attachments --config-id 123456789 --limit 1
+kbagent storage tables --bucket-id in.c-keboola-ex-email-attachments-123456789
+```
+
+Replace `123456789` with your configuration ID: `status` shows whether the job succeeded, and `id` lists the `data` table it loaded, with its `rows_count`.
+
+</TabItem>
+</Tabs>
+
+There may be a delay between sending the email and the connector
 picking it up, so if the job imports nothing, wait a few minutes and run it again.
 
 ![Screenshot - Job Detail](/components/extractors/communication/email-attachments/email-attachments-2.png)

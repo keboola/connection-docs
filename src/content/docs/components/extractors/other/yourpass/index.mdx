@@ -7,6 +7,7 @@ redirect_from:
     - /extractors/other/yourpass/
 ---
 
+import { Tabs, TabItem } from '@astrojs/starlight/components';
 import Prereqs from '../../../../../../components/Prereqs.astro';
 
 
@@ -18,8 +19,9 @@ to Keboola.
 
 {/* How-to-type page. Source: keboola/connection-docs history; classified 2026-10-13. */}
 
-<Prereqs id="before-you-start" needs={[]}>
+<Prereqs id="before-you-start" needs={[]} tabs={3}>
   <li><strong>A YourPass user that signs in with an email and password</strong> (not a federated identity), for the environment you choose (production or sandbox). The client ID is the one published in the <a href="https://doc.yourpass.eu/">YourPass API docs</a>; leave the client secret empty. Projects that require multi-factor authentication can't be read this way.</li>
+  <span slot="cli"><a href="/cli/getting-started/">kbagent</a>, connected to your project. The checks only read.</span>
 </Prereqs>
 
 {/* Checked 2026-11-30: doc.yourpass.eu, section OAuth2 - Resource Owner Password Credentials: a published client ID, an empty secret, no federated identities, no listing of passes in projects that require MFA. */}
@@ -64,5 +66,32 @@ in the storage before deleting primary keys, as the output table always expects 
 
 Save the row and click **Run Component**.
 
-**Check:** the job ends with status **Success** and Storage has a table with the **Output name** you set, with the
+**Check:**
+
+<Tabs syncKey="howto">
+<TabItem label="Prompt">
+
+```text title="Prompt" wrap
+Did the latest job of my YourPass configuration succeed, and which tables did it load, with row counts?
+```
+
+Kai only reads here, so it asks for no approval, and its answer links to what it found in your project.
+
+</TabItem>
+<TabItem label="UI">
+
+The job ends with status **Success** and Storage has a table with the **Output name** you set, with the
 passes.
+
+</TabItem>
+<TabItem label="CLI / API">
+
+```bash
+kbagent job list --component-id kds-team.ex-yourpass --config-id 123456789 --limit 1
+kbagent storage tables --bucket-id in.c-kds-team-ex-yourpass-123456789
+```
+
+Replace `123456789` with your configuration ID: `status` shows whether the job succeeded, and `id` and `rows_count` list the tables it loaded.
+
+</TabItem>
+</Tabs>

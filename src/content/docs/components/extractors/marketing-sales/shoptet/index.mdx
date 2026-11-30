@@ -7,6 +7,7 @@ redirect_from:
     - /extractors/marketing-sales/shoptet/
 ---
 
+import { Tabs, TabItem } from '@astrojs/starlight/components';
 import Prereqs from '../../../../../../components/Prereqs.astro';
 
 
@@ -16,10 +17,11 @@ In order to be able to use this connector, you have to create a permanent link t
 
 {/* How-to-type page. Source: keboola/connection-docs history; classified 2026-10-13. */}
 
-<Prereqs id="before-you-start" needs={[]}>
+<Prereqs id="before-you-start" needs={[]} tabs={3}>
   <li><strong>Access to your Shoptet administration,</strong> where you create the exports.</li>
   <li><strong>A permanent link (permalink) for each export</strong> you want to download, set to CSV format. Other formats do not work. See <a href="#create-a-permanent-link">Create a permanent link</a>.</li>
   <li><strong>The file charset and delimiter</strong> set in your exports. The connector needs both to read the files and converts them to UTF-8.</li>
+  <span slot="cli"><a href="/cli/getting-started/">kbagent</a>, connected to your project. The checks only read.</span>
 </Prereqs>
 
 {/* VERIFY(Nikita): which Shoptet administration right a user needs to create exports and their permalinks; Shoptet's admin-rights docs settle it. */}
@@ -72,7 +74,34 @@ For loading options:
 
 Save the configuration and click **Run Component**.
 
-**Check:** the job ends with status **Success** and Storage has a table for each URL you filled in: `orders`,
+**Check:**
+
+<Tabs syncKey="howto">
+<TabItem label="Prompt">
+
+```text title="Prompt" wrap
+Did the latest job of my Shoptet Permalink configuration succeed, and did it load the orders, products, customers, stocks and shoptet tables? Give their row counts.
+```
+
+Kai only reads here, so it asks for no approval, and its answer links to what it found in your project.
+
+</TabItem>
+<TabItem label="UI">
+
+The job ends with status **Success** and Storage has a table for each URL you filled in: `orders`,
 `products`, `customers` and `stocks`, plus one table per additional data item, under the name you gave it. A
 `shoptet` table with the shop's name and base URL is always added.
+
+</TabItem>
+<TabItem label="CLI / API">
+
+```bash
+kbagent job list --component-id kds-team.ex-shoptet-permalink --config-id 123456789 --limit 1
+kbagent storage tables --bucket-id in.c-kds-team-ex-shoptet-permalink-123456789
+```
+
+Replace `123456789` with your configuration ID: `status` shows whether the job succeeded, and `id` and `rows_count` list the tables it loaded.
+
+</TabItem>
+</Tabs>
 

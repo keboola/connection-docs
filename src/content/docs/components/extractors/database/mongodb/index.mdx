@@ -7,6 +7,7 @@ redirect_from:
     - /extractors/database/mongodb/
 ---
 
+import { Tabs, TabItem } from '@astrojs/starlight/components';
 import Prereqs from '../../../../../../components/Prereqs.astro';
 
 
@@ -17,10 +18,11 @@ Follow these steps to configure it.
 
 {/* How-to-type page. Source: keboola/connection-docs history; classified 2026-10-13. */}
 
-<Prereqs id="before-you-start" needs={[]}>
+<Prereqs id="before-you-start" needs={[]} tabs={3}>
   <li><strong>A database user that can read the collections you want to export,</strong> and the connection details: host and port (or a <code>mongodb+srv</code> or custom connection URI), database, and the authentication database and mechanism if they are not the defaults.</li>
   <li><strong>TLS certificates,</strong> if your server requires an encrypted connection: the CA certificate, and the client certificate and key when the server checks them.</li>
   <li><strong>The server reachable from Keboola,</strong> either from <a href="/components/ip-addresses/">Keboola's IP addresses</a> or through an <a href="/components/extractors/database/#connecting-to-database">SSH tunnel</a>.</li>
+  <span slot="cli"><a href="/cli/getting-started/">kbagent</a>, connected to your project. The checks only read.</span>
 </Prereqs>
 
 ## Set Up Database Credentials
@@ -60,9 +62,36 @@ only documents with a specific ID) to avoid exporting the entire collection.*
 
 Save the export and click **Run Component**.
 
-**Check:** the job ends with status **Success** and Storage has a table named after the export's **Name**.
+**Check:**
+
+<Tabs syncKey="howto">
+<TabItem label="Prompt">
+
+```text title="Prompt" wrap
+Did the latest job of my MongoDB configuration succeed, and which tables did it load, with row counts?
+```
+
+Kai only reads here, so it asks for no approval, and its answer links to what it found in your project.
+
+</TabItem>
+<TabItem label="UI">
+
+The job ends with status **Success** and Storage has a table named after the export's **Name**.
 In Raw mode it has the columns `id` and `data`; in Mapping mode the columns and any extra tables are the ones
 your mapping defines.
+
+</TabItem>
+<TabItem label="CLI / API">
+
+```bash
+kbagent job list --component-id keboola.ex-mongodb --config-id 123456789 --limit 1
+kbagent storage tables --bucket-id in.c-keboola-ex-mongodb-123456789
+```
+
+Replace `123456789` with your configuration ID: `status` shows whether the job succeeded, and `id` lists the table it loaded, named after the export's **Name**, with its `rows_count`.
+
+</TabItem>
+</Tabs>
 
 ## Incremental Fetching
 

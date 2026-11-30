@@ -5,6 +5,7 @@ slug: 'components/extractors/marketing-sales/tiktok-ads'
 description: 'Extract TikTok ad performance reports through the Marketing Reports API, choosing advertiser IDs, report type, data level, dimensions, metrics and date range.'
 ---
 
+import { Tabs, TabItem } from '@astrojs/starlight/components';
 import Prereqs from '../../../../../../components/Prereqs.astro';
 
 
@@ -15,8 +16,9 @@ there are [four report types](https://ads.tiktok.com/marketing_api/docs?id=17388
 
 {/* How-to-type page. Source: keboola/connection-docs history; classified 2026-10-13. */}
 
-<Prereqs id="before-you-start" needs={[]}>
+<Prereqs id="before-you-start" needs={[]} tabs={3}>
   <li><strong>A TikTok For Business login</strong> with access to the Ad Account you want to extract. You sign in with it when you authorize the configuration.</li>
+  <span slot="cli"><a href="/cli/getting-started/">kbagent</a>, connected to your project. The checks only read.</span>
 </Prereqs>
 
 {/* VERIFY(Nikita): the minimum ad account role (Analyst?) and the Marketing API permission scopes the Keboola TikTok app requests. */}
@@ -54,5 +56,32 @@ If incremental load is not selected, full load will be used. It will overwrite t
 
 Once all the settings are configured, click **Save** and run the configuration.
 
-**Check:** the job ends with status **Success** and Storage has a table with the **Storage Table Name** you set.
+**Check:**
+
+<Tabs syncKey="howto">
+<TabItem label="Prompt">
+
+```text title="Prompt" wrap
+Did the latest job of my TikTok Ads configuration succeed, and which tables did it load, with row counts?
+```
+
+Kai only reads here, so it asks for no approval, and its answer links to what it found in your project.
+
+</TabItem>
+<TabItem label="UI">
+
+The job ends with status **Success** and Storage has a table with the **Storage Table Name** you set.
+
+</TabItem>
+<TabItem label="CLI / API">
+
+```bash
+kbagent job list --component-id kds-team.ex-tiktok-ads --config-id 123456789 --limit 1
+kbagent storage tables --bucket-id in.c-kds-team-ex-tiktok-ads-123456789
+```
+
+Replace `123456789` with your configuration ID: `status` shows whether the job succeeded, and `id` and `rows_count` list the tables it loaded.
+
+</TabItem>
+</Tabs>
 

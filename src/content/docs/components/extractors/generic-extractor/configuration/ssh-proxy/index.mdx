@@ -7,6 +7,7 @@ redirect_from:
     - /extend/generic-extractor/configuration/ssh-proxy/
 ---
 
+import { Tabs, TabItem } from '@astrojs/starlight/components';
 import Prereqs from '../../../../../../../components/Prereqs.astro';
 
 {/* How-to-type page. Content not yet re-verified against keboola/generic-extractor; see PRDCT-676. */}
@@ -33,9 +34,10 @@ A sample `config` configuration can look like this:
 }
 ```
 
-<Prereqs id="before-you-start" needs={[]}>
+<Prereqs id="before-you-start" needs={[]} tabs={3}>
   <li><strong>A Generic Extractor configuration for the API you want to reach.</strong> If you don't have one, start with the <a href="/components/extractors/generic-extractor/tutorial/">tutorial</a>.</li>
   <li><strong>A machine in the private network where your destination server runs,</strong> with shell access to install an SSH server, open its port to the internet and add a public key to a user's <code>authorized_keys</code>.</li>
+  <span slot="cli"><a href="/cli/getting-started/">kbagent</a>, connected to your project. The checks only read.</span>
 </Prereqs>
 
 ## Usage
@@ -102,5 +104,32 @@ and [example [EX133]](https://github.com/keboola/generic-extractor/tree/master/d
 
 Save the configuration and run it.
 
-**Check:** the job ends with status **Success** and the output tables hold data from the endpoint inside your
+**Check:**
+
+<Tabs syncKey="howto">
+<TabItem label="Prompt">
+
+```text title="Prompt" wrap
+Did the latest job of my Generic Extractor configuration succeed, and which tables did it load, with row counts?
+```
+
+Kai only reads here, so it asks for no approval, and its answer links to what it found in your project.
+
+</TabItem>
+<TabItem label="UI">
+
+The job ends with status **Success** and the output tables hold data from the endpoint inside your
 private network.
+
+</TabItem>
+<TabItem label="CLI / API">
+
+```bash
+kbagent job list --component-id ex-generic-v2 --config-id 123456789 --limit 1
+kbagent storage tables --bucket-id in.c-my-bucket
+```
+
+Replace `123456789` with your configuration ID and `in.c-my-bucket` with the bucket set in your configuration's `outputBucket` (the **Output Bucket** field): `status` shows whether the job succeeded, and each table in `id` has a `rows_count` above zero.
+
+</TabItem>
+</Tabs>

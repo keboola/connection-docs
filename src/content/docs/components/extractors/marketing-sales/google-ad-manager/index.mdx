@@ -8,6 +8,7 @@ redirect_from:
 
 ---
 
+import { Tabs, TabItem } from '@astrojs/starlight/components';
 import Prereqs from '../../../../../../components/Prereqs.astro';
 
 
@@ -16,10 +17,11 @@ Setting it up takes two steps: link a Google service account to your Google Ad M
 
 {/* How-to-type page. Source: keboola/connection-docs history; classified 2026-10-13. */}
 
-<Prereqs id="before-you-start" needs={[]}>
+<Prereqs id="before-you-start" needs={[]} tabs={3}>
   <li><strong>A Google service account with a JSON key.</strong> You copy its <code>client_email</code> and <code>private_key</code> into the configuration; the token URI is pre-filled.</li>
   <li><strong>API access in Google Ad Manager,</strong> turned on, with the service account added as a service account user that may run reports. Both are on the Admin tab; see Google's <a href="https://developers.google.com/ad-manager/api/authentication">Ad Manager API authentication guide</a>.</li>
   <li><strong>Your network code,</strong> the number in the Ad Manager URL, for example <code>1234</code> in `https://admanager.google.com/1234#home`.</li>
+  <span slot="cli"><a href="/cli/getting-started/">kbagent</a>, connected to your project. The checks only read.</span>
 </Prereqs>
 
 {/* VERIFY(Nikita): which Ad Manager role the service account user needs to run reports. */}
@@ -60,5 +62,32 @@ When all settings are filled in, click **Save** to save the configuration row pa
 
 Click **Run Component**.
 
-**Check:** the job ends with status **Success** and Storage has a table with the **Output name** you set, for
+**Check:**
+
+<Tabs syncKey="howto">
+<TabItem label="Prompt">
+
+```text title="Prompt" wrap
+Did the latest job of my Google Ad Manager configuration succeed, and which tables did it load, with row counts?
+```
+
+Kai only reads here, so it asks for no approval, and its answer links to what it found in your project.
+
+</TabItem>
+<TabItem label="UI">
+
+The job ends with status **Success** and Storage has a table with the **Output name** you set, for
 example `historical_report`.
+
+</TabItem>
+<TabItem label="CLI / API">
+
+```bash
+kbagent job list --component-id kds-team.ex-google-ad-manager --config-id 123456789 --limit 1
+kbagent storage tables --bucket-id in.c-kds-team-ex-google-ad-manager-123456789
+```
+
+Replace `123456789` with your configuration ID: `status` shows whether the job succeeded, and `id` and `rows_count` list the tables it loaded.
+
+</TabItem>
+</Tabs>

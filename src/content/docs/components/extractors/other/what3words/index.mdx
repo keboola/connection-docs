@@ -7,6 +7,7 @@ redirect_from:
     - /extractors/other/what3words/
 ---
 
+import { Tabs, TabItem } from '@astrojs/starlight/components';
 import Prereqs from '../../../../../../components/Prereqs.astro';
 
 
@@ -15,9 +16,10 @@ This data source connector allows you to translate [what3words](https://what3wor
 
 {/* How-to-type page. Source: keboola/connection-docs history; classified 2026-10-13. */}
 
-<Prereqs id="before-you-start" needs={[]}>
+<Prereqs id="before-you-start" needs={[]} tabs={3}>
   <li><strong>A what3words API key.</strong> <a href="https://developer.what3words.com/public-api/docsv2#overview">Obtain one</a> from what3words. Each translated address uses one API call, so check your plan's limit.</li>
   <li><strong>A table in Storage with the input:</strong> one column with what3words addresses, or two columns with latitude and longitude. The sample files below work for a first test.</li>
+  <span slot="cli"><a href="/cli/getting-started/">kbagent</a>, connected to your project. The checks only read.</span>
 </Prereqs>
 
 ## Configuration
@@ -54,5 +56,32 @@ and select the **reverse** method in the configuration.
 
 Save the configuration and click **Run Component**.
 
-**Check:** the job ends with status **Success** and Storage has a `result` table in the connector's output bucket:
+**Check:**
+
+<Tabs syncKey="howto">
+<TabItem label="Prompt">
+
+```text title="Prompt" wrap
+Did the latest job of my What3words Augmentation configuration succeed, and did it write the result table? Give its row count.
+```
+
+Kai only reads here, so it asks for no approval, and its answer links to what it found in your project.
+
+</TabItem>
+<TabItem label="UI">
+
+The job ends with status **Success** and Storage has a `result` table in the connector's output bucket:
 coordinates for the **forward** method, what3words addresses for the **reverse** method.
+
+</TabItem>
+<TabItem label="CLI / API">
+
+```bash
+kbagent job list --component-id keboola.app-what3words --config-id 123456789 --limit 1
+kbagent storage tables --bucket-id out.c-keboola-app-what3words-123456789
+```
+
+Replace `123456789` with your configuration ID: `status` shows whether the job succeeded, and `id` and `rows_count` list the tables it loaded.
+
+</TabItem>
+</Tabs>

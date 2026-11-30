@@ -7,6 +7,7 @@ redirect_from:
     - /extractors/communication/google-calendar/
 ---
 
+import { Tabs, TabItem } from '@astrojs/starlight/components';
 import Prereqs from '../../../../../../components/Prereqs.astro';
 
 
@@ -17,8 +18,9 @@ notifications, attachments, description, etc.). It can also be used for download
 
 {/* How-to-type page. Source: keboola/connection-docs history; classified 2026-10-13. */}
 
-<Prereqs id="before-you-start" needs={[]}>
+<Prereqs id="before-you-start" needs={[]} tabs={3}>
   <li><strong>A Google account</strong> that has the calendars you need. You sign in with it when you authorize the configuration, and the connector downloads the calendars in that account's calendar list.</li>
+  <span slot="cli"><a href="/cli/getting-started/">kbagent</a>, connected to your project. The checks only read.</span>
 </Prereqs>
 
 {/* VERIFY(Nikita): the OAuth scope the connector requests (calendar read-only?); the template in keboola/kbc-ui-templates does not state it. */}
@@ -37,8 +39,35 @@ You can also [switch to the JSON editor](/components/extractors/generic-extracto
 
 Click **Run Component**.
 
-**Check:** the job ends with status **Success** and Storage has a `calendars` table with one row per calendar
+**Check:**
+
+<Tabs syncKey="howto">
+<TabItem label="Prompt">
+
+```text title="Prompt" wrap
+Did the latest job of my Google Calendar configuration succeed, and which tables did it load, with row counts?
+```
+
+Kai only reads here, so it asks for no approval, and its answer links to what it found in your project.
+
+</TabItem>
+<TabItem label="UI">
+
+The job ends with status **Success** and Storage has a `calendars` table with one row per calendar
 and an `events` table with their events.
+
+</TabItem>
+<TabItem label="CLI / API">
+
+```bash
+kbagent job list --component-id keboola.ex-gcalendar --config-id 123456789 --limit 1
+kbagent storage tables --bucket-id in.c-keboola-ex-gcalendar-123456789
+```
+
+Replace `123456789` with your configuration ID: `status` shows whether the job succeeded, and `id` lists the `calendars` and `events` tables it loaded, with their `rows_count`.
+
+</TabItem>
+</Tabs>
 
 ## API Limits
 The Google Calendar API has a courtesy limit of 1,000,000 queries per day. If you need more, the limit can be [changed](https://developers.google.com/calendar/pricing).

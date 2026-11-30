@@ -5,6 +5,7 @@ slug: 'components/extractors/marketing-sales/customerio'
 description: 'Extract campaigns, segments, messages, customers and activities from Customer.io with an App API key, and choose how activity data is parsed into tables.'
 ---
 
+import { Tabs, TabItem } from '@astrojs/starlight/components';
 import Prereqs from '../../../../../../components/Prereqs.astro';
 
 
@@ -13,9 +14,10 @@ The connector calls the [Customer IO Beta API](https://customer.io/docs/api/#tag
 
 {/* How-to-type page. Source: keboola/connection-docs history; classified 2026-10-13. */}
 
-<Prereqs id="before-you-start" needs={[]}>
+<Prereqs id="before-you-start" needs={[]} tabs={3}>
   <li><strong>A Customer.io private key</strong> (<code>sk_…</code>) or an existing App API key. Only an Account Admin, or a member with the <em>Manage API credentials</em> permission, can create a key; see <a href="#get-api-key">Get API key</a>.</li>
   <li><strong>Your account's region</strong> (US or EU), which you select next to the key.</li>
+  <span slot="cli"><a href="/cli/getting-started/">kbagent</a>, connected to your project. The checks only read.</span>
 </Prereqs>
 
 {/* VERIFY(Nikita): nobody has run a private key (sk_…) against the /v1/api beta endpoints the connector calls; one read-only GET with a private key settles it. */}
@@ -150,6 +152,33 @@ Example:
 
 Save the configuration and click **Run Component**.
 
-**Check:** the job ends with status **Success** and Storage has a table for each object you selected, for
+**Check:**
+
+<Tabs syncKey="howto">
+<TabItem label="Prompt">
+
+```text title="Prompt" wrap
+Did the latest job of my Customer IO configuration succeed, and which tables did it load, with row counts?
+```
+
+Kai only reads here, so it asks for no approval, and its answer links to what it found in your project.
+
+</TabItem>
+<TabItem label="UI">
+
+The job ends with status **Success** and Storage has a table for each object you selected, for
 example `customers`. Activities go to `activities_all`, or to one `activity_<type>` table per type with
 `PARSED_DATA`.
+
+</TabItem>
+<TabItem label="CLI / API">
+
+```bash
+kbagent job list --component-id kds-team.ex-customer-io --config-id 123456789 --limit 1
+kbagent storage tables --bucket-id in.c-kds-team-ex-customer-io-123456789
+```
+
+Replace `123456789` with your configuration ID: `status` shows whether the job succeeded, and `id` and `rows_count` list the tables it loaded.
+
+</TabItem>
+</Tabs>
