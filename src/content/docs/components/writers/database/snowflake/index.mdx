@@ -122,6 +122,8 @@ Additionally, you can specify a **Primary key** of the table, a simple column **
 
 **Data changed in last** filter is not available when using **Automatic incremental load**, as the component will use the last run date to determine the data to be loaded.
 
+Don't forget to **Save** the configuration, then click **Run Component**.
+
 **Check:**
 
 <Tabs syncKey="howto">
@@ -136,7 +138,7 @@ Kai only reads here, so it asks for no approval, and its answer links to what it
 </TabItem>
 <TabItem label="UI">
 
-Click **Run Component**. The job ends with **Success**, and the table appears in the target schema with the
+The job ends with **Success**, and the table appears in the target schema with the
 rows from the Storage table.
 
 </TabItem>
@@ -146,7 +148,7 @@ rows from the Storage table.
 kbagent job list --component-id keboola.wr-db-snowflake --limit 1
 ```
 
-This is the component ID on AWS stacks; on another stack, use the `component_id` that `kbagent config list` shows for your configuration, look for `status` `success`, and then check the destination as in the UI tab.
+This is the component ID on AWS stacks; on another stack, use the `component_id` that `kbagent config list` shows for your configuration. If you have several configurations, add `--config-id` with yours. Look for `status` `success`, and then check the destination as in the UI tab.
 
 </TabItem>
 </Tabs>
