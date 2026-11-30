@@ -21,7 +21,8 @@ you save them to Keboola Storage. You also need to set up proper permissions on 
 
 <Prereqs id="before-you-start" needs={[]}>
   <li><strong>The S3 bucket and the CSV files you want to load,</strong> and their path or prefix.</li>
-  <li><strong>Read access to the bucket,</strong> in one of two ways:<ul><li>an AWS access key ID and secret access key with <code>s3:GetObject</code>, <code>s3:ListBucket</code> and <code>s3:GetBucketLocation</code> on the bucket; see <a href="#authentication-with-aws-credentials">Authentication with AWS credentials</a>, or</li><li>an IAM role that Keboola's AWS account may assume, with the same permissions; see <a href="#authentication-with-aws-role">Authentication with AWS role</a>. Creating it needs rights to create IAM roles in your AWS account.</li></ul></li>
+  <li><strong>An AWS access key ID and secret access key with read access to the bucket:</strong> <code>s3:GetObject</code>, <code>s3:ListBucket</code> and <code>s3:GetBucketLocation</code>; see <a href="#authentication-with-aws-credentials">Authentication with AWS credentials</a>.</li>
+  <li><strong>Or an IAM role that Keboola's AWS account may assume,</strong> with the same permissions; see <a href="#authentication-with-aws-role">Authentication with AWS role</a>. Creating it needs rights to create IAM roles in your AWS account.</li>
 </Prereqs>
 
 ## Configuration
