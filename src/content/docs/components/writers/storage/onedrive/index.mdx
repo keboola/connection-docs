@@ -7,6 +7,8 @@ redirect_from:
     - /writers/storage/onedrive/
 ---
 
+import Prereqs from '../../../../../../components/Prereqs.astro';
+
 
 
 This data destination connector exports tables from your [Storage tables](/storage/tables) as Excel sheets to 
@@ -21,16 +23,14 @@ so with this connector you can write to any Excel sheet on your personal or busi
 The contents of the sheet can be overwritten or new lines can be added at the end.
 
 
-<!-- How-to-type page. Source: keboola/connection-docs history; classified 2026-10-13. -->
+{/* How-to-type page. Source: keboola/connection-docs history; classified 2026-10-13. */}
 
-## Before you start
+<Prereqs id="before-you-start" needs={[]}>
+  <li>A Microsoft account with OneDrive that you can <a href="/components/authorization/">authorize</a>: a personal account, or a work or school (Office 365) account. To write to a SharePoint site, the account needs access to that site. The connector asks for the Microsoft Graph permissions <code>offline_access</code>, <code>User.Read</code>, <code>Files.ReadWrite.All</code> and <code>Sites.ReadWrite.All</code>.</li>
+  <li>An Excel workbook (XLSX) to write to, or a path where the connector should <a href="#create-a-new-workbook">create one</a>.</li>
+</Prereqs>
 
-- A Microsoft account with OneDrive that you can [authorize](/components/authorization/): a personal account, or a
-  work or school (Office 365) account. To write to a SharePoint site, the account needs access to that site.
-  The connector asks for the Microsoft Graph permissions `offline_access`, `User.Read`, `Files.ReadWrite.All` and
-  `Sites.ReadWrite.All`.
-  <!-- VERIFY(Nikita): check whether a work or school tenant can require an admin to approve these permissions before the authorization goes through. -->
-- An Excel workbook (XLSX) to write to, or a path where the connector should [create one](#create-a-new-workbook).
+{/* VERIFY(Nikita): check whether a work or school tenant can require an admin to approve these permissions before the authorization goes through. */}
 
 ## Configuration
 [Create a new configuration](/components/configurations/#create-a-configuration) of the **OneDrive Excel Sheets** data destination connector.  

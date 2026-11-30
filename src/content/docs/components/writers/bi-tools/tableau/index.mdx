@@ -7,6 +7,8 @@ redirect_from:
     - /writers/bi-tools/tableau/
 ---
 
+import Prereqs from '../../../../../../components/Prereqs.astro';
+
 
 
 There is a wide range of options for sending data to the Tableau ecosystem. This data destination connector creates
@@ -24,16 +26,14 @@ New to data destination connectors? [Send a table to Google Sheets](/getting-sta
 Getting Started walks through the pattern on a simpler destination first. You can also watch our
 [Tableau Integration Demo](https://www.youtube.com/watch?v=FS1nndJ0vyQ) on YouTube.
 
-<!-- How-to-type page. Source: keboola/connection-docs history; classified 2026-10-13. -->
+{/* How-to-type page. Source: keboola/connection-docs history; classified 2026-10-13. */}
 
-## Before you start
-
-- To create and download TDE files, you need nothing outside Keboola.
-- To upload them, one of: a Tableau Server account (you enter its credentials in the connector), or a Dropbox or
-  Google Drive account you can [authorize](/components/authorization/).
-- If your Tableau Server accepts connections only from known addresses, allow the
-  [Keboola IP addresses](/components/ip-addresses/) of your stack.
-- Run the connector in the production branch: its jobs are blocked in [development branches](/components/branches/).
+<Prereqs id="before-you-start" needs={[]}>
+  <li>To create and download TDE files, you need nothing outside Keboola.</li>
+  <li>To upload them, one of: a Tableau Server account (you enter its credentials in the connector), or a Dropbox or Google Drive account you can <a href="/components/authorization/">authorize</a>.</li>
+  <li>If your Tableau Server accepts connections only from known addresses, allow the <a href="/components/ip-addresses/">Keboola IP addresses</a> of your stack.</li>
+  <li>Run the connector in the production branch: its jobs are blocked in <a href="/components/branches/">development branches</a>.</li>
+</Prereqs>
 
 ## Configuration
 [Create a new configuration](/components/configurations/#create-a-configuration) of the **Tableau** connector.

@@ -7,19 +7,18 @@ redirect_from:
     - /writers/storage/google-cloud-storage/
 ---
 
+import Prereqs from '../../../../../../components/Prereqs.astro';
+
 
 
 This data destination connector sends tables as CSV or other files to a [Google Cloud Storage](https://cloud.google.com/storage) bucket.
 
-<!-- How-to-type page. Source: keboola/connection-docs history; classified 2026-10-13. -->
+{/* How-to-type page. Source: keboola/connection-docs history; classified 2026-10-13. */}
 
-## Before you start
-
-- A Google Cloud Storage bucket to write to.
-- One of:
-    - a Google service account with the `Storage Object Admin` role and a JSON key for it (recommended; see
-      [Setting Up Service Account](#setting-up-service-account)), or
-    - a Google account with access to the bucket, for [instant authorization](/components/authorization/#authorize-with-your-own-account).
+<Prereqs id="before-you-start" needs={[]}>
+  <li>A Google Cloud Storage bucket to write to.</li>
+  <li>One of:<ul><li>a Google service account with the <code>Storage Object Admin</code> role and a JSON key for it (recommended; see <a href="#setting-up-service-account">Setting Up Service Account</a>), or</li><li>a Google account with access to the bucket, for <a href="/components/authorization/#authorize-with-your-own-account">instant authorization</a>.</li></ul></li>
+</Prereqs>
 
 ### Setting Up Service Account
 To create a service account, go to your Google Cloud Platform console

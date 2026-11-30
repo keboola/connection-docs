@@ -7,25 +7,25 @@ redirect_from:
     - /writers/bi-tools/looker/
 ---
 
+import Prereqs from '../../../../../../components/Prereqs.astro';
+
 
 
 This data destination connector pushes data to your Looker instance where it creates a new LookML project.
 The column names are changed so that Looker can automatically understand data relations.
 The connector currently uses Snowflake as its backend. 
 
-<!-- How-to-type page. Source: keboola/connection-docs history; classified 2026-10-13. -->
+{/* How-to-type page. Source: keboola/connection-docs history; classified 2026-10-13. */}
 
-## Before you start
+<Prereqs id="before-you-start" needs={[]}>
+  <li>A Looker instance and its API host.</li>
+  <li>Looker API credentials: the <code>Client ID</code> and <code>Client secret</code> of a Looker user, which an admin creates in Looker administration (<a href="https://cloud.google.com/looker/docs/api-auth">Looker documentation</a>). The connector creates a Looker connection with them, so the user needs a role that can manage connections.</li>
+  <li>If your Looker instance accepts API calls only from known addresses, allow the <a href="/components/ip-addresses/">Keboola IP addresses</a> of your stack.</li>
+  <li>A Snowflake database for the data: a Keboola-generated workspace or your own Snowflake database (see below).</li>
+  <li>Run the connector in the production branch: its jobs are blocked in <a href="/components/branches/">development branches</a>.</li>
+</Prereqs>
 
-- A Looker instance and its API host.
-- Looker API credentials: the `Client ID` and `Client secret` of a Looker user, which an admin creates in Looker
-  administration ([Looker documentation](https://cloud.google.com/looker/docs/api-auth)). The connector creates a
-  Looker connection with them, so the user needs a role that can manage connections.
-  <!-- VERIFY(Nikita): check which Looker permission the API user needs for the connector to create the connection (for example manage_connections or the Admin role). -->
-- If your Looker instance accepts API calls only from known addresses, allow the
-  [Keboola IP addresses](/components/ip-addresses/) of your stack.
-- A Snowflake database for the data: a Keboola-generated workspace or your own Snowflake database (see below).
-- Run the connector in the production branch: its jobs are blocked in [development branches](/components/branches/).
+{/* VERIFY(Nikita): check which Looker permission the API user needs for the connector to create the connection (for example manage_connections or the Admin role). */}
 
 ## Configuration
 

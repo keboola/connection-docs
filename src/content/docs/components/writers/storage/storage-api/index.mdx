@@ -7,19 +7,20 @@ redirect_from:
     - /writers/storage/storage-api/
 ---
 
+import Prereqs from '../../../../../../components/Prereqs.astro';
+
 
 
 This data destination connector loads single or multiple tables from your current project into a different Keboola project.
 The component can be used in situations where [Data Catalog](/catalog/)
 cannot, e.g., moving data between two different [organizations](/management/organization) or regions.
 
-<!-- How-to-type page. Source: keboola/connection-docs history; classified 2026-10-13. -->
+{/* How-to-type page. Source: keboola/connection-docs history; classified 2026-10-13. */}
 
-## Before you start
-
-- Access to the *target project*, in any organization or region, and the bucket there to write to.
-- A Storage API token from the target project with **write** access to that one bucket only. The next section shows how
-  to create it.
+<Prereqs id="before-you-start" needs={[]}>
+  <li>Access to the <em>target project</em>, in any organization or region, and the bucket there to write to.</li>
+  <li>A Storage API token from the target project with <strong>write</strong> access to that one bucket only. The next section shows how to create it.</li>
+</Prereqs>
 
 ### Prepare API Token
 The data destination connector requires an [API Token](/management/project/tokens/) with **write** access to a **single bucket** only. 

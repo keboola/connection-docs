@@ -8,21 +8,21 @@ redirect_from:
 
 ---
 
+import Prereqs from '../../../../../../components/Prereqs.astro';
+
 
 
 This data destination connector sends data to a [Google BigQuery](https://cloud.google.com/bigquery/) dataset.
 
-<!-- How-to-type page. Source: keboola/connection-docs history; classified 2026-10-13. -->
+{/* How-to-type page. Source: keboola/connection-docs history; classified 2026-10-13. */}
 
-## Before you start
+<Prereqs id="before-you-start" needs={[]}>
+  <li>A Google Cloud project for the BigQuery dataset.</li>
+  <li>A service account in that project with the <code>BigQuery Data Editor</code> and <code>BigQuery Job User</code> roles, and a JSON key for it. <a href="#create-service-account">Create service account</a> shows the steps.</li>
+  <li>The name of the dataset to write to. If the dataset does not exist, the roles assigned to the Google Service Account will allow the connector to create it, in the location set in the configuration or, when none is set, in BigQuery's default location.</li>
+</Prereqs>
 
-- A Google Cloud project for the BigQuery dataset.
-- A service account in that project with the `BigQuery Data Editor` and `BigQuery Job User` roles, and a JSON key for it.
-  [Create service account](#create-service-account) shows the steps.
-- The name of the dataset to write to. If the dataset does not exist, the roles assigned to the Google Service Account
-  will allow the connector to create it, in the location set in the configuration or, when none is set, in BigQuery's
-  default location.
-  <!-- VERIFY(Nikita): the configSchema of keboola.wr-google-bigquery-v2 has a `location` enum (US, EU, regions) and app.py passes it to the client (None when unset); check whether the UI shows the field, and if so, tell the reader to pick it here. -->
+{/* VERIFY(Nikita): the configSchema of keboola.wr-google-bigquery-v2 has a `location` enum (US, EU, regions) and app.py passes it to the client (None when unset); check whether the UI shows the field, and if so, tell the reader to pick it here. */}
 
 ### Create service account
 To access and write to your BigQuery dataset, you need to set up a Google Service Account. 

@@ -7,25 +7,19 @@ redirect_from:
     - /extend/generic-writer/configuration-examples/
 ---
 
+import Prereqs from '../../../../../../components/Prereqs.astro';
+
 
 These sample [Generic Writer](/components/writers/generic-writer/) configurations show the JSON for four cases, and two of them also show an input table and the request it produces. [Generic Writer Configuration](/components/writers/generic-writer/configuration/) describes every option they use.
 
-<!-- How-to-type page. Source: keboola/connection-docs history; classified 2026-10-13. -->
+{/* How-to-type page. Source: keboola/connection-docs history; classified 2026-10-13. */}
 
-## Before you start
-
-- A [configuration](/components/configurations/#create-a-configuration) of the Generic data destination connector
-  to paste the JSON into.
-- One Storage table in its input mapping, with the columns the example's placeholders and mapping use, for example
-  `id` for the iterations example, `user_id` for Customer.io, and `channel` and `text` for Slack.
-- Credentials for the target API, with the secrets in encrypted `#` parameters:
-    - Bloomreach Engagement: an API key ID and secret joined as `key_id:secret` (the example base64-encodes it for
-      Basic authentication), and your project token for the endpoint path.
-    - Customer.io: a site ID and API key for the Track API.
-    - Slack: a bot token (`xoxb-`) with the [`chat:write`](https://docs.slack.dev/reference/methods/chat.postMessage)
-      scope, and the app added to each target channel (or the `chat:write.public` scope for public channels).
-- If the target API accepts calls only from known addresses, the [Keboola IP addresses](/components/ip-addresses/)
-  of your stack on its allow list.
+<Prereqs id="before-you-start" needs={[]}>
+  <li>A <a href="/components/configurations/#create-a-configuration">configuration</a> of the Generic data destination connector to paste the JSON into.</li>
+  <li>One Storage table in its input mapping, with the columns the example's placeholders and mapping use, for example <code>id</code> for the iterations example, <code>user_id</code> for Customer.io, and <code>channel</code> and <code>text</code> for Slack.</li>
+  <li>Credentials for the target API, with the secrets in encrypted <code>#</code> parameters:<ul><li>Bloomreach Engagement: an API key ID and secret joined as <code>key_id:secret</code> (the example base64-encodes it for Basic authentication), and your project token for the endpoint path.</li><li>Customer.io: a site ID and API key for the Track API.</li><li>Slack: a bot token (<code>xoxb-</code>) with the <a href="https://docs.slack.dev/reference/methods/chat.postMessage"><code>chat:write</code></a> scope, and the app added to each target channel (or the <code>chat:write.public</code> scope for public channels).</li></ul></li>
+  <li>If the target API accepts calls only from known addresses, the <a href="/components/ip-addresses/">Keboola IP addresses</a> of your stack on its allow list.</li>
+</Prereqs>
 
 ## Examples
 

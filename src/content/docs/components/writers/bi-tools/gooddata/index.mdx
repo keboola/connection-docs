@@ -7,6 +7,8 @@ redirect_from:
     - /writers/bi-tools/gooddata/
 ---
 
+import Prereqs from '../../../../../../components/Prereqs.astro';
+
 
 
 This data destination connector sends tables into a [GoodData](https://www.gooddata.com/) project.
@@ -18,16 +20,15 @@ provided by GoodData. However, you need to provide all the required information 
 the configuration non-trivial, and you should have the data model designed before you start configuring
 the connector.
 
-<!-- How-to-type page. Source: keboola/connection-docs history; classified 2026-10-13. -->
+{/* How-to-type page. Source: keboola/connection-docs history; classified 2026-10-13. */}
 
-## Before you start
+<Prereqs id="before-you-start" needs={[]}>
+  <li>A GoodData user (login and password). The connector logs in to GoodData as this user.</li>
+  <li>A GoodData project to write to, preferably an empty one (see <a href="#project-setup">Project Setup</a>). Because the connector changes the project's LDM, the user needs a role in the project that allows changing the model.</li>
+  <li>A design of your logical data model: which columns are facts, attributes, connection points, references and dates, and which date dimensions you need.</li>
+</Prereqs>
 
-- A GoodData user (login and password). The connector logs in to GoodData as this user.
-- A GoodData project to write to, preferably an empty one (see [Project Setup](#project-setup)). Because the connector
-  changes the project's LDM, the user needs a role in the project that allows changing the model.
-  <!-- VERIFY(Nikita): the README of keboola.gooddata-writer shows only `user.login`, `user.#password` and `project.pid`; check which GoodData role the user needs, whether the project setup dialog can create a new project (and whether that needs a GoodData authorization token), and whether the connector works with GoodData Cloud or only the GoodData Platform. -->
-- A design of your logical data model: which columns are facts, attributes, connection points, references and dates,
-  and which date dimensions you need.
+{/* VERIFY(Nikita): the README of keboola.gooddata-writer shows only `user.login`, `user.#password` and `project.pid`; check which GoodData role the user needs, whether the project setup dialog can create a new project (and whether that needs a GoodData authorization token), and whether the connector works with GoodData Cloud or only the GoodData Platform. */}
 
 ## Configuration
 

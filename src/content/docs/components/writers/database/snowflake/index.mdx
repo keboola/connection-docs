@@ -7,6 +7,8 @@ redirect_from:
     - /writers/database/snowflake/
 ---
 
+import Prereqs from '../../../../../../components/Prereqs.astro';
+
 
 
 This data destination connector sends data to a [Snowflake](https://www.snowflake.com/) database. It can either write data
@@ -14,7 +16,7 @@ to an existing Snowflake database, or to a new database it provisions to you. Th
 For example, you can use it to send data to [Tableau](https://www.tableau.com/), [PowerBI](https://powerbi.microsoft.com/en-us/), etc.
 Projects using [Multi-tenant](/storage/#multi-tenant-mt) Snowflake backend can use [Data Gateway](/components/applications/data-gateway/) component instead.
 
-<!-- How-to-type page. Source: keboola/connection-docs history; classified 2026-10-13. -->
+{/* How-to-type page. Source: keboola/connection-docs history; classified 2026-10-13. */}
 
 ## Before you start
 
@@ -73,7 +75,7 @@ There are two modes of operation of the connector:
 
 ### Own Snowflake Database
 You need to provide a *host name* (account name), *user name*, *private key*, *database name*, *schema*, and *[warehouse](https://docs.snowflake.com/en/user-guide/warehouses)*.
-<!-- VERIFY(Nikita): check whether the credentials form still offers a password next to the private key. The connector code accepts both (#password, #privateKey), but Snowflake blocks password sign-in for service users, so the page names only the key. -->
+{/* VERIFY(Nikita): check whether the credentials form still offers a password next to the private key. The connector code accepts both (#password, #privateKey), but Snowflake blocks password sign-in for service users, so the page names only the key. */}
 
 ![Screenshot - Own Credentials](/components/writers/database/snowflake/snowflake-2.png)
 
@@ -171,7 +173,7 @@ To share data between your Keboola project and Tableau, choose the **Keboola Sno
 The connector will create a dedicated database for you and give you credentials. Run the connector and when it is finished, connect the Tableau data sources. Follow the official 
 [instructions for Tableau Desktop](https://help.tableau.com/current/pro/desktop/en-us/examples_snowflake.htm)
 or for [Tableau Online](https://help.tableau.com/current/online/en-us/to_connect_live_sql.htm). Use the username/password authentication method.
-<!-- VERIFY(Nikita): check whether a Keboola-provisioned Snowflake database still hands out password credentials, now that Snowflake blocks password sign-in for service users; if it hands out a key, change this sentence. -->
+{/* VERIFY(Nikita): check whether a Keboola-provisioned Snowflake database still hands out password credentials, now that Snowflake blocks password sign-in for service users; if it hands out a key, change this sentence. */}
 
 
 ### Connect to Retool

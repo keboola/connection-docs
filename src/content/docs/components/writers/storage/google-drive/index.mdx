@@ -7,6 +7,8 @@ redirect_from:
     - /writers/storage/google-drive/
 ---
 
+import Prereqs from '../../../../../../components/Prereqs.astro';
+
 
 
 This data destination connector sends tables as CSV files into a single [Google Drive](https://www.google.com/drive/) account.
@@ -14,14 +16,14 @@ It allows you to write entire tables as CSV files, or Google Sheets files. To wr
 to an existing sheet, use the [Google Sheets data destination connector](/components/writers/storage/google-sheets/). Writing tables as CSV files
 is not bound by [Google Sheets limits](https://spreadsheetpoint.com/google-sheets-limitations/).
 
-<!-- How-to-type page. Source: keboola/connection-docs history; classified 2026-10-13. -->
+{/* How-to-type page. Source: keboola/connection-docs history; classified 2026-10-13. */}
 
-## Before you start
+<Prereqs id="before-you-start" needs={[]}>
+  <li>A Google account you can <a href="/components/authorization/">authorize</a>, with edit access to the Google Drive folder you want to write to. The authorization grants the connector access to that account's Google Drive.</li>
+  <li>For a file converted to Google Sheets, a table within the <a href="https://spreadsheetpoint.com/google-sheets-limitations/">Google Sheets limits</a>.</li>
+</Prereqs>
 
-- A Google account you can [authorize](/components/authorization/), with edit access to the Google Drive folder you
-  want to write to. The authorization grants the connector access to that account's Google Drive.
-  <!-- VERIFY(Nikita): the README of keboola.wr-google-drive shows the OAuth scopes drive, userinfo.profile, userinfo.email and spreadsheets.readonly in its development setup; check that the production authorization asks for the same and name the access here. -->
-- For a file converted to Google Sheets, a table within the [Google Sheets limits](https://spreadsheetpoint.com/google-sheets-limitations/).
+{/* VERIFY(Nikita): the README of keboola.wr-google-drive shows the OAuth scopes drive, userinfo.profile, userinfo.email and spreadsheets.readonly in its development setup; check that the production authorization asks for the same and name the access here. */}
 
 ## Configuration
 [Create a new configuration](/components/configurations/#create-a-configuration) of the **Google Drive** data destination connector.
