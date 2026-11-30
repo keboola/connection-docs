@@ -8,17 +8,19 @@ description: 'Export an Excel sheet as a UTF-8 file that Storage accepts, and op
 search_keywords: [excel, csv, utf-8, export from excel, open csv in excel, import wizard, notepad]
 ---
 
+import Prereqs from '../../../../../components/Prereqs.astro';
+
 Two tasks for moving data between Microsoft Excel and Storage. The format Storage accepts and the format it produces are listed in [CSV files](/storage/tables/csv-files/).
 
-<!-- How-to-type page. Source: the Excel sections of the former CSV files page on main; text carried over and checked against it 2026-11-19. The Excel and Notepad steps were not re-run. -->
+{/* How-to-type page. Source: the Excel sections of the former CSV files page on main; text carried over and checked against it 2026-11-19. The Excel and Notepad steps were not re-run. */}
 
-<!-- VERIFY(Nikita): both tasks describe an older Excel on Windows. Current Excel can save as "CSV UTF-8 (Comma delimited)" and imports with Data > From Text/CSV. The old import wizard sets the encoding in a "File origin" field, where this page says "Unicode UTF-8". Check whether the Notepad conversion and the import wizard steps should be replaced. -->
+{/* VERIFY(Nikita): both tasks describe an older Excel on Windows. Current Excel can save as "CSV UTF-8 (Comma delimited)" and imports with Data > From Text/CSV. The old import wizard sets the encoding in a "File origin" field, where this page says "Unicode UTF-8". Check whether the Notepad conversion and the import wizard steps should be replaced. */}
 
-## Before you start
-
-- **Microsoft Excel on Windows.** The export task also uses Windows Notepad.
-- **To load a sheet:** a [bucket](/storage/buckets/) for the new table, and a project role that can change data in Storage (not ReadOnly; see [User roles](/management/project/users/#user-roles)).
-- **To open a table in Excel:** the table exported from Storage with the **CSV** file format (the export dialog defaults to GZIP); see [Export a table as one file](/storage/files/#export-a-table-as-one-file).
+<Prereqs id="before-you-start" needs={[]}>
+  <li><strong>Microsoft Excel on Windows.</strong> The export task also uses Windows Notepad.</li>
+  <li><strong>To load a sheet:</strong> a <a href="/storage/buckets/">bucket</a> for the new table, and a project role that can change data in Storage (not ReadOnly; see <a href="/management/project/users/#user-roles">User roles</a>).</li>
+  <li><strong>To open a table in Excel:</strong> the table exported from Storage with the <strong>CSV</strong> file format (the export dialog defaults to GZIP); see <a href="/storage/files/#export-a-table-as-one-file">Export a table as one file</a>.</li>
+</Prereqs>
 
 ## Export an Excel sheet as a file for Storage
 
@@ -42,7 +44,7 @@ but without using any non-standard Windows tools, the quickest is this:
 3. Import the resulting file into Keboola Storage as a tab-delimited file: open the bucket, click **Add Table**, and on
    the **Upload CSV File** tab select the file under **CSV file** (drag and drop or **Select File**). Enter a
    **Table Name**, replace the **Delimiter** (`,` by default) with a tab, and click **Create table**.
-   <!-- Checked 2026-11-20 in the UI of project 264: bucket → Add Table → dialog Create New Table in Bucket … → tab Upload CSV File with CSV file* (drag and drop or Select File, max 2 GB), Table Name*, Delimiter* (default ","), Enclosure (default '"'), Primary Key (optional) → Create table. The dialog notes that uploaded tables are non-typed; for a typed table, use the Create New Table tab first. Not checked: how a tab is typed into the Delimiter field. -->
+   {/* Checked 2026-11-20 in the UI of project 264: bucket → Add Table → dialog Create New Table in Bucket … → tab Upload CSV File with CSV file* (drag and drop or Select File, max 2 GB), Table Name*, Delimiter* (default ","), Enclosure (default '"'), Primary Key (optional) → Create table. The dialog notes that uploaded tables are non-typed; for a typed table, use the Create New Table tab first. Not checked: how a tab is typed into the Delimiter field. */}
 
    ![Screenshot -- Excel Export - KBC Import](/storage/tables/excel-export-3.png)
 

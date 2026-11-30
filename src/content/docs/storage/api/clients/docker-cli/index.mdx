@@ -8,6 +8,8 @@ redirect_from:
     - /integrate/storage/php-cli-client/
 ---
 
+import Prereqs from '../../../../../../components/Prereqs.astro';
+
 
 The Storage API Docker command line interface (CLI) client is a portable command line client which provides
 a simple implementation of [Storage API](https://api.keboola.com/?service=storage).
@@ -22,15 +24,15 @@ Currently, the client implements
 The client source is available in our [Github repository](https://github.com/keboola/storage-api-cli).
 The client docker image is available in the [Quay repository](https://quay.io/repository/keboola/storage-api-cli?tab=tags).
 
-<!-- How-to-type page. Source: keboola/connection-docs history; classified 2026-10-13. -->
+{/* How-to-type page. Source: keboola/connection-docs history; classified 2026-10-13. */}
 
-## Before you start
-
-- **Docker** on the machine where you run the client: [install Docker](https://docs.docker.com/get-docker/).
-- **A Storage API token** with write access to the bucket you load into; exporting needs read access. Create one in [API tokens](/management/project/tokens/#limited-tokens).
-- **An existing bucket**, such as `in.c-main`. `create-table` stops if the bucket does not exist or the token cannot access it. To create one, see [Buckets](/storage/buckets/).
-- **The CSV file** in the local folder you mount into the container (the examples mount the current directory as `/data`).
-- **Your stack's URL** if your project is not on `connection.keboola.com`. The list is in [Stacks](/overview/#stacks).
+<Prereqs id="before-you-start" needs={[]}>
+  <li><strong>Docker</strong> on the machine where you run the client: <a href="https://docs.docker.com/get-docker/">install Docker</a>.</li>
+  <li><strong>A Storage API token</strong> with write access to the bucket you load into; exporting needs read access. Create one in <a href="/management/project/tokens/#limited-tokens">API tokens</a>.</li>
+  <li><strong>An existing bucket</strong>, such as <code>in.c-main</code>. <code>create-table</code> stops if the bucket does not exist or the token cannot access it. To create one, see <a href="/storage/buckets/">Buckets</a>.</li>
+  <li><strong>The CSV file</strong> in the local folder you mount into the container (the examples mount the current directory as <code>/data</code>).</li>
+  <li><strong>Your stack's URL</strong> if your project is not on <code>connection.keboola.com</code>. The list is in <a href="/overview/#stacks">Stacks</a>.</li>
+</Prereqs>
 
 ## Running in Docker
 To print available commands:

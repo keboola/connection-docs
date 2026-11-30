@@ -7,13 +7,15 @@ description: 'Bring data another Snowflake account shares with you into Keboola:
 slug: 'storage/byodb/snowflake-secure-data-sharing'
 ---
 
+import Prereqs from '../../../../../components/Prereqs.astro';
+
 :::caution
 Important: This feature is currently available in BETA.
 :::
 
 This guide shows how to import a Snowflake share into Keboola: the producer account shares a database, your consumer account creates a database from the share, and you register its schema as an [external dataset](/storage/byodb/external-buckets/). To share a Keboola bucket with other Snowflake accounts instead, use [Bucket Exposure in share mode](/storage/bucket-exposure/snowflake-share/).
 
-<!-- How-to-type page. Source: this page as it stood on main; the lede and the link to the register page are new, and the two limitations sections are merged. Structure checked 2026-11-19, facts not re-verified. -->
+{/* How-to-type page. Source: this page as it stood on main; the lede and the link to the register page are new, and the two limitations sections are merged. Structure checked 2026-11-19, facts not re-verified. */}
 
 The producer shares a database and its objects with one or more accounts by creating a share. Currently, Keboola supports granting privileges directly to a share, specifically for tables, external tables, views, secure views, and secure materialized views. For further reference, consult the [Snowflake documentation](https://docs.snowflake.com/en/user-guide/data-sharing-gs#grant-privileges-directly-to-a-share).
 
@@ -22,12 +24,12 @@ The process involves **two roles**:
 - **Producer:** The Snowflake account that owns and shares the data.
 - **Consumer:** The Snowflake account that accesses the shared data.
 
-## Before you start
-
-- **A Keboola project that runs on your own Snowflake account** ([BYODB](/storage/byodb/)). That account is the consumer. External datasets work only with BYODB.
-- **Access to the producer account**, or someone there who runs the producer steps. Snowflake lists the privileges in [Create and configure shares](https://docs.snowflake.com/en/user-guide/data-sharing-provider).
-- **In the consumer account, the `ACCOUNTADMIN` role, or a role with the `IMPORT SHARE` and `CREATE DATABASE` privileges.** Granting `IMPORTED PRIVILEGES` on the new database also needs its ownership or `MANAGE GRANTS`. See [Enable non-ACCOUNTADMIN roles to perform data sharing tasks](https://docs.snowflake.com/en/user-guide/security-access-privileges-shares).
-- **The objects to share in the producer account:** tables, external tables, views, secure views or secure materialized views.
+<Prereqs id="before-you-start" needs={[]}>
+  <li><strong>A Keboola project that runs on your own Snowflake account</strong> (<a href="/storage/byodb/">BYODB</a>). That account is the consumer. External datasets work only with BYODB.</li>
+  <li><strong>Access to the producer account</strong>, or someone there who runs the producer steps. Snowflake lists the privileges in <a href="https://docs.snowflake.com/en/user-guide/data-sharing-provider">Create and configure shares</a>.</li>
+  <li><strong>In the consumer account, the <code>ACCOUNTADMIN</code> role, or a role with the <code>IMPORT SHARE</code> and <code>CREATE DATABASE</code> privileges.</strong> Granting <code>IMPORTED PRIVILEGES</code> on the new database also needs its ownership or <code>MANAGE GRANTS</code>. See <a href="https://docs.snowflake.com/en/user-guide/security-access-privileges-shares">Enable non-ACCOUNTADMIN roles to perform data sharing tasks</a>.</li>
+  <li><strong>The objects to share in the producer account:</strong> tables, external tables, views, secure views or secure materialized views.</li>
+</Prereqs>
 
 ## Producer Workflow
 As the producer, your role involves creating the share, adding the necessary database objects, and granting access to consumer accounts. Follow these steps to configure the share:

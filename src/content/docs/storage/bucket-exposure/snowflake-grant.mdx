@@ -7,23 +7,26 @@ sidebar:
 description: 'Create a grant-mode bucket exposure on Snowflake: the rules for grantee roles, changing the role list, what a revoke removes, and how to check access.'
 ---
 
+import Prereqs from '../../../../components/Prereqs.astro';
+
 On a Snowflake project, [Bucket Exposure](/storage/bucket-exposure/) gives **roles that already exist in your Snowflake
 account** read access to one bucket. Use it when a tool outside Keboola — a Databricks
 federated query, a BI tool, your own data warehouse users — should read one bucket directly,
 instead of copying the data out with a writer or giving it the project's read-only role,
 which sees the whole project.
 
-<!-- How-to-type page. Source: the "Snowflake Grant Mode" section of the Bucket Exposure page as it stood on main before the split. Structure checked 2026-11-19, facts not re-verified. -->
+{/* How-to-type page. Source: the "Snowflake Grant Mode" section of the Bucket Exposure page as it stood on main before the split. Structure checked 2026-11-19, facts not re-verified. */}
 
 To share the bucket with other Snowflake accounts instead, use [share mode](/storage/bucket-exposure/snowflake-share/).
 
-## Before you start
+<Prereqs id="before-you-start" needs={[]}>
+  <li><strong>A Snowflake backend that is your own account</strong> (<a href="/storage/byodb/">BYODB</a>), or an account Keboola runs for your organization alone. Grant mode is not available on Keboola's shared Snowflake accounts or in Snowflake Partner Connect projects.</li>
+  <li><strong>Bucket Exposure enabled for the project.</strong> It is in beta; Keboola Support turns it on, as the note at the top of the <a href="/storage/bucket-exposure/">Bucket Exposure overview</a> says.</li>
+  <li><strong>An organization member, or a project admin with the Share role</strong>, the same people who can <a href="/catalog/share-and-link/">share a bucket</a> inside Keboola, using a token that can manage the bucket (your master token can).</li>
+  <li><strong>The grantee roles</strong>, already created in your Snowflake account. Keboola does not create roles; the other rules for them are in step 2 below.</li>
+</Prereqs>
 
-- **A Snowflake backend that is your own account** ([BYODB](/storage/byodb/)), or an account Keboola runs for your organization alone. Grant mode is not available on Keboola's shared Snowflake accounts or in Snowflake Partner Connect projects.
-- **Bucket Exposure enabled for the project.** It is in beta; Keboola Support turns it on, as the note at the top of the [Bucket Exposure overview](/storage/bucket-exposure/) says.
-- **An organization member, or a project admin with the Share role**, the same people who can [share a bucket](/catalog/share-and-link/) inside Keboola, using a token that can manage the bucket (your master token can).
-  <!-- Checked 2026-11-27 in the Storage API spec: POST /v2/storage/buckets/{bucketId}/listing serves BigQuery and Snowflake exposures with one gate (MANAGE privilege on the bucket, and an admin in the bucket's organization or with the share role), also on PATCH and DELETE. -->
-- **The grantee roles**, already created in your Snowflake account. Keboola does not create roles; the other rules for them are in step 2 below.
+{/* Checked 2026-11-27 in the Storage API spec: POST /v2/storage/buckets/{bucketId}/listing serves BigQuery and Snowflake exposures with one gate (MANAGE privilege on the bucket, and an admin in the bucket's organization or with the share role), also on PATCH and DELETE. */}
 
 ## Create a grant-mode exposure
 

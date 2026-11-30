@@ -11,25 +11,27 @@ redirect_from:
     - /storage/tables/uploads/
 ---
 
+import Prereqs from '../../../../components/Prereqs.astro';
+
 The *File Storage* is available in the **Files** section of Storage and contains all raw files uploaded to your project. This page shows how to upload a file, pass it on with a link and export a table as one file, and lists the limits.
 
-<!-- How-to-type page. Source: the former Files and Table import and export pages on main; text carried over and checked against them 2026-11-19. -->
+{/* How-to-type page. Source: the former Files and Table import and export pages on main; text carried over and checked against them 2026-11-19. */}
 
 Files also keeps the CSV files behind table imports and exports, so it holds a history of the data loaded into your
 tables. How tables pass through Files is explained in the [Storage overview](/storage/#how-tables-pass-through-file-storage).
 
-## Before you start
-
-- **A project role that can change data in Storage**, to upload or delete files. The ReadOnly role can't; see [User roles](/management/project/users/#user-roles).
-- **A file of up to 2 GB** to upload. Larger files need a sliced upload; see [Limits](#limits).
-- **A table in Storage**, to export it as one file.
+<Prereqs id="before-you-start" needs={[]}>
+  <li><strong>A project role that can change data in Storage</strong>, to upload or delete files. The ReadOnly role can't; see <a href="/management/project/users/#user-roles">User roles</a>.</li>
+  <li><strong>A file of up to 2 GB</strong> to upload. Larger files need a sliced upload; see <a href="#limits">Limits</a>.</li>
+  <li><strong>A table in Storage</strong>, to export it as one file.</li>
+</Prereqs>
 
 ## Upload a file
 
 **Goal:** an arbitrary file stored in your project, with the tags and the retention you choose.
 
 1. Select the **Files** tab in Storage and then click **Upload Files** in the top right corner.
-   <!-- Checked 2026-11-20: button "Upload Files", dialog "Upload new files", checkbox "Store permanently", button "Start upload" (active once a file is selected), read from the Aug 2024 screenshots files.png and files-detail.png. -->
+   {/* Checked 2026-11-20: button "Upload Files", dialog "Upload new files", checkbox "Store permanently", button "Start upload" (active once a file is selected), read from the Aug 2024 screenshots files.png and files-detail.png. */}
 
    ![Screenshot - File uploads](/storage/files/files.png)
 
@@ -63,7 +65,7 @@ they uploaded themselves.
 **Goal:** download a file from Files, get a link to it that you can pass on, or delete it.
 
 1. Select the **Files** tab in Storage and find the file in the list. The search box above the list filters it; its placeholder, `tags:tag`, shows how to search by tag.
-   <!-- Checked 2026-11-20: search box "Search: tags:tag" above the Files list, Aug 2024 screenshot files.png. -->
+   {/* Checked 2026-11-20: search box "Search: tags:tag" above the Files list, Aug 2024 screenshot files.png. */}
 2. For each file in Files, you can
 
    - *copy* its download link with the copy icon next to the file name,
@@ -72,7 +74,7 @@ they uploaded themselves.
 
    The download and bin icons appear when you point at the row.
 
-   <!-- Checked 2026-11-20: copy icon by the file name, download and bin icons at the row end on hover, Aug 2024 screenshot files-download-file.png; tooltip names not read. -->
+   {/* Checked 2026-11-20: copy icon by the file name, download and bin icons at the row end on hover, Aug 2024 screenshot files-download-file.png; tooltip names not read. */}
 
    ![Screenshot - File upload detail](/storage/files/files-download-file.png)
 
@@ -117,17 +119,17 @@ The [Storage overview](/storage/#how-tables-pass-through-file-storage) explains 
    merged files, always export them this way.
 3. In the **Export table** dialog, choose the **File Format**: **GZIP (CSV)** (the default), **CSV** or **XLSX**, and
    click **Export**.
-   <!-- Checked 2026-11-20 in the UI of project 264: ⋮ (More actions) → Export table → dialog Export table with File Format GZIP (CSV) / CSV / XLSX → Export. The table list also has a bulk Export button. -->
+   {/* Checked 2026-11-20 in the UI of project 264: ⋮ (More actions) → Export table → dialog Export table with File Format GZIP (CSV) / CSV / XLSX → Export. The table list also has a bulk Export button. */}
 
    ![Screenshot - Export table](/storage/tables/table-export.png)
-   <!-- TODO(human-review, Nikita): this screenshot shows the older UI with an "Actions" menu; replace it with the current ⋮ → Export table dialog. -->
+   {/* TODO(human-review, Nikita): this screenshot shows the older UI with an "Actions" menu; replace it with the current ⋮ → Export table dialog. */}
 4. Wait while the table header shows **Preparing export**. When the toast "Table … is ready to download." appears,
    click **Download Now**.
 
 **Result:** one merged file with the table data, downloaded in the format you chose.
 
 **Check:** **Storage → Files** also lists the merged export, tagged `storage-merged-export`, which Keboola keeps for 14 days. The raw export tagged `table-export` expires after a day.
-<!-- Checked 2026-11-20 in the UI of project 264: after Export the header shows Preparing export, then the toast "Table … is ready to download." with Download Now / Dismiss. Storage → Files then lists two .csv.gz files: one tagged table-export (expires in 1 day) and one storage-merged-export (expires in 14 days). Earlier API check: a table export through the Storage API creates a file in Files, sliced on Snowflake even for a 3-row table. -->
+{/* Checked 2026-11-20 in the UI of project 264: after Export the header shows Preparing export, then the toast "Table … is ready to download." with Download Now / Dismiss. Storage → Files then lists two .csv.gz files: one tagged table-export (expires in 1 day) and one storage-merged-export (expires in 14 days). Earlier API check: a table export through the Storage API creates a file in Files, sliced on Snowflake even for a 3-row table. */}
 
 ## Limits
 

@@ -7,21 +7,24 @@ sidebar:
 description: 'Create a share-mode bucket exposure on Snowflake: which accounts can consume it, the SQL the consumer runs, repairing shares, and removing access.'
 ---
 
+import Prereqs from '../../../../components/Prereqs.astro';
+
 Share mode of [Bucket Exposure](/storage/bucket-exposure/) publishes one bucket to **other Snowflake accounts** through Snowflake Secure Data
 Sharing. Use it when a team or a partner works in its own Snowflake account and should query
 the bucket there, without a writer that copies the data.
 
-<!-- How-to-type page. Source: the "Snowflake Share Mode" section of the Bucket Exposure page as it stood on main before the split. Structure checked 2026-11-19, facts not re-verified. -->
+{/* How-to-type page. Source: the "Snowflake Share Mode" section of the Bucket Exposure page as it stood on main before the split. Structure checked 2026-11-19, facts not re-verified. */}
 
-## Before you start
+<Prereqs id="before-you-start" needs={[]}>
+  <li><strong>A Snowflake backend that is your own account</strong> (<a href="/storage/byodb/">BYODB</a>) or an account Keboola runs for your organization alone, the same requirement as <a href="/storage/bucket-exposure/snowflake-grant/">grant mode</a>.</li>
+  <li><strong>Bucket Exposure enabled for the project.</strong> It is in beta; Keboola Support turns it on, as the note at the top of the <a href="/storage/bucket-exposure/">Bucket Exposure overview</a> says.</li>
+  <li><strong>The share-mode project feature.</strong> Share mode needs its own feature, because each share makes the bucket readable from another account. Contact Keboola Support to have it enabled.</li>
+  <li><strong>An organization member, or a project admin with the Share role</strong>, the same people who can <a href="/catalog/share-and-link/">share a bucket</a> inside Keboola, using a token that can manage the bucket (your master token can).</li>
+  <li><strong>The consumer accounts' identifiers</strong> in the <code>&lt;ORGANIZATION&gt;.&lt;ACCOUNT&gt;</code> form. The accounts must be in the same Snowflake region and cloud as yours: see <a href="#which-accounts-can-consume-a-share">Which accounts can consume a share</a>.</li>
+  <li><strong><code>CREATE SHARE</code> and <code>MANAGE SHARE TARGET</code> with grant option</strong> for the backend's administrative role. An account connected to Keboola before these were part of the setup lacks them: see <a href="#privileges-the-projects-role-gets">Privileges the project's role gets</a>.</li>
+</Prereqs>
 
-- **A Snowflake backend that is your own account** ([BYODB](/storage/byodb/)) or an account Keboola runs for your organization alone, the same requirement as [grant mode](/storage/bucket-exposure/snowflake-grant/).
-- **Bucket Exposure enabled for the project.** It is in beta; Keboola Support turns it on, as the note at the top of the [Bucket Exposure overview](/storage/bucket-exposure/) says.
-- **The share-mode project feature.** Share mode needs its own feature, because each share makes the bucket readable from another account. Contact Keboola Support to have it enabled.
-- **An organization member, or a project admin with the Share role**, the same people who can [share a bucket](/catalog/share-and-link/) inside Keboola, using a token that can manage the bucket (your master token can).
-  <!-- Checked 2026-11-27 in the Storage API spec: POST /v2/storage/buckets/{bucketId}/listing serves BigQuery and Snowflake exposures with one gate (MANAGE privilege on the bucket, and an admin in the bucket's organization or with the share role), also on PATCH and DELETE. -->
-- **The consumer accounts' identifiers** in the `<ORGANIZATION>.<ACCOUNT>` form. The accounts must be in the same Snowflake region and cloud as yours: see [Which accounts can consume a share](#which-accounts-can-consume-a-share).
-- **`CREATE SHARE` and `MANAGE SHARE TARGET` with grant option** for the backend's administrative role. An account connected to Keboola before these were part of the setup lacks them: see [Privileges the project's role gets](#privileges-the-projects-role-gets).
+{/* Checked 2026-11-27 in the Storage API spec: POST /v2/storage/buckets/{bucketId}/listing serves BigQuery and Snowflake exposures with one gate (MANAGE privilege on the bucket, and an admin in the bucket's organization or with the share role), also on PATCH and DELETE. */}
 
 ## Create a share-mode exposure
 
@@ -215,7 +218,7 @@ were part of the setup, the job fails with an error that names that role:
   Replace `<ROLE>` with the administrative role the error names (typically `KEBOOLA_STORAGE`).
 - On an account **Keboola runs for your organization**, contact Keboola support.
 
-<!-- Checked 2026-11-20: statements match the Data Gateway setup page (components/applications/data-gateway/index.md); the error text itself is not public. -->
+{/* Checked 2026-11-20: statements match the Data Gateway setup page (components/applications/data-gateway/index.md); the error text itself is not public. */}
 
 ### What a consumer account gets
 
