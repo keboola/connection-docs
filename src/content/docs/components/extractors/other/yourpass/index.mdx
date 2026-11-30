@@ -19,11 +19,10 @@ to Keboola.
 {/* How-to-type page. Source: keboola/connection-docs history; classified 2026-10-13. */}
 
 <Prereqs id="before-you-start" needs={[]}>
-  <li>YourPass API credentials: your YourPass user name (email) and password, your client ID and, if your client has one, the client secret.</li>
-  <li>The project or template IDs, if you want only some passes.</li>
+  <li><strong>A YourPass user that signs in with an email and password</strong> (not a federated identity), for the environment you choose (production or sandbox). The client ID is the one published in the <a href="https://doc.yourpass.eu/">YourPass API docs</a>; leave the client secret empty. Projects that require multi-factor authentication can't be read this way.</li>
 </Prereqs>
 
-{/* VERIFY(Nikita): where a YourPass customer gets the client ID and secret (YourPass support, or a self-service setting?). */}
+{/* Checked 2026-11-30: doc.yourpass.eu, section OAuth2 - Resource Owner Password Credentials: a published client ID, an empty secret, no federated identities, no listing of passes in projects that require MFA. */}
 
 ## Configuration
 [Create a new configuration](/components/configurations/#create-a-configuration) of the **YourPasss** connector.

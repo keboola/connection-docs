@@ -16,17 +16,20 @@ In order to be able to use this connector, you have to create a permanent link t
 
 {/* How-to-type page. Source: keboola/connection-docs history; classified 2026-10-13. */}
 
-## Before you start
+<Prereqs id="before-you-start" needs={[]}>
+  <li><strong>Access to your Shoptet administration,</strong> where you create the exports.</li>
+  <li><strong>A permanent link (permalink) for each export</strong> you want to download, set to CSV format. Other formats do not work. See <a href="#create-a-permanent-link">Create a permanent link</a>.</li>
+  <li><strong>The file charset and delimiter</strong> set in your exports. The connector needs both to read the files and converts them to UTF-8.</li>
+</Prereqs>
 
-- Access to your Shoptet administration, where you create the exports.
-- A permanent link (permalink) for each export you want to download, set to CSV format. The steps follow.
+{/* VERIFY(Nikita): which Shoptet administration right a user needs to create exports and their permalinks; Shoptet's admin-rights docs settle it. */}
+
+## Create a permanent link
 
 For example, to create a permanent link for Orders, go to Orders > Export in your Shoptet administration page and at the bottom of the page, you can see the option to create the permanent link. This link is a direct download link to the csv file that you will use in component's configuration. To see how the report looks like, you can visit this link using your browser and it will automatically get downloaded to your computer.
 
 The link will look something like this: 
 `https://keboola.com/export/orders.csv?patternId=-9&partnerId=12&hash=3323211c346061e3d9abfadf1738a2a6661af830979b46111149664973d696a8`
-
-**The export must be set to csv format, other formats will not work.**
 
 ![Screenshot - Export Config](/components/extractors/marketing-sales/shoptet/export_config.png)
 

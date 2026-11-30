@@ -16,12 +16,12 @@ This component extracts layout data from [FileMaker](https://www.claris.com/file
 {/* How-to-type page. Source: keboola/connection-docs history; classified 2026-10-13. */}
 
 <Prereqs id="before-you-start" needs={[]}>
-  <li>A database set up for FileMaker Data API access by <a href="https://help.claris.com/en/data-api-guide/content/prepare-databases-for-access.html">creating specific layouts</a>. The connector reads data through these layouts.</li>
-  <li>The host URL of the FileMaker server, and a user name and password for an account that may use the Data API.</li>
-  <li>The FileMaker server must be reachable over HTTPS from <a href="/components/ip-addresses/">Keboola's IP addresses</a>.</li>
+  <li><strong>A FileMaker database with layouts that show the fields you want.</strong> The connector reads data through layouts; Claris recommends <a href="https://help.claris.com/en/data-api-guide/content/prepare-databases-for-access.html">a layout made for Data API access</a>.</li>
+  <li><strong>The host URL of the FileMaker server,</strong> and a user name and password for an account whose privilege set has the extended privilege <em>Access via FileMaker Data API</em> (<code>fmrest</code>).</li>
+  <li><strong>The FileMaker server reachable from the internet over HTTPS.</strong> If a firewall restricts access, allow <a href="/components/ip-addresses/">Keboola's IP addresses</a>.</li>
 </Prereqs>
 
-{/* VERIFY(Nikita): that the account needs the fmrest ("Access via FileMaker Data API") extended privilege; Claris docs say so, the component code does not check it. */}
+{/* Checked 2026-11-30: Claris FileMaker Data API Guide, help.claris.com/en/data-api-guide/content/enable-access.html: the fmrest extended privilege must be enabled in each database the Data API accesses. */}
 
 
 ## Configuration

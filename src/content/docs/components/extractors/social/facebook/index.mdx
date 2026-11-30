@@ -19,8 +19,7 @@ The feed, comments and likes come from the Page [feed](https://developers.facebo
 {/* How-to-type page. Source: keboola/connection-docs history; classified 2026-10-13. */}
 
 <Prereqs id="before-you-start" needs={[]}>
-  <li>A Facebook account with access to the Pages you want to extract. You sign in with it when you authorize the configuration, and grant the permissions the consent dialog asks for. Alternatively, have a manually generated access token ready for <strong>Direct token insert</strong>.</li>
-  <li>Some knowledge of the <a href="https://developers.facebook.com/docs/graph-api/using-graph-api">Graph API</a>: each query is a Graph API request.</li>
+  <li><strong>A Facebook account with access to each Page you want to extract:</strong> at least the Analyze task for Insights, and Create content, Moderate or Manage for the feed, comments and likes. You sign in with it when you authorize the configuration, and grant the permissions the consent dialog asks for. Alternatively, have a manually generated access token ready for <strong>Direct token insert</strong>.</li>
 </Prereqs>
 
 {/* VERIFY(Nikita): the permissions the Keboola app requests today; manage_pages was replaced by pages_read_engagement and related permissions in Graph API v7+. Not found in keboola/component-meta. */}

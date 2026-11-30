@@ -22,20 +22,10 @@ The IMAP protocol offers several advantages:
 - It is compatible with *almost* any provider that supports **basic authentication**, including Gmail and others.
 
 <Prereqs id="before-you-start" needs={[]}>
-  <li>The IMAP service enabled on the mailbox. The connector signs in with a user name and password only. For MS Outlook (Office 365), use <a href="/components/extractors/communication/ms-outlook/">MS Outlook IMAP Email Content and Attachments</a> instead.</li>
-  <li>Your IMAP user name and password, and the hostname and port of your IMAP server. Check with your email provider if you need more details. For Gmail, create an app password as in the <a href="#example-using-gmail-account">Gmail example</a> below.</li>
-  <li>The connector reads the root <code>INBOX</code> folder. If labels or filters in your mail provider (Gmail, for example) move messages to another folder, note its name for the <strong>IMAP Folder</strong> setting.</li>
-  <li>If your mail server accepts connections only from known addresses, allow <a href="/components/ip-addresses/">Keboola's IP addresses</a>.</li>
+  <li><strong>IMAP enabled on the mailbox.</strong> The connector signs in with a user name and password only. For MS Outlook (Office 365), use <a href="/components/extractors/communication/ms-outlook/">MS Outlook IMAP Email Content and Attachments</a> instead.</li>
+  <li><strong>Your IMAP user name and password, and the hostname and port of your IMAP server.</strong> Check with your email provider if you need more details. For Gmail, use an app password, which needs 2-Step Verification turned on; see the <a href="#example-using-gmail-account">Gmail example</a>.</li>
+  <li><strong>Keboola's IP addresses allowed on your mail server,</strong> if it accepts connections only from known addresses. See <a href="/components/ip-addresses/">IP addresses</a>.</li>
 </Prereqs>
-
-### Example using Gmail account
-
-- Enable and create an [app password](https://support.google.com/accounts/answer/185833?hl=en) specifically for this integration. Name it, for instance, `Keboola extractor`.
-- Enter your email address in the `Username` field.
-- Enter the generated app password in the `Password` field.
-- In the `IMAP host field`, enter the Gmail IMAP address: `imap.gmail.com`.
-- Use port `993`.
-
 
 ## Features
 
@@ -58,6 +48,14 @@ The IMAP protocol offers several advantages:
 Fill in the `Username`, `Password`, `Hostname`, and `Port` of your provider's IMAP server. See the [Gmail example](#example-using-gmail-account) for guidance.
 
 ![Screenshot - Auth configuration](/components/extractors/communication/email-imap/auth.png)
+
+### Example using Gmail account
+
+- Enable and create an [app password](https://support.google.com/accounts/answer/185833?hl=en) specifically for this integration. Name it, for instance, `Keboola extractor`.
+- Enter your email address in the `Username` field.
+- Enter the generated app password in the `Password` field.
+- In the `IMAP host field`, enter the Gmail IMAP address: `imap.gmail.com`.
+- Use port `993`.
 
 ## Row Configuration
 

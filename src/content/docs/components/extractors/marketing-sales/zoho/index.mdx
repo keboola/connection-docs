@@ -14,9 +14,8 @@ The connector calls the [Zoho Bulk Read APIs](https://www.zoho.com/crm/developer
 {/* How-to-type page. Source: keboola/connection-docs history; classified 2026-10-13. */}
 
 <Prereqs id="before-you-start" needs={[]}>
-  <li>A Zoho CRM user with access to the modules you want to extract. You sign in with it when you authorize the configuration, and you enter its email address afterwards.</li>
-  <li>Your Zoho <a href="https://help.zoho.com/portal/en/kb/commerce/user-guide/getting-started-with-zoho-commerce/articles/data-centers">data center</a>. You set it in the configuration's account settings, next to the user email.</li>
-  <li>The modules and fields you want. The row form lists their API names for you.</li>
+  <li><strong>A Zoho CRM user</strong> with access to the modules you want to extract. You sign in with it when you authorize the configuration, and you enter its email address afterwards.</li>
+  <li><strong>Your Zoho <a href="https://help.zoho.com/portal/en/kb/commerce/user-guide/getting-started-with-zoho-commerce/articles/data-centers">data center</a>:</strong> EU, US, IN, AU or JP. The connector does not support the UK, CA or CN data centers yet. You set it in the configuration's account settings.</li>
 </Prereqs>
 
 {/* VERIFY(Nikita): the OAuth scopes the Keboola Zoho app requests (ZohoCRM.bulk.read plus module read scopes?), and what "the email you used to generate the Self Client" means when the connector authorizes through Keboola's own app. */}

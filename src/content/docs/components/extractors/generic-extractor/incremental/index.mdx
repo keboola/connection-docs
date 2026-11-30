@@ -17,9 +17,9 @@ Extracting data incrementally is universally beneficial — it **speeds up the e
 [credits](/management/project/limits/#project-power--time-credits)).
 
 <Prereqs id="before-you-start" needs={[]}>
-  <li>A Generic Extractor configuration that already extracts the data in full.</li>
-  <li>An API that can filter by time, for example with a <code>modified_since</code> parameter. Check its documentation for such a parameter and the format it expects.</li>
-  <li>The columns that identify a row, if the API returns modified entries: you set them as the primary key in the <a href="/components/extractors/generic-extractor/configuration/config/mappings/">mappings</a>.</li>
+  <li><strong>A Generic Extractor configuration that already extracts the data in full.</strong></li>
+  <li><strong>An API that can filter by time,</strong> for example with a <code>modified_since</code> parameter. Check its documentation for such a parameter and the format it expects.</li>
+  <li><strong>The columns that identify a row,</strong> if the API returns modified entries: you set them as the primary key in the <a href="/components/extractors/generic-extractor/configuration/config/mappings/">mappings</a>.</li>
 </Prereqs>
 
 ## Options
@@ -44,10 +44,8 @@ Note that in this case more [credits](/management/project/limits/#project-power-
 In neither of these situations will the missing rows get deleted. If you want to do so, the only way is 
 to turn `incrementalOutput` to false and do full loads. 
 
-Using incremental loads obviously requires some support from the API. Generic Extractor supports incremental 
-loads by using [`previousStart`](/components/extractors/generic-extractor/functions/#parameters-context) and the
-[`time` function](/components/extractors/generic-extractor/functions/#time). Setting the primary key is done using
-[mappings](/components/extractors/generic-extractor/configuration/config/mappings/).
+Generic Extractor supports incremental loads by using [`previousStart`](/components/extractors/generic-extractor/functions/#parameters-context) and the
+[`time` function](/components/extractors/generic-extractor/functions/#time).
 
 ## Examples
 

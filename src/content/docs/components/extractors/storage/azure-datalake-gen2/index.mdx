@@ -20,8 +20,9 @@ you save them to Keboola Storage.
 {/* How-to-type page. Source: keboola/connection-docs history; classified 2026-10-13. */}
 
 <Prereqs id="before-you-start" needs={[]}>
-  <li>The storage account name and an account key of the Azure storage account, and the name of the file system (container) with your CSV files.</li>
-  <li>If the storage account's firewall limits access, allow <a href="/components/ip-addresses/">Keboola's IP addresses</a>.</li>
+  <li><strong>The storage account name and an account key</strong> of the Azure storage account, and the name of the file system (container) with your CSV files.</li>
+  <li><strong>Account key access (shared key authorization) allowed</strong> on the storage account. The connector signs in only with the account key, so it fails when <strong>Allow storage account key access</strong> is off.</li>
+  <li><strong>Keboola's IP addresses allowed,</strong> if the storage account's firewall limits access. See <a href="/components/ip-addresses/">IP addresses</a>. IP rules have no effect on requests from the same Azure region, so this doesn't work for a storage account in your stack's region (North Europe for the Azure stack).</li>
 </Prereqs>
 
 ## Configuration

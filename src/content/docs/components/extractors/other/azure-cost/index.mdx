@@ -15,9 +15,9 @@ to import cost and usage data of an [Azure subscription](https://techcommunity.m
 {/* How-to-type page. Service principal section added 2026-10-12 from the registry schema of `keboola.ex-azure-cost-management-sp` and the README of keboola/ex-azure-cost-management; the rest is the legacy page. */}
 
 <Prereqs id="before-you-start" needs={[]}>
-  <li>The Subscription ID of the Azure subscription whose costs you want.</li>
-  <li>Read access to Cost Management for that subscription, for whoever signs in: your Microsoft account with the OAuth connector, or a service principal with the <a href="#service-principal-variant">service principal variant</a>.</li>
-  <li>For the service principal variant, an app registered in your Microsoft Entra tenant, with its tenant ID, application (client) ID and a client secret.</li>
+  <li><strong>The Subscription ID</strong> of the Azure subscription whose costs you want.</li>
+  <li><strong>Read access to Cost Management</strong> for that subscription, for whoever signs in: your Microsoft account with the OAuth connector, or a service principal with the <a href="#service-principal-variant">service principal variant</a>.</li>
+  <li><strong>An app registered in your Microsoft Entra tenant,</strong> for the service principal variant only, with its tenant ID, application (client) ID and a client secret.</li>
 </Prereqs>
 
 ## Configuration

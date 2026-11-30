@@ -18,9 +18,8 @@ cannot, e.g., when moving data between two different [organizations](/management
 {/* How-to-type page. Source: keboola/connection-docs history; classified 2026-10-13. */}
 
 <Prereqs id="before-you-start" needs={[]}>
-  <li>Access to the source project with rights to create <a href="/management/project/tokens/">API tokens</a> there.</li>
-  <li>A token with read-only access to a single bucket in the source project, created as described below. Each bucket needs its own token and configuration.</li>
-  <li>The region (stack) of the source project.</li>
+  <li><strong>A Storage API token from the source project</strong> with <strong>read</strong> access to exactly one bucket, created as described in <a href="#prepare-api-token">Prepare API token</a>. Creating it needs the Admin or Share <a href="/management/project/users/">role</a> in the source project; otherwise ask someone who has it. Each bucket needs its own token and configuration.</li>
+  <li><strong>The region (stack)</strong> of the source project.</li>
 </Prereqs>
 
 ### Prepare API token

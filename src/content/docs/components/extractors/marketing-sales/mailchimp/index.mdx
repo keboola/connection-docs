@@ -18,12 +18,12 @@ importing data such as list and members, campaigns, automations, reports, report
 {/* How-to-type page. Source: keboola/connection-docs history; classified 2026-10-13. */}
 
 <Prereqs id="before-you-start" needs={[]}>
-  <li>A working <a href="https://login.mailchimp.com/signup/">Mailchimp</a> account filled with <a href="https://us13.admin.mailchimp.com/campaigns/">data</a>.</li>
-  <li>Your account username, its data center and an API key. The data center is the last part of the key, <code>us13</code> in the example below.</li>
+  <li><strong>A Mailchimp API key,</strong> created under Profile > Extras > API keys by a user with Manager permissions or higher. Copy it right away: Mailchimp shows the full key only once. Its data center is the part after the dash, <code>us13</code> in the example below.</li>
+  <li><strong>A username.</strong> Mailchimp does not check it, but the field can't be empty.</li>
 </Prereqs>
 
 ### Get API key
-To gain access to the Mailchimp API, log in to [Mailchimp](https://mailchimp.com/), go to your Account detail, and under Extras find the option to [generate your API Key](https://mailchimp.com/help/about-api-keys/).
+To gain access to the Mailchimp API, log in to [Mailchimp](https://mailchimp.com/), go to **Profile > Extras > API keys**, and [generate your API key](https://mailchimp.com/help/about-api-keys/).
 It will look like this: c40xxxxxxxxxxxxxxxxxxxxxxxxxxxxx-us13.
 
 ## Configuration

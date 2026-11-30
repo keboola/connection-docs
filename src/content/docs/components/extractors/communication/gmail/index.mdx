@@ -16,9 +16,8 @@ Setting it up takes two steps: authorize the Gmail account, then write the queri
 {/* How-to-type page. Source: keboola/connection-docs history; classified 2026-10-13. */}
 
 <Prereqs id="before-you-start" needs={[]}>
-  <li>A Google account with Gmail. You sign in with it when you authorize the configuration. The connector reads the mailbox and never changes it.</li>
-  <li>A Google Cloud project for custom OAuth credentials, the preferred option. Google treats mail access as sensitive and may refuse the default app. In the project, you enable the Gmail API and create an OAuth client ID, as described in <a href="#custom-oauth-credentials">Custom OAuth credentials</a>.</li>
-  <li>The messages you want, described with Gmail's <a href="https://support.google.com/mail/answer/7190?hl=en">search operators</a>.</li>
+  <li><strong>A Google account with the Gmail mailbox you want to read.</strong> You sign in with it when you authorize the configuration.</li>
+  <li><strong>A Google Cloud project, if Google blocks Keboola's app for your account.</strong> In it, you enable the Gmail API, configure the OAuth consent screen (for an External app, add yourself as a test user) and create an OAuth client ID. See <a href="#custom-oauth-credentials">Custom OAuth credentials</a>.</li>
 </Prereqs>
 
 {/* VERIFY(Nikita): the exact OAuth scope the connector requests (gmail.readonly?); it is set in the OAuth broker, not in keboola/gmail-extractor. */}

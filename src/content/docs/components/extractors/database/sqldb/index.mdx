@@ -27,9 +27,9 @@ in the section [Server Specific Notes](#server-specific-notes).
 {/* How-to-type page. Source: keboola/connection-docs history; classified 2026-10-13. */}
 
 <Prereqs id="before-you-start" needs={[]}>
-  <li>A database user that can read the tables and views you want to extract (<code>SELECT</code>). Snowflake also needs usage rights on the warehouse, database and schema; see <a href="#snowflake">Snowflake</a>.</li>
-  <li>The hostname, port, database name, user name and password (Snowflake also accepts a private key). Some servers have extra fields, listed in <a href="#server-specific-notes">Server Specific Notes</a>.</li>
-  <li>The database must accept connections from <a href="/components/ip-addresses/">Keboola's IP addresses</a>. To avoid exposing the server to the Internet, consider <a href="/components/extractors/database/#connecting-to-database">setting up an SSH tunnel</a> instead.</li>
+  <li><strong>A database user that can read the tables and views you want to extract</strong> (<code>SELECT</code>). Snowflake also needs usage rights on the warehouse, database and schema; see <a href="#snowflake">Snowflake</a>.</li>
+  <li><strong>The hostname, port, database name, user name and password</strong> (Snowflake also accepts a private key). Some servers have extra fields, listed in <a href="#server-specific-notes">Server Specific Notes</a>.</li>
+  <li><strong>The database reachable from Keboola,</strong> either from <a href="/components/ip-addresses/">Keboola's IP addresses</a> or through an <a href="/components/extractors/database/#connecting-to-database">SSH tunnel</a> if you don't want to expose it to the internet.</li>
 </Prereqs>
 
 ## Initial Setup

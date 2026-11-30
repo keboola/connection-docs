@@ -16,10 +16,10 @@ The connector calls the [Stripe API](https://stripe.com/docs/api).
 {/* How-to-type page. Source: keboola/connection-docs history; classified 2026-10-13. */}
 
 <Prereqs id="before-you-start" needs={[]}>
-  <li>A Stripe <a href="https://stripe.com/docs/api#authentication">API key</a> from the <a href="https://dashboard.stripe.com/login?redirect=%2Faccount%2Fapikeys">Stripe dashboard</a>.</li>
+  <li><strong>A Stripe API key.</strong> A <a href="https://docs.stripe.com/keys/restricted-api-keys">restricted key</a> with <strong>Read</strong> access to the objects you extract (charges, customers, balance, disputes, events, refunds, transfers) is enough; you don't need the full secret key. Create it on the <a href="https://dashboard.stripe.com/apikeys">API keys</a> page.</li>
 </Prereqs>
 
-{/* VERIFY(Nikita): whether a restricted key with read-only access to the objects in the templates works, so readers don't have to hand over the full secret key. */}
+{/* Checked 2026-11-30: the templates only GET charges, customers, balance/history, disputes, events, refunds and transfers (keboola/components ex-stripe/templates); Stripe docs, Restricted API keys: all Stripe APIs accept restricted keys, and GET needs Read. */}
 
 ## Configuration
 [Create a new configuration](/components/configurations/#create-a-configuration) of the **Stripe** connector.

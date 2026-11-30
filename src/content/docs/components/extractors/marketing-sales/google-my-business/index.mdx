@@ -11,15 +11,13 @@ import Prereqs from '../../../../../../components/Prereqs.astro';
 
 
 
-The Google account you authorize must have access to every [Google Business profile](https://www.google.com/business/) location you want to read.
-
 {/* How-to-type page. Source: keboola/connection-docs history; classified 2026-10-13. */}
 
 <Prereqs id="before-you-start" needs={[]}>
-  <li>A Google account with access to the locations you want to read. To see which locations your account can access, visit <a href="https://business.google.com/locations">business.google.com/locations</a>. The connector asks for access to the Business Profile APIs (scope <code>https://www.googleapis.com/auth/business.manage</code>).</li>
+  <li><strong>A Google account that is an Owner or Manager</strong> of each <a href="https://www.google.com/business/">Google Business Profile</a> you want to read. To see which ones it can access, visit <a href="https://business.google.com/locations">business.google.com/locations</a>.</li>
 </Prereqs>
 
-{/* VERIFY(Nikita): whether a location Manager role is enough. */}
+{/* Checked 2026-11-30: Google Business Profile roles (support.google.com/business/answer/3403100), a Manager has the Owner's access except user management and deleting the profile. */}
 
 ## Configuration
 [Create a new configuration](/components/configurations/#create-a-configuration) of the **Google My Business** connector.

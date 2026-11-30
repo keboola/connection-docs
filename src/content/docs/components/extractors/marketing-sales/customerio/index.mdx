@@ -14,14 +14,17 @@ The connector calls the [Customer IO Beta API](https://customer.io/docs/api/#tag
 {/* How-to-type page. Source: keboola/connection-docs history; classified 2026-10-13. */}
 
 <Prereqs id="before-you-start" needs={[]}>
-  <li>A Customer.io App API key. The connector authenticates with this bearer token.</li>
-  <li>Your account's region (US or EU), which you select next to the key.</li>
+  <li><strong>A Customer.io private key</strong> (<code>sk_…</code>) or an existing App API key. Only an Account Admin, or a member with the <em>Manage API credentials</em> permission, can create a key; see <a href="#get-api-key">Get API key</a>.</li>
+  <li><strong>Your account's region</strong> (US or EU), which you select next to the key.</li>
 </Prereqs>
 
+{/* VERIFY(Nikita): nobody has run a private key (sk_…) against the /v1/api beta endpoints the connector calls; one read-only GET with a private key settles it. */}
+
 ### Get API key
-To use this connector, you need a bearer token, known as an App API Key from Customer.io. You can generate a key with 
-a defined scope in [your account settings](https://fly.customer.io/settings/api_credentials?keyType=app).
-Learn more about [bearer authorization in Customer.io](https://customer.io/docs/managing-credentials).
+To use this connector, you need a bearer token from Customer.io: a private key, or an App API key you already have.
+Customer.io no longer lets you create new App API keys. Create a private key in [your account settings](https://fly.customer.io/settings/api_credentials);
+only an Account Admin, or a member with the **Manage API credentials** permission, can do it.
+Learn more about [managing credentials in Customer.io](https://docs.customer.io/accounts-and-workspaces/managing-credentials/).
 
 ## Configuration
 [Create a new configuration](/components/configurations/#create-a-configuration) of the **Customer IO** connector.

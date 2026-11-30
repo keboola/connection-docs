@@ -18,10 +18,9 @@ Follow these steps to configure it.
 {/* How-to-type page. Source: keboola/connection-docs history; classified 2026-10-13. */}
 
 <Prereqs id="before-you-start" needs={[]}>
-  <li>A database user that can read the collections you want to export, and the connection details: host and port (or a <code>mongodb+srv</code> or custom connection URI), database, and the authentication database and mechanism if they are not the defaults.</li>
-  <li>TLS certificates, if your server requires an encrypted connection: the CA certificate, and the client certificate and key when the server checks them.</li>
-  <li>The server must accept connections from <a href="/components/ip-addresses/">Keboola's IP addresses</a>, or you connect through an <a href="/components/extractors/database/#connecting-to-database">SSH tunnel</a>.</li>
-  <li>Basic JSON. Queries, sorting and mappings are written in JSON.</li>
+  <li><strong>A database user that can read the collections you want to export,</strong> and the connection details: host and port (or a <code>mongodb+srv</code> or custom connection URI), database, and the authentication database and mechanism if they are not the defaults.</li>
+  <li><strong>TLS certificates,</strong> if your server requires an encrypted connection: the CA certificate, and the client certificate and key when the server checks them.</li>
+  <li><strong>The server reachable from Keboola,</strong> either from <a href="/components/ip-addresses/">Keboola's IP addresses</a> or through an <a href="/components/extractors/database/#connecting-to-database">SSH tunnel</a>.</li>
 </Prereqs>
 
 ## Set Up Database Credentials

@@ -16,16 +16,15 @@ Pagination breaks a result with a large number of items into separate pages and 
 many API calls. 
 
 In the previous part of the tutorial, you [fetched campaigns from 
-the MailChimp API](/components/extractors/generic-extractor/tutorial/). If you created a new account, chances are that you probably have 
-only one campaign. You should now create some more campaigns (you do not have to configure them anyhow).
+the MailChimp API](/components/extractors/generic-extractor/tutorial/).
 
 If the API has consistent pagination for all resources (which the
 [MailChimp API has](https://mailchimp.com/developer/marketing/docs/methods-parameters/#pagination)),
 then the pagination is defined in the `Pagination` section of the endpoint configuration (or in the `api` section in the underlying JSON).
 
 <Prereqs id="before-you-start" needs={[]}>
-  <li>The configuration from <a href="/components/extractors/generic-extractor/tutorial/basic/">Basic configuration</a>, which fetches campaigns.</li>
-  <li>More than one campaign in your MailChimp account, as described above.</li>
+  <li><strong>The configuration</strong> from <a href="/components/extractors/generic-extractor/tutorial/basic/">Basic configuration</a>, which fetches campaigns.</li>
+  <li><strong>More than one campaign</strong> in your MailChimp account.</li>
 </Prereqs>
 
 ## Preparation

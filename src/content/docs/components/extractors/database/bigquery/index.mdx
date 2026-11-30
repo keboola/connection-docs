@@ -24,10 +24,13 @@ Running the connector creates a background job that
 ***Note:** Using the Google BigQuery connector is also described in our [Getting Started Tutorial](/getting-started/ad-hoc/#using-bigquery-connector).*
 
 <Prereqs id="before-you-start" needs={[]}>
-  <li>A Google Cloud project with billing enabled and the BigQuery dataset you want to read, and the rights to create a service account and a Cloud Storage bucket in it.</li>
-  <li>A service account with a JSON key and the roles <code>BigQuery Data Editor</code>, <code>BigQuery Job User</code> and <code>Storage Object Admin</code>. See <a href="#service-account">Service account</a> below.</li>
-  <li>A Cloud Storage bucket in the same location as the dataset, for the temporary export files. See <a href="#bucket">Bucket</a> below.</li>
+  <li><strong>A Google Cloud project with billing enabled</strong> that has the dataset you want to read, and rights to create a service account with a JSON key, grant it roles and create a Cloud Storage bucket. For example, the project Owner role, or Service Account Admin, Service Account Key Admin, Project IAM Admin and Storage Admin.</li>
+  <li><strong>Service account key creation allowed in the project.</strong> In organizations created on or after 3 May 2024, the policy <code>iam.disableServiceAccountKeyCreation</code> blocks it by default, so ask an organization admin for an exception.</li>
+  <li><strong>A service account with a JSON key.</strong> See <a href="#service-account">Service account</a> below.</li>
+  <li><strong>A Cloud Storage bucket</strong> for the temporary export files. See <a href="#bucket">Bucket</a> below.</li>
 </Prereqs>
+
+{/* VERIFY(Nikita): whether billing must be enabled. The BigQuery sandbox page doesn't list export or Cloud Storage as unsupported; a test in a project without billing would settle it. */}
 
 ### Service Account
 To access and extract data from your BigQuery dataset, you need to set up a Google service account. Go 

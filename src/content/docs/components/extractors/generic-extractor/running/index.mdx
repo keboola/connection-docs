@@ -19,9 +19,8 @@ Because creating the configuration JSON can be a non-trivial task, there are som
 you in developing the configuration.
 
 <Prereqs id="before-you-start" needs={[]}>
-  <li>A Generic Extractor configuration you are working on.</li>
-  <li>To run it locally, <a href="https://docs.docker.com/get-docker/">Docker</a> with Docker Compose, and Git to clone the public <a href="https://github.com/keboola/generic-extractor">Generic Extractor repository</a>.</li>
-  <li>A local run can't decrypt values encrypted in Keboola, so have the plain values of any <code>#</code> secrets at hand.</li>
+  <li><strong>A Generic Extractor configuration you are working on.</strong></li>
+  <li><strong>To run it locally: <a href="https://docs.docker.com/get-docker/">Docker</a> with Docker Compose, and Git</strong> to clone the public <a href="https://github.com/keboola/generic-extractor">Generic Extractor repository</a>. The repository is archived, so its code may be older than the version that runs in Keboola.</li>
 </Prereqs>
 
 {/* VERIFY(Nikita): keboola/generic-extractor is archived; the current source is components/ex-generic in keboola/components, which is private, so readers can't clone it. Both have the same layout (docker-compose.yml service app builds image keboola/generic-extractor, Dockerfile runs composer install, Executor.php defaults the data dir to /data, doc/ has run-single-example.sh and run-samples.sh). The steps below were checked against both repos' files, not run end to end. The old ECR image is in a private registry. Decide which source readers should use. */}

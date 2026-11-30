@@ -21,10 +21,11 @@ endpoint.
 {/* How-to-type page. Source: keboola/connection-docs history; classified 2026-10-13. */}
 
 <Prereqs id="before-you-start" needs={[]}>
-  <li>A Google account with access to the Search Console property (the domain or URL prefix) you want to read. You sign in with it when you authorize the configuration.</li>
+  <li><strong>A Google account with access to the Search Console property</strong> (the domain or URL prefix) you want to read. You sign in with it when you authorize the configuration.</li>
 </Prereqs>
 
-{/* VERIFY(Nikita): the OAuth scope the connector requests (webmasters.readonly?) and whether a Restricted user on the property is enough. */}
+{/* Checked 2026-11-30: site listing keeps every permission level except siteUnverifiedUser, so a Restricted user works (keboola/components ex-google-search-console/src/google_search_console/client.py:47-52). */}
+{/* VERIFY(Nikita): the OAuth scope Keboola's app requests (webmasters.readonly?). It sits in the OAuth broker registration; the code only shows it for the hidden service-account path. */}
 
 ## Configuration
 [Create a new configuration](/components/configurations/#create-a-configuration) of the **Google Search Console** connector.

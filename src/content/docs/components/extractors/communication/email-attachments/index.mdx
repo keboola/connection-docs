@@ -22,9 +22,8 @@ Therefore, it is a good idea to set up the data source connector in a [**schedul
 {/* How-to-type page. Source: keboola/connection-docs history; classified 2026-10-13. */}
 
 <Prereqs id="before-you-start" needs={[]}>
-  <li>The connector runs only on the AWS multitenant stacks, <a href="https://connection.keboola.com">connection.keboola.com</a> and <a href="https://connection.eu-central-1.keboola.com">connection.eu-central-1.keboola.com</a>.</li>
-  <li>No account or credentials. The connector creates its own mailbox. You get the address after you create the configuration.</li>
-  <li>A system or a person that can email CSV files to that address, one attachment per email, always in the same CSV format.</li>
+  <li><strong>A Keboola project on <a href="https://connection.keboola.com">connection.keboola.com</a> or <a href="https://connection.eu-central-1.keboola.com">connection.eu-central-1.keboola.com</a>.</strong> The connector isn't available on other stacks.</li>
+  <li><strong>A system or a person</strong> that will email the CSV files to the generated address.</li>
 </Prereqs>
 
 ## Configuration

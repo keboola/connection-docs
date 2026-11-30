@@ -16,8 +16,8 @@ This data source connector uses the Criteo Marketing Solutions API to extract da
 {/* How-to-type page. Source: keboola/connection-docs history; classified 2026-10-13. */}
 
 <Prereqs id="before-you-start" needs={[]}>
-  <li>A Criteo developer account and your own developer app with read access to Marketing Solutions. The connector authenticates with that app's client ID and client secret.</li>
-  <li>An administrator of your Criteo account, who must accept the app's consent screen.</li>
+  <li><strong>Your own Criteo developer app</strong> in the Marketing Solutions service, with at least read access to Analytics, created under a Criteo developer account. The connector signs in with the app's client ID and client secret; see <a href="#getting-credentials">Getting credentials</a>.</li>
+  <li><strong>A user with the Advertiser Admin role</strong> on each advertiser you want to report on, to accept the app's consent link.</li>
 </Prereqs>
 
 ### Getting credentials

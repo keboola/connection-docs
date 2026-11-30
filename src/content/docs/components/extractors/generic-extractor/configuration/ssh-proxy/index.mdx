@@ -34,9 +34,8 @@ A sample `config` configuration can look like this:
 ```
 
 <Prereqs id="before-you-start" needs={[]}>
-  <li>A Generic Extractor configuration for the API you want to reach. If you don't have one, start with the <a href="/components/extractors/generic-extractor/tutorial/">tutorial</a>.</li>
-  <li>A machine for the SSH proxy server in the private network where your destination server resides. It acts as the gateway, so it must be reachable from the internet over SSH (port 22 by default), ideally only from <a href="/components/ip-addresses/">Keboola's IP address ranges</a>.</li>
-  <li>Rights to add an SSH public key to the <code>authorized_keys</code> file of the user the connector signs in as.</li>
+  <li><strong>A Generic Extractor configuration for the API you want to reach.</strong> If you don't have one, start with the <a href="/components/extractors/generic-extractor/tutorial/">tutorial</a>.</li>
+  <li><strong>A machine in the private network where your destination server runs,</strong> with shell access to install an SSH server, open its port to the internet and add a public key to a user's <code>authorized_keys</code>.</li>
 </Prereqs>
 
 ## Usage

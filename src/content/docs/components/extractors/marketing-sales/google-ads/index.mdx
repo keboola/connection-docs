@@ -18,12 +18,11 @@ This data source connector allows you to import data from Google Ads.
 {/* How-to-type page. Source: keboola/connection-docs history; classified 2026-10-13. */}
 
 <Prereqs id="before-you-start" needs={[]}>
-  <li>A Google Ads account. If you do not have a Google Ads manager account, follow this <a href="https://support.google.com/google-ads/answer/7459399?hl=en">guide</a> to set it up.</li>
-  <li>A Google account with access to the Ads accounts you want to read. You sign in with it when you authorize the configuration and grant access to the Google Ads API (scope <code>https://www.googleapis.com/auth/adwords</code>).</li>
-  <li>The <a href="https://support.google.com/google-ads/answer/1704344?hl=en">customer ID</a> of each account to download.</li>
+  <li><strong>A Google account with at least Read-only access</strong> to the Google Ads accounts you want to read. You sign in with it when you authorize the configuration.</li>
+  <li><strong>The <a href="https://support.google.com/google-ads/answer/1704344?hl=en">customer ID</a> of each account</strong> to download. If the accounts sit under a manager account, you can enter the manager's ID instead, and the connector downloads all its enabled client accounts.</li>
 </Prereqs>
 
-{/* VERIFY(Nikita): the minimum Google Ads access level (read-only?) the signed-in user needs. */}
+{/* Checked 2026-11-30: Google Ads access levels (support.google.com/google-ads/answer/9978556), Read-only users can run performance reports; ex-google-ads Extractor.php:161-171 reads the client accounts under a manager ID. */}
 
 ## Configuration
 [Create a new configuration](/components/configurations/#create-a-configuration) of the **Google Ads** connector.
