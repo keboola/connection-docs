@@ -1,6 +1,6 @@
 ---
 title: Google Sheets
-lastUpdated: 2026-11-27
+lastUpdated: 2026-11-30
 slug: 'components/writers/storage/google-sheets'
 description: 'Write Keboola tables into worksheets of a Google Sheets spreadsheet, overwriting the sheet or appending rows; Google Sheets limits the document size.'
 redirect_from:
@@ -28,20 +28,18 @@ For tables too large for a spreadsheet, use the [Google Drive data destination c
 
 ## Configuration
 [Create a new configuration](/components/configurations/#create-a-configuration) of the **Google Sheets** data destination connector.
-Then click **Authorize Account** to [authorize the configuration](/components/authorization/). 
-Then click the **New Table** button to add a new table:
+Then click **Authorize Account** to [authorize the configuration](/components/authorization/).
 
-![Screenshot - Add Table Step 1](/components/writers/storage/google-sheets/google-sheets-1.png)
+![Screenshot - Authorize Account](/components/writers/storage/google-sheets/google-sheets-authorize-account.png)
+
+Then click the **New Table** button to add a new table.
+{/* VERIFY(Nikita): picture missing: a ringed still on the button that adds a table; it shows only on an authorized configuration, and authorizing needs a real Google account (2026-11-30). getting-started/write/index.mdx and public/getting-started/write/writing7.png name the button **New Sheet**: check the label on an authorized configuration. */}
 
 Select a table from Storage. You may also specify additional filters as well as [incremental processing](/storage/tables/incremental-loading/#incremental-processing).
-All options may be modified later. Click **Next** to select whether to create a new file or write to an existing one:
-
-![Screenshot - Add Table Step 2](/components/writers/storage/google-sheets/google-sheets-2.png)
+All options may be modified later. Click **Next** to select whether to create a new file or write to an existing one.
 
 In the last step, you can select to which worksheet the data should be written and whether to append or overwrite
 worksheet rows. When worksheet rows are appended, the table header is written only when the worksheet is empty.
-
-![Screenshot - Add Table Step 3](/components/writers/storage/google-sheets/google-sheets-3.png)
 
 When done, click the **Save Sheet** button to finish the table configuration. 
 Configured tables are stored as [configuration rows](/components/#configuration-rows).

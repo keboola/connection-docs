@@ -1,6 +1,6 @@
 ---
 title: Google Drive
-lastUpdated: 2026-11-27
+lastUpdated: 2026-11-30
 slug: 'components/writers/storage/google-drive'
 description: 'Write Keboola tables to Google Drive as CSV or Google Sheets files, updating one file or creating a new file with each run.'
 redirect_from:
@@ -28,21 +28,19 @@ is not bound by [Google Sheets limits](https://spreadsheetpoint.com/google-sheet
 
 ## Configuration
 [Create a new configuration](/components/configurations/#create-a-configuration) of the **Google Drive** data destination connector.
-Then click **Authorize Account** to [authorize the configuration](/components/authorization/). 
-Then click the **New Table** button to add a new table:
+Then click **Authorize Account** to [authorize the configuration](/components/authorization/).
 
-![Screenshot - Add Table Step 1](/components/writers/storage/google-drive/google-drive-1.png)
+![Screenshot - Authorize Account](/components/writers/storage/google-drive/google-drive-authorize-account.png)
+
+Then click the **New Table** button to add a new table.
+{/* VERIFY(Nikita): picture missing: a ringed still on the button that adds a table; it shows only on an authorized configuration, and authorizing needs a real Google account (2026-11-30). The wizard that opens is titled **Add File**, so the button may no longer read **New Table**: check the label on an authorized configuration. */}
 
 Select a table from Storage. You may also specify additional filters as well as [incremental processing](/storage/tables/incremental-loading/#incremental-processing).
-All options may be modified later. Click **Next** to select how to load the table to Google Drive:
-
-![Screenshot - Add Table Step 2](/components/writers/storage/google-drive/google-drive-2.png)
+All options may be modified later. Click **Next** to select how to load the table to Google Drive.
 
 When the **Update file** option is selected, the file name (specified in the next step) will be honored and the file
 will be overwritten with each run of the connector. When the **Create new file** option is selected, the creation time will
-be appended to the file name -- e.g., `cars (2019-01-06 17:46:22)`. Click **Next** to configure where the file should be stored:
-
-![Screenshot - Add Table Step 3](/components/writers/storage/google-drive/google-drive-3.png)
+be appended to the file name -- e.g., `cars (2019-01-06 17:46:22)`. Click **Next** to configure where the file should be stored.
 
 In the last step, you can select the folder and file name on Google Drive, where the table will be stored. When you select the
 *Convert to Google Docs format* option, the file will be saved as a Google Sheets table; otherwise, it will be saved as

@@ -1,6 +1,6 @@
 ---
 title: GoodData
-lastUpdated: 2026-11-27
+lastUpdated: 2026-11-30
 slug: 'components/writers/bi-tools/gooddata'
 description: 'Write Keboola tables to a GoodData project and let the connector build its logical data model from the column types and date dimensions you set.'
 redirect_from:
@@ -31,29 +31,27 @@ the configuration non-trivial.
 
 {/* Checked 2026-11-30: keboola/components wr-gooddata logs in with user.login and #password (ConfigDefinition.php, Component.php) and calls only the GoodData Platform /gdc API (App.php, ModelReader.php), so not GoodData Cloud. It updates the LDM on every run unless the mode is Load data only (App.php createDateDimension, updateProject); only the Administrator role can change the LDM (https://help.gooddata.com/doc/enterprise/en/workspace-and-user-administration/managing-users-in-workspaces/user-roles/). */}
 
-{/* VERIFY(Nikita): check whether the Project Setup dialog can still create a new GoodData project, and whether that needs a GoodData authorization token (keboola/ui not reachable). */}
+{/* Checked 2026-11-30 in project 264: the Set Up GoodData Project dialog asks only for an existing Project ID, Username, Password, Backend URL (optional) and Read LDM model; it offers no way to create a new GoodData project. */}
 
 ## Configuration
 
 [Create a new configuration](/components/configurations/#create-a-configuration) of the **GoodData** connector.
 
-The first step is to configure the GoodData project that will be used for writing:
+The first step is to configure the GoodData project the connector writes to. Click **Set Up GoodData Project**:
 
-![Screenshot - Main Page](/components/writers/bi-tools/gooddata/gooddata-1.png)
+![Screenshot - Set Up GoodData Project](/components/writers/bi-tools/gooddata/gooddata-set-up-project.png)
 
 ## Project Setup
 
-There are several options in the configuration dialog:
-
-![Screenshot - Project Setup](/components/writers/bi-tools/gooddata/gooddata-2.png)
+The **Set Up GoodData Project** dialog asks for the **Project ID**, the **Username** and **Password** of the GoodData user,
+an optional **Backend URL** (when empty, `https://secure.gooddata.com` is used), and a **Read LDM model** checkbox.
+Then click **Save settings**.
 
 When using an **existing** GoodData project, the project should be empty, or you should take extra care when setting
 up the data destination connector. Either use **Load data only** update mode, or be sure to understand what the consequences
 of changing your LDM are.
 
 After you set up the project, you will see the **Go To Project** button.
-
-![Screenshot - Access Project](/components/writers/bi-tools/gooddata/gooddata-3.png)
 
 ## Date Dimension
 
@@ -63,7 +61,9 @@ is that different date columns in a single table should have different date dime
 to share a date dimension between different tables — a *main* date representing an event of something.
 It is also possible to have different date dimensions representing, e.g., a calendar year and a fiscal year.
 
-![Screenshot - Add Date Dimension](/components/writers/bi-tools/gooddata/gooddata-4.png)
+To add a date dimension, click **New Date Dimension**:
+
+![Screenshot - New Date Dimension](/components/writers/bi-tools/gooddata/gooddata-new-date-dimension.png)
 
 When creating a date dimension, you have to enter the dimension name and a dimension template. The available templates are:
 
@@ -75,7 +75,7 @@ When creating a date dimension, you have to enter the dimension name and a dimen
 
 Click the **New Table** button to add a new table to the connector:
 
-![Screenshot - Add Table](/components/writers/bi-tools/gooddata/gooddata-5.png)
+![Screenshot - New Table](/components/writers/bi-tools/gooddata/gooddata-new-table.png)
 
 Select an existing table from the [storage](/storage/tables/) and enter a *Title* which will be used for the table in
 the GoodData project (you can change the title later if needed). The next step is to configure the table columns.
@@ -86,8 +86,6 @@ which allows to load only **25 GB** of CSV data in a single load of a single tab
 the table into chunks and load it incrementally. Feel free to contact our [support](/management/support/) for more help.*
 
 ### Table Columns
-
-![Screenshot - Configure Columns](/components/writers/bi-tools/gooddata/gooddata-6.png)
 
 Setting the table columns involves configuration of three things:
 
@@ -105,13 +103,9 @@ the limits of each data type.
     - `LABEL` — A [Label attribute](https://help.gooddata.com/doc/enterprise/en/data-integration/data-modeling-in-gooddata/logical-data-model-components-in-gooddata/attributes-in-logical-data-models#AttributesinLogicalDataModels-TypesofAttributeLabels) that allows you to display alternative values for a column. You have to select a **Reference** column, which is the name of an attribute column in the same table. The label column is used as a secondary view of the reference column in the GoodData UI. For example, you can create a reference column `FullName` and add a label column `Surname`. You can define multiple labels for a single attribute.
     - `HYPERLINK` — A [Hyperlink attribute](https://help.gooddata.com/doc/enterprise/en/data-integration/data-modeling-in-gooddata/logical-data-model-components-in-gooddata/attributes-in-logical-data-models#AttributesinLogicalDataModels-TypesofAttributeLabels), which acts as a link in the reports. You have to select a **Reference**, which is the name of an attribute column in the same table. The reference column is the one that will be used as a label, the hyperlink column is the one that is expected to contain the address.
 
-![Screenshot - Hyperlink configuration](/components/writers/bi-tools/gooddata/gooddata-7.png)
-
 **Save** your configuration.
 
 ### Additional Table Options
-
-![Screenshot - Incremental configuration](/components/writers/bi-tools/gooddata/gooddata-8.png)
 
 You can also select a load type: **Full Load** (the default), **Automatic Incremental Load** or **Manual Incremental Load**. 
 Incremental load will keep the existing data in the GoodData project.
@@ -125,9 +119,7 @@ From the table configuration page, you can also **Run** a load of a single table
 tables, it will fail with the message: `Schema reference of column 'X' of dataset Y is invalid.`
 
 ## Writing Data
-There are multiple options how you can write data to a GoodData project:
-
-![Screenshot - Table Load Settings](/components/writers/bi-tools/gooddata/gooddata-9.png)
+There are multiple options how you can write data to a GoodData project.
 
 By default, the LDM is updated with each run of the data destination connector. If your project structure settled down and does not
 change often, you may wish to switch to **Load data only** mode. This saves some time from each run and also

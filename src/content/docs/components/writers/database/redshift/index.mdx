@@ -1,6 +1,6 @@
 ---
 title: Redshift
-lastUpdated: 2026-11-27
+lastUpdated: 2026-11-30
 slug: 'components/writers/database/redshift'
 description: 'Write Keboola tables to your own Amazon Redshift database or one Keboola provisions, then share that database with Looker, Power BI, Qlik or Tableau.'
 redirect_from:
@@ -49,7 +49,7 @@ ALTER GROUP writer_sample ADD USER writer_sample;
 
 The first step is to **Set Up Credentials**:
 
-![Screenshot - Main page](/components/writers/database/redshift/redshift-1.png)
+{/* VERIFY(Nikita): picture missing: a ringed still on **Set Up Credentials**; the connector (keboola.wr-redshift-v2) does not exist on project 264's stack (GCP europe-west3, "Component not found"), so a project on an AWS or Azure stack is needed (2026-11-30). */}
 
 There are two modes of operation of the connector:
 
@@ -59,12 +59,8 @@ There are two modes of operation of the connector:
 ### Own Redshift Database
 You need to provide a *host name*, *user name*, *password*, *database name*, and *schema*.
 
-![Screenshot - Own Credentials](/components/writers/database/redshift/redshift-2.png)
-
 ### Keboola Redshift Database
-A Keboola Redshift database is created by the connector and the credentials are provisioned for you:
-
-![Screenshot - Provisioned Credentials](/components/writers/database/redshift/redshift-3.png)
+A Keboola Redshift database is created by the connector and the credentials are provisioned for you.
 
 You can share the credentials with services that need to access your data — for example, with [Tableau Online](https://www.tableau.com/products/cloud-bi).
 Note that the database is provided solely for the purpose of **sharing your existing data** with the outside world. This means that it must not be receiving
@@ -72,13 +68,11 @@ any data (outside those provided by the connector itself, of course). This is a 
 Also note that the number of provisioned Redshift databases is part of [project limits](/management/project/limits/).
 
 ## Table Configuration
-The next step is to configure the tables you want to write. Click **Add New Table** and select an existing table from Storage:
+The next step is to configure the tables you want to write. Click **Add New Table** and select an existing table from Storage.
 
-![Screenshot - Select Table](/components/writers/database/redshift/redshift-4.png)
+{/* VERIFY(Nikita): picture missing: a ringed still on the button that adds a table; the connector (keboola.wr-redshift-v2) does not exist on project 264's stack (GCP europe-west3, "Component not found"), so a project on an AWS or Azure stack is needed. */}
 
 The next step is to specify table configuration. Use the **preview** icon to peek at the column contents.
-
-![Screenshot - Table Columns](/components/writers/database/redshift/redshift-6.png)
 
 For each column you can specify its
 
@@ -93,7 +87,7 @@ When done configuring the columns, don't forget to **Save** the settings.
 At the top of the page, you can specify the target table name and additional load options. There are two main options how the connector
 can write data to tables — **Full Load** and **Incremental Load**.
 
-![Screenshot - Table Options](/components/writers/database/redshift/redshift-7.png)
+{/* VERIFY(Nikita): picture missing: a ringed still on the **Load Type** pencil in a table's detail; the connector (keboola.wr-redshift-v2) does not exist on project 264's stack (GCP europe-west3, "Component not found"), so a project on an AWS or Azure stack is needed. */}
 
 In the **Incremental Load**, the data are bulk inserted into
 the destination table and the table structure must match (including the data types). That means the structure of the target table

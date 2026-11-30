@@ -1,6 +1,6 @@
 ---
 title: Synapse
-lastUpdated: 2026-11-27
+lastUpdated: 2026-11-30
 slug: 'components/writers/database/synapse'
 description: 'Write Keboola tables to an Azure Synapse database on Azure stacks with a dedicated login, then set column types and full or incremental load.'
 redirect_from:
@@ -63,22 +63,18 @@ EXEC sp_addrolemember 'writer_sample_role', 'writer_sample';
 with **setting up database credentials** and provide a *host name*, *port*, *user name*, *password*, *database
 name*, and a *schema*.
 
-![Screenshot - Save Credentials](/components/writers/database/synapse/synapse-1.png)
+{/* VERIFY(Nikita): picture missing: a ringed still on the credentials button; the connector (keboola.wr-synapse) does not exist on project 264's stack (GCP europe-west3, "Component not found"), so a project on an AWS or Azure stack is needed (2026-11-30). */}
 
 ## Table Configuration
 The next step is to configure the tables to write. 
 
-Click the **Add Table** button:
+Click the **Add Table** button.
 
-![Screenshot - Add Table Button](/components/writers/database/synapse/synapse-2.png)
+{/* VERIFY(Nikita): picture missing: a ringed still on **Add Table**; the connector (keboola.wr-synapse) does not exist on project 264's stack (GCP europe-west3, "Component not found"), so a project on an AWS or Azure stack is needed. */}
 
-Select an existing table from Storage:
-
-![Screenshot - Select Table](/components/writers/database/synapse/synapse-3.png)
+Select an existing table from Storage.
 
 Then specify the table configuration. Use the **preview** icon to peek at the column contents.
-
-![Screenshot - Table Columns](/components/writers/database/synapse/synapse-4.png)
 
 For each column you can specify its
 
@@ -93,7 +89,7 @@ When done configuring the columns, don't forget to **save** the settings.
 At the top of the page, you can specify the target table name and additional load options. There are two main 
 options how the connector can write data to tables — **Full Load** and **Incremental Load**.
 
-![Screenshot - Table Options](/components/writers/database/synapse/synapse-5.png)
+{/* VERIFY(Nikita): picture missing: a ringed still on the **Load Type** pencil in a table's detail; the connector (keboola.wr-synapse) does not exist on project 264's stack (GCP europe-west3, "Component not found"), so a project on an AWS or Azure stack is needed. */}
 
 In the **Incremental Load** mode, the data are bulk inserted into the destination table and the table structure
 must match (including the data types). That means the structure of the target table will not be modified. If 
