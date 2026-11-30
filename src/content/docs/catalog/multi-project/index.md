@@ -1,6 +1,6 @@
 ---
 title: Multi-Project Architecture
-lastUpdated: 2026-11-19
+lastUpdated: 2026-11-30
 description: Split extraction, transformation and delivery across several Keboola projects, and share data between them through the Data Catalog.
 slug: 'catalog/multi-project'
 ---
@@ -53,6 +53,8 @@ Let's say that you have an existing Keboola project that contains:
 The following schema shows the configurations and data exchanged between them:
 
 ![Schema -- Single project](/catalog/multi-project/multi-project-1.png)
+
+<!-- VERIFY(Nikita): this diagram and the next one label boxes "Extractor" and "Writer", while the text says data source connector. Redraw both as SVG with today's names. -->
 
 The above scenario is a simplified example of various requirements one might encounter when connecting various systems together.
 The important part is that nothing prevents you from setting up all those components in a single project. In the long run, however, 
