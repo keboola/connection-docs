@@ -20,7 +20,7 @@ the bucket there, without a writer that copies the data.
   <li><strong>Bucket Exposure enabled for the project.</strong> It is in beta; Keboola Support turns it on, as the note at the top of the <a href="/storage/bucket-exposure/">Bucket Exposure overview</a> says.</li>
   <li><strong>The share-mode project feature.</strong> Share mode needs its own feature, because each share makes the bucket readable from another account. Contact Keboola Support to have it enabled.</li>
   <li><strong>An organization member, or a project user with the Share role</strong>: the same people who can <a href="/catalog/share-and-link/">share a bucket</a> inside Keboola.</li>
-  <li><strong>The consumer accounts' identifiers</strong> in the <code>&lt;ORGANIZATION&gt;.&lt;ACCOUNT&gt;</code> form, from each consumer, who gets it by running <code>SELECT CURRENT_ORGANIZATION_NAME() || '.' || CURRENT_ACCOUNT_NAME();</code> in their account. The accounts must be in the same Snowflake region and cloud as yours: see <a href="#which-accounts-can-consume-a-share">Which accounts can consume a share</a>.</li>
+  <li><strong>The consumer accounts' identifiers</strong> in the organization-dot-account form, such as <code>ACME.ANALYTICS_PROD</code>. Each consumer gets theirs with the query in <a href="#create-a-share-mode-exposure">step 2</a>. The accounts must be in the same Snowflake region and cloud as yours: see <a href="#which-accounts-can-consume-a-share">Which accounts can consume a share</a>.</li>
   <li><strong>A bucket of this project</strong> with no exposure yet, not linked from another project, not an external dataset, and with no alias that reads from outside the project: see <a href="#things-to-keep-in-mind-in-share-mode">Things to keep in mind in share mode</a>.</li>
   <li><strong><code>CREATE SHARE</code> and <code>MANAGE SHARE TARGET</code> with grant option</strong> for the backend's administrative role. An account connected to Keboola before these were part of the setup lacks them: see <a href="#privileges-the-projects-role-gets">Privileges the project's role gets</a>.</li>
 </Prereqs>
@@ -48,6 +48,12 @@ the bucket there, without a writer that copies the data.
      same region and cloud shares the bucket with that account.
 
    Snowflake also refuses some accounts: see [Which accounts can consume a share](#which-accounts-can-consume-a-share).
+
+   To find the identifier of an account, run this in that account:
+
+   ```sql
+   SELECT CURRENT_ORGANIZATION_NAME() || '.' || CURRENT_ACCOUNT_NAME();
+   ```
 
    You pick the mode once: see [One mode per exposure](/storage/bucket-exposure/#things-to-keep-in-mind).
 
