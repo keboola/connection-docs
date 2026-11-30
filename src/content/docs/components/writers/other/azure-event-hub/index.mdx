@@ -7,6 +7,7 @@ redirect_from:
     - /writers/other/azure-event-hub/
 ---
 
+import { Tabs, TabItem } from '@astrojs/starlight/components';
 import Prereqs from '../../../../../../components/Prereqs.astro';
 
 
@@ -15,11 +16,12 @@ This data destination connector allows you to publish events to the [Azure Event
 
 {/* How-to-type page. Source: keboola/connection-docs history; classified 2026-10-13. */}
 
-<Prereqs id="before-you-start" needs={[]}>
+<Prereqs id="before-you-start" needs={[]} tabs={3}>
   <li><strong>An Event Hubs namespace with the event hub to publish to.</strong> The connector takes the name of the event hub, not of the namespace.</li>
   <li><strong>A <a href="https://learn.microsoft.com/en-us/azure/event-hubs/event-hubs-get-connection-string">connection string</a></strong> from a shared access policy on the namespace or on that event hub, with at least the <strong>Send</strong> right (<a href="https://learn.microsoft.com/en-us/azure/event-hubs/authorize-access-shared-access-signature">Azure docs</a>). The connector reads the event hub's properties and then sends the events. If the string ends with an <code>EntityPath=</code> part, its value must match the <strong>Event Hub Name</strong> you enter.</li>
   <li><strong>The <a href="/components/ip-addresses/">Keboola IP addresses</a> of your stack in the namespace's <a href="https://learn.microsoft.com/en-us/azure/event-hubs/event-hubs-ip-filtering">IP firewall</a>,</strong> if the namespace accepts traffic only from selected networks.</li>
   <li><strong>A Storage table with the data to send,</strong> one message per row.</li>
+  <span slot="cli"><a href="/cli/getting-started/">kbagent</a>, connected to your project. The checks only read.</span>
 </Prereqs>
 
 {/* VERIFY(Nikita): which rights the policy needs. Writer.js calls getEventHubProperties before sending. To settle it without sending data, run Test Connection (the testConnection sync action calls only getEventHubProperties) with a Send-only connection string; if it fails, add Listen. Then name the right in the box and drop the sentence about reading the properties. */}
@@ -62,5 +64,33 @@ Then click **Save**.
 
 ![Screenshot - Configuration Row](/components/writers/other/azure-event-hub/row-save.png)
 
-**Check:** click **Run Component**. The job ends with **Success**, and the **Incoming Messages** metric of the event
+Then click **Run Component**.
+
+**Check:**
+
+<Tabs syncKey="howto">
+<TabItem label="Prompt">
+
+```text title="Prompt" wrap
+Did the last job of the Azure Event Hub data destination configuration my-event-hub-config end with success? Give its end time.
+```
+
+Kai only reads here, so it asks for no approval, and its answer links to what it found in your project.
+
+</TabItem>
+<TabItem label="UI">
+
+The job ends with **Success**, and the **Incoming Messages** metric of the event
 hub in the Azure portal shows the messages from the run.
+
+</TabItem>
+<TabItem label="CLI / API">
+
+```bash
+kbagent job list --component-id keboola.wr-azure-event-hub --limit 1
+```
+
+If you have several configurations, add `--config-id` with yours; the job's `status` shows `success`, and then check the destination as in the UI tab.
+
+</TabItem>
+</Tabs>

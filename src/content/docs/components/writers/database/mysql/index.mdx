@@ -8,6 +8,7 @@ redirect_from:
 
 ---
 
+import { Tabs, TabItem } from '@astrojs/starlight/components';
 import Prereqs from '../../../../../../components/Prereqs.astro';
 
 
@@ -16,11 +17,12 @@ This data destination connector sends data to a [MySQL](https://www.mysql.com/pr
 
 {/* How-to-type page. Source: keboola/connection-docs history; classified 2026-10-13. */}
 
-<Prereqs id="before-you-start" needs={[]}>
+<Prereqs id="before-you-start" needs={[]} tabs={3}>
   <li><strong>A MySQL or MariaDB database</strong> to write to.</li>
   <li><strong>A user for the connector</strong> with <code>CREATE</code>, <code>DROP</code>, <code>CREATE TEMPORARY TABLES</code>, <code>SELECT</code>, <code>INSERT</code> and <code>UPDATE</code> on that database. <a href="#create-a-dedicated-user">Create a dedicated user</a> has the SQL for the database and the user. Without <code>ALTER</code>, the connector can't write Storage descriptions as table and column comments; the job logs a warning and still succeeds.</li>
   <li><strong>The server variable <code>local_infile</code> turned on,</strong> because the connector loads data with <code>LOAD DATA LOCAL INFILE</code> and stops with <code>local_infile is disabled on server</code> otherwise. It is <a href="https://dev.mysql.com/doc/refman/8.0/en/server-system-variables.html#sysvar_local_infile">off by default on MySQL 8</a> (turn it on with <code>SET GLOBAL local_infile = 1</code> or your managed service's parameter) and on by default on MariaDB.</li>
   <li><strong>Network access from Keboola to the database:</strong> allow the <a href="/components/ip-addresses/">Keboola IP addresses</a> of your stack in your firewall, or connect through an <a href="/components/extractors/database/#connecting-to-database">SSH tunnel</a>.</li>
+  <span slot="cli"><a href="/cli/getting-started/">kbagent</a>, connected to your project. The checks only read.</span>
 </Prereqs>
 
 ## Create a dedicated user
@@ -80,5 +82,33 @@ freeze waiting for the locks to be released.
 Additionally, you can specify a **primary key** of the table, a simple column **data filter**, and a filter for
 [incremental processing](/storage/tables/incremental-loading/#incremental-processing).
 
-**Check:** click **Run Component**. The job ends with **Success**, and the table appears in the target database with
+Don't forget to **Save** the configuration, then click **Run Component**.
+
+**Check:**
+
+<Tabs syncKey="howto">
+<TabItem label="Prompt">
+
+```text title="Prompt" wrap
+Did the last job of the MySQL data destination configuration my-mysql-config end with success? Give its end time.
+```
+
+Kai only reads here, so it asks for no approval, and its answer links to what it found in your project.
+
+</TabItem>
+<TabItem label="UI">
+
+The job ends with **Success**, and the table appears in the target database with
 the rows from the Storage table.
+
+</TabItem>
+<TabItem label="CLI / API">
+
+```bash
+kbagent job list --component-id keboola.wr-db-mysql --limit 1
+```
+
+If you have several configurations, add `--config-id` with yours; the job's `status` shows `success`, and then check the destination as in the UI tab.
+
+</TabItem>
+</Tabs>

@@ -7,6 +7,7 @@ redirect_from:
     - /writers/storage/aws-s3/
 ---
 
+import { Tabs, TabItem } from '@astrojs/starlight/components';
 import Prereqs from '../../../../../../components/Prereqs.astro';
 
 
@@ -17,9 +18,10 @@ The connector supports additional [processor configuration](https://developers.k
 
 {/* How-to-type page. Source: keboola/connection-docs history; classified 2026-10-13. */}
 
-<Prereqs id="before-you-start" needs={[]}>
+<Prereqs id="before-you-start" needs={[]} tabs={3}>
   <li><strong>An existing S3 bucket</strong> to write to.</li>
   <li><strong>AWS credentials</strong> with <code>s3:PutObject</code> on the target bucket and paths and <code>s3:GetBucketLocation</code> on the bucket (the connector uses it to find the bucket's region), either as an <a href="#obtain-aws-credentials">IAM user's access key</a> or as an <a href="#authentication-with-aws-role">AWS role</a> that Keboola assumes. Both are described below.</li>
+  <span slot="cli"><a href="/cli/getting-started/">kbagent</a>, connected to your project. The checks only read.</span>
 </Prereqs>
 
 ### Obtain AWS Credentials
@@ -107,5 +109,33 @@ In the next step, provide the target S3 bucket and [AWS credentials](#obtain-aws
 Then you can modify the table destination path, write the table, or go back to the configuration to add additional tables to the connector.
 Configured tables are stored as [configuration rows](/components/#configuration-rows).
 
-**Check:** click **Run Component**. The job ends with **Success**, and the bucket holds a CSV file for each
+Don't forget to **Save** the configuration, then click **Run Component**.
+
+**Check:**
+
+<Tabs syncKey="howto">
+<TabItem label="Prompt">
+
+```text title="Prompt" wrap
+Did the last job of the AWS S3 data destination configuration my-aws-s3-config end with success? Give its end time.
+```
+
+Kai only reads here, so it asks for no approval, and its answer links to what it found in your project.
+
+</TabItem>
+<TabItem label="UI">
+
+The job ends with **Success**, and the bucket holds a CSV file for each
 configured table at its destination path.
+
+</TabItem>
+<TabItem label="CLI / API">
+
+```bash
+kbagent job list --component-id keboola.wr-aws-s3 --limit 1
+```
+
+If you have several configurations, add `--config-id` with yours; the job's `status` shows `success`, and then check the destination as in the UI tab.
+
+</TabItem>
+</Tabs>

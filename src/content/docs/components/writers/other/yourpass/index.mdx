@@ -7,6 +7,7 @@ redirect_from:
     - /writers/other/yourpass/
 ---
 
+import { Tabs, TabItem } from '@astrojs/starlight/components';
 import Prereqs from '../../../../../../components/Prereqs.astro';
 
 
@@ -18,10 +19,11 @@ create/delete/update [YourPass](https://www.yourpass.eu/) passes.
 
 {/* How-to-type page. Source: keboola/connection-docs history; classified 2026-10-13. */}
 
-<Prereqs id="before-you-start" needs={[]}>
+<Prereqs id="before-you-start" needs={[]} tabs={3}>
   <li><strong>A YourPass account with API access</strong> for the environment you write to, production or the sandbox: your user name (email), password and client ID, plus the client secret if your account has one.</li>
   <li><strong>The pass template in YourPass,</strong> for creating and updating passes; its ID goes into the <code>templateId</code> column. For updates and deletes, also the IDs of the existing passes.</li>
   <li><strong>Exactly one Storage table per row,</strong> with the columns the action needs; see <a href="#input-file-properties">Input file properties</a>.</li>
+  <span slot="cli"><a href="/cli/getting-started/">kbagent</a>, connected to your project. The checks only read.</span>
 </Prereqs>
 
 ## Configuration
@@ -138,7 +140,36 @@ Will be
 
 ### Run and check the result
 
-**Check:** click **Run Component**. A job that ends with **Success** can still contain rejected passes, so look at the
+Don't forget to **Save** the configuration, then click **Run Component**.
+
+**Check:**
+
+<Tabs syncKey="howto">
+<TabItem label="Prompt">
+
+```text title="Prompt" wrap
+Did the last job of the YourPass data destination configuration my-yourpass-config end with success, and which successful_Pass and unsuccessful_Pass tables are in its default bucket, with their row counts?
+```
+
+Kai only reads here, so it asks for no approval, and its answer links to what it found in your project.
+
+</TabItem>
+<TabItem label="UI">
+
+A job that ends with **Success** can still contain rejected passes, so look at the
 tables the connector writes to the configuration's default bucket in Storage. `successful_Pass_<Action>` (for example
 `successful_Pass_Create`) lists the passes YourPass accepted. `unsuccessful_Pass_<Action>` lists the passes YourPass
 rejected, and the job log has a warning for each. Each table appears only when it has at least one pass.
+
+</TabItem>
+<TabItem label="CLI / API">
+
+```bash
+kbagent job list --component-id kds-team.wr-yourpass --config-id 123456 --limit 1
+kbagent storage tables --bucket-id in.c-kds-team-wr-yourpass-123456
+```
+
+Replace `123456` in both commands with your configuration ID; the job's `status` shows `success`, and each table in the default bucket is listed with its `rows_count`.
+
+</TabItem>
+</Tabs>
