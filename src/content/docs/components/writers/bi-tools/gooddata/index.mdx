@@ -7,6 +7,7 @@ redirect_from:
     - /writers/bi-tools/gooddata/
 ---
 
+import { Tabs, TabItem } from '@astrojs/starlight/components';
 import Prereqs from '../../../../../../components/Prereqs.astro';
 
 
@@ -21,10 +22,11 @@ the configuration non-trivial.
 
 {/* How-to-type page. Source: keboola/connection-docs history; classified 2026-10-13. */}
 
-<Prereqs id="before-you-start" needs={[]}>
+<Prereqs id="before-you-start" needs={[]} tabs={3}>
   <li><strong>A GoodData Platform user</strong> (login and password). The connector logs in to GoodData as this user and uses the GoodData Platform API, so it doesn't work with GoodData Cloud.</li>
   <li><strong>A GoodData project to write to</strong> (see <a href="#project-setup">Project Setup</a>). The user needs the <strong>Administrator</strong> role in it: only that role can change the project's logical data model, which the connector does on every run.</li>
   <li><strong>A design of your logical data model:</strong> which columns are facts, attributes, connection points, references and dates, and which date dimensions you need.</li>
+  <span slot="cli"><a href="/cli/getting-started/">kbagent</a>, connected to your project. The checks only read.</span>
 </Prereqs>
 
 {/* Checked 2026-11-30: keboola/components wr-gooddata logs in with user.login and #password (ConfigDefinition.php, Component.php) and calls only the GoodData Platform /gdc API (App.php, ModelReader.php), so not GoodData Cloud. It updates the LDM on every run unless the mode is Load data only (App.php createDateDimension, updateProject); only the Administrator role can change the LDM (https://help.gooddata.com/doc/enterprise/en/workspace-and-user-administration/managing-users-in-workspaces/user-roles/). */}
@@ -136,8 +138,36 @@ does not represent a valid object. Adjust the manifest or create the object."`.
 Another option is to switch between **Separate load** and **Multiload**. These represent different modes of transferring data into
 GoodData, and depending on the size and nature of your project, either of them may be faster.
 
-**Check:** click **Run Component**. The job ends with **Success**. In the GoodData project (**Go To Project**), the
+Don't forget to **Save** the configuration, then click **Run Component**.
+
+**Check:**
+
+<Tabs syncKey="howto">
+<TabItem label="Prompt">
+
+```text title="Prompt" wrap
+Did the last job of the GoodData data destination configuration my-gooddata-config end with success? Give its end time.
+```
+
+Kai only reads here, so it asks for no approval, and its answer links to what it found in your project.
+
+</TabItem>
+<TabItem label="UI">
+
+The job ends with **Success**. In the GoodData project (**Go To Project**), the
 logical data model shows a dataset for each table you configured.
+
+</TabItem>
+<TabItem label="CLI / API">
+
+```bash
+kbagent job list --component-id keboola.gooddata-writer --limit 1
+```
+
+If you have several configurations, add `--config-id` with yours; the job's `status` shows `success`, and then check the destination as in the UI tab.
+
+</TabItem>
+</Tabs>
 
 ### GoodData Project
 

@@ -7,6 +7,7 @@ redirect_from:
     - /writers/storage/storage-api/
 ---
 
+import { Tabs, TabItem } from '@astrojs/starlight/components';
 import Prereqs from '../../../../../../components/Prereqs.astro';
 
 
@@ -17,9 +18,10 @@ cannot, e.g., moving data between two different [organizations](/management/orga
 
 {/* How-to-type page. Source: keboola/connection-docs history; classified 2026-10-13. */}
 
-<Prereqs id="before-you-start" needs={[]}>
+<Prereqs id="before-you-start" needs={[]} tabs={3}>
   <li><strong>The Admin or Share role in the <em>target project</em></strong> (any organization or region), so you can create an API token there, or someone with that role who creates it for you. The bucket to write to must already exist in that project.</li>
   <li><strong>A Storage API token</strong> from the target project with <strong>write</strong> access to that one bucket only. The next section shows how to create it.</li>
+  <span slot="cli"><a href="/cli/getting-started/">kbagent</a>, connected to your project. The checks only read.</span>
 </Prereqs>
 
 ### Prepare API Token
@@ -71,5 +73,33 @@ reading the table runs very often -- it may fail occasionally.
 
 ![Screenshot - Table detail](/components/writers/storage/storage-api/storage-api-5.png)
 
-**Check:** click **Run Component**. The job ends with **Success**, and in the target project the bucket holds the
+Don't forget to **Save** the configuration, then click **Run Component**.
+
+**Check:**
+
+<Tabs syncKey="howto">
+<TabItem label="Prompt">
+
+```text title="Prompt" wrap
+Did the last job of the Keboola Storage data destination configuration my-storage-config end with success? Give its end time.
+```
+
+Kai only reads here, so it asks for no approval, and its answer links to what it found in your project.
+
+</TabItem>
+<TabItem label="UI">
+
+The job ends with **Success**, and in the target project the bucket holds the
 table under its destination name, with the rows from the source table.
+
+</TabItem>
+<TabItem label="CLI / API">
+
+```bash
+kbagent job list --component-id keboola.wr-storage --limit 1
+```
+
+If you have several configurations, add `--config-id` with yours; the job's `status` shows `success`, and then check the destination as in the UI tab.
+
+</TabItem>
+</Tabs>

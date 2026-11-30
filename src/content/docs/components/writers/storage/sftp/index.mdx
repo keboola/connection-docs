@@ -7,6 +7,7 @@ redirect_from:
     - /writers/storage/sftp/
 ---
 
+import { Tabs, TabItem } from '@astrojs/starlight/components';
 import Prereqs from '../../../../../../components/Prereqs.astro';
 
 
@@ -15,10 +16,11 @@ This data destination connector allows you to write tables and files to a remote
 
 {/* How-to-type page. Source: keboola/connection-docs history; classified 2026-10-13. */}
 
-<Prereqs id="before-you-start" needs={[]}>
+<Prereqs id="before-you-start" needs={[]} tabs={3}>
   <li><strong>An SFTP server and a user on it,</strong> with a password or an SSH key. For a key, you can paste a private key or let the connector generate a key pair; the user's account on the server must accept the public key.</li>
   <li><strong>Write access to the remote destination path.</strong> Make sure the remote destination path exists on the server.</li>
   <li><strong>The <a href="/components/ip-addresses/">Keboola IP addresses</a> of your stack allowed on the SFTP port</strong> (22 by default), if your server accepts connections only from known addresses.</li>
+  <span slot="cli"><a href="/cli/getting-started/">kbagent</a>, connected to your project. The checks only read.</span>
 </Prereqs>
 
 ## Configuration
@@ -55,7 +57,35 @@ to the files or tables before the input, you can specify these in the processor 
 ![Screenshot - New row configuration](/components/writers/storage/sftp/rowconfig.png) 
 {/* VERIFY(Nikita): reshoot this screenshot; it still shows the old New Table Input button, now Add Table Input. */}
 
-**Check:** click **Run Component**. The job ends with **Success**, and the files appear in the remote destination path,
+Don't forget to **Save** the configuration, then click **Run Component**.
+
+**Check:**
+
+<Tabs syncKey="howto">
+<TabItem label="Prompt">
+
+```text title="Prompt" wrap
+Did the last job of the SFTP data destination configuration my-sftp-config end with success? Give its end time.
+```
+
+Kai only reads here, so it asks for no approval, and its answer links to what it found in your project.
+
+</TabItem>
+<TabItem label="UI">
+
+The job ends with **Success**, and the files appear in the remote destination path,
 with a timestamp in their names if you turned that on.
+
+</TabItem>
+<TabItem label="CLI / API">
+
+```bash
+kbagent job list --component-id kds-team.wr-sftp --limit 1
+```
+
+If you have several configurations, add `--config-id` with yours; the job's `status` shows `success`, and then check the destination as in the UI tab.
+
+</TabItem>
+</Tabs>
 
 
