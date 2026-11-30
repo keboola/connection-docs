@@ -35,7 +35,9 @@ A [URL (Uniform Resource Locator)](https://en.wikipedia.org/wiki/URL) is the add
 address bar. It allows you to **locate a resource**. Each URL has several parts, and it is important to know them.
 For example, the address
 
-    https://www.example.com:8080/customers/acme/order/?show=deleted&fields=all
+```
+https://www.example.com:8080/customers/acme/order/?show=deleted&fields=all
+```
 
 is composed of:
 
@@ -51,11 +53,15 @@ string parameters**), separated by the character `&` (ampersand); the actual par
 Because the URL contains a number of special characters (`?`, `&`, `/` and many others), when these parameters
 need to be part of the URL, they must be encoded (URL encoded, urlencoded, escaped). Therefore a URL:
 
-    http://example.com/this address & special
+```
+http://example.com/this address & special
+```
 
 will be actually sent to the server as:
 
-    http%3A%2F%2Fexample.com%2Fthis+address+%26+special
+```
+http%3A%2F%2Fexample.com%2Fthis+address+%26+special
+```
 
 The web browser (and Generic Extractor too) will normally do this conversion for you. However, you might run into
 the encoded format in Generic Extractor events. There are plenty of [online tools to decode](https://urldecode.org/) 

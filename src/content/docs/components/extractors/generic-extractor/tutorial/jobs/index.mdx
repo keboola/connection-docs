@@ -152,7 +152,9 @@ Note that apart from the API response properties `type`, `heading`, and `details
 `parent_id`, was added. It contains the value of the placeholder (`campaign_id`) for the particular 
 request. So, to join the two tables together in SQL, you would use the join condition: 
 
-    campaigns.id=campaigns__campaign_id__send-checklist.parent_id
+```
+campaigns.id=campaigns__campaign_id__send-checklist.parent_id
+```
 
 However, you have to remember what table the `parent_id` column refers to.
 

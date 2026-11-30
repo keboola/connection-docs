@@ -95,20 +95,26 @@ configuration you want to execute. For example:
 
 Then run Generic Extractor in the current directory by executing the following command on *nix systems:
 
-    docker run --rm -v $(pwd):/data keboola/generic-extractor
+```
+docker run --rm -v $(pwd):/data keboola/generic-extractor
+```
 
 or on Windows:
 
-    docker run --rm -v %cd%:/data keboola/generic-extractor
+```
+docker run --rm -v %cd%:/data keboola/generic-extractor
+```
 
 You should see:
 
-    DEBUG: Using NO Auth [] []
-    DEBUG: Using automatic conversion of single values to arrays where required. [] []
-    DEBUG: GET /orgs/keboola/members HTTP/1.1 Host: api.github.com User-Agent: Guzzle/5.3.1 curl/7.38.0 PHP/7.0.17   [] []
-    DEBUG: Analyzing members \{"rowsAnalyzed":[],"rowsToAnalyze":7\} []
-    DEBUG: Processing results for __kbc_default. [] []
-    INFO: Extractor finished successfully. [] []
+```
+DEBUG: Using NO Auth [] []
+DEBUG: Using automatic conversion of single values to arrays where required. [] []
+DEBUG: GET /orgs/keboola/members HTTP/1.1 Host: api.github.com User-Agent: Guzzle/5.3.1 curl/7.38.0 PHP/7.0.17   [] []
+DEBUG: Analyzing members {"rowsAnalyzed":[],"rowsToAnalyze":7} []
+DEBUG: Processing results for __kbc_default. [] []
+INFO: Extractor finished successfully. [] []
+```
 
 along with the output tables created in `/out/tables` sub-directory of the current directory.
 It is recommended to remove the contents of the `out/tables` directory before running the extractor again.

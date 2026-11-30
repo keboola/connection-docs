@@ -155,12 +155,16 @@ Run the configuration and review the events produced by the job. You should see 
 
 The oldest events are at the bottom, so you can see that the extractor started by sending an HTTP request:
 
-    GET /3.0/campaigns/?count=1&offset=0
+```
+GET /3.0/campaigns/?count=1&offset=0
+```
 
 Then, it continued with 
 
-    GET /3.0/campaigns/?count=1&offset=1
-    GET /3.0/campaigns/?count=1&offset=2
+```
+GET /3.0/campaigns/?count=1&offset=1
+GET /3.0/campaigns/?count=1&offset=2
+```
 
 and so on. You should also see a warning that the `dataField 'campaigns' contains no data`. 
 This is expected because Generic Extractor tries bigger offsets until the number of returned items is 

@@ -115,8 +115,10 @@ In the `Records` section, you will now see the following:
 
 Also, if you try to run this configuration, you will get an error similar to this:
 
-    The response contains more than one array! Use the 'dataField' parameter to specify a key to the data array.
-    (endpoint: campaigns, arrays in the response root: campaigns, _links)
+```
+The response contains more than one array! Use the 'dataField' parameter to specify a key to the data array.
+(endpoint: campaigns, arrays in the response root: campaigns, _links)
+```
 
 That means that the extractor got the response but cannot automatically process it. The `Data Selector` path doesn't point to an array.
 
