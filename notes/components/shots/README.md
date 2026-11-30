@@ -51,9 +51,9 @@ cp /tmp/keboola-clips/configurations-run/ring-frames/g009.png public/components/
 - The masks cover e-mail addresses and relative times. Names are hidden by CSS, never by a mask:
   `td:nth-child(2)` empties the **Created** column of the Versions tab, and `{ "text": "ago by" }`
   empties the "N hours ago by <name>" lines of the Versions box in a configuration's right panel.
-- The two Components-list plans search for Google Sheets and collapse both groups, because the
-  **Last Change** column shows the name of whoever changed a configuration and no CSS target for it
-  was found.
+- The two Components-list plans collapse the first eight component groups (**Collapse
+  configurations**, eight clicks), because the **Last Change** column shows the name of whoever
+  changed a configuration and no CSS target for it was found. Collapsing is view state only.
 - `debug-mode-run-custom-tag.json` uses `"top": 0`: the debug editor covers the whole window, so
   no organization or project name is in frame. Every other plan crops the top bar (`"top": 52`).
 

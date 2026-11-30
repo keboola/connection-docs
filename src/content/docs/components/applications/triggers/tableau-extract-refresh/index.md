@@ -1,6 +1,6 @@
 ---
 title: Tableau Extract Refresh Trigger
-lastUpdated: 2026-11-19
+lastUpdated: 2026-11-30
 description: 'Refresh Tableau extracts from a flow with a personal access token: full or incremental refresh, poll mode, continue on error, and a sample configuration.'
 slug: 'components/applications/triggers/tableau-extract-refresh'
 ---
@@ -27,7 +27,9 @@ Tableau allows only one active session per token, so configurations that share t
 
 [Create a new configuration](/components/configurations/#create-a-configuration) of the **Tableau Extract Refresh Trigger** application and fill in the parameters below.
 
-![Tableau Extract Refresh Trigger - Configuration](/components/applications/triggers/tableau-extract-refresh/tableau-config.png)
+![Screenshot - PAT Token Name field of a Tableau extract refresh trigger configuration](/components/applications/triggers/tableau-extract-refresh/tableau-pat-token.png)
+
+<!-- VERIFY(Nikita): on 2026-11-30 the form in project 264 started with an Authentication Type field (showing Personal Access Token, greyed out) above PAT Token Name, which this page does not describe. -->
 
 ### Authentication
 
