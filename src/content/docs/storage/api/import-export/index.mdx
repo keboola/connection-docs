@@ -7,6 +7,7 @@ redirect_from:
     - /integrate/storage/api/import-export/
 ---
 
+import { Tabs, TabItem } from '@astrojs/starlight/components';
 import Prereqs from '../../../../../components/Prereqs.astro';
 
 
@@ -14,12 +15,13 @@ Read this page when you call the Storage API yourself. [Storage API](/storage/ap
 
 {/* How-to-type page. Source: keboola/connection-docs history; classified 2026-10-13. */}
 
-<Prereqs id="before-you-start" needs={[]}>
+<Prereqs id="before-you-start" needs={[]} tabs={3}>
   <li><strong>A project on an AWS stack.</strong> The S3 steps below use the <code>uploadParams</code> the file prepare call returns there. On Azure and Google Cloud <a href="/overview/#stacks">stacks</a>, the call returns <code>absUploadParams</code> or <code>gcsUploadParams</code> instead. The examples use the AWS US stack, <code>connection.keboola.com</code>; on another AWS stack, use its URL.</li>
   <li><strong>A Storage API token</strong> with write access to the destination bucket for an import, or read access to the table for an export. See <a href="/management/project/tokens/#limited-tokens">API tokens</a>.</li>
   <li><strong>The destination bucket</strong>, such as <code>in.c-main</code>. For a new table, the table must not exist yet; to load into an existing table, it must.</li>
   <li><strong>A CSV file</strong> in the format Storage accepts: UTF-8, with a header row, comma-delimited and double-quote-enclosed as in <a href="https://tools.ietf.org/html/rfc4180">RFC 4180</a> unless you set <code>delimiter</code> and <code>enclosure</code>. It can be gzipped. See <a href="/storage/tables/csv-files/">CSV files</a>.</li>
   <li><strong>An S3 client</strong>, such as the <a href="https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-install.html">AWS CLI</a>, or Python with the Requests and Boto 3 libraries for the <a href="#python-example">Python example</a>.</li>
+  <span slot="cli"><a href="/cli/getting-started/">kbagent</a>, connected to your project. The checks only read.</span>
 </Prereqs>
 
 ## Working with Data
@@ -130,7 +132,36 @@ curl --request POST --header "Content-Type: application/json" --header "X-Storag
 This will create an asynchronous job, importing data from the `192726698` file into the `new-table` destination table in the `in.c-main` bucket.
 Then [poll for the job results](/storage/jobs/), or review its status in the UI.
 
-**Check:** the job ends with the status `success`, and the table `in.c-main.new-table` is listed in **Storage** with the rows of your CSV file.
+**Check:**
+
+<Tabs syncKey="howto">
+<TabItem label="Prompt">
+
+```text title="Prompt" wrap
+Is there a table in.c-main.new-table in Storage? How many rows does it have?
+```
+
+Kai only reads here, so by default it asks for no approval, and its answer links to what it found in your project.
+
+</TabItem>
+<TabItem label="UI">
+
+The table `in.c-main.new-table` is listed in **Storage** with the rows of your CSV file.
+
+</TabItem>
+<TabItem label="CLI / API">
+
+```bash
+kbagent --json storage tables --bucket-id in.c-main
+```
+
+Use your bucket ID. In the output's `data`, the table is listed with the `id` `in.c-main.new-table`, and its `rows_count` matches the rows of your CSV file.
+{/* VERIFY(Nikita): key names against kbagent 1.4.1 --json output */}
+
+</TabItem>
+</Tabs>
+
+The import job ends with the status `success`.
 
 #### Python Example
 The above process is implemented in the following example script in Python. This script uses the

@@ -7,6 +7,7 @@ description: 'Bring data another Snowflake account shares with you into Keboola:
 slug: 'storage/byodb/snowflake-secure-data-sharing'
 ---
 
+import { Tabs, TabItem } from '@astrojs/starlight/components';
 import Prereqs from '../../../../../components/Prereqs.astro';
 
 :::caution
@@ -24,13 +25,14 @@ The process involves **two roles**:
 - **Producer:** The Snowflake account that owns and shares the data.
 - **Consumer:** The Snowflake account that accesses the shared data.
 
-<Prereqs id="before-you-start" needs={[]}>
+<Prereqs id="before-you-start" needs={[]} tabs={3}>
   <li><strong>A Keboola project that runs on your own Snowflake account</strong> (<a href="/storage/byodb/">BYODB</a>). That account is the consumer. External datasets work only with BYODB.</li>
   <li><strong>What registration needs for the final step:</strong> the <code>external-buckets</code> and <code>input-mapping-read-only-storage</code> project features, the production branch and a role that can create buckets. See <a href="/storage/byodb/external-buckets/register/#before-you-start">Register and use an external dataset</a>.</li>
   <li><strong>Access to the producer account</strong>, or someone there who runs the producer steps. Snowflake lists the privileges in <a href="https://docs.snowflake.com/en/user-guide/data-sharing-provider">Create and configure shares</a>.</li>
   <li><strong>In the consumer account, the <code>ACCOUNTADMIN</code> role, or a role with the <code>IMPORT SHARE</code> and <code>CREATE DATABASE</code> privileges.</strong> See <a href="https://docs.snowflake.com/en/user-guide/security-access-privileges-shares">Enable non-ACCOUNTADMIN roles to perform data sharing tasks</a>.</li>
   <li><strong>A consumer account in the same Snowflake region as the producer account.</strong> A direct share works only within one region; see <a href="https://docs.snowflake.com/en/user-guide/data-sharing-intro">About Secure Data Sharing</a>.</li>
   <li><strong>The objects to share in the producer account:</strong> tables, external tables, views, secure views or secure materialized views.</li>
+  <span slot="cli"><a href="/cli/getting-started/">kbagent</a>, connected to your project. The checks only read.</span>
 </Prereqs>
 
 ## Producer Workflow
@@ -131,7 +133,34 @@ Imported databases have the following restrictions:
 You can now [register the schema](/storage/byodb/external-buckets/register/) in the newly created database as an external dataset in Keboola, enabling seamless data integration. Use `<CONSUMER_DATABASE_NAME>` as the database name and 
 the schema present in this database. When registering, don't forget to check the `Secure Data Share` checkbox.
 
-**Check:** the new bucket is in Storage and lists the tables and views of the shared schema as tables.
+**Check:**
+
+<Tabs syncKey="howto">
+<TabItem label="Prompt">
+
+```text title="Prompt" wrap
+Is there a bucket named my-external-bucket in Storage? List its tables.
+```
+
+Kai only reads here, so by default it asks for no approval, and its answer links to what it found in your project.
+
+</TabItem>
+<TabItem label="UI">
+
+The new bucket is in Storage and lists the tables and views of the shared schema as tables.
+
+</TabItem>
+<TabItem label="CLI / API">
+
+```bash
+kbagent --json storage bucket-detail --bucket-id in.c-my-external-bucket
+```
+
+Use your bucket ID. In the output's `data`, `tables` lists the tables and views of the shared schema.
+{/* VERIFY(Nikita): key names against kbagent 1.4.1 --json output */}
+
+</TabItem>
+</Tabs>
 
 ---
 
