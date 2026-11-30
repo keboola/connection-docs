@@ -1,6 +1,6 @@
 ---
 title: Using Binary Files
-lastUpdated: 2026-11-18
+lastUpdated: 2026-11-30
 description: 'An R transformation can use pre-computed models of your data''s behavior, for predictions among other uses.'
 slug: 'transformations/r-plain/binary'
 redirect_from:
@@ -62,28 +62,29 @@ of the **time_spent_in_shop** column on the **number_of_items** column in the da
  
 ## Step 2 - Save Model to Keboola
 
-The second step is to save the model file to Keboola. For that, go to **Storage** -- [**File uploads**](/storage/files/) and upload the obtained file (`time_model.rda`); 
+The second step is to save the model file to Keboola. For that, go to [**Storage → Files**](/storage/files/#upload-a-file) and upload the obtained file (`time_model.rda`); 
 it should be marked as *permanent* and a tag must be assigned to it.
 
-![Screenshot - Upload file](/transformations/r-plain/file-import.png)
-
-In the sample above, we decided to give the file the tag `predictionModel`.
+In this example, we decided to give the file the tag `predictionModel`.
 
 ## Step 3 - Create R Transformation
 
 Finally, write the actual transformation. Create an R transformation, set the input and output mapping, 
-and add the (`predictionModel`) tag to select stored files.
+and add the (`predictionModel`) tag to select stored files: click **New File Input** and enter the tag in **Tags**.
 
-![Screenshot - Transformation Setup](/transformations/r-plain/binary-transformation.png)
+![Screenshot - An R transformation with New File Input marked](/transformations/r-plain/new-file-input.png)
+
+<!-- Checked 2026-11-30 in the UI of project 264: New File Input opens a dialog with the choice Tags (load all files matching the given tags and filters) or Files (specific files by their Storage ID), then Tags, Created and Maximum Loaded Files, and the button Add File Input. -->
+<!-- VERIFY(Nikita): the tag rules below (one file, the latest per tag) predate the Maximum Loaded Files field; check them against today's file input mapping. -->
 
 **Important:** In the transformation, you reference only the file tag, not the actual uploaded file. 
 The rules for transforming a tag to a file are as follows: 
 
 - Only a single file will always be present in the R transformation (removes ambiguity).
-- If multiple files with the same tag are present in File Uploads, only the latest one will be copied to the R 
+- If multiple files with the same tag are present in **Storage → Files**, only the latest one will be copied to the R 
 transformation (it allows easy updates; if you need to rollback, just delete the new file, or re-upload an old one).
 - If you need multiple files in your R transformation, each one must have a different tag (it forces clarity).
-- If there is no file with a given tag in File Uploads, the transformation will fail.
+- If there is no file with a given tag in **Storage → Files**, the transformation will fail.
 
 The following sample script demonstrates the use of the pre-computed model. The `lm` variable is loaded from the `predictionModel` file.
 
@@ -119,7 +120,7 @@ make sure to
 - put the R code in the working directory in a file, for example, `script.R`.
 - download the table `in.c-r-transformations.cashier-data-predict` from the input mapping, and place it inside the `in/tables` 
 subdirectory of the working directory into the `cashier-data-predict.csv` file.
-- download a file with the `predictionModel` tag from Storage File Uploads and place that
+- download a file with the `predictionModel` tag from **Storage → Files** and place that
 file inside the `in/user` subdirectory of the working directory in the `predictionModel` file. Make sure the
  downloaded file has **no extension**.
 - store the result R `data.frame` inside the `out/tables` subdirectory in `data-predicted.csv`.

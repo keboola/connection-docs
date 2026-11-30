@@ -1,6 +1,6 @@
 ---
 title: dbt CLI
-lastUpdated: 2026-11-27
+lastUpdated: 2026-11-30
 description: 'Develop dbt transformations locally with the Keboola CLI: set up the project, run, test and debug models, and use workspaces.'
 slug: 'transformations/dbt/cli'
 ---
@@ -41,7 +41,15 @@ brew upgrade keboola-cli
 kbc --version
 ```
 
-![](imgs/2772467715.png)
+`kbc --version` prints the installed version and build:
+
+```text
+Version:    2.8.1
+Git commit: <commit-hash>
+Build date: 2022-10-04T06:24:52Z
+Go version: go1.19.1
+Os/Arch:    darwin/arm64
+```
 
 **You will then gain access to dbt-related commands within Keboola CLI!**
 
@@ -67,20 +75,100 @@ The user is in the folder with the cloned dbt project and can run the following 
 
 ### Example
 
-![](imgs/2770010115.jpg)
+```text
+$ kbc dbt init -H connection.keboola.com
+Please enter target name.
+Allowed characters: a-z, A-Z, 0-9, "_".
+? Target Name: target1
+
+? Enter a name for the new workspace: workspace1
+
+Creating new workspace, please wait.
+Created new workspace "workspace1".
+Profile stored in "profiles.yml".
+Sources stored in "models/_sources" directory.
+Commands to set environment for the dbt target:
+  export DBT_KBC_TARGET1_TYPE=snowflake
+  export DBT_KBC_TARGET1_SCHEMA=WORKSPACE_12345678
+  export DBT_KBC_TARGET1_WAREHOUSE=KEBOOLA_PROD
+  export DBT_KBC_TARGET1_DATABASE=SAPI_1234
+  export DBT_KBC_TARGET1_ACCOUNT=SAPI_1234
+  export DBT_KBC_TARGET1_USER=SAPI_WORKSPACE_12345678
+  export DBT_KBC_TARGET1_PASSWORD=<password>
+```
+
+The command reads your Storage API token from `KBC_STORAGE_API_TOKEN` or asks for it. The generated `profiles.yml`:
+
+```yaml
+TestProject:
+    outputs:
+        target1:
+            account: '{{ env_var("DBT_KBC_TARGET1_ACCOUNT") }}'
+            database: '{{ env_var("DBT_KBC_TARGET1_DATABASE") }}'
+            password: '{{ env_var("DBT_KBC_TARGET1_PASSWORD") }}'
+            schema: '{{ env_var("DBT_KBC_TARGET1_SCHEMA") }}'
+            type: '{{ env_var("DBT_KBC_TARGET1_TYPE") }}'
+            user: '{{ env_var("DBT_KBC_TARGET1_USER") }}'
+            warehouse: '{{ env_var("DBT_KBC_TARGET1_WAREHOUSE") }}'
+    target: target1
+send_anonymous_usage_stats: false
+```
+
+{/* VERIFY(Nikita): transcribed from a 2022 terminal screenshot (removed 2026-11-30). There, the WAREHOUSE, DATABASE, ACCOUNT, USER and PASSWORD exports read DBT_TARGET1_… without KBC_ while profiles.yml reads DBT_KBC_TARGET1_…; check the variable names that today's kbc dbt init prints. */}
 
 Store credentials to your zsh env profile (or your respective environment):
 ---------------------------------------------------------------------------
 
-The file is located (Unix) in `~/.zshrc`
+The file is located (Unix) in `~/.zshrc`. Paste the `export` lines that `kbc dbt init` printed, for example for the
+target `beer_demo`:
 
-![](imgs/2770206732.png)
+```bash
+export DBT_KBC_BEER_DEMO_TYPE=snowflake
+export DBT_KBC_BEER_DEMO_SCHEMA=WORKSPACE_12345678
+export DBT_KBC_BEER_DEMO_WAREHOUSE=KEBOOLA_PROD_SMALL
+export DBT_KBC_BEER_DEMO_DATABASE=KEBOOLA_1234
+export DBT_KBC_BEER_DEMO_ACCOUNT=keboola.eu-central-1
+export DBT_KBC_BEER_DEMO_USER=KEBOOLA_WORKSPACE_12345678
+export DBT_KBC_BEER_DEMO_PASSWORD=<password>
+```
 
 Then you can run dbt locally against the project storage, safely develop and test your code.
 
-As part of the init command, CLI will create all sources from storage buckets. A storage bucket is a source file containing tables:
+As part of the init command, CLI will create all sources from storage buckets. A storage bucket is a source file containing tables, for example `models/_sources/in.c-dbt_beer_seed.yml`:
 
-![](imgs/2777448699.png)
+```yaml
+version: 2
+sources:
+  - name: in.c-dbt_beer_seed
+    freshness:
+      warn_after:
+        count: 1
+        period: day
+    database: '{{ env_var("DBT_KBC_BEER_DEMO_DATABASE") }}'
+    schema: in.c-dbt_beer_seed
+    loaded_at_field: '"_timestamp"'
+    tables:
+      - name: seed_beers
+        quoting:
+          database: true
+          schema: true
+          identifier: true
+        columns:
+          - name: '"id"'
+            tests:
+              - unique
+              - not_null
+      - name: seed_breweries
+        quoting:
+          database: true
+          schema: true
+          identifier: true
+        columns:
+          - name: '"id"'
+            tests:
+              - unique
+              - not_null
+```
 
 *Note: Please note that `_timestamp` is automatically filled, alongside `primary keys` and corresponding `tests` for primary keys (`unique` and `not_null` tests).*
 
@@ -97,22 +185,56 @@ dbt debug -t beer_demo --profiles-dir .
 
 *   We are using local profiles; they are using environmental variables stored before.
 
+The `profiles.yml` for the target `beer_demo`:
 
-![](imgs/2769649699.png)
+```yaml
+send_anonymous_usage_stats: false
+beer_analytics:
+    target: beer_demo
+    outputs:
+        beer_demo:
+            account: '{{ env_var("DBT_KBC_BEER_DEMO_ACCOUNT") }}'
+            database: '{{ env_var("DBT_KBC_BEER_DEMO_DATABASE") }}'
+            password: '{{ env_var("DBT_KBC_BEER_DEMO_PASSWORD") }}'
+            schema: '{{ env_var("DBT_KBC_BEER_DEMO_SCHEMA") }}'
+            type: '{{ env_var("DBT_KBC_BEER_DEMO_TYPE") }}'
+            user: '{{ env_var("DBT_KBC_BEER_DEMO_USER") }}'
+            warehouse: '{{ env_var("DBT_KBC_BEER_DEMO_WAREHOUSE") }}'
+```
 
-You should see green in all steps:
+Every check should pass (shortened output):
 
-![](imgs/2770239505.png)
+```text
+Configuration:
+  profiles.yml file [OK found and valid]
+  dbt_project.yml file [OK found and valid]
+
+Required dependencies:
+ - git [OK found]
+
+Connection:
+  account: keboola.eu-central-1
+  user: KEBOOLA_WORKSPACE_12345678
+  database: KEBOOLA_1234
+  schema: WORKSPACE_12345678
+  warehouse: KEBOOLA_PROD_SMALL
+  role: None
+  client_session_keep_alive: False
+  Connection test: [OK connection ok]
+
+All checks passed!
+```
 
 dbt Run
 -------
 
-For the script alteration, the only check/change you have to make with off-the-shelf scripts is to alter source definitions to match sources:
+For the script alteration, the only check/change you have to make with off-the-shelf scripts is to alter source definitions to match sources. A model reads a table through the bucket name and the table name from the
+sources file above:
 
-![](imgs/2769879073.png)
-
-
-![](imgs/2770042889.png)
+```sql
+FROM
+  {{ source('in.c-dbt_beer_seed', 'beers') }}
+```
 
 To execute the dbt:
 
@@ -120,7 +242,20 @@ To execute the dbt:
 dbt run -t beer_demo  --profiles-dir .
 ```
 
-![](imgs/2769879081.png)
+The output ends like this (shortened):
+
+```text
+1 of 7 START table model WORKSPACE_12345678.beers ............ [RUN]
+1 of 7 OK created table model WORKSPACE_12345678.beers ....... [SUCCESS 1 in 2.57s]
+...
+7 of 7 OK created table model WORKSPACE_12345678.sales ....... [SUCCESS 1 in 3.20s]
+
+Finished running 7 table models in 0 hours 1 minutes and 31.07 seconds (91.07s).
+
+Completed successfully
+
+Done. PASS=7 WARN=0 ERROR=0 SKIP=0 TOTAL=7
+```
 
 **Check:** the run ends with `Completed successfully` and a `Done.` line with `ERROR=0`, and every model line says
 `OK created`.
@@ -140,8 +275,10 @@ dbt run -t beer_demo  --profiles-dir .
 
 *   **Example** (non-interactive mode):
 
-
-![](imgs/2770010121.jpg)
+    ```text
+    $ kbc dbt generate profile -T target1
+    Profile stored in "profiles.yml".
+    ```
 
 `kbc dbt generate sources`
 --------------------------
@@ -152,7 +289,12 @@ dbt run -t beer_demo  --profiles-dir .
 
 *   **Example** (non-interactive mode)
 
-    ![](imgs/2770010127.jpg)
+    ```text
+    $ kbc dbt generate sources -H connection.keboola.com -T target1
+    Sources stored in "models/_sources" directory.
+    $ ls models/_sources/
+    in.c-test.yml    in.c-webhooks.yml
+    ```
 
 `kbc dbt generate env`
 ----------------------
@@ -163,7 +305,20 @@ dbt run -t beer_demo  --profiles-dir .
 
 *   **Example**
 
-    ![](imgs/2770010133.jpg )
+    ```text
+    $ kbc dbt generate env
+    Please enter target name.
+    Allowed characters: a-z, A-Z, 0-9, "_".
+    ? Target Name: target1
+
+    ? workspace: snowflake (12345678)
+
+    Commands to set environment for the dbt target:
+      export DBT_KBC_TARGET1_TYPE=snowflake
+      export DBT_KBC_TARGET1_SCHEMA=WORKSPACE_12345678
+      ...
+      export DBT_KBC_TARGET1_PASSWORD=<password>
+    ```
 
 ### Workspaces Support
 
@@ -178,6 +333,17 @@ dbt run -t beer_demo  --profiles-dir .
 
 *   **Example** (non-interactive mode)
 
-    ![](imgs/2770010139.jpg)
+    ```text
+    $ kbc remote workspace create -H connection.keboola.com --name workspace1 --type snowflake
+    Creating new workspace, please wait.
+    Created new workspace "workspace1".
+    Credentials:
+      Host: keboola.snowflakecomputing.com
+      User: SAPI_WORKSPACE_12345678
+      Password: <password>
+      Database: SAPI_1234
+      Schema: WORKSPACE_12345678
+      Warehouse: KEBOOLA_PROD
+    ```
 
 **Next:** [dbt transformation →](/transformations/dbt/transformation/)

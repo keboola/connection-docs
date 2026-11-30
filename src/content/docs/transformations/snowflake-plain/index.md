@@ -1,6 +1,6 @@
 ---
 title: Snowflake Transformation
-lastUpdated: 2026-11-12
+lastUpdated: 2026-11-30
 slug: 'transformations/snowflake-plain'
 description: 'Write Snowflake SQL transformations in Keboola, with their query limits, abort variable, backend sizes, case sensitivity, data types and timestamp handling.'
 redirect_from:
@@ -51,8 +51,6 @@ contains one or more records with the `RESULT` column equal to the value `'faile
 The transformation engine checks the `ABORT_TRANSFORMATION` after each successfully executed query and returns the value
 of the variable as a user error, `Transformation aborted: Integrity check failed.` in this case.
 
-![Screenshot - Transformation aborted](/transformations/snowflake-plain/abort.png)
-
 ## Dynamic Backends
 If you have a large amount of data in databases and complex queries, your transformation might run for a couple of hours.
 To speed it up, you can change the backend size in the configuration. Snowflake transformations support the following sizes:
@@ -61,7 +59,7 @@ To speed it up, you can change the backend size in the configuration. Snowflake 
 - Medium
 - Large
 
-![Screenshot - Backend size configuration](/transformations/snowflake-plain/backend-size.png)
+<!-- VERIFY(Nikita): in project 264 (2026-11-30) the side panel of a Snowflake transformation has no Backend size (dynamic backends are not on there), so neither the control nor a ringed still could be checked; the ~2020 crop was removed. Check where the size is set and shoot it in a project with dynamic backends. -->
 
 Scaling up the backend size allocates more resources to speed up your transformation.
 
@@ -71,7 +69,10 @@ Scaling up the backend size allocates more resources to speed up your transforma
 To create a simple Snowflake transformation, follow these steps:
 
 - Create a table in Storage by uploading the [sample CSV file](/transformations/source.csv).
-- Create an input mapping from that table, setting its destination to `source` (as expected by the Snowflake script).
+- Create an input mapping from that table (**Add Table Input**), setting its destination to `source` (as expected by the Snowflake script).
+
+  ![Screenshot - A Snowflake SQL transformation with Add Table Input marked](/transformations/snowflake-plain/add-table-input.png)
+
 - Create an output mapping, setting its destination to a new table in your Storage.
 - Copy & paste the below script into the transformation code.
 - Save and run the transformation.
@@ -80,8 +81,6 @@ To create a simple Snowflake transformation, follow these steps:
 CREATE OR REPLACE TABLE "result" AS
 	SELECT "first", "second" * 42 AS "larger_second" FROM "source";
 ```
-
-![Screenshot - Sample Transformation](/transformations/snowflake-plain/sample-transformation.png)
 
 You can organize the script into [blocks](/transformations/#writing-scripts).
 

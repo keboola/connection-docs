@@ -1,6 +1,6 @@
 ---
 title: Output mapping options
-lastUpdated: 2026-11-12
+lastUpdated: 2026-11-30
 slug: 'transformations/mappings/output'
 sidebar:
   label: Output Mapping
@@ -42,8 +42,6 @@ The supported staging database type is [Snowflake](https://www.snowflake.com/).
 The supported staging for CSV files is a storage local to the transformation.
 <!-- VERIFY(Nikita): carried over from main; "Snowflake" only looks stale next to BigQuery transformations and the
      BigQuery-only partition-aware import below. -->
-
-![Table Output Mapping](/transformations/mappings/table-output-mapping.png)
 
 *See an example of [setting up an output mapping](/getting-started/transform/#set-it-up) in our tutorial — in the **UI** tab.*
 
@@ -185,8 +183,6 @@ are to be used in another transformation.
 
 Only the files stored directly in the `out/files/` directory can be mapped, subdirectories are not supported
 (`out/files/file.txt` will work, `out/files/subdir/file.txt` won't).
-
-![File Output Mapping](/transformations/mappings/file-output-mapping.png)
 
 ### Options
 

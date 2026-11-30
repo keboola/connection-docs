@@ -1,6 +1,6 @@
 ---
 title: Python Transformation
-lastUpdated: 2026-10-13
+lastUpdated: 2026-11-30
 slug: 'transformations/python-plain'
 description: 'Write a Python transformation that fits the Keboola environment and its limits, add packages, read CSV files, and develop the script in a workspace or locally.'
 redirect_from:
@@ -54,12 +54,12 @@ main()
 You can organize the script into [blocks](/transformations/#writing-scripts).
 
 ### Packages
-You can list extra packages in the UI. These packages are installed using [pip](https://pypi.org/project/pip/).
+You can list extra packages in the **Packages** field of the transformation (**Add packages**). These packages are installed using [pip](https://pypi.org/project/pip/).
 Generally, any package available on [PyPI](https://pypi.org/) can be installed. However, some packages have external dependencies, 
 which might not be available. Feel free to [contact us](/management/support/) if you run into problems. When the 
 package is installed, you still need to `import` from it.
 
-![Screenshot - Package Configuration](/transformations/python-plain/packages.png)
+![Screenshot - A Python transformation with the Packages field marked](/transformations/python-plain/packages-field.png)
 
 The latest versions of packages are always installed at the time of the release (you can check that
 [in the repository](https://github.com/keboola/docker-custom-python/releases)). In case your code relies on a specific package version,
@@ -92,7 +92,11 @@ To speed it up, you can change the backend size in the configuration. Python tra
 - Medium
 - Large
 
-![Screenshot - Backend size configuration](/transformations/python-plain/backend-size.png)
+To change it, click **Backend size** in the transformation's side panel.
+
+![Screenshot - A Python transformation with Backend size marked in the side panel](/transformations/python-plain/backend-size-small.png)
+
+<!-- Checked 2026-11-30 in the UI of project 264: the side panel of a Python transformation shows Backend version: Python 3.10.10 (default), Timeout, and Backend size: Small. The size list was not opened. -->
 
 Scaling up the backend size allocates more resources to speed up your transformation, which impacts [time credits consumption](/management/project/limits/#project-power--time-credits).
 Python transformations run on the data science backend, so they are billed at the
@@ -103,9 +107,17 @@ Python transformations run on the data science backend, so they are billed at th
 
 ## Development Tutorial
 To develop and debug Python transformations, you can use a [Python workspace](/workspace/) or 
-you can develop the transformation script locally. 
+you can develop the transformation script locally. The local folder structure:
 
-![Screenshot - Data folder structure](/transformations/python-plain/tree.png)
+```text
+data/
+├── in/
+│   ├── tables/
+│   └── user/
+└── out/
+    ├── files/
+    └── tables/
+```
 
 The script itself is expected to be in the `data` directory. The script name is arbitrary. The `data` directory name
 is also arbitrary, we use it as general reference to the above folder structure. It is possible to use relative 
@@ -138,20 +150,16 @@ with open('in/tables/source.csv', mode='rt', encoding='utf-8') as in_file, open(
 
 ### Development Using Workspace
 To develop a transformation using a [workspace](/workspace/), configure the input (and optionally output) mapping.
-**Load Data** and **Connect** to the workspace:
+**Load Data** and **Connect** to the workspace.
 
-![Screenshot - Input & Output](/transformations/python-plain/input-output.png)
+<!-- VERIFY(Nikita): Load Data, Connect, Unload Data and Create Transformation on a Python workspace were not checked, and their ringed still is missing: project 264 (2026-11-30) has no Python workspace to open. The 2019 screenshot (names and a photo) was removed. -->
 
 When you connect to the workspace, you can paste the above sample script in the prepared notebook. 
-The directory structure and input files will be already prepared in the JupyterLab environment:
-
-![Screenshot - Workspace](/transformations/python-plain/workspace.png)
+The directory structure and input files will be already prepared in the JupyterLab environment.
 
 You can run the script and, optionally, also **Unload Data** from the workspace to get the results 
 immediately into project Storage. You can also **Create Transformation** to prepare a transformation 
 skeleton with the configured input and output mapping into which you can paste the transformation script.
-
-![Screenshot - Create Transformation](/transformations/python-plain/create-transformation.png)
 
 ### Local Development 
 If you want to replicate the execution environment on your local machine, you need to have 
@@ -164,12 +172,13 @@ Download it and test the script in your local Python installation. The `result.c
 in the output folder. This script can be used in your transformations without any modifications. All you need to do is
 
 - Create a table in Storage by uploading the [sample CSV file](/transformations/source.csv).
-- Create an input mapping from that table, setting its destination to `source` (as expected by the Python script).
+- Create an input mapping from that table (**Add Table Input**), setting its destination to `source` (as expected by the Python script).
+
+  ![Screenshot - A Python transformation with Add Table Input marked](/transformations/python-plain/add-table-input.png)
+
 - Create an output mapping from `result.csv` (produced by the Python script) to a new table in your Storage,
 - Copy & paste the script into the transformation code.
 - Save and run the transformation.
-
-![Screenshot - Sample Input Output Mapping](/transformations/python-plain/sample-io.png)
 
 The above steps are usually sufficient for daily development and debugging of moderately complex Python transformations,
 although they do not reproduce the transformation execution environment exactly. You can also create a development environment

@@ -1,6 +1,6 @@
 ---
 title: Input mapping options
-lastUpdated: 2026-11-12
+lastUpdated: 2026-11-30
 slug: 'transformations/mappings/input'
 sidebar:
   label: Input Mapping
@@ -20,8 +20,6 @@ A table input mapping copies the selected Storage tables to the transformation's
 as CSV files depending on the backend (see [Input mapping](/transformations/mappings/#input-mapping)). If you have not
 selected any tables and [read-only input mappings](#read-only-input-mapping) are enabled, you can access the tables
 automatically in the workspace. In this case the tables are not copied.
-
-![Table Input mapping](/transformations/mappings/table-input-mapping.png)
 
 *See an example of [setting up an input mapping](/getting-started/transform/#set-it-up) in our tutorial — in the **UI** tab.*
 
@@ -55,7 +53,8 @@ When selecting user defined data types the transformation jobs can take longer t
 :::
 
 The data types option allows you to configure settings of data types for the destination table. Data types are applicable only
-for destinations in **database staging**. Select *User defined* to configure data types for individual columns. The types
+for destinations in **database staging**. In the input mapping dialog (the pencil on a mapped table, or **Add Table
+Input**), open **Data types** (default **None**) and select *User defined* to configure data types for individual columns. The types
 are pre-configured with data types stored in the [table metadata](/storage/tables/data-types/). The **Type**, **Length**,
 and **Nullable** options define the destination table structure in the staging database.
 
@@ -64,7 +63,9 @@ All data in Storage tables are stored in string columns, and empty values (be it
 as empty strings. When converting such values back to, for example, `INTEGER` or `TIMESTAMP`, they have to be converted to true
 SQL `NULL` values to be successfully inserted.
 
-![Data Types Setting](/transformations/mappings/data-types.png)
+![Screenshot - The Input Mapping dialog with the Data types select marked](/transformations/mappings/data-types-field.png)
+
+<!-- Checked 2026-11-30 in the UI of project 264: the input mapping dialog of a Snowflake transformation has Source, Force production table, Table name, Description, Columns, Changed in Last, Data Filter, Load type (Auto (recommended)), Data types (None) and Column descriptions, then Save Input. User defined and its three dots menu were not opened. -->
 
 The pre-set data types are only suggestions, you can change them to your liking. You can also use the three dots menu to bulk set
 the types. Beware, however, that if a column contains values not matching the type, the entire load (and transformation) will
@@ -121,13 +122,22 @@ inside the transformation. Also, when you need more complex filters (filtering b
 remove the filter completely from the input mapping, take advantage of the clone loading, and do the filtering inside of the
 transformation.
 
-You can verify the table loading type in the events — copy table:
+You can verify the table loading type in the job's events. A copied table logs:
 
-![Table Copy](/transformations/mappings/table-copy.png)
+```text
+Table "in.c-main.user" will be copied.
+Fetched table in.c-main.user.
+Copying 1 tables to snowflake workspace.
+```
 
-Clone table:
+A cloned table logs:
 
-![Table Clone](/transformations/mappings/table-clone.png)
+```text
+Table "in.c-main.user" will be cloned.
+Fetched table in.c-main.user.
+Cloning 1 tables to snowflake workspace.
+```
+<!-- VERIFY(Nikita): event messages transcribed from a 2020 Snowflake job log (screenshots removed 2026-11-30); check the wording in a current job. -->
 
 The `CLONE` mapping will execute almost instantly for a table of any size (typically under 10 seconds)
 as it physically does not move any data.
@@ -180,18 +190,12 @@ to another project, so you need to access the tables using the fully qualified i
 
 Users can enable or disable read-only access to the storage in **user workspaces** and the **Snowflake data destination**. If read-only access is disabled, users must define an input mapping as they typically do.
 
-![Storage](/transformations/mappings/storage.png)
-
 You have read access to all the tables in your project's Storage directly on the underlying backend. However, this means you need to use the internal ID of a bucket (`in.c-main` instead of `main` as you see in the UI).
-
-![Read Only Input Mapping in transformation](/transformations/mappings/read-only-transformation.png)
 
 In the transformation code (Snowflake), we select from the table **"in.c-main"."users"** and create a new table: `create table "cities" as select "city" from "in.c-main"."users";`.
 Depending on the backend, the SQL format is different. More info regarding access to individual tables depending on the backend can be found in the documentation of those individual backends ( [Snowflake](/transformations/snowflake-plain/#bucket-objects-for-read-only-input-mapping), [BigQuery](/transformations/bigquery/#bucket-objects-for-read-only-input-mapping) ).
 
-As you can see, a **read-only input mapping** allows you to read a table created in Storage directly in the transformation.
-
-![Read Only Input Mapping Storage](/transformations/mappings/read-only-trasnformation-storage.png)
+A **read-only input mapping** allows you to read a table created in Storage directly in the transformation.
 
 ## File input mapping
 
@@ -220,5 +224,6 @@ malformed files, etc.) or, for example, to work with pre-trained models that you
 Incremental processing is active when **Changed Since** is set to *Since last successful run*. In this mode, the configuration stores a reference to the newest file matching the specified tags. The next run continues with files newer than that reference, so the transformation is automatically fed only the files that have not yet been processed.
 
 To manipulate the state — for example, to run a backfill — use **Debug Mode → Update State** to reset it.
+<!-- VERIFY(Nikita): today Debug mode is a sidebar link to the raw configuration page; check where Update State lives. -->
 
 **Next:** [Output mapping options →](/transformations/mappings/output/)

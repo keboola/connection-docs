@@ -1,6 +1,6 @@
 ---
 title: Oracle Transformation
-lastUpdated: 2026-11-18
+lastUpdated: 2026-11-30
 description: 'Set up an Oracle transformation: an example SQL script that creates a user and schema with read and write privileges for Keboola.'
 slug: 'transformations/oracle'
 ---
@@ -11,9 +11,8 @@ The [Oracle database](https://www.oracle.com/index.html) is a multi-model databa
 is marketed by Oracle Corporation.
 
 ## Example
-After you create a configuration, configure the database credentials using the `Database Credentials` link:
-
-![Screenshot - Credentials link](/transformations/oracle/navigate-to-credentials.png)
+After you create a configuration, configure the database credentials using the **Database Credentials** link.
+<!-- VERIFY(Nikita): the ringed still of the Database Credentials link is missing: project 264 (2026-11-30) offers no Oracle transformation, so the link and its label could not be checked. The 2019 screenshot (a person's name and photo) was removed. -->
 
 The following SQL code creates user `KEBOOLA_TRANSFORMATION`, a schema with the same name, and grants the user 
 read/write privileges only to this schema.
@@ -25,9 +24,9 @@ GRANT CREATE SESSION TO KEBOOLA_TRANSFORMATION;
 GRANT CREATE TABLE TO KEBOOLA_TRANSFORMATION;
 ```
  
-Fill in the credentials to the database. After testing the credentials, save them:
-
-![Screenshot - Credentials](/transformations/oracle/credentials.png)
+Fill in the credentials to the database (**Hostname**, **Port**, **Username**, **Password**, **Database** and
+**Schema**). After testing the credentials, save them.
+<!-- VERIFY(Nikita): field names are from a 2019 screenshot (removed 2026-11-30); check them in an Oracle transformation. -->
 
 After you save the credentials, follow these steps to create a simple Oracle transformation:
 
@@ -40,8 +39,6 @@ After you save the credentials, follow these steps to create a simple Oracle tra
 ```sql
 CREATE TABLE "result" AS SELECT * FROM "source";
 ```
-
-![Screenshot - Sample Transformation](/transformations/oracle/sample-transformation.png)
 
 You can organize the script into [blocks](/transformations/#writing-scripts).
 
