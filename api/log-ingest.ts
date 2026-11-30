@@ -16,10 +16,14 @@
  *   - `/robots.txt` (kind `robots`): browsers never fetch it on their own, so a
  *     visitor that does is a crawler or a script, whatever its user agent says,
  * plus one record of kind `assets` per visitor (hashed IP and user agent) per
- * batch that loaded the page bundles under `/_astro/`. Rendering a page loads
- * them and fetching its HTML or Markdown does not, so it tells a browser from a
- * client that only wears a browser user agent. One marker per batch rather
- * than one record per file keeps the volume close to the page count.
+ * batch that loaded the page bundles under `/_astro/`. Fetching a page's HTML or
+ * Markdown never loads them, so a marker proves a browser that rendered a page.
+ * Its absence proves nothing: the bundles are cached as immutable for a year and
+ * the client-side router swaps pages without loading them again, so a returning
+ * reader, and every page after a reader's first, sends no `/_astro/` request.
+ * Count a visitor with a marker as a browser; never count one without a marker
+ * as an agent. One marker per batch rather than one record per file keeps the
+ * volume close to the page count.
  * Everything else is dropped here: other assets (`/pagefind/`, images, fonts),
  * `/api/*`, preview deployments, build logs, and 3xx answers (with
  * `trailingSlash: 'always'` every slashless URL is a 308 followed by the real

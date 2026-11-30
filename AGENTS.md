@@ -186,8 +186,9 @@ CI runs `npm run check:cli` and `npm run build` on every PR. Run both locally fi
   own invocation logs don't loop back) and forwards page, `.md`, `llms.txt` and
   `robots.txt` requests to a Keboola Data Stream, with hashed IPs and no query
   strings, plus one `assets` record per visitor and batch that loaded the
-  `/_astro/` page bundles (a browser that renders the page, not a client that
-  only fetches it). It needs `LOG_INGEST_SECRET` (the drain's signature
+  `/_astro/` page bundles. A marker proves a browser that rendered a page; no
+  marker proves nothing, since the bundles are cached for a year and later pages
+  don't load them again. It needs `LOG_INGEST_SECRET` (the drain's signature
   secret), `LOG_INGEST_URL` and `LOG_INGEST_IP_SALT`, and answers 503 while any
   is missing. Rows carry the
   drain entry `id`; a retried batch arrives twice, so keep one row per id.
