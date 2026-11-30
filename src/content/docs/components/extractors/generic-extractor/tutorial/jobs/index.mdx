@@ -7,6 +7,7 @@ redirect_from:
     - /extend/generic-extractor/tutorial/jobs/
 ---
 
+import { Tabs, TabItem } from '@astrojs/starlight/components';
 import Prereqs from '../../../../../../../components/Prereqs.astro';
 
 {/* Tutorial-type page. Part of the Generic Extractor tutorial chain; nav order is the reading order. */}
@@ -30,8 +31,9 @@ Moreover, each campaign has three **sub-resources**:
 and `/campaigns/{campaign_id}/send-checklist`. The `{campaign_id}` expression represents a placeholder 
 that a specific campaign ID should replace. To retrieve the sub-resource, use child jobs. 
 
-<Prereqs id="before-you-start" needs={[]}>
+<Prereqs id="before-you-start" needs={[]} tabs={3}>
   <li><strong>The configuration</strong> from <a href="/components/extractors/generic-extractor/tutorial/pagination/">Pagination</a>.</li>
+  <span slot="cli"><a href="/cli/getting-started/">kbagent</a>, connected to your project. The checks only read.</span>
 </Prereqs>
 
 ## Child jobs
@@ -242,8 +244,35 @@ the `links` column of the campaign content table. This is done automatically bec
 you say that the entire response is supposed to be a single table row, the array `_links` 
 property will not fit into a single value of a table.
 
-**Check:** the job ends with status **Success** and Storage has `in.c-ge-tutorial.campaigns__campaign_id__content`
+**Check:**
+
+<Tabs syncKey="howto">
+<TabItem label="Prompt">
+
+```text title="Prompt" wrap
+Did the latest job of my Generic Extractor configuration succeed, and which tables are in the bucket in.c-ge-tutorial, with row counts?
+```
+
+Kai only reads here, so it asks for no approval, and its answer links to what it found in your project.
+
+</TabItem>
+<TabItem label="UI">
+
+The job ends with status **Success** and Storage has `in.c-ge-tutorial.campaigns__campaign_id__content`
 with the content of your campaigns, next to the `campaigns` table.
+
+</TabItem>
+<TabItem label="CLI / API">
+
+```bash
+kbagent job list --component-id ex-generic-v2 --limit 1
+kbagent storage tables --bucket-id in.c-ge-tutorial
+```
+
+If you used another output bucket, replace `in.c-ge-tutorial`; `status` shows `success`, and `id` lists `in.c-ge-tutorial.campaigns__campaign_id__content` next to `in.c-ge-tutorial.campaigns`.
+
+</TabItem>
+</Tabs>
 
 ## Summary
 Now that you know how to extract sub-resources using child jobs, as well as resources composed directly of 

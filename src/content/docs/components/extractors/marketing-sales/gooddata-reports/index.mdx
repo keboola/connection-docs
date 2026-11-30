@@ -7,6 +7,7 @@ redirect_from:
     - /extractors/marketing-sales/gooddata-reports/
 ---
 
+import { Tabs, TabItem } from '@astrojs/starlight/components';
 import Prereqs from '../../../../../../components/Prereqs.astro';
 
 
@@ -16,9 +17,10 @@ reports from the [GoodData](https://www.gooddata.com/) business intelligence pla
 
 {/* How-to-type page. Source: keboola/connection-docs history; classified 2026-10-13. */}
 
-<Prereqs id="before-you-start" needs={[]}>
+<Prereqs id="before-you-start" needs={[]} tabs={3}>
   <li><strong>A GoodData user name and password</strong> for a user who can open the reports you want to export.</li>
   <li><strong>Your GoodData host and the URI of each report,</strong> for example the host <code>secure.gooddata.com</code>. Both are in the report's URL; see <a href="#reports">Reports</a>.</li>
+  <span slot="cli"><a href="/cli/getting-started/">kbagent</a>, connected to your project. The checks only read.</span>
 </Prereqs>
 
 ## Configuration
@@ -59,5 +61,32 @@ Copy the project ID from the data destination connector to the data source conne
 When finished, remember to **Save** the configuration before you run the extraction. The data source connector will download the report contents as a
 CSV file and store it as a table in Keboola Storage.
 
-**Check:** the job ends with status **Success** and Storage has one table per report, named after the report's
+**Check:**
+
+<Tabs syncKey="howto">
+<TabItem label="Prompt">
+
+```text title="Prompt" wrap
+Did the latest job of my GoodData Reports configuration succeed, and which tables did it load, with row counts?
+```
+
+Kai only reads here, so it asks for no approval, and its answer links to what it found in your project.
+
+</TabItem>
+<TabItem label="UI">
+
+The job ends with status **Success** and Storage has one table per report, named after the report's
 object ID, the number at the end of its URI (`71` in the example above).
+
+</TabItem>
+<TabItem label="CLI / API">
+
+```bash
+kbagent job list --component-id keboola.ex-gooddata --config-id 123456789 --limit 1
+kbagent storage tables --bucket-id in.c-keboola-ex-gooddata-123456789
+```
+
+Replace `123456789` with your configuration ID: `status` shows whether the job succeeded, and `id` and `rows_count` list the tables it loaded.
+
+</TabItem>
+</Tabs>

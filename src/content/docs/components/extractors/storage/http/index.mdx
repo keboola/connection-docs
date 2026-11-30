@@ -7,6 +7,7 @@ redirect_from:
     - /extractors/storage/http/
 ---
 
+import { Tabs, TabItem } from '@astrojs/starlight/components';
 import Prereqs from '../../../../../../components/Prereqs.astro';
 
 
@@ -15,8 +16,9 @@ This data source connector loads a single CSV file from an HTTP/HTTPS URL and st
 
 {/* How-to-type page. Source: keboola/connection-docs history; classified 2026-10-13. */}
 
-<Prereqs id="before-you-start" needs={[]}>
+<Prereqs id="before-you-start" needs={[]} tabs={3}>
   <li><strong>The URL of a CSV file,</strong> or of a GZ or ZIP archive with one, that anyone can download. The connector sends no credentials or custom headers. If the server limits access by IP address, allow <a href="/components/ip-addresses/">Keboola's IP addresses</a>.</li>
+  <span slot="cli"><a href="/cli/getting-started/">kbagent</a>, connected to your project. The checks only read.</span>
 </Prereqs>
 
 {/* Checked 2026-11-27: keboola/http-extractor ConfigDefinition.php accepts only baseUrl, path and maxRedirects; the README says "any public URL". */}
@@ -76,8 +78,35 @@ The **Read Header** option defaults to *Read the header from the file(s) header*
 
 Save the row and click **Run Component**.
 
-**Check:** the job ends with status **Success** and Storage has a table with the **Table name** you set. With the
+**Check:**
+
+<Tabs syncKey="howto">
+<TabItem label="Prompt">
+
+```text title="Prompt" wrap
+Did the latest job of my HTTP configuration succeed, and which tables did it load, with row counts?
+```
+
+Kai only reads here, so it asks for no approval, and its answer links to what it found in your project.
+
+</TabItem>
+<TabItem label="UI">
+
+The job ends with status **Success** and Storage has a table with the **Table name** you set. With the
 sample base URL and `/getting-started/opportunity.csv`, it holds the opportunity rows.
+
+</TabItem>
+<TabItem label="CLI / API">
+
+```bash
+kbagent job list --component-id keboola.ex-http --config-id 123456789 --limit 1
+kbagent storage tables --bucket-id in.c-keboola-ex-http-123456789
+```
+
+Replace `123456789` with your configuration ID: `status` shows whether the job succeeded, and `id` and `rows_count` list the tables it loaded.
+
+</TabItem>
+</Tabs>
 
 The data source connector also supports [Debug mode](/components/debug-mode/), all supported
 parameters are described in the [GitHub repository](https://github.com/keboola/http-extractor).

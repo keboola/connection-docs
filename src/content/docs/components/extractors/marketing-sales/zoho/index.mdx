@@ -5,6 +5,7 @@ slug: 'components/extractors/marketing-sales/zoho'
 description: 'Extract Zoho CRM module records through the Bulk Read API with an authorized account and your user email, choosing fields, sync mode and load mode.'
 ---
 
+import { Tabs, TabItem } from '@astrojs/starlight/components';
 import Prereqs from '../../../../../../components/Prereqs.astro';
 
 
@@ -13,9 +14,10 @@ The connector calls the [Zoho Bulk Read APIs](https://www.zoho.com/crm/developer
 
 {/* How-to-type page. Source: keboola/connection-docs history; classified 2026-10-13. */}
 
-<Prereqs id="before-you-start" needs={[]}>
+<Prereqs id="before-you-start" needs={[]} tabs={3}>
   <li><strong>A Zoho CRM user</strong> with access to the modules you want to extract. You sign in with it when you authorize the configuration, and you enter its email address afterwards.</li>
   <li><strong>Your Zoho <a href="https://help.zoho.com/portal/en/kb/commerce/user-guide/getting-started-with-zoho-commerce/articles/data-centers">data center</a>:</strong> EU, US, IN, AU or JP. The connector does not support the UK, CA or CN data centers yet. You set it in the configuration's account settings.</li>
+  <span slot="cli"><a href="/cli/getting-started/">kbagent</a>, connected to your project. The checks only read.</span>
 </Prereqs>
 
 {/* VERIFY(Nikita): the OAuth scopes the Keboola Zoho app requests (ZohoCRM.bulk.read plus module read scopes?), and what "the email you used to generate the Self Client" means when the connector authorizes through Keboola's own app. */}
@@ -72,8 +74,35 @@ Finally, fill in the **Destination settings** to determine what happens in Keboo
 
 Once everything is configured, click **Save** and run the configuration.
 
-**Check:** the job ends with status **Success** and Storage has a table named after the module, or the output table
+**Check:**
+
+<Tabs syncKey="howto">
+<TabItem label="Prompt">
+
+```text title="Prompt" wrap
+Did the latest job of my Zoho configuration succeed, and which tables did it load, with row counts and primary keys?
+```
+
+Kai only reads here, so it asks for no approval, and its answer links to what it found in your project.
+
+</TabItem>
+<TabItem label="UI">
+
+The job ends with status **Success** and Storage has a table named after the module, or the output table
 name you set, with an `Id` column as its primary key.
+
+</TabItem>
+<TabItem label="CLI / API">
+
+```bash
+kbagent job list --component-id kds-team.ex-zoho --config-id 123456789 --limit 1
+kbagent storage tables --bucket-id in.c-kds-team-ex-zoho-123456789
+```
+
+Replace `123456789` with your configuration ID: `status` shows whether the job succeeded, and `id` and `rows_count` list the tables it loaded.
+
+</TabItem>
+</Tabs>
 
 ## Output
 All output tables contain the `Id` column containing the record's unique ID. It is always used as the output table's primary key in Keboola Storage. 

@@ -7,6 +7,7 @@ redirect_from:
     - /extractors/communication/ms-outlook/
 ---
 
+import { Tabs, TabItem } from '@astrojs/starlight/components';
 import Prereqs from '../../../../../../components/Prereqs.astro';
 
 
@@ -16,9 +17,10 @@ The connection settings connect to one mailbox, and each configuration row picks
 
 {/* How-to-type page. Source: keboola/connection-docs history; classified 2026-10-13. */}
 
-<Prereqs id="before-you-start" needs={[]}>
+<Prereqs id="before-you-start" needs={[]} tabs={3}>
   <li><strong>A Microsoft 365 (Office 365) mailbox</strong> and the Microsoft account you sign in with when you authorize the configuration.</li>
   <li><strong>IMAP enabled for the mailbox, if you use the IMAP connection method.</strong> The connector asks for the delegated permission <code>IMAP.AccessAsUser.All</code>. If your tenant disables IMAP, the connector can use the Microsoft Graph API instead, which asks for <code>Mail.ReadWrite.Shared</code>. Neither permission needs an admin's consent, unless your organization doesn't let users consent to apps.</li>
+  <span slot="cli"><a href="/cli/getting-started/">kbagent</a>, connected to your project. The checks only read.</span>
 </Prereqs>
 
 {/* Checked 2026-11-27: scopes from src/component.py and src/graph_client.py in keboola/component-email-content; Microsoft's Graph permissions reference lists both as AdminConsentRequired: No. */}
@@ -180,8 +182,35 @@ It adds custom tags to the resulting files and offers additional options to crea
 
 Save the row and click **Run Component**.
 
-**Check:** the job ends with status **Success** and Storage has an `emails` table with one row per fetched
+**Check:**
+
+<Tabs syncKey="howto">
+<TabItem label="Prompt">
+
+```text title="Prompt" wrap
+Did the latest job of my MS Outlook IMAP Email Content and Attachments configuration succeed, and which tables did it load, with row counts?
+```
+
+Kai only reads here, so it asks for no approval, and its answer links to what it found in your project.
+
+</TabItem>
+<TabItem label="UI">
+
+The job ends with status **Success** and Storage has an `emails` table with one row per fetched
 email. If you download attachments, they appear in File Storage, prefixed by the message key.
+
+</TabItem>
+<TabItem label="CLI / API">
+
+```bash
+kbagent job list --component-id kds-team.ex-ms-outlook-email-content --limit 1
+kbagent storage tables --bucket-id in.c-my-bucket
+```
+
+Replace `in.c-my-bucket` with the bucket your configuration writes to; `status` shows `success`, and `id` lists the `emails` table with its `rows_count`.
+
+</TabItem>
+</Tabs>
 
 ## Output
 

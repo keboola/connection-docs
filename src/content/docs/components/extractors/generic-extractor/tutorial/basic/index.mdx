@@ -7,6 +7,7 @@ redirect_from:
     - /extend/generic-extractor/tutorial/basic/
 ---
 
+import { Tabs, TabItem } from '@astrojs/starlight/components';
 import Prereqs from '../../../../../../../components/Prereqs.astro';
 
 {/* Tutorial-type page. Part of the Generic Extractor tutorial chain; nav order is the reading order. */}
@@ -15,9 +16,10 @@ import Prereqs from '../../../../../../../components/Prereqs.astro';
 In this part of the tutorial, you set the base URL and basic authentication of the MailChimp API and
 extract your campaigns.
 
-<Prereqs id="before-you-start" needs={[]}>
+<Prereqs id="before-you-start" needs={[]} tabs={3}>
   <li><strong>A new Generic Extractor configuration</strong> in your Keboola project. See <a href="/components/configurations/#create-a-configuration">Create a configuration</a>.</li>
   <li><strong>Your MailChimp API key and its data center,</strong> the part after the dash (for example <code>us13</code>), which goes in the base URL. See the <a href="/components/extractors/generic-extractor/tutorial/#before-you-start">tutorial setup</a>.</li>
+  <span slot="cli"><a href="/cli/getting-started/">kbagent</a>, connected to your project. The checks only read.</span>
 </Prereqs>
 
 ## Configuration
@@ -178,9 +180,36 @@ represented in a single column of the `campaigns` table. Generic Extractor, ther
 value with a generated key, for example, `campaigns_75d5b14d79d034cd07a9d95d5f0ca5bd`, and automatically
 creates a new table that has the column `JSON_parentId` with that value so that you can join the tables together.
 
-**Check:** the job ends with status **Success** and the output bucket has the table `campaigns`, one row per
+**Check:**
+
+<Tabs syncKey="howto">
+<TabItem label="Prompt">
+
+```text title="Prompt" wrap
+Did the latest job of my Generic Extractor configuration succeed, and which tables are in the bucket in.c-ge-tutorial, with row counts?
+```
+
+Kai only reads here, so it asks for no approval, and its answer links to what it found in your project.
+
+</TabItem>
+<TabItem label="UI">
+
+The job ends with status **Success** and the output bucket has the table `campaigns`, one row per
 campaign, and `campaigns__links`. With the output bucket `ge-tutorial` used here, they are
 `in.c-ge-tutorial.campaigns` and `in.c-ge-tutorial.campaigns__links`.
+
+</TabItem>
+<TabItem label="CLI / API">
+
+```bash
+kbagent job list --component-id ex-generic-v2 --limit 1
+kbagent storage tables --bucket-id in.c-ge-tutorial
+```
+
+If you used another output bucket, replace `in.c-ge-tutorial`; `status` shows `success`, `id` lists `in.c-ge-tutorial.campaigns` and `in.c-ge-tutorial.campaigns__links`, and the `rows_count` of `campaigns` is your number of campaigns.
+
+</TabItem>
+</Tabs>
 
 ### Final JSON configuration
 The main parts of the configuration and their nesting are shown in the following schema:

@@ -8,6 +8,7 @@ redirect_from:
 
 ---
 
+import { Tabs, TabItem } from '@astrojs/starlight/components';
 import Prereqs from '../../../../../../components/Prereqs.astro';
 
 
@@ -19,8 +20,9 @@ The connector calls the [YouTube Data API](https://developers.google.com/youtube
 
 {/* How-to-type page. Source: keboola/connection-docs history; classified 2026-10-13. */}
 
-<Prereqs id="before-you-start" needs={[]}>
+<Prereqs id="before-you-start" needs={[]} tabs={3}>
   <li><strong>A Google account that owns or manages the YouTube channel.</strong> You sign in with it when you authorize the configuration.</li>
+  <span slot="cli"><a href="/cli/getting-started/">kbagent</a>, connected to your project. The checks only read.</span>
 </Prereqs>
 
 {/* VERIFY(Nikita): the OAuth scope the connector requests (youtube.readonly?); the template in keboola/kbc-ui-templates does not state it. */}
@@ -40,8 +42,35 @@ You can [switch to the JSON editor](/components/extractors/generic-extractor/#te
 
 Save the configuration and click **Run Component**.
 
-**Check:** the job ends with status **Success** and Storage has a `channels` table. The **Videos** template also
+**Check:**
+
+<Tabs syncKey="howto">
+<TabItem label="Prompt">
+
+```text title="Prompt" wrap
+Did the latest job of my YouTube Data API configuration succeed, and which tables did it load, such as channels, with row counts?
+```
+
+Kai only reads here, so it asks for no approval, and its answer links to what it found in your project.
+
+</TabItem>
+<TabItem label="UI">
+
+The job ends with status **Success** and Storage has a `channels` table. The **Videos** template also
 creates `playlists` and `videos`.
+
+</TabItem>
+<TabItem label="CLI / API">
+
+```bash
+kbagent job list --component-id keboola.ex-youtube --config-id 123456789 --limit 1
+kbagent storage tables
+```
+
+Replace `123456789` with your configuration ID: `status` shows whether the job succeeded, and the tables it loaded have the latest `last_import_date`, with their rows in `rows_count`.
+
+</TabItem>
+</Tabs>
 
 ### Advanced Configuration
 To give a simple example, the configuration for details about your channel looks like this:

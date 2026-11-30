@@ -7,6 +7,7 @@ redirect_from:
     - /extractors/social/instagram/
 ---
 
+import { Tabs, TabItem } from '@astrojs/starlight/components';
 import Prereqs from '../../../../../../components/Prereqs.astro';
 
 
@@ -21,9 +22,10 @@ the configuration process is almost identical to configuring the [Facebook](/com
 
 {/* How-to-type page. Source: keboola/connection-docs history; classified 2026-10-13. */}
 
-<Prereqs id="before-you-start" needs={[]}>
+<Prereqs id="before-you-start" needs={[]} tabs={3}>
   <li><strong>An Instagram Business Account,</strong> and a Facebook Page <a href="https://developers.facebook.com/docs/instagram-platform/instagram-api-with-facebook-login/get-started/">connected to it</a>.</li>
   <li><strong>A Facebook account with a role on that Page.</strong> You sign in with it when you authorize the configuration and grant the permissions the consent dialog asks for. Alternatively, have a manually generated access token ready for <strong>Direct token insert</strong>.</li>
+  <span slot="cli"><a href="/cli/getting-started/">kbagent</a>, connected to your project. The checks only read.</span>
 </Prereqs>
 
 ## Configuration
@@ -113,8 +115,35 @@ cases, lower the limit and run the query again.
 
 Save the query and click **Run Component**.
 
-**Check:** the job ends with status **Success** and Storage has tables named after the query, for example
+**Check:**
+
+<Tabs syncKey="howto">
+<TabItem label="Prompt">
+
+```text title="Prompt" wrap
+Did the latest job of my Instagram configuration succeed, and which tables did it load, with row counts?
+```
+
+Kai only reads here, so it asks for no approval, and its answer links to what it found in your project.
+
+</TabItem>
+<TabItem label="UI">
+
+The job ends with status **Success** and Storage has tables named after the query, for example
 `foo_insights` for a query named `foo`, as described in [Name](#name).
+
+</TabItem>
+<TabItem label="CLI / API">
+
+```bash
+kbagent job list --component-id keboola.ex-instagram-v2 --config-id 123456789 --limit 1
+kbagent storage tables
+```
+
+Replace `123456789` with your configuration ID: `status` shows whether the job succeeded, and the tables it loaded have the latest `last_import_date`, with their rows in `rows_count`.
+
+</TabItem>
+</Tabs>
 
 ## Output Data Description
 The output data represent a [tree](https://en.wikipedia.org/wiki/Tree_(graph_theory)) where each node is an

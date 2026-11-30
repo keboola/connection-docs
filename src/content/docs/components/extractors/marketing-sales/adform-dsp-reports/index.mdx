@@ -7,6 +7,7 @@ redirect_from:
     - /extractors/marketing-sales/adform-dsp-reports/
 ---
 
+import { Tabs, TabItem } from '@astrojs/starlight/components';
 import Prereqs from '../../../../../../components/Prereqs.astro';
 
 
@@ -22,8 +23,9 @@ Each report is organized as dimensions and metrics. Metrics are the individual m
 such as impressions, clicks, and conversions. Dimensions break down metrics across some common criteria, such as campaign or line item.
 When you build a query, you specify which dimensions and metrics you want in your report data.
 
-<Prereqs id="before-you-start" needs={[]}>
+<Prereqs id="before-you-start" needs={[]} tabs={3}>
   <li><strong>An Adform API client</strong> for the client credentials flow, with the scope <code>https://api.adform.com/scope/buyer.stats</code>. Adform API support registers it and sends you its client ID and client secret; see <a href="#register-an-adform-api-client">Register an Adform API client</a>.</li>
+  <span slot="cli"><a href="/cli/getting-started/">kbagent</a>, connected to your project. The checks only read.</span>
 </Prereqs>
 
 ## Register an Adform API client
@@ -82,5 +84,32 @@ It can be also retrieved using this [API call](https://api.adform.com/help/guide
 
 Save the configuration and click **Run Component**.
 
-**Check:** the job ends with status **Success** and Storage has a table with the name you set as the result
+**Check:**
+
+<Tabs syncKey="howto">
+<TabItem label="Prompt">
+
+```text title="Prompt" wrap
+Did the latest job of my Adform DSP Reports configuration succeed, and did it load the report-data table? Give its row count.
+```
+
+Kai only reads here, so it asks for no approval, and its answer links to what it found in your project.
+
+</TabItem>
+<TabItem label="UI">
+
+The job ends with status **Success** and Storage has a table with the name you set as the result
 table (`report-data` by default).
+
+</TabItem>
+<TabItem label="CLI / API">
+
+```bash
+kbagent job list --component-id kds-team.ex-adform-reports --config-id 123456789 --limit 1
+kbagent storage tables --bucket-id in.c-kds-team-ex-adform-reports-123456789
+```
+
+Replace `123456789` with your configuration ID: `status` shows whether the job succeeded, and `id` and `rows_count` list the tables it loaded.
+
+</TabItem>
+</Tabs>

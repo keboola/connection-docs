@@ -7,6 +7,7 @@ redirect_from:
     - /extractors/other/geocoding-augmentation/
 ---
 
+import { Tabs, TabItem } from '@astrojs/starlight/components';
 import Prereqs from '../../../../../../components/Prereqs.astro';
 
 
@@ -15,9 +16,10 @@ This data source connector provides detailed data for locations specified by the
 
 {/* How-to-type page. Source: keboola/connection-docs history; classified 2026-10-13. */}
 
-<Prereqs id="before-you-start" needs={[]}>
+<Prereqs id="before-you-start" needs={[]} tabs={3}>
   <li><strong>A table in Storage with the input:</strong> one column with location names or addresses, or two columns with latitude and longitude. The sample files below work for a first test.</li>
   <li><strong>An API key for the provider,</strong> unless you use <code>openstreetmap</code>, which needs none. Google Maps for Business needs a client ID and a private key instead. See <a href="#providers">Providers</a>.</li>
+  <span slot="cli"><a href="/cli/getting-started/">kbagent</a>, connected to your project. The checks only read.</span>
 </Prereqs>
 
 ## Configuration
@@ -53,8 +55,35 @@ and select the **reverse** method in the configuration.
 
 Save the configuration and click **Run Component**.
 
-**Check:** the job ends with status **Success** and the table in your output mapping has the results: latitude and
+**Check:**
+
+<Tabs syncKey="howto">
+<TabItem label="Prompt">
+
+```text title="Prompt" wrap
+Did the latest job of my Geocoding Augmentation configuration succeed, and how many rows and which columns does its output table have?
+```
+
+Kai only reads here, so it asks for no approval, and its answer links to what it found in your project.
+
+</TabItem>
+<TabItem label="UI">
+
+The job ends with status **Success** and the table in your output mapping has the results: latitude and
 longitude for the **geocode** method, details of the closest place for the **reverse** method.
+
+</TabItem>
+<TabItem label="CLI / API">
+
+```bash
+kbagent job list --component-id keboola.ag-geocoding --config-id 123456789 --limit 1
+kbagent storage table-detail --table-id in.c-main.my-results
+```
+
+Replace `123456789` with your configuration ID and `in.c-main.my-results` with the table in your output mapping: `status` shows whether the job succeeded, and `columns` and `rows_count` show the results.
+
+</TabItem>
+</Tabs>
 
 ## Providers
 In the component configuration, specify different providers of the location data. Usage limits and the result data may differ between various providers. 

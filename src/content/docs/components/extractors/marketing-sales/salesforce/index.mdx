@@ -7,6 +7,7 @@ redirect_from:
     - /extractors/marketing-sales/salesforce/
 ---
 
+import { Tabs, TabItem } from '@astrojs/starlight/components';
 import Prereqs from '../../../../../../components/Prereqs.astro';
 
 
@@ -16,10 +17,11 @@ a specified SOQL query, or by selecting a Salesforce object and getting all data
 
 {/* How-to-type page. Source: keboola/connection-docs history; classified 2026-10-13. */}
 
-<Prereqs id="before-you-start" needs={[]}>
+<Prereqs id="before-you-start" needs={[]} tabs={3}>
   <li><strong>A Salesforce user with the <em>API Enabled</em> permission</strong> and read access to the objects you want to export. With the client credentials method, this is the app's <em>Run As</em> user.</li>
   <li><strong>For a new setup, an External Client App</strong> with the client credentials flow turned on, its consumer key and secret, your My Domain URL (for example <code>https://your-org.my.salesforce.com</code>), and a Salesforce admin to set the app's <em>Run As</em> user. Existing setups can keep signing in with a username and password plus a security token or an app's consumer key and secret until Salesforce retires those methods; see <a href="#authorization">Authorization</a>.</li>
   <li><strong>Keboola's IP addresses allowed,</strong> if your org restricts login IP ranges; see <a href="/components/ip-addresses/">IP addresses</a>. With an External Client App, you can relax IP restrictions in its policies instead.</li>
+  <span slot="cli"><a href="/cli/getting-started/">kbagent</a>, connected to your project. The checks only read.</span>
 </Prereqs>
 
 ## Configuration
@@ -133,8 +135,35 @@ like to have your destination table without any, you can modify it.
 
 Save the row and click **Run Component**.
 
-**Check:** the job ends with status **Success** and Storage has a table named after the Salesforce object, for
+**Check:**
+
+<Tabs syncKey="howto">
+<TabItem label="Prompt">
+
+```text title="Prompt" wrap
+Did the latest job of my Salesforce configuration succeed, and which tables did it load, with row counts?
+```
+
+Kai only reads here, so it asks for no approval, and its answer links to what it found in your project.
+
+</TabItem>
+<TabItem label="UI">
+
+The job ends with status **Success** and Storage has a table named after the Salesforce object, for
 example `Contact`, or the **Storage Table Name** you set in the row.
+
+</TabItem>
+<TabItem label="CLI / API">
+
+```bash
+kbagent job list --component-id kds-team.ex-salesforce-v2 --config-id 123456789 --limit 1
+kbagent storage tables
+```
+
+Replace `123456789` with your configuration ID: `status` shows whether the job succeeded, and the tables it loaded have the latest `last_import_date`, with their rows in `rows_count`.
+
+</TabItem>
+</Tabs>
 
 ## Limitations
 

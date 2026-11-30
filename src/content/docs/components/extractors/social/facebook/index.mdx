@@ -8,6 +8,7 @@ redirect_from:
 
 ---
 
+import { Tabs, TabItem } from '@astrojs/starlight/components';
 import Prereqs from '../../../../../../components/Prereqs.astro';
 
 
@@ -18,8 +19,9 @@ The feed, comments and likes come from the Page [feed](https://developers.facebo
 
 {/* How-to-type page. Source: keboola/connection-docs history; classified 2026-10-13. */}
 
-<Prereqs id="before-you-start" needs={[]}>
+<Prereqs id="before-you-start" needs={[]} tabs={3}>
   <li><strong>A Facebook account with access to each Page you want to extract:</strong> at least the Analyze task for Insights, and Create content, Moderate or Manage for the feed, comments and likes. You sign in with it when you authorize the configuration, and grant the permissions the consent dialog asks for. Alternatively, have a manually generated access token ready for <strong>Direct token insert</strong>.</li>
+  <span slot="cli"><a href="/cli/getting-started/">kbagent</a>, connected to your project. The checks only read.</span>
 </Prereqs>
 
 {/* VERIFY(Nikita): the permissions the Keboola app requests today; manage_pages was replaced by pages_read_engagement and related permissions in Graph API v7+. Not found in keboola/component-meta. */}
@@ -110,8 +112,35 @@ cases, lower the limit and run the query again.
 
 Save the query and click **Run Component**.
 
-**Check:** the job ends with status **Success** and Storage has tables named after the query, for example
+**Check:**
+
+<Tabs syncKey="howto">
+<TabItem label="Prompt">
+
+```text title="Prompt" wrap
+Did the latest job of my Facebook Pages configuration succeed, and which tables did it load, with row counts?
+```
+
+Kai only reads here, so it asks for no approval, and its answer links to what it found in your project.
+
+</TabItem>
+<TabItem label="UI">
+
+The job ends with status **Success** and Storage has tables named after the query, for example
 `foo_likes` for a query named `foo`, as described in [Name](#name).
+
+</TabItem>
+<TabItem label="CLI / API">
+
+```bash
+kbagent job list --component-id keboola.ex-facebook-pages --config-id 123456789 --limit 1
+kbagent storage tables
+```
+
+Replace `123456789` with your configuration ID: `status` shows whether the job succeeded, and the tables it loaded have the latest `last_import_date`, with their rows in `rows_count`.
+
+</TabItem>
+</Tabs>
 
 ## Output Data Description
 The output data represent a [tree](https://en.wikipedia.org/wiki/Tree_(graph_theory)) where each node is an
