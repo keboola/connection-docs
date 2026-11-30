@@ -21,7 +21,7 @@ The request shapes below follow the current [Stream API OpenAPI spec](https://st
 :::
 
 <Prereqs id="before-you-start" needs={[]}>
-  <li><strong>The master token of a project user with the Admin or Share role</strong> (<strong>Users &amp; Settings → API Tokens → your own token</strong>). Write operations on streams need such a token: a custom <a href="/management/project/tokens/">Storage API token</a>, or the master token of a Guest or ReadOnly user, is rejected with <code>403 only admin token can do write operations on streams</code>.</li>
+  <li><strong>The master token of a project user with the Admin or Share role</strong> (<strong>Users & Settings → API Tokens → your own token</strong>). Write operations on streams need such a token: a custom <a href="/management/project/tokens/">Storage API token</a>, or the master token of a Guest or ReadOnly user, is rejected with <code>403 only admin token can do write operations on streams</code>.</li>
   <li><strong>A GitHub repository that you own or where you have admin access,</strong> so you can add a webhook.</li>
   <li><strong>Your stack's Stream API host.</strong> The examples use <code>stream.keboola.com</code> (AWS US); on other <a href="/overview/#stacks">stacks</a>, replace the host.</li>
   <li><strong><code>curl</code> and a shell,</strong> because every step is a <code>curl</code> call.</li>
