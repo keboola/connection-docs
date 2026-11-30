@@ -23,13 +23,13 @@ tables. How tables pass through Files is explained in the [Storage overview](/st
 **Goal:** an arbitrary file stored in your project, with the tags and the retention you choose.
 
 1. Select the **Files** tab in Storage and then click **Upload Files** in the top right corner.
-   <!-- Checked 2026-11-30 in the UI of project 264: button Upload Files opens the dialog Upload New Files with Files* (drag and drop or Select Files, max 2 GB), Tags (optional), Store permanently (otherwise deleted after 15 days) and Start upload. files.png and files-detail.png reshot the same day. -->
-
-   ![Screenshot - File uploads](/storage/files/files.png)
+   <!-- Checked 2026-11-30 in the UI of project 264: button Upload Files opens the dialog Upload New Files with Files* (drag and drop or Select Files, max 2 GB), Tags (optional), Store permanently (otherwise deleted after 15 days) and Start upload. Clip files-upload.mp4 recorded the same day. -->
 
 2. In the **Upload New Files** dialog, drag the file into **Files** or click **Select Files** (2 GB at most), and set the other options:
 
-   ![Screenshot - Upload New Files dialog with Files, Tags, Store permanently and Start upload](/storage/files/files-detail.png)
+   <video autoplay loop muted playsinline controls poster="/storage/files/files-upload-poster.png" aria-label="The Files tab of Storage with the Upload Files button marked, then the Upload New Files dialog with Files, Tags, Store permanently and Start upload">
+     <source src="/storage/files/files-upload.mp4" type="video/mp4" />
+   </video>
 
    For each uploaded file, you can enter an arbitrary number of tags in the `Tags` field, 
    separating individual tags by pressing Enter. The tags can be used for filtering files later.
@@ -62,9 +62,9 @@ they uploaded themselves.
    - *download* the file with the download icon at the right end of its row (**Download file**), and
    - *delete* the file with the bin icon beside it (**Delete file**).
 
-   <!-- Checked 2026-11-30 in the UI of project 264: every row shows the buttons Copy file URL to clipboard (by the name), Download file and Delete file (at the row end) without hovering. files-download-file.png reshot the same day, the Creator name masked. -->
+   <!-- Checked 2026-11-30 in the UI of project 264: every row shows the buttons Copy file URL to clipboard (by the name), Download file and Delete file (at the row end) without hovering. files-download-file.png reshot the same day at 760 px (the Creator column is hidden there), ring on the first row. -->
 
-   ![Screenshot - A file row with the copy icon by its name and the download and bin icons at the row end](/storage/files/files-download-file.png)
+   ![Screenshot - The Files list with one file row marked: the copy icon by its name, the download and bin icons at the row end](/storage/files/files-download-file.png)
 
 **Result:** the file is downloaded or deleted, or its link is copied. What the link looks like and how long it works depends on whether the file is public.
 
