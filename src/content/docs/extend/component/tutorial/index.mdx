@@ -250,7 +250,9 @@ What the run needs depends on the template:
 Show the latest job of my component my-vendor.my-component: its status and when it ended.
 ```
 
+Use your component ID, for example `keboola-test.ex-docs-tutorial`, in place of `my-vendor.my-component`.
 Kai only reads here, so it asks for no approval, and its answer links to what it found in your project.
+The answer shows the job with the status **Success**, and its events include the "Hello world" message.
 
 </TabItem>
 <TabItem label="UI">
@@ -265,7 +267,7 @@ generator template, or "Hello World" for the cookiecutter template with **Print 
 kbagent job list --component-id my-vendor.my-component --limit 1
 ```
 
-Replace `my-vendor.my-component` with your component ID. The job's `status` is `success`, and `endTime` shows when it ended.
+Replace `my-vendor.my-component` with your component ID. The **Status** column shows `success`, and **Created** and **Duration** show when the job ran.
 
 </TabItem>
 </Tabs>
