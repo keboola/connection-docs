@@ -1,6 +1,6 @@
 ---
 title: Connect to a workspace
-lastUpdated: 2026-11-27
+lastUpdated: 2026-11-30
 slug: 'workspace/connect'
 sidebar:
   label: Connect
@@ -32,7 +32,7 @@ Open the workspace detail, then follow the tab for your workspace type or tool:
     (Python, R), use the URL and the password provided in the **Credentials** link. Use the **Connect** button
     to directly open the JupyterLab interface.
 
-    ![Workspace - Python/R](/workspace/workspace-connect-pythonr.png)
+    {/* VERIFY(Nikita): picture missing: a ringed still of where a Python/R workspace shows its URL and password, and the Connect wording above. The 2024 to 2025 credentials dialog was removed on 2026-11-30; project 264 has no Python or R workspace, and creating one starts a job. */}
 
     If JupyterLab shows a **Server Connection Error**, the workspace has been terminated. Go to the list of
     workspaces in Keboola, resume the workspace and reconnect from there.
@@ -57,16 +57,15 @@ Open the workspace detail, then follow the tab for your workspace type or tool:
     {/* VERIFY(Nikita): on 2026-11-20 a Snowflake SQL workspace in project 264 had no Connect button or menu: the detail had Open SQL Editor, and the Workspace ID value opened Workspace Credentials. Check where SSO login to Snowsight starts, and the Connect wording in the Python/R, Legacy Service and BigQuery tabs. */}
 
     - `SSO` - use the **Connect** button in the **Connect** menu to login to Snowflake's [Snowsight](https://docs.snowflake.com/en/user-guide/ui-snowsight-homepage) web interface.
-    - `Key Pair` - use your favorite database client or other third-party tool and the Key Pair credentials provided in the **Connect** menu. Keboola can generate the key pair for you, or you can [bring your own](#bring-your-own-key-pair) and register only the public key.
+    - `Key Pair` - use your favorite database client or other third-party tool and the Key Pair credentials in **Workspace Credentials**, which open when you click the **Workspace ID** value in the workspace detail. Keboola can generate the key pair for you, or you can [bring your own](#bring-your-own-key-pair) and register only the public key.
+    {/* Checked 2026-11-30 in the development branch of project 264: the Snowflake SQL workspace detail has no Connect button; the Workspace ID value opens Workspace Credentials with Reset Key Pair and Use Own Key. */}
 
-    ![Workspace - Snowflake](/workspace/workspace-connect-snowflake-person.png)
+    ![Workspace Credentials with Use Own Key ringed](/workspace/workspace-credentials.png)
 
     **Legacy Service** type workspace uses `SSO` and `Password` authentication methods. To connect using:
 
     - `SSO` - use the **Connect** button in the **Connect** menu to login to Snowflake's [Snowsight](https://docs.snowflake.com/en/user-guide/ui-snowsight-homepage) web interface.
     - `Password` - use your favorite database client or other third-party tool and the Password credentials provided in the **Connect** menu.
-
-    ![Workspace - Snowflake](/workspace/workspace-connect-snowflake-legacy.png)
 
     :::caution[Important]
     **Legacy Service** type workspace is using single-factor password authentication which is being [deprecated by Snowflake](https://docs.snowflake.com/en/user-guide/security-mfa-rollout).
@@ -78,8 +77,7 @@ Open the workspace detail, then follow the tab for your workspace type or tool:
   </TabItem>
   <TabItem label="BigQuery">
     To connect to a [BigQuery](https://cloud.google.com/bigquery) workspace with an external database client, use the **Credentials File** provided in the **Connect** menu. Alternatively, use the built-in [SQL Editor](/workspace/sql-editor/) without any external tools.
-
-    ![Workspace - BigQuery](/workspace/workspace-connect-bigquery.png)
+    {/* VERIFY(Nikita): the Credentials File and Connect menu labels. The BigQuery credentials screenshot was removed on 2026-11-30 (it showed a real service-account e-mail and project ID); project 264 runs on Snowflake, so nothing could be checked or reshot. */}
   </TabItem>
   <TabItem label="JDBC driver">
     To query your project's data from external SQL clients and BI tools, use the [Keboola JDBC driver](/workspace/jdbc-driver/). It connects DBeaver, DataGrip, Tableau, or any JDBC-compatible client to your project through the Query Service API, with step-by-step installation guides for each.
@@ -99,6 +97,8 @@ authentication, with the private key in the form the tool needs.
    confirm with **Reset Private Key**, so that Keboola generates a new key pair and downloads the private key (the
    previous key pair stops working), or click **Use Own Key** to set your own public key.
    {/* Checked 2026-11-20 in the UI of project 264 on a temporary Snowflake SQL workspace: no Connect button; the Workspace ID value (tooltip "Show workspace connection details") opens Workspace Credentials with Host, User, Key Pair (masked, with Reset Key Pair and Use Own Key), Database, Schema and Warehouse. Reset Key Pair asks "Reset the workspace key pair? The current key pair stops working. The new private key downloads automatically." (Cancel / Reset Private Key); Use Own Key opens Use Your Own Public Key (Public key, select file, Set Public Key). The create form offers no choice of authentication. VERIFY(Nikita): the name and extension of the downloaded private key file (the commands below assume `private_key.pem`); not confirmed, the reset was not run. */}
+
+   ![The workspace detail with the Workspace ID value ringed](/workspace/workspace-id.png)
 2. Get the private key into the form your tool needs. The options below are alternatives, not a sequence: each one
    starts from the unencrypted private key that **Reset Private Key** downloaded (the commands below call it
    `private_key.pem`). If you used **Use Own Key**, your tool already has your own private key.
@@ -119,7 +119,7 @@ authentication, with the private key in the form the tool needs.
    **Workspace Credentials** shows the values the tool needs besides the private key: **Host**, **User**, **Database**,
    **Schema** and **Warehouse**. Where the tool asks for an account identifier, use the Host without
    `.snowflakecomputing.com`. No role is shown, and you do not need to set one.
-   {/* Checked 2026-11-20: fields from workspace-connect-snowflake-person.png; account derivation and no-role profile from the kbc CLI dbt generator (keboola-as-code pkg/lib/operation/dbt/generate). */}
+   {/* Checked 2026-11-20: fields from the screenshot workspace-connect-snowflake-person.png (replaced 2026-11-30; the fields were seen again in Workspace Credentials in the development branch of project 264); account derivation and no-role profile from the kbc CLI dbt generator (keboola-as-code pkg/lib/operation/dbt/generate). */}
 
 **Check:** the tool connects with the key pair and lists the schema shown as **Schema** in **Workspace Credentials**.
 

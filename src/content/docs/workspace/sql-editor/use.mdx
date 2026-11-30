@@ -1,6 +1,6 @@
 ---
 title: Use the SQL Editor
-lastUpdated: 2026-11-27
+lastUpdated: 2026-11-30
 slug: 'workspace/sql-editor/use'
 description: 'Tasks in the SQL Editor: create an SQL workspace, run queries, export results, add table mappings, reuse shared code, and save queries as a transformation.'
 ---
@@ -32,20 +32,22 @@ detail, click **Open SQL Editor**. The SQL Editor page explains the panes, sessi
 
 The SQL Editor is accessed via a dedicated SQL workspace. To get started, you must first create this workspace. For the other workspace types, see [Create a workspace and load data](/workspace/create/).
 
-1.  Navigate to **Workspaces** from the main navigation menu.
+1.  In the left sidebar, click **Workspaces**.
 2.  Click **+ Create Workspace**.
+
+    ![The Workspaces list with Create Workspace ringed](/workspace/create-workspace.png)
+
 3.  Select **Snowflake SQL Workspace** or **Google BigQuery Workspace**, depending on your project's backend.
 4.  In the configuration dialog, provide a **Name** for your workspace (e.g., "Demo"). You can optionally add a description and select the **Backend Size** (Snowflake only).
-5.  Click **CREATE WORKSPACE**.
-
-    ![SQL Editor - Create workspace action](/workspace/sql-editor/02-create-workspace-action.jpg)
+    {/* VERIFY(Nikita): create.mdx records no Backend Size on the Snowflake SQL Workspace form of project 264 (2026-11-20), while this step offers it; the workspace detail shows Backend Size: Small (2026-11-30). Settle which is right. */}
+5.  Click **Create Workspace**.
 
     The workspace will be scheduled and created. Once active, you can access the SQL Editor.
 
 6.  Click on the newly created workspace to view its details.
-7.  Click **OPEN SQL EDITOR**.
+7.  Click **Open SQL Editor**.
 
-    ![SQL Editor - Workspace details open editor button](/workspace/sql-editor/03-workspace-details-open-editor.jpg)
+    ![The workspace detail with Open SQL Editor ringed](/workspace/sql-editor/open-sql-editor.png)
 
 **Check:** the SQL Editor opens on the new workspace, with your project's buckets and tables in the **Storage Explorer**.
 
@@ -55,22 +57,19 @@ The SQL Editor is accessed via a dedicated SQL workspace. To get started, you mu
 
 To quickly inspect the contents of a table in the Storage Explorer:
 
-1.  Click the three dots next to the desired table (e.g., `account`).
+1.  Point at the desired table (e.g., `account`) and click the three dots next to it.
 2.  Select **Data preview**.
 
-    ![SQL Editor - Context menu showing Data preview option](/workspace/sql-editor/05-data-preview-menu.jpg)
+    ![The table menu in the Storage Explorer with Data preview ringed](/workspace/sql-editor/data-preview.png)
 
 **Check:** the results pane below shows the first rows and metadata of the table. The editor runs a `SELECT * FROM table_name LIMIT 100` query for you.
-
-![SQL Editor - Query result preview of a table](/workspace/sql-editor/06-query-result-preview.jpg)
 
 ## Run a query
 
 **Goal:** your SQL run against the tables in the workspace, with the result in the pane below the code block.
 
 1.  Insert the table name. Instead of manually typing full table names, you can insert the fully qualified name directly into the editor: click the three dots next to the table name and select **Place name in editor**.
-
-    ![SQL Editor - Context menu showing Place name in editor option](/workspace/sql-editor/07-place-name-in-editor-menu.jpg)
+    {/* Seen 2026-11-30 in the development branch of project 264: the table menu has Copy table identifier, Place name in editor, Place columns in editor, Add table to Input Mapping, Explore in storage and Data preview; Place name in editor was greyed out while no code block had focus. */}
 
     The editor automatically populates the code block with the table's fully qualified identifier. The exact format depends on your backend; the example below shows Snowflake.
 
@@ -78,19 +77,17 @@ To quickly inspect the contents of a table in the Storage Explorer:
     SELECT * FROM "SAPI_10495"."in.c-keboola-ex-http-01k749e8rrzzs9s7f9p7gbrg"."account";
     ```
 
-2.  Run the query. You can run a query either by clicking the green run icon next to the code block or using the keyboard shortcut **Ctrl + Enter**.
+2.  Run the query: click **Run** at the top of the editor, or use the keyboard shortcut **Ctrl + Enter**.
 
-    ![SQL Editor - Run query button with Ctrl+Enter shortcut hint](/workspace/sql-editor/08-run-query-button.jpg)
+    ![The SQL Editor header with Run ringed](/workspace/sql-editor/run.png)
 
-3.  To work with multiple queries, add code blocks using the **+ New Query** button below the existing block, or **+ New Code Block** below the main editor section.
+    {/* VERIFY(Nikita): the old text also named a green run icon next to the code block; an empty block showed none on 2026-11-30. Check the icon and the Ctrl + Enter shortcut with a query in the block. */}
 
-    ![SQL Editor - New query block added to the editor](/workspace/sql-editor/09-new-query-block.jpg)
+3.  To work with multiple queries, add code with **New Code** below the existing block, or a new block with **New Code Block**.
 
-**Check:** the query result appears in the results pane. After executing a query, you can access detailed information about the execution in the results pane by clicking **QUERY DETAILS**.
+**Check:** the query result appears in the results pane. After executing a query, you can access detailed information about the execution with the **Query Details** icon in the results pane toolbar.
 
-![SQL Editor - Query details panel open in the results pane](/workspace/sql-editor/10-query-details-panel.jpg)
-
-After executing a query, you can view detailed information about previously run queries in the results pane by clicking **QUERY HISTORY**.
+After executing a query, you can view previously run queries with the **Query history** icon in the same toolbar.
 
 ## Reuse shared code
 
@@ -98,13 +95,11 @@ After executing a query, you can view detailed information about previously run 
 
 Shared Code allows you to reuse predefined SQL queries across multiple transformations or query blocks. This promotes consistency and simplifies maintenance.
 
-1. In the SQL code editor block, click the **Select Shared Code** link.
+1. Below the code block, click **Select Shared Code**. It is greyed out while the project has no shared code.
 
-   ![Select Shared Code button](/workspace/sql-editor/26-select-shared-code.jpg)
+   ![The code block with Select Shared Code ringed](/workspace/sql-editor/select-shared-code.png)
 
 2. In the "Add Shared Code" dialog, select the desired code from the dropdown (e.g., `Aggregate`).
-
-   ![Shared Code dialog showing Aggregate selection](/workspace/sql-editor/27-add-shared-code-dialog.jpg)
 
 3. Pick one of the two options for using shared code:
    *   **Use Inline:** The SQL text of the shared code is copied directly into your transformation block. You can then freely edit and modify the code locally. This is equivalent to copy-pasting the code.
@@ -128,6 +123,8 @@ If you need to make modifications to the code for a specific transformation, you
     *   **Export as CSV**: standard comma-separated values
     *   **Export as CSV (Gzip)**: compressed CSV for large exports
 
+    ![The results pane toolbar with Export Results ringed](/workspace/sql-editor/export-results.png)
+
 **Check:** your browser downloads the query results as a CSV file, gzipped if you picked **Export as CSV (Gzip)**.
 
 **Download limit:** Exported files are limited to **100 MB**. If your query result exceeds this size, consider adding a `LIMIT` clause to reduce the row count, filtering the data before export, or using Keboola Storage to access the full dataset.
@@ -144,20 +141,14 @@ Input Mapping is also commonly used when migrating older transformations that re
 2. Click the three dots next to the table name.
 3. Select **Add table to Input Mapping**.
 
-   ![Context menu showing Add table to Input Mapping](/workspace/sql-editor/21-input-mapping-context-menu.jpg)
+   ![The table menu in the Storage Explorer with Add table to Input Mapping ringed](/workspace/sql-editor/input-mapping.png)
 
-4. The Input Mapping configuration dialog opens:
-
-   ![Input Mapping dialog](/workspace/sql-editor/22-input-mapping-dialog.jpg)
-
-   Here you can define:
+4. The Input Mapping configuration dialog opens. Here you can define:
 
    *   **Source:** The source bucket and table (pre-filled).
    *   **Table Name:** The alias used for this table in your SQL queries within the workspace (e.g., `account`).
    *   **Columns (optional):** Specify which columns to import, or leave empty to import all.
    *   **Changed in Last (optional):** Filter the data based on when it was last changed in Storage. This is useful for incremental loads.
-
-       ![Changed in Last filter selection](/workspace/sql-editor/23-input-mapping-changed-in-last.jpg)
 
    *   **Data Filter (optional):** Apply column-based filtering using specific values.
    *   **Data Types:** Define column data types (optional).
@@ -170,16 +161,13 @@ To query and work with the filtered/mapped data interactively in the editor, you
 
 6. In the **Working Tables** section, locate the Input Mapped table (e.g., `account`).
 7. Click the **Load Data** option that appears near the table.
-
-   ![Load Data prompt](/workspace/sql-editor/24-load-data-confirmation.jpg)
+   {/* VERIFY(Nikita): the removed screenshot (24-load-data-confirmation.jpg, 2026-11-30) showed Load Data in the Working Tables header, not next to the table. Not checkable in project 264 without saving an input mapping. */}
 
 8. Confirm the loading by clicking **Load Latest Data**.
 
 The **Clean workspace before loading** option removes tables and views from the workspace schema but keeps stored procedures and user-defined functions. See [Clean workspace before loading](/workspace/create/#clean-workspace-before-loading).
 
 **Check:** the mapped table is loaded and you can query it. If a table is configured for Input Mapping but not yet loaded, hovering over the table icon will show a warning indicating limited functionality.
-
-![Unloaded Input Mapped table warning](/workspace/sql-editor/25-unloaded-table-tooltip.jpg)
 
 ## Save results to Storage with output mapping
 
@@ -202,25 +190,19 @@ To create a persistent table, you must convert your `SELECT` statements into `CR
     CREATE TABLE `out` AS SELECT * FROM `<dataset>`.`<table>`;
     ```
 
-    ![SQL Editor - SQL code block showing CREATE TABLE AS SELECT syntax](/workspace/sql-editor/11-create-table-select.jpg)
-
 2.  Run the query block. If successful, the new tables (e.g., `out` and `out2`) will appear in the **Working Tables** section.
-
-    ![SQL Editor - Working Tables section showing QR (Query Result) tables](/workspace/sql-editor/12-working-tables-qr.jpg)
 
 Once temporary working tables are created, you must map them to a destination in Keboola Storage if you want to create a transformation that saves data permanently.
 
 3.  In the Working Tables section, click the three dots next to the temporary table (e.g., `out`).
 4.  Select **Add table to Output Mapping**.
 
-    ![SQL Editor - Context menu showing Add table to Output Mapping option](/workspace/sql-editor/13-add-to-output-mapping-menu.jpg)
+    {/* VERIFY(Nikita): picture missing: a ringed still on Add table to Output Mapping in a working table's ⋮ menu. The old screenshot (project 10495, a browser profile photo) was removed on 2026-11-30; a working table needs a query run, which the screenshot pass may not do in project 264. */}
 
 5.  In the Output Mapping dialog, configure the destination bucket and table name in Storage. You can also define the primary key and set incremental loading options.
 6.  Click **ADD OUTPUT**.
 
 **Check:** once mapped, the table icon in the Working Tables section changes to **OM** (Output Mapping), confirming it is ready to be saved as a transformation.
-
-![SQL Editor - Working Tables section showing OM (Output Mapping) table](/workspace/sql-editor/14-working-tables-om.jpg)
 
 ## Write directly to Storage (Direct Mode)
 
@@ -231,6 +213,8 @@ into a Storage table using [Direct Mode output mapping](/transformations/mapping
 
 1.  In the **Working Tables** section, click the three dots next to a working table and select
     **Create writable table**.
+
+    {/* VERIFY(Nikita): picture missing: a ringed still on Create writable table in a working table's ⋮ menu. It needs a working table (a query run) and Direct Mode, neither available to the screenshot pass in project 264 on 2026-11-30. */}
 2.  Set the destination bucket and table name in Storage, and adjust the column definitions and the primary key.
 3.  Click **CREATE WRITABLE TABLE**.
 
@@ -252,9 +236,9 @@ validation on direct writes. Read the
 
 **Goal:** your queries saved in the workspace, then turned into a transformation with the workspace's mappings.
 
-1.  Click **SAVE QUERIES** in the top right corner.
+1.  Click **Save Queries** in the top right corner.
 
-    ![SQL Editor - Save Queries button menu](/workspace/sql-editor/15-save-queries-button.jpg)
+    ![The SQL Editor header with Save Queries ringed](/workspace/sql-editor/save-queries.png)
 
 2.  To add a note to the version, open the arrow next to the button and select **Save with description** instead.
 3.  Close the editor and, in the workspace detail, click **Create new transformation**, or **Copy to existing transformation** to update one you have. See [Create a transformation from a workspace](/workspace/create/#create-a-transformation-from-a-workspace).

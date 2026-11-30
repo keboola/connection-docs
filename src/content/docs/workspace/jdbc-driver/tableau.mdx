@@ -1,6 +1,6 @@
 ---
 title: Tableau Desktop Installation Guide
-lastUpdated: 2026-11-27
+lastUpdated: 2026-11-30
 sidebar:
   label: Connect Tableau
 slug: 'workspace/jdbc-driver/tableau'
@@ -45,8 +45,6 @@ Place the jar in Tableau's drivers directory:
 
 Create the directory if it doesn't exist. **Restart Tableau Desktop** after dropping the jar — Tableau only scans the drivers folder at startup.
 
-![Drivers folder with the Keboola jar](./Tableau_drivers_folder.png)
-
 ## 3. Create a connection
 
 1. In Tableau, choose **Connect → To a Server → More… → Other Databases (JDBC)**.
@@ -62,8 +60,6 @@ Create the directory if it doesn't exist. **Restart Tableau Desktop** after drop
    - **Dialect:** `SQL92`
    - **Username:** leave empty.
    - **Password:** your **Storage API token**. The driver reads the token from the password field, keeping it out of the (plaintext) URL.
-
-   ![JDBC connection form](./Tableau_connection_form.png)
 
 3. Click **Sign In**.
 
