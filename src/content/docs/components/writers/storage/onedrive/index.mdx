@@ -1,11 +1,13 @@
 ---
 title: OneDrive Excel Sheets
-lastUpdated: 2026-11-19
+lastUpdated: 2026-11-27
 slug: 'components/writers/storage/onedrive'
 description: 'Write Keboola tables to an Excel worksheet in OneDrive, Office 365 or SharePoint, pick or create the workbook and worksheet, and overwrite or append rows.'
 redirect_from:
     - /writers/storage/onedrive/
 ---
+
+import Prereqs from '../../../../../../components/Prereqs.astro';
 
 
 
@@ -21,7 +23,14 @@ so with this connector you can write to any Excel sheet on your personal or busi
 The contents of the sheet can be overwritten or new lines can be added at the end.
 
 
-<!-- How-to-type page. Source: keboola/connection-docs history; classified 2026-10-13. -->
+{/* How-to-type page. Source: keboola/connection-docs history; classified 2026-10-13. */}
+
+<Prereqs id="before-you-start" needs={[]}>
+  <li><strong>A Microsoft account with OneDrive</strong> that you can <a href="/components/authorization/">authorize</a>: a personal account, or a work or school (Office 365) account. To write to a SharePoint site, the account needs access to that site. The connector asks for the Microsoft Graph permissions <code>offline_access</code>, <code>User.Read</code>, <code>Files.ReadWrite.All</code> and <code>Sites.ReadWrite.All</code>. If your organization restricts user consent to apps, a Microsoft Entra admin must approve these permissions before the authorization succeeds.</li>
+  <li><strong>An Excel workbook (XLSX)</strong> to write to, or a path where the connector should <a href="#create-a-new-workbook">create one</a>.</li>
+</Prereqs>
+
+{/* Checked 2026-11-30: https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/configure-user-consent (admin consent); scopes in keboola/components wr-onedrive/src/Auth/RefreshTokenProvider.php:24 */}
 
 ## Configuration
 [Create a new configuration](/components/configurations/#create-a-configuration) of the **OneDrive Excel Sheets** data destination connector.  
@@ -69,6 +78,9 @@ otherwise, the contents of the worksheet will be overwritten.
 Click **Save** when you're done.
 
 ![Screenshot - Select worksheet](/components/writers/storage/onedrive/onedrive-09.png)
+
+**Check:** click **Run Component**. The job ends with **Success**, and the worksheet in OneDrive holds the table's
+rows: in place of the old contents, or below them if you checked **Append**.
 
 ## Modify Configuration
 When a table is added to the connector, it is displayed in the list of tables. 
