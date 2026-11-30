@@ -1,0 +1,70 @@
+---
+title: Dropbox
+lastUpdated: 2026-11-27
+slug: 'components/writers/storage/dropbox'
+description: 'Write Keboola tables and files to an authorized Dropbox account, into the Apps/Keboola Connection Writer V2 folder or a subfolder you set.'
+redirect_from:
+    - /writers/storage/dropbox/
+---
+
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+import Prereqs from '../../../../../../components/Prereqs.astro';
+
+
+
+This data destination connector sends tables as CSV or other files into a single [Dropbox](https://www.dropbox.com/) account.
+
+{/* How-to-type page. Source: keboola/connection-docs history; classified 2026-10-13. */}
+
+<Prereqs id="before-you-start" needs={[]} tabs={3}>
+  <li><strong>A Dropbox account</strong> you can <a href="/components/authorization/">authorize</a>.</li>
+  <li><strong>The Storage <a href="/storage/tables/">tables</a> or <a href="/storage/files/">files</a> to send.</strong> For files, know their tag.</li>
+  <span slot="cli"><a href="/cli/getting-started/">kbagent</a>, connected to your project. The checks only read.</span>
+</Prereqs>
+
+## Configuration
+[Create a new configuration](/components/configurations/#create-a-configuration) of the **Dropbox** data destination connector.
+Then click **Authorize Account** to [authorize the configuration](/components/authorization/). 
+
+You may specify Storage [tables](/storage/tables/) or [files](/storage/files/) to be written to the target Dropbox account. 
+
+- To specify tables, click the **Add Table Input** button, and select the table you want to send to Dropbox. 
+*Filename* is the name of the destination file, the directory `/data/in/tables/` is ignored.
+- To specify files, click **New File Input** and specify a file tag or [Elastic Query string](https://www.elastic.co/guide/en/elasticsearch/reference/6.6/query-dsl-query-string-query.html#query-string-syntax).
+
+![Screenshot - Specify input](/components/writers/storage/dropbox/dropbox-1.png)
+{/* VERIFY(Nikita): reshoot this screenshot; it still shows the old New Table Input button, now Add Table Input. Mask the colleague's e-mail and name in the Versions panel in the new shot. */}
+
+The written files will be available in the **Apps/Keboola Connection Writer V2** folder in Dropbox. You can optionally specify 
+an additional subfolder in this folder in the `Destination folder` setting. In the above screenshot, the files would be saved 
+in the folder `Apps/Keboola Connection Writer V2/samples/monthly`. The configuration can write as many tables and files as you wish.
+
+Don't forget to **Save** the configuration, then click **Run Component**.
+
+**Check:**
+
+<Tabs syncKey="howto">
+<TabItem label="Prompt">
+
+```text title="Prompt" wrap
+Did the last job of the Dropbox data destination configuration my-dropbox-config end with success? Give its end time.
+```
+
+Kai only reads here, so it asks for no approval, and its answer links to what it found in your project.
+
+</TabItem>
+<TabItem label="UI">
+
+The job ends with **Success**, and the files appear in Dropbox in **Apps/Keboola Connection Writer V2**, or in the destination folder you set inside it.
+
+</TabItem>
+<TabItem label="CLI / API">
+
+```bash
+kbagent job list --component-id keboola.wr-dropbox-v2 --limit 1
+```
+
+If you have several configurations, add `--config-id` with yours; the job's `status` shows `success`, and then check the destination as in the UI tab.
+
+</TabItem>
+</Tabs>
