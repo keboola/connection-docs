@@ -1,6 +1,6 @@
 ---
 title: Data Takeout
-lastUpdated: 2026-11-27
+lastUpdated: 2026-11-30
 description: 'Export your whole project with Data Takeout: prepare the project, run the export, see what data you get, and the security considerations.'
 slug: 'management/project/export'
 redirect_from:
@@ -12,7 +12,7 @@ import Prereqs from '../../../../../components/Prereqs.astro';
 
 
 
-Using the **Data Takeout** feature in **Users & Settings**, it is possible to export the entire contents of your project.
+Using the **Data Takeout** feature in **Project settings**, it is possible to export the entire contents of your project.
 This can come in handy when
 
 - making a snapshot of your entire project for any purpose.
@@ -49,19 +49,13 @@ Name it *keboola-data-takeout*, for example, and choose a region compatible with
 If unsure, choose *US Standard (N. Virginia)*.
 
 - **Create an IAM User** (Identity and Access Management) following the [Amazon documentation](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_users_create.html#id_users_create_console).
-You get an *Access Key ID* and *Secret Access Key* with the new user. You can always regenerate them in the IAM Management Console:
-
-![Screenshot - AWS IAM Management Console](/management/project/export/aws-user-credentials.png)
-
+You get an *Access Key ID* and *Secret Access Key* with the new user. You can always regenerate them in the IAM Management Console.
 
 - **Create and Assign a User Policy**. In Amazon IAM, select *Users* and user *data-takeout*.
-Then create a new *Inline policy* in the *Permissions* tab:
+Then create a new *Inline policy* in the *Permissions* tab.
+In the next dialog, select *Custom Policy*.
 
-![Screenshot - AWS Create User Policy](/management/project/export/aws-create-policy-intro.png)
-
-In the next dialog, select *Custom Policy*:
-
-![Screenshot - AWS Create Custom Policy](/management/project/export/aws-create-custom-policy.png)
+{/* VERIFY(Nikita): the IAM steps describe the 2016 AWS console (Inline policy in the Permissions tab, a Custom Policy dialog). Check the current IAM console (Add permissions → Create inline policy → JSON) and the AWS docs, and rewrite these two sentences. The old AWS screenshots were removed: they showed an AWS account ID and an access key ID. */}
 
 Name the policy and paste the following definition in JSON format as the *policy document*:
 
@@ -87,27 +81,23 @@ Name the policy and paste the following definition in JSON format as the *policy
 
 Make sure to replace *keboola-data-takeout* in the above document with the true name of your S3 bucket.
 
-![Screenshot - AWS Create Custom Policy Document](/management/project/export/aws-create-custom-policy-document.png)
-
 Having your S3 bucket named and its region set, along with the *Access Key ID* and *Secret Access Key* of the IAM user, you are ready to export the project.
 
 ## Export Project
-Go to Keboola and select **Users & Settings**. In the **Settings** tab, click the **Data Takeout** button:
+Go to **Project settings** → **Project** and click **Request takeout** in the **Data Takeout** card:
 
-![Screenshot - Data Takeout](/management/project/export/data-takeout-project-settings.png)
+![Project settings, Project page, with Request takeout ringed in the Data Takeout card](/management/project/export/export-request-takeout.png)
 
-Now fill in the *Access Key ID*, *Secret Access Key*, *S3 Region*, and the *S3 Bucket name*:
+Now fill in the *Access Key ID*, *Secret Access Key*, *S3 Region*, and the *S3 Bucket name*.
 
-![Screenshot - Data Takeout](/management/project/export/data-takeout-settings.png)
+{/* VERIFY(Nikita): the takeout form fields. A 2026-11-30 walk reported Backend (Amazon S3 / Azure Blob Storage), Region, Access Key ID, Secret Access Key, Bucket, Path (marked required, which contradicts "leave the path empty" below) and Export project structure only; not checked by the screenshot pass. */}
 
 You can also configure the path inside the S3 bucket. For instance, set the path to `my-take/` and the data will be stored in `s3://keboola-data-takeout/my-take/`.
 To store the export in the bucket root, leave the path empty.
 
 **Important**: The existing files will be overwritten.
 Optionally, you can select to export the project structure only, and no actual data will be exported.
-When ready, **Run Export**:
-
-![Screenshot - Data Takeout Run](/management/project/export/data-takeout-project-export.png)
+When ready, **Run Export**.
 
 To monitor the progress of the data export, click the *Export started* link.
 The data takeout may take a considerable amount of time if your project is large.
@@ -155,7 +145,22 @@ Table aliases are not exported.
 Each configuration lists *all properties* (including configuration rows) and *all versions* of each configuration.
 These also contain definitions of all your transformation queries.
 
-![Screenshot - Sample Folder Structure](/management/project/export/folder-structure.png)
+A sample folder structure (folder names depend on your components and buckets):
+
+```text
+data-takeout/
+├── configurations/
+│   ├── keboola.ex-db-mysql/
+│   ├── keboola.ex-google-drive/
+│   ├── orchestrator/
+│   └── transformation/
+├── in/
+│   ├── c-my-source/
+│   └── c-my-other-source/
+├── out/
+│   └── c-main/
+└── sys/
+```
 
 If you tick the `Export project structure only` checkbox when exporting, no actual data will be exported.
 Only configurations and `sys` tables as configurations of legacy components will be exported.

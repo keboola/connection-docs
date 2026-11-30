@@ -1,0 +1,38 @@
+{
+  "viewport": [
+    760,
+    720
+  ],
+  "top": 52,
+  "hideAvatars": true,
+  "mask": [
+    {
+      "pattern": "[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[a-z]{2,}",
+      "with": "user@example.com"
+    },
+    {
+      "pattern": "\\d+ (minutes|hours) ago",
+      "with": "2 hours ago"
+    },
+    {
+      "pattern": "\\[Keboola\\] GROWTH - KBC Toy Co\\.",
+      "with": "My Organization"
+    }
+  ],
+  "out": "/tmp/keboola-clips/organization-project",
+  "steps": [
+    {
+      "goto": "https://connection.europe-west3.gcp.keboola.com/admin/projects/264/branch/default/settings"
+    },
+    {
+      "wait": 3000
+    },
+    {
+      "shot": "s",
+      "ring": {
+        "text": "Organization",
+        "exact": true
+      }
+    }
+  ]
+}

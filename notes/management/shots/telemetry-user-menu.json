@@ -1,0 +1,44 @@
+{
+  "viewport": [
+    760,
+    720
+  ],
+  "top": 52,
+  "hideAvatars": true,
+  "mask": [
+    {
+      "pattern": "[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[a-z]{2,}",
+      "with": "user@example.com"
+    },
+    {
+      "pattern": "\\d+ (minutes|hours) ago",
+      "with": "2 hours ago"
+    }
+  ],
+  "redact": [
+    {
+      "css": "[role=menu] [role=group] > div:not([role]) > span"
+    }
+  ],
+  "out": "/tmp/keboola-clips/telemetry-user-menu",
+  "steps": [
+    {
+      "goto": "https://connection.europe-west3.gcp.keboola.com/admin/projects/264/branch/434234/queue"
+    },
+    {
+      "wait": 3000
+    },
+    {
+      "click": {
+        "css": "button[data-testid=\"user-menu-trigger\"]"
+      }
+    },
+    {
+      "shot": "s",
+      "ring": {
+        "role": "menuitem",
+        "name": "Project Consumption"
+      }
+    }
+  ]
+}

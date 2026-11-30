@@ -1,6 +1,6 @@
 ---
 title: Telemetry
-lastUpdated: 2026-11-18
+lastUpdated: 2026-11-30
 description: 'Telemetry data in Keboola: raw data from the Telemetry Data connector or the dashboards, in project, organization, or Activity Center mode, and credit emails.'
 slug: 'management/telemetry'
 ---
@@ -12,9 +12,10 @@ abbreviation “KBC” might still appear in table names, column names, etc.*
 
 In Keboola, customers are provided with three levels of detail for telemetry data and two ways to use the data. 
 The first way is the [Telemetry Data source connector](/components/extractors/other/telemetry-data/), which is used to get the raw data for further analysis. 
-The second way is [Telemetry dashboards](/management/telemetry/telemetry-dashboards), which are available in Keboola projects after clicking on the profile picture in the top right corner.
+The second way is [Telemetry dashboards](/management/telemetry/telemetry-dashboards), which are available in Keboola projects after clicking on the profile picture in the top right corner:
+select **Project Consumption** or **Organization Usage**.
 
-![Screenshot - Telemetry Dashboards](/management/telemetry/telemetry-menu.png)
+![The user menu open, with Project Consumption ringed](/management/telemetry/telemetry-user-menu.png)
 
 
 Three modes are available for data and the visual form: project mode, organization mode, and activity center mode. More details on the raw data modes can be found in these links: 

@@ -1,6 +1,6 @@
 ---
 title: Organizations
-lastUpdated: 2026-11-27
+lastUpdated: 2026-11-30
 description: 'Manage a Keboola organization: its admins, members, projects and settings, and the GitHub connection its projects clone private repositories through.'
 slug: 'management/organization'
 ---
@@ -23,13 +23,15 @@ independent set of users. That means organization users are not automatically us
 within organizations and -- vice-versa -- project users are not automatically users of the organization.
 This distinction is important, for example, when [sharing buckets](/catalog/#sharing-types).
 
-![Screenshot - Organizations](/management/organization/organization-1.png)
+To see the organization a project is assigned to, go to [**Project settings**](/management/project/) → **Project**
+and read the **Organization** row:
 
-To see the organization a project is assigned to, go to **Users & Settings** — the tab
-[**Settings**](/management/project/).
-<br /> To see all organizations you are a member of, go to [**Account Settings**](/management/account/).
+![Project settings, Project page, with the Organization row ringed](/management/organization/organization-project.png)
 
-![Screenshot - Project Settings](/management/organization/project-detail.png)
+To see all organizations you are a member of, select **My Account & Organizations** in the user menu
+(see [Account settings](/management/account/)).
+
+{/* VERIFY(Nikita): picture missing for the organization page itself (members, projects, settings). The 2019 screenshot showed names and e-mails and an old UI; the account used for screenshots on 2026-11-30 is not an organization admin, so the page could not be shot. */}
 
 ## Organization Admins
 An **organization admin** (also referred to as an organization member) is a user who has been explicitly added to an organization's membership list. This role is distinct from project-level roles and provides elevated permissions across all projects within the organization.
@@ -71,7 +73,7 @@ As mentioned above, being a member of a project in an organization does not make
 a member of the organization. That means each organization member has to be added or removed manually.
 The same goes for maintainers.
 
-![Screenshot - Organizations Users](/management/organization/organization-2.png)
+{/* VERIFY(Nikita): picture missing. Add a ringed still of the button that adds a member on the organization's members list (the old text and 2019 shot: Invite User); it needs an organization admin login. */}
 
 Newly added organization members get an email confirmation, and if without a Keboola account,
 they are [invited to create one](/management/project/users/#new-user).
@@ -91,24 +93,19 @@ Apart from adding and removing other members, each organization member is also a
 To create a new project, click the **New Project** button, enter the project's name and select a **project template**.
 Project templates differ mainly in the project expiration time. Some may be subject to billing.
 
-![Screenshot - Organizations Projects](/management/organization/organization-3.png)
+{/* VERIFY(Nikita): picture missing. Add a ringed still of New Project on the organization page; it needs an organization admin login. */}
 
 ## Organization Settings
 
 ### Auto Join 
 Some organizations may prefer to explicitly approve [access](/management/project/users/#who-can-access-project) 
 to their project by the [support team](/management/support/#require-approval-for-support-access). 
-To disable Auto Join and require approval for support accounts, click the **Change** link to modify the settings:
+To disable Auto Join and require approval for support accounts, click the **Change** link to modify the settings.
 
-![Screenshot -- Auto Join On](/management/organization/organization-4.png)
+{/* VERIFY(Nikita): picture missing. Add a ringed still of the Change link for support access on the organization page, and check the labels Change, Auto Join and Update; it needs an organization admin login. */}
 
 Uncheck the **Auto Join** checkbox and **Update** the settings.
-
-![Screenshot -- Auto Join Change](/management/organization/organization-5.png)
-
 The description for support access will reflect the current setting.
-
-![Screenshot -- Auto Join Off](/management/organization/organization-6.png)
 
 ### Require MFA
 It is possible to set the [Multi-factor Authentication](/management/account/#multi-factor-authentication) (MFA) requirement
@@ -116,11 +113,9 @@ for all projects in the organization. When MFA is required for an entire organiz
 can still log in to Keboola, but they cannot access any projects in the organization. The list of users
 without MFA is shown when enabling the MFA requirement for the entire organization.
 
-![Screenshot -- Require MFA](/management/organization/organization-7.png)
+{/* VERIFY(Nikita): picture missing, and the steps are not written out. Add the control that turns on the MFA requirement (the 2019 shot: Require MFA) with a ring; it needs an organization admin login. */}
 
-The organization page will show that MFA is required:
-
-![Screenshot -- MFA Required](/management/organization/organization-8.png)
+The organization page will show that MFA is required.
 
 ## Connect GitHub
 Connect your GitHub organization to let [dbt transformations](/transformations/dbt/transformation/#dbt-project-repository),
@@ -132,6 +127,7 @@ Keboola has already registered the GitHub App for your stack. You only install i
 and connect that GitHub organization to your Keboola organization.
 
 1. Open the **GitHub** tab of your organization: `https://connection.<stack>/control/organizations/<organization-id>?tab=github`.
+   {/* VERIFY(Nikita): picture missing. Add a ringed still of Install GitHub App on the organization's GitHub tab (step 2); it needs an organization admin login. */}
 2. Click **Install GitHub App** and install the App on your GitHub organization. Select the repositories
    Keboola can clone, or all repositories. GitHub shows the permissions the App asks for
    (see [What the App can access](#what-the-app-can-access)).
