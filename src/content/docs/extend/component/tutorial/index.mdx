@@ -8,6 +8,8 @@ redirect_from:
     - /extend/custom-science/quick-start/
 ---
 
+import Prereqs from '../../../../../components/Prereqs.astro';
+
 
 In this tutorial, you will create a simple "Hello, World!" component which runs in
 Keboola.
@@ -17,7 +19,7 @@ A Keboola component is a Docker image. When a job runs, the [Job Queue](/extend/
 provisioned by the [Developer Portal](https://components.keboola.com/) — the only supported registry — and are
 pushed there by the [deploy script](/extend/component/deployment/) in your CI pipeline.
 
-<!-- Tutorial-type page. Typed 2026-11-27 with its prerequisites and check step (T4/T5). -->
+{/* Tutorial-type page. Typed 2026-11-27 with its prerequisites and check step (T4/T5). */}
 
 ## Before you start
 
@@ -110,7 +112,7 @@ Install the cookiecutter tool:
 pip install cookiecutter
 ```
 
-<!-- Source: cookiecutter prompts verified against keboola/cookiecutter-python-component cookiecutter.json, 2026-09-02, re-checked 2026-11-18 at 169a4d1. template_variant is now __template_variant (computed, not prompted); component_short_description and component_long_description no longer exist as prompts. -->
+{/* Source: cookiecutter prompts verified against keboola/cookiecutter-python-component cookiecutter.json, 2026-09-02, re-checked 2026-11-18 at 169a4d1. template_variant is now __template_variant (computed, not prompted); component_short_description and component_long_description no longer exist as prompts. */}
 **Usage**
 
 1. Run ```bash
@@ -216,7 +218,7 @@ Once the component is deployed, it becomes available in Keboola. Note that it
 takes **up to 5 minutes** for the changes to propagate to all Keboola instances. After that,
 you can configure the component by visiting the following URL:
 
-    https://connection.keboola.com/admin/projects/{DEFINED PROJECT_ID}/extractors/{YOUR COMPONENT_ID}
+    `https://connection.keboola.com/admin/projects/{DEFINED PROJECT_ID}/extractors/{YOUR COMPONENT_ID}`
 
 On this URL, you can create a configuration and run it.
 
@@ -234,11 +236,11 @@ What the run needs depends on the template:
   when the job has no input table. The configuration form shows only the fields in
   `component_config/configSchema.json`, which are **Print Hello** and **Debug**, so add `#api_token` to the
   schema or drop it from `src/configuration.py` before you run the component.
-  <!-- VERIFY(Nikita): how a reader gives a new component an input table in the UI (input mapping on a custom component). -->
+  {/* VERIFY(Nikita): how a reader gives a new component an input table in the UI (input mapping on a custom component). */}
 
 **Check:** the job ends with the status **Success**. Its events include "Hello world from python" for the
 generator template, or "Hello World" for the cookiecutter template with **Print Hello** turned on.
-<!-- TODO(human-review, Nikita): rewrite this run step for the cookiecutter path with a ready configuration and input table, or keep the generator template as the example. Facts checked 2026-11-27 against keboola/cookiecutter-python-component main (src/configuration.py, src/component.py, component_config/configSchema.json) and keboola/component-generator templates/python-simple/main.py; hello-world.png (2020) shows the generator template. -->
+{/* TODO(human-review, Nikita): rewrite this run step for the cookiecutter path with a ready configuration and input table, or keep the generator template as the example. Facts checked 2026-11-27 against keboola/cookiecutter-python-component main (src/configuration.py, src/component.py, component_config/configSchema.json) and keboola/component-generator templates/python-simple/main.py; hello-world.png (2020) shows the generator template. */}
 
 When you create a component, it will have assigned a memory limit of **256MB** and
 run timeout of **1 hour**. If you need to change those limits, please

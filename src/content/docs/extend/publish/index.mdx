@@ -8,6 +8,8 @@ redirect_from:
     - /extend/registration/
 ---
 
+import Prereqs from '../../../../components/Prereqs.astro';
+
 
 As described in the [architecture overview](/overview/), Keboola consists of many different components.
 Only those components that are published in our **Component List** are generally available in Keboola.
@@ -23,24 +25,23 @@ If you have not yet created your component, please go through the [tutorial](/ex
 navigate you through creating an account in the [Developer Portal](https://components.keboola.com/) and
 [initializing the component](/extend/component/tutorial/).
 
-<!-- How-to-type page. Source: developers.keboola.com port; classified 2026-10-13. -->
+{/* How-to-type page. Source: developers.keboola.com port; classified 2026-10-13. */}
 
-## Before you start
+<Prereqs id="before-you-start" needs={[]}>
+  <li>A component in the <a href="https://components.keboola.com/">Developer Portal</a>, deployed through the <a href="/extend/component/tutorial/">component quick start</a> and tested in a Keboola project.</li>
+  <li>Membership in the component's vendor, so you can request approval from its component list.</li>
+  <li>An icon and these fields filled in on the component: name, type, repository, short description, long description, license URL and documentation URL. The approval dialog below asks for them.</li>
+  <li>Every rule in the <a href="/extend/publish/checklist/">checklist</a> met.</li>
+</Prereqs>
 
-- A component in the [Developer Portal](https://components.keboola.com/), deployed through the
-  [component quick start](/extend/component/tutorial/) and tested in a Keboola project.
-- Membership in the component's vendor, so you can request approval from its component list.
-- An icon and these fields filled in on the component: name, type, repository, short description, long
-  description, license URL and documentation URL. The approval dialog below asks for them.
-  <!-- VERIFY(Nikita): the list comes from the approval dialog screenshot (approve.png, 2017). Check the current Developer Portal dialog for the required fields. -->
-- Every rule in the [checklist](/extend/publish/checklist/) met.
+{/* VERIFY(Nikita): the list comes from the approval dialog screenshot (approve.png, 2017). Check the current Developer Portal dialog for the required fields. */}
 
 ## Publishing Component
 A non-published component can be used without limitations, but it is not offered in the Keboola UI. It can only be used via
 the [API](https://api.keboola.com/?service=storage#tag--Component-Configurations) or by directly visiting a link with the 
 specific component ID:
 
-    https://connection.keboola.com/admin/projects/{PROJECT_ID}/extractors/{COMPONENT_ID}
+    `https://connection.keboola.com/admin/projects/{PROJECT_ID}/extractors/{COMPONENT_ID}`
 
 This way you can fully test your component before requesting its publication. Also, unpublished
 components are not part of our [list of public components](https://components.keboola.com/components).
@@ -68,20 +69,20 @@ Before you name and describe your component, check out our YouTube, Facebook Pag
 components for inspiration.
 
 - Names should not contain words like `extractor`, `application`, and `writer`.
-<br>OK: *Cloudera Impala*
-<br>WRONG: *Cloudera Extractor*
+<br />OK: *Cloudera Impala*
+<br />WRONG: *Cloudera Extractor*
 - The short description describes the **service** (helping the user find it) rather than the component.
 Obviously for large services like Facebook or Gmail, describe the part of the service relevant to the component.
-<br>OK: *Native analytic database for Apache Hadoop*
-<br>WRONG: *This extractor extracts data from Cloudera Impala*
-<br>OK: *Facebook Pages connect your business with people. Facebook Insights help you get good at it.*
-<br>WRONG: *Facebook connects you with friends, family and other people you know, allows you to share photos and videos, send messages and get updates.*
+<br />OK: *Native analytic database for Apache Hadoop*
+<br />WRONG: *This extractor extracts data from Cloudera Impala*
+<br />OK: *Facebook Pages connect your business with people. Facebook Insights help you get good at it.*
+<br />WRONG: *Facebook connects you with friends, family and other people you know, allows you to share photos and videos, send messages and get updates.*
 - The long description provides **additional information about the extracted/written data**:
 What will the end user get? What must the end user provide? Is the data going to be imported incrementally? Are there links to
-available resources? <br>Configuration instructions should not be included in the long description, because the long description
+available resources? <br />Configuration instructions should not be included in the long description, because the long description
 is displayed before the end user starts configuring the component. However, if there are any special requirements (external approval,
 specific account setting), they should be stated.
-<br>OK: *This component allows you to extract currency exchange rates as published by the European Central Bank (ECB). The
+<br />OK: *This component allows you to extract currency exchange rates as published by the European Central Bank (ECB). The
 exchange rates are available from a base currency (USD, EUR) to 30 destination currencies (AUD, BGN, BRL, CAD, CNY,
 CZK, EUR, GBP, HKD, HRK, HUF, CHF, IDR, ILS, INR, JPY, KRW, MXN, MYR, NOK, NZD, PHP, PLN, RON, RUB, SEK, SGD, THB, TRY,
 ZAR). The rates are available for all working days from 4 January 1999 up to present.*
@@ -108,21 +109,34 @@ ZAR). The rates are available for all working days from 4 January 1999 up to pre
     - Always use `propertyOrder` to explicitly define the order of the fields in the form.
     - Use your short `title` without a colon, period, etc.
     - Use `description` to provide an explanatory sentence if needed.
-    <br>OK: ![Good Schema](/extend/publish/schema-good.png)
-    <br>WRONG: ![Bad Schema](/extend/publish/schema-bad.png)
+    <br />OK: ![Good Schema](/extend/publish/schema-good.png)
+    <br />WRONG: ![Bad Schema](/extend/publish/schema-bad.png)
 - Use a configuration description only if the configuration is not trivial/self-explanatory. Provide **links to resources**
 (for instance, when creating an Elastic extractor, not everyone is familiar with the ElasticSearch query syntax). The
 configuration description supports markdown. Your markdown should not start with a header and should use only level 3 and
-level 4 headers (level 2 header is prepended before the configuration description). <br>OK: <br><code>some introduction text<br><br>### Input
-Description<br>
-description of input tables<br>
-<br>#### First Table<br>
-some other text<br>
-</code>WRONG:<br><code>## Configuration Description<br>
-some introduction text<br>
-<br>#### Input Description<br>
-description of input tables
-</code>
+level 4 headers (level 2 header is prepended before the configuration description).
+
+  OK:
+
+  ```markdown
+  some introduction text
+
+  ### Input Description
+  description of input tables
+
+  #### First Table
+  some other text
+  ```
+
+  WRONG:
+
+  ```markdown
+  ## Configuration Description
+  some introduction text
+
+  #### Input Description
+  description of input tables
+  ```
 
 ### Component Internals
 

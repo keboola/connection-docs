@@ -5,6 +5,8 @@ slug: 'extend/component/code-patterns/tutorial'
 description: 'Build a code pattern component on top of the component quick start, test its generate action through the API and attach it to a transformation.'
 ---
 
+import Prereqs from '../../../../../../components/Prereqs.astro';
+
 
 Code patterns are a special type of [component](/extend/component/). 
 Their behavior is specified in their  [interface](/extend/component/code-patterns/interface).
@@ -12,18 +14,16 @@ Their behavior is specified in their  [interface](/extend/component/code-pattern
 The instructions below refer to the general [component quick start](/extend/component/tutorial/), 
 highlighting the steps specific to code patterns.
 
-<!-- How-to-type page. Source: developers.keboola.com port; classified 2026-10-13. -->
+{/* How-to-type page. Source: developers.keboola.com port; classified 2026-10-13. */}
 
-## Before you start
+<Prereqs id="before-you-start" needs={[]}>
+  <li>Everything in the <a href="/extend/component/tutorial/#before-you-start">component quick start's list</a>, among them a Developer Portal account in a vendor, a Keboola project and a GitHub account.</li>
+  <li>A transformation type the pattern will support in that project, for example <code>keboola.snowflake-transformation</code>; see <a href="/extend/component/code-patterns/interface/#supported-components">Supported Components</a>.</li>
+  <li>A <a href="/management/project/tokens/">Storage API token</a> for the API calls. It needs access to the transformation component and to the code pattern component; a master token has access to all components.</li>
+  <li><code>curl</code> or another HTTP client.</li>
+</Prereqs>
 
-- Everything in the [component quick start's list](/extend/component/tutorial/#before-you-start), among
-  them a Developer Portal account in a vendor, a Keboola project and a GitHub account.
-- A transformation type the pattern will support in that project, for example
-  `keboola.snowflake-transformation`; see [Supported Components](/extend/component/code-patterns/interface/#supported-components).
-- A [Storage API token](/management/project/tokens/) for the API calls. It needs access to the transformation
-  component and to the code pattern component; a master token has access to all components.
-  <!-- VERIFY(Nikita): whether the sync action that runs the code pattern checks the token's component access; the sync-actions service is not public. -->
-- `curl` or another HTTP client.
+{/* VERIFY(Nikita): whether the sync action that runs the code pattern checks the token's component access; the sync-actions service is not public. */}
 
 ## Creating Component
 First, follow the common steps for [creating a component](/extend/component/tutorial/):

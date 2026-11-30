@@ -7,19 +7,21 @@ sidebar:
 description: 'Give an AI coding agent safe control of Keboola with kbagent: the plugin and /keboola subagent, per-client setup for Claude Code, Claude Desktop, Cursor, VS Code and the ChatGPT app, the app-building plugin, read-only sandboxing, the conversation ID, and the kbagent context reference.'
 ---
 
+import Prereqs from '../../../components/Prereqs.astro';
+
 
 
 [kbagent](/cli/) is built to be driven by AI coding agents (Claude Code, Claude Desktop, Cursor, VS Code, the ChatGPT app) as well as humans. It gives an agent a stable command surface, a machine-readable reference, and safety rails so it can operate Keboola without you handing over unrestricted access.
 
-<!-- How-to-type page. Typed 2026-11-27 with its prerequisites and check steps (T4/T5). -->
+{/* How-to-type page. Typed 2026-11-27 with its prerequisites and check steps (T4/T5). */}
 
-## Before you start
+<Prereqs id="before-you-start" needs={[]}>
+  <li>For the client routes, one of the five AI clients: Claude Code, Claude Desktop, Cursor, VS Code with Copilot, or the ChatGPT app.</li>
+  <li>A Keboola project you can sign in to, or a Storage API token for it: <a href="/cli/getting-started/#step-2--connect-your-project">connect your project</a>.</li>
+  <li>A real terminal, for installing kbagent and signing in. Claude Code is one; the other four clients need a separate one.</li>
+</Prereqs>
 
-- For the client routes, one of the five AI clients: Claude Code, Claude Desktop, Cursor, VS Code with Copilot, or the ChatGPT app.
-- A Keboola project you can sign in to, or a Storage API token for it: [connect your project](/cli/getting-started/#step-2--connect-your-project).
-- A real terminal, for installing kbagent and signing in. Claude Code is one; the other four clients need a separate one.
-
-<!-- Source: keboola/cli README ("For AI agents") + `kbagent context` + `kbagent doctor`. The `/keboola` subagent and `context` sections verified 2026-07-13; the plugin, marketplace and per-client sections below carry their own 2026-08-26 dates. -->
+{/* Source: keboola/cli README ("For AI agents") + `kbagent context` + `kbagent doctor`. The `/keboola` subagent and `context` sections verified 2026-07-13; the plugin, marketplace and per-client sections below carry their own 2026-08-26 dates. */}
 
 ## The kbagent plugin
 
@@ -41,7 +43,7 @@ Claude Code is the only client that can run **`/kbagent:setup`**. Pass it a stac
 
 The other four clients cannot run it. Install the CLI and connect your project in a terminal first, then add the plugin from your client's UI.
 
-<!-- `/kbagent:setup` behaviour from keboola/cli#625, updated for the in-chat device-code login from keboola/cli#722 (v0.92.0). Marketplace `keboola-claude-kit` from keboola/ai-kit#102. -->
+{/* `/kbagent:setup` behaviour from keboola/cli#625, updated for the in-chat device-code login from keboola/cli#722 (v0.92.0). Marketplace `keboola-claude-kit` from keboola/ai-kit#102. */}
 
 ## Set up your client
 
@@ -73,7 +75,7 @@ Claude Code is already a terminal, so it can do the whole setup itself.
 2. Add the marketplace: `/plugin marketplace add keboola/ai-kit`
 3. Install the plugin: `/plugin install kbagent@keboola-claude-kit`
 4. Run the setup: `/kbagent:setup https://connection.keboola.com`
-   <!-- kbagent-check: skip-next. This is a chat prompt for the agent to read. -->
+   {/* kbagent-check: skip-next. This is a chat prompt for the agent to read. */}
 5. Ask it: `kbagent list my projects`
 
 **Check:** the reply lists the same projects as `kbagent project list`.
@@ -85,7 +87,7 @@ Claude Desktop has no slash commands in its chat. `/plugin` answers "/plugin isn
 1. Do the terminal steps above.
 2. Open **Customise → Plugins → Add → Add from marketplace** and paste `keboola/ai-kit`. The short form works here.
 3. Find the card titled **kbagent** and click its plus.
-   <!-- kbagent-check: skip-next. This is a chat prompt for the agent to read. -->
+   {/* kbagent-check: skip-next. This is a chat prompt for the agent to read. */}
 4. Ask in the chat: `kbagent list my projects`
 
 Type that last one without a leading slash. `/kbagent …` fails here.
@@ -98,7 +100,7 @@ Type that last one without a leading slash. `/kbagent …` fails here.
 2. Open **Customise → Browse Marketplace → Add Marketplace → Import from GitHub**.
 3. Paste the full URL as the repository: `https://github.com/keboola/ai-kit`
 4. Find the `kbagent` row under **Keboola Ai Kit** and press **Add**.
-   <!-- kbagent-check: skip-next. This is a chat prompt for the agent to read. -->
+   {/* kbagent-check: skip-next. This is a chat prompt for the agent to read. */}
 5. Ask in the chat: `kbagent list my projects`
 
 **Check:** the reply lists the same projects as `kbagent project list`.
@@ -115,7 +117,7 @@ VS Code's Copilot reads the Claude plugin format (`.claude-plugin/plugin.json` a
 2. Open the Command Palette (`⇧⌘P`, or `Ctrl+Shift+P` on Windows) and run **Chat: Install Plugin from Source**. Several palette entries start with "Install", so match the whole name.
 3. Paste `https://github.com/keboola/ai-kit` as the source, then confirm the Trust prompt. VS Code asks because a plugin can run code.
 4. Pick `kbagent` from the picker.
-   <!-- kbagent-check: skip-next. This is a chat prompt for the agent to read. -->
+   {/* kbagent-check: skip-next. This is a chat prompt for the agent to read. */}
 5. Open the Chat panel (`⌃⌘I`, or `Ctrl+Alt+I` on Windows) and ask: `kbagent list my projects`
 
 **Check:** the reply lists the same projects as `kbagent project list`.
@@ -128,7 +130,7 @@ The ChatGPT app, formerly Codex, accepts `.claude-plugin/marketplace.json` and `
 2. In **Settings**, turn on **Developer mode**. Without it the app has nowhere to add a marketplace from. Its warning mentions unverified connectors and permanent data loss. Here that means the plugin runs the CLI under your own login, so it can do whatever your token can.
 3. In the plugins view, open **Add → Add a marketplace** and paste `https://github.com/keboola/ai-kit` as the source. Leave **Git ref** and **Sparse paths** empty. The grey text in them is placeholder, and `plugins/codex` in particular reads like a value you should keep.
 4. Switch to the **Personal** tab, where an added marketplace is listed, and install `kbagent`.
-   <!-- kbagent-check: skip-next. This is a chat prompt for the agent to read. -->
+   {/* kbagent-check: skip-next. This is a chat prompt for the agent to read. */}
 5. Ask in the chat: `kbagent list my projects`
 
 The same two steps work from a shell:
@@ -144,13 +146,13 @@ codex plugin add kbagent@keboola-claude-kit
 
 No AI client involved: [install the CLI](/cli/getting-started/), [connect your project](/cli/getting-started/), verify with `kbagent doctor`, and list what you can reach with `kbagent project list`.
 
-<!-- Per-client routes (marketplace form accepted, slash-command availability, `/kbagent:setup` outcome, Claude Desktop's Customise → Plugins path and "kbagent" card, Cursor's Import from GitHub full-URL requirement and its [invalid_argument] Error, VS Code's "Chat: Install Plugin from Source" palette entry, the ChatGPT app's Developer mode and Personal tab) tested against live clients on 2026-08-26; the same routes are what the Keboola UI shows on Settings → Developer settings → Agentic CLI. Devin is hidden from that surface, so it gets no per-client route here. -->
+{/* Per-client routes (marketplace form accepted, slash-command availability, `/kbagent:setup` outcome, Claude Desktop's Customise → Plugins path and "kbagent" card, Cursor's Import from GitHub full-URL requirement and its [invalid_argument] Error, VS Code's "Chat: Install Plugin from Source" palette entry, the ChatGPT app's Developer mode and Personal tab) tested against live clients on 2026-08-26; the same routes are what the Keboola UI shows on Settings → Developer settings → Agentic CLI. Devin is hidden from that surface, so it gets no per-client route here. */}
 
 ### Add the app-building plugin
 
 To build Keboola apps, install **`dataapp-developer`** as well. It ships from the same marketplace, so it takes the same route as `kbagent`: in Claude Code, run `/plugin install dataapp-developer@keboola-claude-kit`; in the other clients, pick `dataapp-developer` from the same plugin list. [Build an app locally](/data-apps/build-locally/#with-an-ai-agent) goes from there to a deployed app.
 
-<!-- Claude Code route verified 2026-09-23 (claude plugin install dataapp-developer@keboola-claude-kit, plugin 1.6.1); the ChatGPT app's shell form verified 2026-09-25 on Codex CLI 0.157.0 (codex plugin add dataapp-developer@keboola-claude-kit, plugin 1.6.3). VERIFY(Nikita): Claude Desktop, Cursor, VS Code and the ChatGPT app list the same marketplace as for kbagent, but installing dataapp-developer there has not been run yet. -->
+{/* Claude Code route verified 2026-09-23 (claude plugin install dataapp-developer@keboola-claude-kit, plugin 1.6.1); the ChatGPT app's shell form verified 2026-09-25 on Codex CLI 0.157.0 (codex plugin add dataapp-developer@keboola-claude-kit, plugin 1.6.3). VERIFY(Nikita): Claude Desktop, Cursor, VS Code and the ChatGPT app list the same marketplace as for kbagent, but installing dataapp-developer there has not been run yet. */}
 
 ## The `context` reference
 
@@ -191,7 +193,7 @@ export KBAGENT_CONVERSATION_ID="<unique-id>"
 - **[AI Kit](/ai/ai-kit/)** — coding-assistant plugins for building Keboola components and apps. To build an app with one, see [Build an app locally](/data-apps/build-locally/#with-an-ai-agent).
 - **[Kai](/kai/)** — the in-product assistant; `kbagent kai ask -m "why did last night's load fail?"` puts the same assistant in your shell *(beta)*.
 
-<!-- The /keboola → keboola-expert subagent description was confirmed by Padak against source (review, v0.66.1), when the marketplace was still `keboola-agent-cli`. The `keboola-claude-kit` install string is not covered by that review; it comes from keboola/ai-kit's .claude-plugin/marketplace.json, read 2026-08-26. -->
+{/* The /keboola → keboola-expert subagent description was confirmed by Padak against source (review, v0.66.1), when the marketplace was still `keboola-agent-cli`. The `keboola-claude-kit` install string is not covered by that review; it comes from keboola/ai-kit's .claude-plugin/marketplace.json, read 2026-08-26. */}
 
 ---
 

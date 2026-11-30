@@ -7,7 +7,9 @@ redirect_from:
     - /integrate/artifacts/tutorial/
 ---
 
-<!-- Tutorial-type page. Moved from developers.keboola.com/integrate/artifacts/tutorial/ (PRDCT-582); calls consistent with the artifact filesystem paths and the Storage configurations API (2026-06-22 audit, PRDCT-368). -->
+import Prereqs from '../../../../../../components/Prereqs.astro';
+
+{/* Tutorial-type page. Moved from developers.keboola.com/integrate/artifacts/tutorial/ (PRDCT-582); calls consistent with the artifact filesystem paths and the Storage configurations API (2026-06-22 audit, PRDCT-368). */}
 
 This tutorial will show you how to work with artifacts.
 In the following example we will use Python Transformation component to produce and consume artifacts.
@@ -19,16 +21,14 @@ In the examples, we use the `curl` console tool to interact with our APIs.
 Artifacts configuration can be created or edited only through the [Storage API](https://api.keboola.com/?service=storage), not in the UI.
 :::
 
-## Before you start
+<Prereqs id="before-you-start" needs={[]}>
+  <li>The <code>artifacts</code> feature, enabled in your project: contact <a href="mailto:support@keboola.com">support@keboola.com</a> to enable it.</li>
+  <li>A <a href="/management/project/tokens/">Storage API token</a> for the API calls in each example. New tokens have no access to component configurations, so give it access to the Python transformation (<code>keboola.python-transformation-v2</code>), or use a master token.</li>
+  <li><code>curl</code> in a terminal.</li>
+  <li>For example 4, a project that already has <a href="/flows/flows-legacy/">Legacy Flows</a>. Projects where Legacy Flows can no longer be created can't run this example until the Conditional Flows question in step 3 is settled.</li>
+</Prereqs>
 
-- The `artifacts` feature, enabled in your project: contact [support@keboola.com](mailto:support@keboola.com) to enable it.
-- A [Storage API token](/management/project/tokens/) for the API calls in each example. New tokens have no access to
-  component configurations, so give it access to the Python transformation (`keboola.python-transformation-v2`),
-  or use a master token.
-- `curl` in a terminal.
-- For example 4, a project that already has [Legacy Flows](/flows/flows-legacy/). Projects where Legacy
-  Flows can no longer be created can't run this example until the Conditional Flows question in step 3 is settled.
-  <!-- Checked 2026-11-20 in project 264: the UI says "Legacy Flows can no longer be created in this project" (see components/configurations). -->
+{/* Checked 2026-11-20 in project 264: the UI says "Legacy Flows can no longer be created in this project" (see components/configurations). */}
 
 ## Examples
 
@@ -232,7 +232,7 @@ The configuration producing artifact needs to be in a phase that precedes the co
     ```
 
 3. Now put each of the configurations into a [Legacy Flow](/flows/flows-legacy/) (orchestration): "Artifacts shared Producer" into phase 1 and "Artifacts shared Consumer" into phase 2.
-   <!-- VERIFY(Nikita): do shared artifacts also work between tasks of a Conditional Flow (keboola.flow)? If yes, this example and its screenshot should use the Flows UI (2026-09-09 review). -->
+   {/* VERIFY(Nikita): do shared artifacts also work between tasks of a Conditional Flow (keboola.flow)? If yes, this example and its screenshot should use the Flows UI (2026-09-09 review). */}
 
    ![Artifacts orchestration](/extend/common-interface/artifacts/artifacts-tutorial-4.png)
 
