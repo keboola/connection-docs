@@ -1,12 +1,14 @@
 ---
 title: Redshift
-lastUpdated: 2026-11-19
+lastUpdated: 2026-11-27
 slug: 'components/writers/database/redshift'
 description: 'Write Keboola tables to your own Amazon Redshift database or one Keboola provisions, then share that database with Looker, Power BI, Qlik or Tableau.'
 redirect_from:
     - /writers/database/redshift/
 
 ---
+
+import Prereqs from '../../../../../../components/Prereqs.astro';
 
 
 
@@ -15,7 +17,30 @@ to an existing Redshift database, or to a new database it provisions to you. The
 for sharing your data in form of an SQL database with some service. For example, you can use it to send
 data to [Tableau](https://www.tableau.com/) or [PowerBI](https://powerbi.microsoft.com/en-us/).
 
-<!-- How-to-type page. Source: keboola/connection-docs history; classified 2026-10-13. -->
+{/* How-to-type page. Source: keboola/connection-docs history; classified 2026-10-13. */}
+
+<Prereqs id="before-you-start" needs={[]} groupLabel="For your own Redshift database">
+  <li><strong>A Keboola project on an AWS stack,</strong> for both modes: the connector loads every table with a Redshift <code>COPY</code> from the S3 staging files Keboola provides.</li>
+  <li><strong>The mode you need,</strong> one of the <a href="#configuration">two</a>. A <strong>Keboola Redshift database</strong> needs nothing outside Keboola, but only projects with the Redshift <a href="/storage/#storage-data">Storage backend</a> have it; for a provisioned database in other projects, use the <a href="/components/writers/database/snowflake/#keboola-snowflake-database">Snowflake data destination connector</a>. Your <strong>own Redshift database</strong> needs the items below.</li>
+  <li slot="group"><strong>A Redshift provisioned cluster or Serverless workgroup,</strong> and its host name, database and a schema to write to.</li>
+  <li slot="group"><strong>A route to Amazon S3 for <code>COPY</code>,</strong> if the cluster or workgroup uses <a href="https://docs.aws.amazon.com/redshift/latest/mgmt/enhanced-vpc-routing.html">enhanced VPC routing</a>: a VPC endpoint works only for S3 buckets in its region; for another region, use a NAT or internet gateway.</li>
+  <li slot="group"><strong>A user for the connector that owns the schema.</strong> <a href="#create-a-dedicated-user">Create a dedicated user</a> has the SQL for the schema, the user and a group.</li>
+  <li slot="group"><strong>Network access from Keboola to the cluster or workgroup:</strong> allow the <a href="/components/ip-addresses/">Keboola IP addresses</a> of your stack in its <a href="https://docs.aws.amazon.com/redshift/latest/mgmt/rs-security-group-public-private.html">security group</a>, or connect through an <a href="/components/extractors/database/#connecting-to-database">SSH tunnel</a>.</li>
+</Prereqs>
+
+## Create a dedicated user
+
+We highly recommend that you create dedicated credentials for the connector in your Redshift database. You can use the following SQL code to get started:
+
+```sql
+CREATE GROUP writer_sample;
+CREATE SCHEMA writer_sample;
+GRANT ALL ON SCHEMA writer_sample TO GROUP writer_sample;
+CREATE USER writer_sample WITH PASSWORD 'Writer_sample1';
+ALTER SCHEMA writer_sample OWNER TO writer_sample;
+ALTER USER writer_sample SET search_path TO writer_sample;
+ALTER GROUP writer_sample ADD USER writer_sample;
+```
 
 ## Configuration
 [Create a new configuration](/components/configurations/#create-a-configuration) of the **Redshift** data destination connector.
@@ -34,20 +59,6 @@ You need to provide a *host name*, *user name*, *password*, *database name*, and
 
 ![Screenshot - Own Credentials](/components/writers/database/redshift/redshift-2.png)
 
-We highly recommend that you create dedicated credentials for the connector in your Redshift database. You can use the following SQL code to get started:
-
-```sql
-CREATE GROUP writer_sample;
-CREATE SCHEMA writer_sample;
-GRANT ALL ON SCHEMA writer_sample TO GROUP writer_sample;
-CREATE USER writer_sample WITH PASSWORD 'Writer_sample1';
-ALTER SCHEMA writer_sample OWNER TO writer_sample;
-ALTER USER writer_sample SET search_path TO writer_sample;
-ALTER GROUP writer_sample ADD USER writer_sample;
-```
-
-It is also possible to secure the connection using an [SSH tunnel](/components/extractors/database/#connecting-to-database).
-
 ### Keboola Redshift Database
 A Keboola Redshift database is created by the connector and the credentials are provisioned for you:
 
@@ -57,9 +68,6 @@ You can share the credentials with services that need to access your data — fo
 Note that the database is provided solely for the purpose of **sharing your existing data** with the outside world. This means that it must not be receiving
 any data (outside those provided by the connector itself, of course). This is a contractual limitation.
 Also note that the number of provisioned Redshift databases is part of [project limits](/management/project/limits/).
-
-*Note: This feature is available only for projects with the Redshift [Storage backend](/storage/#storage-data). If you need a provisioned database in non-Redshift
-projects, use the [Snowflake data destination connector](/components/writers/database/snowflake/#keboola-snowflake-database) for the purpose.*
 
 ## Table Configuration
 The next step is to configure the tables you want to write. Click **Add New Table** and select an existing table from Storage:
@@ -99,6 +107,9 @@ for more details.
 
 Additionally, you can specify a **Primary key** of the table, a simple column **Data filter**, and a filter for
 [incremental processing](/storage/tables/incremental-loading/#incremental-processing).
+
+**Check:** click **Run Component**. The job ends with **Success**, and the table appears in the target schema with the
+rows from the Storage table.
 
 ## Using Keboola Provisioned Database
 The connector offers the option to create a [Keboola Provisioned database](#keboola-redshift-database) for you. You can
