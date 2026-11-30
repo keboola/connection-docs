@@ -1,0 +1,50 @@
+---
+title: GitHub
+lastUpdated: 2026-11-27
+slug: 'components/extractors/other/github'
+description: 'Import organizations, members, teams, repositories, issues and commits from GitHub with an authorized account, in Smart Mode (incremental) or Full Mode.'
+redirect_from:
+    - /extractors/other/github/
+---
+
+import Prereqs from '../../../../../../components/Prereqs.astro';
+
+
+
+The connector calls the [GitHub API](https://developer.github.com/v3/).
+
+{/* How-to-type page. Source: keboola/connection-docs history; classified 2026-10-13. */}
+
+<Prereqs id="before-you-start" needs={[]}>
+  <li><strong>A GitHub account that is a member of the organizations you want to read.</strong> You sign in with it when you authorize the configuration. If an organization restricts OAuth app access (the default for new organizations), an organization owner must approve the Keboola app before private data can be read.</li>
+</Prereqs>
+
+{/* Checked 2026-11-30: the templates read user/orgs, then orgs/LOGIN/members, teams and repos (keboola/components ex-github/templates/config); GitHub docs, About OAuth app access restrictions: on by default for new organizations, an owner must approve the app for private data. */}
+{/* VERIFY(Nikita): the OAuth scopes Keboola's GitHub app requests (read:org, repo?). They sit in the OAuth broker registration, not in a public repo. */}
+
+## Configuration
+[Create a new configuration](/components/configurations/#create-a-configuration) of the **GitHub** connector.
+Then click **Authorize Account** to [authorize the configuration](/components/authorization/), and
+select the template you wish to use. There are two configuration templates available:
+
+- `Smart Mode` -- always gets missing data only, loads data [incrementally](/storage/tables/incremental-loading/#incremental-loading).
+- `Full Mode` -- always gets everything.
+
+![Screenshot - GitHub configuration](/components/extractors/other/github/github-1.png)
+
+You can download:
+
+- Your Organizations
+- Organization Members
+- Organization Teams
+- Organization Repositories
+- Repository Issues
+- Repository Commits
+
+After you select the template, remember to **save** the configuration.
+You can also [switch to the JSON editor](/components/extractors/generic-extractor/#template-mode).
+
+Click **Run Component**.
+
+**Check:** the job ends with status **Success** and Storage has the tables `organizations`, `members`, `teams`,
+`repos`, `issues`, `issue_labels` and `commits`.
