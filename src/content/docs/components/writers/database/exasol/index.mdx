@@ -18,7 +18,8 @@ This data destination connector sends data to a [Exasol](https://www.exasol.com/
 <Prereqs id="before-you-start" needs={[]}>
   <li><strong>An Exasol database:</strong> <a href="https://cloud.exasol.com/">Exasol SaaS</a> or a self-hosted (on-premise) Exasol.</li>
   <li><strong>The host name and port of the database.</strong> The default port is <code>8563</code>.</li>
-  <li><strong>A user to log in with:</strong><ul><li>on Exasol SaaS, a user name and a <a href="https://docs.exasol.com/saas/administration/access_mngt/access_token.htm">personal access token</a>;</li><li>on a self-hosted Exasol, a user name and password.</li></ul></li>
+  <li><strong>On Exasol SaaS, a user name and a <a href="https://docs.exasol.com/saas/administration/access_mngt/access_token.htm">personal access token</a></strong> to log in with.</li>
+  <li><strong>On a self-hosted Exasol, a user name and password</strong> to log in with.</li>
   <li><strong>The schema to write to.</strong> It must exist; the connector creates tables in it but not the schema itself.</li>
   <li><strong>A user that owns the schema</strong> and has the system privileges <a href="https://docs.exasol.com/db/latest/sql/create_table.htm"><code>CREATE TABLE</code></a>, and <code>IMPORT</code> and <code>INSERT</code> for the <a href="https://docs.exasol.com/db/latest/sql/import.htm"><code>IMPORT</code> statement</a>. The connector loads through staging tables: a full load renames and drops them, an incremental load merges from one and drops it; as the schema owner, the user can do that to the tables in it.</li>
   <li><strong>Network access from Keboola to the database.</strong> On Exasol SaaS, add the <a href="/components/ip-addresses/">Keboola IP addresses</a> of your stack to the allow list on the <strong>Security</strong> page of the web console (<a href="https://docs.exasol.com/saas/connect_exasol.htm">Exasol docs</a>); on a self-hosted Exasol, allow them in your firewall.</li>

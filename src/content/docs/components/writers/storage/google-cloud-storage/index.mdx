@@ -17,7 +17,8 @@ This data destination connector sends tables as CSV or other files to a [Google 
 
 <Prereqs id="before-you-start" needs={[]}>
   <li><strong>A Google Cloud Storage bucket</strong> to write to.</li>
-  <li><strong>Access to the bucket,</strong> one of:<ul><li>a Google service account with permission to create and overwrite objects in the bucket, for example the <code>Storage Object User</code> (or <code>Storage Object Admin</code>) role on that bucket, and a JSON key for it (recommended; see <a href="#setting-up-service-account">Setting Up Service Account</a>), or</li><li>a Google account with permission to create and overwrite objects in the bucket, for <a href="/components/authorization/#authorize-with-your-own-account">instant authorization</a>.</li></ul></li>
+  <li><strong>A Google service account with access to the bucket</strong> (recommended): permission to create and overwrite objects in it, for example the <code>Storage Object User</code> (or <code>Storage Object Admin</code>) role on that bucket, and a JSON key; see <a href="#setting-up-service-account">Setting Up Service Account</a>.</li>
+  <li><strong>Or a Google account with the same permission on the bucket,</strong> for <a href="/components/authorization/#authorize-with-your-own-account">instant authorization</a>.</li>
 </Prereqs>
 
 ### Setting Up Service Account
