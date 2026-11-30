@@ -5,6 +5,7 @@ slug: 'data-apps/operate'
 description: "Day-to-day work on a deployed Keboola app: read its state, ship a code change, change settings, stop and start it, start it from a flow, rotate a secret, delete it."
 ---
 
+import { Tabs, TabItem } from '@astrojs/starlight/components';
 import Prereqs from '../../../components/Prereqs.astro';
 
 Once an app is deployed, everything you do with it starts on its page under **Apps**. This page walks through the routine tasks; [Apps reference](/data-apps/reference/) has the full list of settings and actions.
@@ -13,11 +14,12 @@ Deploying, starting, stopping, deleting and setting secrets also work from a ter
 
 {/* How-to-type page. Typed 2026-11-27 with its prerequisites and check step (T4/T5). */}
 
-<Prereqs id="before-you-start" needs={[]}>
+<Prereqs id="before-you-start" needs={[]} tabs={3}>
   <li><strong>A deployed app</strong> under <strong>Apps</strong>. To deploy one, see <a href="/data-apps/publish-and-share/">Publish and share</a>.</li>
   <li><strong>A project role other than ReadOnly</strong>, which can't change or run an app. <strong>Automate</strong> is shown only to the Admin and Share roles. See <a href="/data-apps/reference/#app-actions">App actions</a>.</li>
   <li><strong>For Edit with Kai:</strong> a project where <a href="/kai/getting-started/#enabling-kai">Kai can build apps</a>.</li>
   <li><strong>For the terminal commands:</strong> <a href="/cli/getting-started/">kbagent</a>, with the project connected.</li>
+  <span slot="cli"><a href="/cli/getting-started/">kbagent</a>, connected to your project. The checks only read.</span>
 </Prereqs>
 
 {/* VERIFY(Nikita): whether the Guest role sees every other app action, and how apps behave under Governed Change Management. Only keboola/ui, or a walk with those roles, settles it. */}
@@ -83,7 +85,33 @@ Add the app to a [flow](/flows/) when it should start after other work, for exam
 2. Switch to the **Apps** tab, or search for the app's name, and select the app.
 3. Save the flow.
 
-**Check:** the app is a task in the flow's Builder. When the flow runs, the app's **All Runs** tab lists a new start.
+**Check:**
+
+<Tabs syncKey="howto">
+<TabItem label="Prompt">
+
+```text title="Prompt" wrap
+Is the data app my-app a task in the flow my-flow, and when did the app last start?
+```
+
+Kai only reads here, so it asks for no approval, and its answer links to what it found in your project.
+
+</TabItem>
+<TabItem label="UI">
+
+The app is a task in the flow's Builder. When the flow runs, the app's **All Runs** tab lists a new start.
+
+</TabItem>
+<TabItem label="CLI / API">
+
+```bash
+kbagent data-app runs --project <alias> --app-id 12345678 --limit 1
+```
+
+Use the App ID from the **App Info** panel; the newest run is listed first.
+
+</TabItem>
+</Tabs>
 {/* VERIFY(Nikita): that a start by the flow's Data App Control task shows in the app's All Runs tab. Source: this page describes All Runs as "every start attempt"; not run from a flow. */}
 
 When the flow runs, the task starts a stopped or sleeping app and restarts a running one. Unlike **Redeploy**, it keeps the configuration the app was last deployed with:
