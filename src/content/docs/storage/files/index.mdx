@@ -145,7 +145,8 @@ sliced upload.
 In that case, the limit applies to the chunk size.
 
 As stated above, unless marked as permanent, each file will be automatically deleted 15 days after its creation. 
-This also applies to automatically generated files as a result of table imports and exports. 
+This also applies to automatically generated files as a result of table imports and exports, 
+except that a table exported from the table detail (see [Export a table as one file](#export-a-table-as-one-file) above) keeps its merged file for 14 days and its raw `table-export` file for 1 day. 
 In addition, because the majority of Keboola File Storage contains duplicates of your table data, 
 the whole Files storage does not count towards your project quota.
 
