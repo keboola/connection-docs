@@ -23,13 +23,11 @@ tables. How tables pass through Files is explained in the [Storage overview](/st
 **Goal:** an arbitrary file stored in your project, with the tags and the retention you choose.
 
 1. Select the **Files** tab in Storage and then click **Upload Files** in the top right corner.
-   <!-- Checked 2026-11-30 in the UI of project 264: button Upload Files opens the dialog Upload New Files with Files* (drag and drop or Select Files, max 2 GB), Tags (optional), Store permanently (otherwise deleted after 15 days) and Start upload. Clip files-upload.mp4 recorded the same day. -->
+   <!-- Checked 2026-11-30 in the UI of project 264: button Upload Files opens the dialog Upload New Files with Files* (drag and drop or Select Files, max 2 GB), Tags (optional), Store permanently (otherwise deleted after 15 days) and Start upload. Screenshot files-upload.png taken the same day. -->
 
-2. In the **Upload New Files** dialog, drag the file into **Files** or click **Select Files** (2 GB at most), and set the other options:
+   ![Screenshot - The Files tab of Storage with the Upload Files button marked](/storage/files/files-upload.png)
 
-   <video autoplay loop muted playsinline controls poster="/storage/files/files-upload-poster.png" aria-label="The Files tab of Storage with the Upload Files button marked, then the Upload New Files dialog with Files, Tags, Store permanently and Start upload">
-     <source src="/storage/files/files-upload.mp4" type="video/mp4" />
-   </video>
+2. In the **Upload New Files** dialog, drag the file into **Files** or click **Select Files** (2 GB at most), and set the other options.
 
    For each uploaded file, you can enter an arbitrary number of tags in the `Tags` field, 
    separating individual tags by pressing Enter. The tags can be used for filtering files later.

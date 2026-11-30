@@ -24,19 +24,12 @@
       "wait": 3000
     },
     {
-      "shot": "a1",
-      "ring": {
-        "role": "button",
-        "name": "More actions",
-        "nth": 0
-      }
-    },
-    {
       "click": {
         "role": "button",
         "name": "More actions",
         "nth": 0
-      }
+      },
+      "after": 2000
     },
     {
       "shot": "a2",
@@ -44,16 +37,6 @@
         "role": "menuitem",
         "name": "Create alias table"
       }
-    },
-    {
-      "click": {
-        "role": "menuitem",
-        "name": "Create alias table"
-      },
-      "after": 1500
-    },
-    {
-      "shot": "a3"
     },
     {
       "press": "Escape"

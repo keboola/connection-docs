@@ -23,12 +23,10 @@ The first four tasks start the same way: open **Storage → Tables & Buckets**, 
 **Goal:** a read-only view of an existing table, optionally filtered, that does not count toward your project quota.
 
 1. Open the table (**Storage → Tables & Buckets** → bucket → table). In the table detail, click **⋮** (**More actions**, top right) and select **Create alias table**.
+
+   ![Screenshot - A table detail with its More actions menu open and Create alias table marked](/storage/tables/manage-create-alias.png)
+
 2. In the **Create Alias of Table** dialog, select the **Destination Bucket** and keep or change the **Name** (letters, numbers, dashes and underscores). Optionally, under **Filtering**, pick a column, an operator and a value. Leave **Synchronize columns with the source table** checked to keep the alias's columns in step with the source.
-
-   <video autoplay loop muted playsinline controls poster="/storage/tables/manage-create-alias-poster.png" aria-label="A table detail with the More actions button marked, then its menu with Create alias table marked, then the Create Alias of Table dialog with Destination Bucket, Name, Filtering and Columns">
-     <source src="/storage/tables/manage-create-alias.mp4" type="video/mp4" />
-   </video>
-
 3. Click **Create alias table**.
    <!-- Checked 2026-11-30 in the UI of project 264: ⋮ (More actions) → Create alias table → dialog Create Alias of Table <table> with Destination Bucket*, Name* (prefilled <table>_alias), Filtering (optional: column, operator defaulting to in, value), Columns: Synchronize columns with the source table (checked), button Create alias table. Nothing was created. -->
 

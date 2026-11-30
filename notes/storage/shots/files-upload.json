@@ -33,19 +33,6 @@
         "role": "button",
         "name": "Upload Files"
       }
-    },
-    {
-      "click": {
-        "role": "button",
-        "name": "Upload Files"
-      },
-      "after": 1500
-    },
-    {
-      "shot": "b2"
-    },
-    {
-      "press": "Escape"
     }
   ]
 }
