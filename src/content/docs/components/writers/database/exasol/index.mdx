@@ -1,17 +1,29 @@
 ---
 title: Exasol
-lastUpdated: 2026-11-19
+lastUpdated: 2026-11-27
 slug: 'components/writers/database/exasol'
 description: 'Write Keboola tables to Exasol SaaS with a personal access token or to a self-hosted Exasol with a password, then set column types and load mode.'
 redirect_from:
     - /writers/database/exasol/
 ---
 
+import Prereqs from '../../../../../../components/Prereqs.astro';
+
 
 
 This data destination connector sends data to a [Exasol](https://www.exasol.com/) database.
 
-<!-- How-to-type page. Source: keboola/connection-docs history; classified 2026-10-13. -->
+{/* How-to-type page. Source: keboola/connection-docs history; classified 2026-10-13. */}
+
+<Prereqs id="before-you-start" needs={[]}>
+  <li><strong>An Exasol database:</strong> <a href="https://cloud.exasol.com/">Exasol SaaS</a> or a self-hosted (on-premise) Exasol.</li>
+  <li><strong>The host name and port of the database.</strong> The default port is <code>8563</code>.</li>
+  <li><strong>On Exasol SaaS, a user name and a <a href="https://docs.exasol.com/saas/administration/access_mngt/access_token.htm">personal access token</a></strong> to log in with.</li>
+  <li><strong>On a self-hosted Exasol, a user name and password</strong> to log in with.</li>
+  <li><strong>The schema to write to.</strong> It must exist; the connector creates tables in it but not the schema itself.</li>
+  <li><strong>A user that owns the schema</strong> and has the system privileges <a href="https://docs.exasol.com/db/latest/sql/create_table.htm"><code>CREATE TABLE</code></a>, and <code>IMPORT</code> and <code>INSERT</code> for the <a href="https://docs.exasol.com/db/latest/sql/import.htm"><code>IMPORT</code> statement</a>. The connector loads through staging tables: a full load renames and drops them, an incremental load merges from one and drops it; as the schema owner, the user can do that to the tables in it.</li>
+  <li><strong>Network access from Keboola to the database.</strong> On Exasol SaaS, add the <a href="/components/ip-addresses/">Keboola IP addresses</a> of your stack to the allow list on the <strong>Security</strong> page of the web console (<a href="https://docs.exasol.com/saas/connect_exasol.htm">Exasol docs</a>); on a self-hosted Exasol, allow them in your firewall.</li>
+</Prereqs>
 
 ## Configuration
 [Create a new configuration](/components/configurations/#create-a-configuration) of the **Exasol** data destination connector.
@@ -71,4 +83,7 @@ The name of the table in the Exasol database can be set in the Database Table Na
 The Case sensitivity of the table can be set using the drop down selector in the case sensitivity box. Case sensitivity makes table objects and their columns case sensitive, just as if you were to use double quotes in SQL statements.
 
 ![Screenshot - case sensitive](/components/writers/database/exasol/case_sensitive_and_db_name.png)
+
+**Check:** click **Run Component**. The job ends with **Success**, and the table appears in the Exasol schema with the
+rows from the Storage table.
 
