@@ -8,6 +8,7 @@ description: 'Open the Storage jobs view, read the detail of a job, find the fil
 search_keywords: [storage jobs, waiting for storage jobs, job detail, file id, table import, concurrency]
 ---
 
+import { Tabs, TabItem } from '@astrojs/starlight/components';
 import Prereqs from '../../../../components/Prereqs.astro';
 
 Storage jobs are not to be confused with [component jobs](/management/jobs/). Storage jobs represent a low level view of
@@ -28,8 +29,9 @@ check the Storage Jobs to understand what is happening. You can see how many job
 tables, and then, for example, adjust flow triggers to avoid concurrency issues.
 :::
 
-<Prereqs id="before-you-start" needs={[]}>
+<Prereqs id="before-you-start" needs={[]} tabs={3}>
   <li><strong>A table with a recent data load,</strong> so that the list has a <strong>tableImport</strong> job to open. To open the file it loaded, the load must be less than 15 days old: Files deletes import files after 15 days (see <a href="/storage/files/#limits">Files limits</a>).</li>
+  <span slot="cli"><a href="/cli/getting-started/">kbagent</a>, connected to your project. The checks only read.</span>
 </Prereqs>
 
 ## Open the Storage jobs view
@@ -62,7 +64,33 @@ Keboola records all data uploaded into your project.
 
 **Result:** the file is listed in [Files](/storage/files/). You can download the data and import it into other tables, or you can revert to an older table version.
 
-**Check:** the file in the Files list has the ID that the job detail shows as **File ID**.
+**Check:**
+
+<Tabs syncKey="howto">
+<TabItem label="Prompt">
+
+```text title="Prompt" wrap
+Is there a file with the ID 123456789 in Storage Files? Give its name and upload date.
+```
+
+Kai only reads here, so it asks for no approval, and its answer links to what it found in your project.
+
+</TabItem>
+<TabItem label="UI">
+
+The file in the Files list has the ID that the job detail shows as **File ID**.
+
+</TabItem>
+<TabItem label="CLI / API">
+
+```bash
+kbagent storage file-detail --file-id 123456789
+```
+
+Replace `123456789` with the **File ID** from the job detail; the output shows the metadata of that file.
+
+</TabItem>
+</Tabs>
 
 A comprehensive [video guide](https://www.youtube.com/watch?v=qIkSgzVmJa0) on this subject is available on our YouTube channel.
 

@@ -47,7 +47,33 @@ The first four tasks start the same way: open **Storage → Tables & Buckets**, 
 **Result:** the table detail of the alias contains a reference to the source table and the filters applied. You can
 adjust the alias filters even after the alias table has been created.
 
-**Check:** open the alias table from its bucket. Its table detail names the source table and the filter you set.
+**Check:**
+
+<Tabs syncKey="howto">
+<TabItem label="Prompt">
+
+```text title="Prompt" wrap
+Is the table in.c-my-bucket.my-alias an alias? Which table is its source, and which filter does it use?
+```
+
+Kai only reads here, so it asks for no approval, and its answer links to what it found in your project.
+
+</TabItem>
+<TabItem label="UI">
+
+Open the alias table from its bucket. Its table detail names the source table and the filter you set.
+
+</TabItem>
+<TabItem label="CLI / API">
+
+```bash
+kbagent storage table-detail --table-id in.c-my-bucket.my-alias
+```
+
+Use your alias table's ID. `is_alias` is `true` for an alias table.
+
+</TabItem>
+</Tabs>
 
 ![Screenshot - Simple alias result](/storage/tables/create-simple-alias-result.png)
 
@@ -170,7 +196,33 @@ synchronizing data with external systems (e.g., deleting stale records).
 
 **Result:** the matching rows are gone from the table.
 
-**Check:** the table's data sample no longer has rows that match your filters.
+**Check:**
+
+<Tabs syncKey="howto">
+<TabItem label="Prompt">
+
+```text title="Prompt" wrap
+Does the table in.c-my-bucket.my-table still have rows where my-column is my-value? How many rows does it have now?
+```
+
+Kai only reads here, so it asks for no approval, and its answer links to what it found in your project.
+
+</TabItem>
+<TabItem label="UI">
+
+The table's data sample no longer has rows that match your filters.
+
+</TabItem>
+<TabItem label="CLI / API">
+
+```bash
+kbagent storage table-detail --table-id in.c-my-bucket.my-table
+```
+
+Use your table ID. `rows_count` is lower than before by the number of rows you deleted.
+
+</TabItem>
+</Tabs>
 
 To delete rows before each incremental load of a transformation instead, use the
 **Delete rows** option of the [transformation output mapping](/transformations/mappings/output/), with Incremental
@@ -198,7 +250,33 @@ Be cautious when dropping and recreating tables. If a job creates a table, it wi
 
 **Result:** the table keeps the lengths and precisions you defined, as long as the data written to it matches that structure.
 
-**Check:** after the jobs run, the **Schema** tab of the table still shows the lengths and precisions you defined.
+**Check:**
+
+<Tabs syncKey="howto">
+<TabItem label="Prompt">
+
+```text title="Prompt" wrap
+Show the columns of the table in.c-my-bucket.my-table with the data type, length and precision of each.
+```
+
+Kai only reads here, so it asks for no approval, and its answer links to what it found in your project.
+
+</TabItem>
+<TabItem label="UI">
+
+After the jobs run, the **Schema** tab of the table still shows the lengths and precisions you defined.
+
+</TabItem>
+<TabItem label="CLI / API">
+
+```bash
+kbagent storage table-detail --table-id in.c-my-bucket.my-table
+```
+
+Use your table ID. `definition` lists each column with its type and length.
+
+</TabItem>
+</Tabs>
 
 ## Change a column type in a typed table
 
@@ -229,7 +307,33 @@ Assume you have a column `date` of type `VARCHAR` in a typed table, and you want
 the `date_timestamp` column of type `TIMESTAMP` holds the data of every row, all configurations use it, and the `date`
 column is removed.
 
-**Check:** on the **Schema** tab, the new full-load table shows the types you defined. For the incremental table, `date_timestamp` is listed as a timestamp column and `date` is gone.
+**Check:**
+
+<Tabs syncKey="howto">
+<TabItem label="Prompt">
+
+```text title="Prompt" wrap
+Show the columns of the table in.c-my-bucket.my-table and the data type of each. Is there still a column named date?
+```
+
+Kai only reads here, so it asks for no approval, and its answer links to what it found in your project.
+
+</TabItem>
+<TabItem label="UI">
+
+On the **Schema** tab, the new full-load table shows the types you defined. For the incremental table, `date_timestamp` is listed as a timestamp column and `date` is gone.
+
+</TabItem>
+<TabItem label="CLI / API">
+
+```bash
+kbagent storage table-detail --table-id in.c-my-bucket.my-table
+```
+
+Use your table ID. `definition` lists each column with its type; for the incremental table, `date_timestamp` is a timestamp and `columns` no longer has `date`.
+
+</TabItem>
+</Tabs>
 
 ## Widen a text column
 
@@ -249,7 +353,33 @@ To change the length without running a transformation, call the Storage API's [u
 
 **Result:** the column accepts the longer values, and the rows already in the table are unchanged.
 
-**Check:** the **Schema** tab shows the column with its new length.
+**Check:**
+
+<Tabs syncKey="howto">
+<TabItem label="Prompt">
+
+```text title="Prompt" wrap
+What is the data type and length of each column in the table in.c-my-bucket.my-table?
+```
+
+Kai only reads here, so it asks for no approval, and its answer links to what it found in your project.
+
+</TabItem>
+<TabItem label="UI">
+
+The **Schema** tab shows the column with its new length.
+
+</TabItem>
+<TabItem label="CLI / API">
+
+```bash
+kbagent storage table-detail --table-id in.c-my-bucket.my-table
+```
+
+Use your table ID. `definition` shows the column with its new length.
+
+</TabItem>
+</Tabs>
 
 ## Create a typed table from a non-typed table
 

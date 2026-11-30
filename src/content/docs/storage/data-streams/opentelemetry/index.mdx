@@ -14,11 +14,12 @@ Any official OpenTelemetry SDK or collector can export to an OTLP data stream; t
 
 {/* How-to-type page. Source: this page as it stood before the 2026-11-19 section split. Text moved, steps not re-run in the app. */}
 
-<Prereqs needs={['project']}>
+<Prereqs needs={['project']} tabs={3}>
   <li><strong>The Admin or Share role in the project.</strong> Only the master token of a user with one of those roles may create a data stream; see the <a href="/storage/data-streams/reference/">Data Streams reference</a>.</li>
   {/* Checked 2026-11-27: keboola-as-code stream service canWrite() accepts the admin and share roles. */}
   <li><strong>An application that uses an OpenTelemetry SDK, or an OpenTelemetry Collector,</strong> and a place to set its environment variables. The tabs below cover Python, Node.js, Go and the Collector.</li>
   <li><strong>For the header form of the secret:</strong> the source's base URL and secret. The last path segment of the Endpoint URL is the secret; the URL without it is the base URL. To read both from the API instead, use <code>curl</code>, any Storage API token of the project and the source ID.</li>
+  <span slot="cli"><a href="/cli/getting-started/">kbagent</a>, connected to your project. The checks only read.</span>
 </Prereqs>
 
 ## Create an OTLP data stream
@@ -32,7 +33,33 @@ Any official OpenTelemetry SDK or collector can export to an OTLP data stream; t
 
 **Result:** The app sets up a destination table per signal (logs, metrics, traces) with a default column mapping, so there is nothing to map by hand before you start sending data.
 
-**Check:** the source detail page shows the **Endpoint URL** and **Table statistics** for the logs, metrics and traces tables.
+**Check:**
+
+<Tabs syncKey="howto">
+<TabItem label="Prompt">
+
+```text title="Prompt" wrap
+Show the data stream production-telemetry: its endpoint URL and its destination tables for logs, metrics and traces.
+```
+
+Kai only reads here, so it asks for no approval, and its answer links to what it found in your project.
+
+</TabItem>
+<TabItem label="UI">
+
+The source detail page shows the **Endpoint URL** and **Table statistics** for the logs, metrics and traces tables.
+
+</TabItem>
+<TabItem label="CLI / API">
+
+```bash
+kbagent stream detail --name production-telemetry
+```
+
+Use your stream's name. The output shows its endpoint and its destination tables.
+
+</TabItem>
+</Tabs>
 
 ## Configure your application
 
@@ -231,6 +258,33 @@ For anything beyond a quick test, prefer the header form:
 
 **Result:** **Table statistics** shows imported data for the destination tables. For the fields each table can hold and for query examples, see the [OpenTelemetry reference](/storage/data-streams/opentelemetry/reference/).
 
-**Check:** the destination tables in Storage have rows for the signals your application sends.
+**Check:**
+
+<Tabs syncKey="howto">
+<TabItem label="Prompt">
+
+```text title="Prompt" wrap
+How many rows do the destination tables of the data stream production-telemetry have?
+```
+
+Kai only reads here, so it asks for no approval, and its answer links to what it found in your project.
+
+</TabItem>
+<TabItem label="UI">
+
+The destination tables in Storage have rows for the signals your application sends.
+
+</TabItem>
+<TabItem label="CLI / API">
+
+```bash
+kbagent stream detail --name production-telemetry
+kbagent storage tables --bucket-id in.c-my-bucket
+```
+
+Use your stream's name, and replace `in.c-my-bucket` with the bucket of the destination tables that the first command shows; `rows_count` is above `0` for each signal your application sends.
+
+</TabItem>
+</Tabs>
 
 **Next:** [OpenTelemetry reference →](/storage/data-streams/opentelemetry/reference/)
