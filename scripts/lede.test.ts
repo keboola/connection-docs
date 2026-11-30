@@ -93,3 +93,20 @@ test('a body with no prose has no first paragraph', () => {
   assert.equal(firstParagraph('## Heading\n\n- a list\n'), '');
   assert.equal(ledeRepeatsBody('Anything at all.', '## Heading\n'), false);
 });
+
+test('a line that is only a link, a wrapped "export" line or inline HTML does not end the paragraph', () => {
+  const body = 'There is a wide range of options for sending data to the Tableau ecosystem. This data destination connector creates\n[Tableau Data Extract (TDE)](https://example.com/tde) files and uploads them.\n\n## Configuration\n';
+  assert.equal(firstParagraph(body), 'There is a wide range of options for sending data to the Tableau ecosystem. This data destination connector creates [Tableau Data Extract (TDE)](https://example.com/tde) files and uploads them.');
+  // a summary that starts like the paragraph but says something else stays as the lede
+  assert.equal(ledeRepeatsBody('There is a wide range of options for sending data to the Tableau ecosystem. This data destination connector creates Hyper extracts only.', body), false);
+  assert.equal(firstParagraph('Load the data and then\nexport it to CSV.\n'), 'Load the data and then export it to CSV.');
+  assert.equal(firstParagraph('Press\n<kbd>Enter</kbd> to run the query.\n'), 'Press <kbd>Enter</kbd> to run the query.');
+  assert.equal(firstParagraph('Copy the URL from step\n2. of the guide.\n'), 'Copy the URL from step 2. of the guide.');
+});
+
+test('a real block start still ends the paragraph', () => {
+  assert.equal(firstParagraph('First line.\n- a list item\n'), 'First line.');
+  assert.equal(firstParagraph('First line.\n<details>\n<summary>x</summary>\n'), 'First line.');
+  assert.equal(firstParagraph('First line.\n<Aside>note</Aside>\n'), 'First line.');
+  assert.equal(firstParagraph('First line.\n## Heading\n'), 'First line.');
+});

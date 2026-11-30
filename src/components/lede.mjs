@@ -46,8 +46,14 @@ export function firstParagraph(body) {
       /^\|/.test(line) ||
       /^:::$/.test(line) ||
       /^([-*_])(?:[ \t]*\1){2,}$/.test(line);   // a thematic break (---, ***, ___)
+    // Inside a paragraph only a real block start ends it: a line that is just a link, a wrapped
+    // line starting with "export", inline HTML (<a>, <kbd>) or "2." mid-sentence is still prose.
+    if (parts.length) {
+      if (endsParagraph(line)) break;
+      parts.push(line);
+      continue;
+    }
     if (!isBreak) { parts.push(line); continue; }
-    if (parts.length) break;
 
     const open = line.match(/^(`{3,}|~{3,})/);
     if (open) fence = open[1];
@@ -55,6 +61,26 @@ export function firstParagraph(body) {
     else if (/^\{\/\*/.test(line) && !line.includes('*/}')) comment = '*/}';
   }
   return parts.join(' ');
+}
+
+// What interrupts a paragraph that has started (CommonMark, plus MDX comments and
+// component tags): a blank line, a fence, a heading, a quote, a bullet or "1." list
+// item, a thematic break, an admonition fence, a comment, a block-level HTML tag
+// or a capitalised component tag.
+const BLOCK_TAG = /^<\/?(?:[A-Z]|(?:address|article|aside|blockquote|details|dialog|div|dl|fieldset|figcaption|figure|footer|form|h[1-6]|header|hr|iframe|li|main|nav|ol|p|pre|section|summary|table|ul|video)\b)/;
+function endsParagraph(line) {
+  return (
+    !line ||
+    /^(`{3,}|~{3,})/.test(line) ||
+    /^#{1,6}\s/.test(line) ||
+    /^>/.test(line) ||
+    /^([-*+]|1[.)])\s/.test(line) ||
+    /^([-*_])(?:[ \t]*\1){2,}$/.test(line) ||
+    /^:{3,}/.test(line) ||
+    /^<!--/.test(line) ||
+    /^\{\/\*/.test(line) ||
+    BLOCK_TAG.test(line)
+  );
 }
 
 // Markdown to comparable text: link and image text kept, markup and HTML tags
