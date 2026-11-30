@@ -1,6 +1,6 @@
 ---
 title: Manage tables
-lastUpdated: 2026-11-20
+lastUpdated: 2026-11-30
 slug: 'storage/tables/manage'
 sidebar:
   label: Manage Tables
@@ -22,24 +22,24 @@ The first four tasks start the same way: open **Storage → Tables & Buckets**, 
 
 **Goal:** a read-only view of an existing table, optionally filtered, that does not count toward your project quota.
 
-1. Open the table (**Storage → Tables & Buckets** → bucket → table). In the table detail, click the three dots on the right side of the screen and select **Create alias table**.
+1. Open the table (**Storage → Tables & Buckets** → bucket → table). In the table detail, click **⋮** (**More actions**, top right) and select **Create alias table**.
 
    ![Screenshot - Create alias](/storage/tables/create-alias.png)
 
-2. Optionally, filter the alias by a simple condition.
+2. In the **Create Alias of Table** dialog, select the **Destination Bucket** and keep or change the **Name** (letters, numbers, dashes and underscores). Optionally, under **Filtering**, pick a column, an operator and a value. Leave **Synchronize columns with the source table** checked to keep the alias's columns in step with the source.
 
-   ![Screenshot - Create Simple alias](/storage/tables/create-simple-alias.png)
+   ![Screenshot - Create Alias of Table dialog with Destination Bucket, Name, Filtering and Columns](/storage/tables/create-simple-alias.png)
+
+3. Click **Create alias table**.
+   <!-- Checked 2026-11-30 in the UI of project 264: ⋮ (More actions) → Create alias table → dialog Create Alias of Table <table> with Destination Bucket*, Name* (prefilled <table>_alias), Filtering (optional: column, operator defaulting to in, value), Columns: Synchronize columns with the source table (checked), button Create alias table. Nothing was created. -->
 
 **Result:** the table detail of the alias contains a reference to the source table and the filters applied. You can
 adjust the alias filters even after the alias table has been created.
 
-![Screenshot - Simple alias result](/storage/tables/create-simple-alias-result.png)
-
 :::note
 When you later delete a table that has aliases elsewhere in Storage, the deletion dialog lists the aliases (with
-links). You must confirm that you understand the aliases will be deleted as well before proceeding.
-
-![Screenshot - Deleting table having aliases](/storage/tables/delete-table-with-alias.png)
+links) and warns that they will be deleted as well.
+<!-- VERIFY(Nikita): wording taken from the screenshot removed on 2026-11-30 (Delete Table dialog: "All alias tables and links will also be deleted.", an Alias tables list with links, a Delete button, no checkbox). Not opened in the 2026 UI. -->
 :::
 
 ## Set or remove a primary key
@@ -50,17 +50,12 @@ A primary key can also come from the [output mapping](/transformations/mappings/
 or application; the two must match. A column that already contains duplicates can't become a primary key. Both
 errors are described in [Primary keys](/storage/tables/incremental-loading/#primary-keys).
 
-1. Open the table (**Storage → Tables & Buckets** → bucket → table). In the table detail, start creating the primary key:
+1. Open the table (**Storage → Tables & Buckets** → bucket → table). In the table detail, on the **Overview** tab, click the pencil icon next to **Primary key**.
+   <!-- Checked 2026-11-30 in the UI of project 264: the Overview of a table without a key shows "Primary key ✎ Not set"; the pencil is the button Create primary key. -->
+2. Select the columns you wish to add to the primary key.
 
-   ![Screenshot - Create Primary Key](/storage/tables/create-primary-key-1.png)
-
-2. Select the columns you wish to add to the primary key:
-
-   ![Screenshot - Select columns](/storage/tables/create-primary-key-2.png)
-
-To remove an existing primary key, click the **bin** icon:
-
-![Screenshot - Remove Primary Key](/storage/tables/remove-primary-key.png)
+To remove an existing primary key, click the **bin** icon next to it.
+<!-- VERIFY(Nikita): the column dialog and the bin icon were not checked in the 2026 UI (project 264 has no table with a key). The 2019 screenshots of both were removed 2026-11-30; the 2019 dialog was Create primary key with a Columns field and a Create button, which this step should name once checked. -->
 
 **Result:** the table has the new primary key, or none. Be aware that creating or removing the primary key can take
 some time on large tables.
@@ -114,7 +109,28 @@ When a job creates a table, it defaults to the lengths and precisions specific t
 
    **Example:** To ensure typed tables are imported correctly into Storage, define your table in a Snowflake SQL transformation, adhering to the desired schema and data types:
 
-   ![Screenshot - Create a Table](/storage/tables/data-types/create-table.png)
+   ```sql
+   -- create a table with datatypes
+   CREATE OR REPLACE TABLE "typed_table" (
+       "id" NUMBER,
+       "name" VARCHAR(255),
+       "created_at" TIMESTAMP_NTZ
+   );
+
+   -- insert some data
+   INSERT INTO "typed_table"
+   VALUES
+       (1, '75', '2020-01-01 00:00:00');
+
+   -- create another table with datatypes based on an existing table
+   CREATE OR REPLACE TABLE "typed_table_2" AS
+   SELECT
+       "id"::varchar AS "string_id",
+       "name"::number AS "numeric_name",
+       "created_at"::date AS "typed_date"
+   FROM
+       "typed_table";
+   ```
 
 2. Run the jobs that write to the table. Subsequent jobs writing data to this table will respect your defined schema as long as it matches the expected structure.
 
@@ -180,10 +196,8 @@ If you have a non-typed table, `non_typed_table`, with undefined data types and 
 1. **Set up the transformation.**
    - Create a new transformation in Keboola. The query in step 2 is for a Snowflake SQL transformation.
    - Choose `non_typed_table` as the input table in the input mapping section (you can also rely on [read-only input mapping](/transformations/#read-only-input-mapping)).
-   - In the output mapping section, add a table output with `typed_table` (the table your query creates) as the output table, and a Storage destination table that does not exist yet; otherwise, it will not be created as a typed table. In the screenshot, the destination is `typed_table` in the bucket `typed-table-transformation`.
-     <!-- Checked 2026-11-20: output table typed_table → destination typed-table-transformation / typed_table, screenshot typed-table-transformation.png. -->
-
-   ![Screenshot - Typed Table Transformation](/storage/tables/data-types/typed-table-transformation.png)
+   - In the output mapping section, add a table output with `typed_table` (the table your query creates) as the output table, and a Storage destination table that does not exist yet; otherwise, it will not be created as a typed table. For example, the destination can be `typed_table` in the bucket `typed-table-transformation`.
+     <!-- Checked 2026-11-20: output table typed_table → destination typed-table-transformation / typed_table, screenshot typed-table-transformation.png (removed 2026-11-30). -->
 
 2. **Define the query.** In the queries section, write an SQL query to transform the column types. Use proper casting for each column to match the desired data types.
 

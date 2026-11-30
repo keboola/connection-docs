@@ -1,6 +1,6 @@
 ---
 title: Buckets
-lastUpdated: 2026-11-26
+lastUpdated: 2026-11-30
 slug: 'storage/buckets'
 description: Create a Storage bucket, pick its in or out stage, and open a bucket's details.
 ---
@@ -23,9 +23,8 @@ To create a bucket, click **Create bucket** on the **Storage** page, enter a nam
   <source src="/storage/buckets/create-bucket.mp4" type="video/mp4" />
 </video>
 
-To review information about an existing bucket, hover over the bucket name and select **Bucket detail**:
-
-![Screenshot - Bucket information](/storage/buckets/bucket-info.png)
+To review information about an existing bucket, click its name in the list on **Storage → Tables & Buckets**. The bucket detail opens on the **Overview** tab: ID, name, backend, sharing, stage, created, last change, row count and data size, the bucket description, and the list of its tables. The **Events** tab lists what happened to the bucket.
+<!-- Checked 2026-11-30 in the UI of project 264: the bucket name in the Storage list is a link to the bucket detail (tabs Overview and Events; buttons Create alias table and Add Table). Overview of a Snowflake bucket: ID, Name, Backend, Sharing, Schema, Stage, Created, Last change, Row count, Data size, Bucket Description, the table list; a BigQuery bucket shows Dataset Name instead of Schema (bucket-exposure/figures/bucket-detail.png). The 2019 screenshot bucket-info.png was removed. -->
 
 Apart from being used for organizing tables, buckets can also be used for [sharing tables](/catalog/).
 

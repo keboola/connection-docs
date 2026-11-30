@@ -1,6 +1,6 @@
 ---
 title: Create and configure a data stream
-lastUpdated: 2026-11-20
+lastUpdated: 2026-11-30
 slug: 'storage/data-streams/create'
 sidebar:
   label: Create a stream
@@ -48,8 +48,6 @@ Work through these tasks in order for a new HTTP stream, or jump to the one you 
 5. Send events from your application to the Data Stream URL. **Sample codes for integration** has a few examples of how to send data to a stream using Python, Javascript, and Bash. For a sender set up from start to finish, see the tutorial's [GitHub webhook step](/storage/data-streams/tutorial/#configuring-the-github-webhook).
    <!-- VERIFY(Nikita): check that the app still has a "Sample codes for integration" section with Python, JavaScript and Bash examples. This page carries no sample of its own. -->
 6. Open **Table statistics**. This dashboard shows the status of data waiting for import vs. imported data.
-
-   ![Screenshot - Data Streams Table Statistics](/storage/data-streams/data-streams-pic1.png)
 
 **Result:** **Table statistics** shows the events you sent as waiting for import, and as imported once the first import condition is met.
 
