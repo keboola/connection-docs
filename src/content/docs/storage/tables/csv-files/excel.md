@@ -34,6 +34,8 @@ but without using any non-standard Windows tools, the quickest is this:
    **Table Name**, replace the **Delimiter** (`,` by default) with a tab, and click **Create table**.
    <!-- Checked 2026-11-20 in the UI of project 264: bucket → Add Table → dialog Create New Table in Bucket … → tab Upload CSV File with CSV file* (drag and drop or Select File, max 2 GB), Table Name*, Delimiter* (default ","), Enclosure (default '"'), Primary Key (optional) → Create table. The dialog notes that uploaded tables are non-typed; for a typed table, use the Create New Table tab first. Not checked: how a tab is typed into the Delimiter field. -->
 
+   ![Screenshot - The Create New Table in Bucket dialog on its Upload CSV File tab, with CSV file, Table Name and Delimiter](/storage/tables/excel-upload-csv.png)
+
 **Result:** the sheet is in Storage as a table, loaded from a UTF-8 file with the tab as its delimiter.
 
 *Note: as long as your data does not contain any non-[ASCII](https://en.wikipedia.org/wiki/ASCII#Character_set) characters, you can simply save them as CSV.*

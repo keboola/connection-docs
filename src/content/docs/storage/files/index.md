@@ -101,6 +101,9 @@ The [Storage overview](/storage/#how-tables-pass-through-file-storage) explains 
 1. Open the [table detail](/storage/tables/#what-a-table-is) of the table.
 2. Click **⋮** (**More actions**, top right) and select **Export table**. To make sure your tables are exported as
    merged files, always export them this way.
+
+   ![Screenshot - A table detail with its More actions menu open and Export table marked](/storage/files/files-export-table.png)
+
 3. In the **Export table** dialog, choose the **File Format**: **GZIP (CSV)** (the default), **CSV** or **XLSX**, and
    click **Export**.
    <!-- Checked 2026-11-20 in the UI of project 264: ⋮ (More actions) → Export table → dialog Export table with File Format GZIP (CSV) / CSV / XLSX → Export. The table list also has a bulk Export button. -->

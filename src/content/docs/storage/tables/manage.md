@@ -49,6 +49,9 @@ errors are described in [Primary keys](/storage/tables/incremental-loading/#prim
 
 1. Open the table (**Storage → Tables & Buckets** → bucket → table). In the table detail, on the **Overview** tab, click the pencil icon next to **Primary key**.
    <!-- Checked 2026-11-30 in the UI of project 264: the Overview of a table without a key shows "Primary key ✎ Not set"; the pencil is the button Create primary key. -->
+
+   ![Screenshot - The Overview of a table with the pencil next to Primary key marked](/storage/tables/manage-primary-key.png)
+
 2. Select the columns you wish to add to the primary key.
 
 To remove an existing primary key, click the **bin** icon next to it.
@@ -68,6 +71,9 @@ duplication, or to automate scheduled table resets (e.g., overwriting temporary 
 
 1. Open the table (**Storage → Tables & Buckets** → bucket → table). In the table detail, click the three dots on the right side of the screen. A drop-down menu will display.
 2. Select **Truncate table**. A warning information will display.
+
+   ![Screenshot - A table detail with its More actions menu open and Truncate table marked](/storage/tables/manage-truncate-table.png)
+
 3. Confirm by clicking the **Truncate table** button.
 
 **Result:** the table has no rows; its columns, primary key and metadata are unchanged.
@@ -84,6 +90,9 @@ synchronizing data with external systems (e.g., deleting stale records).
 
 1. Open the table (**Storage → Tables & Buckets** → bucket → table). In the table detail, click the three dots on the right side of the screen to open a drop-down menu.
 2. Select **Delete rows**. A pop-up will appear.
+
+   ![Screenshot - A table detail with its More actions menu open and Delete rows marked](/storage/tables/manage-delete-rows.png)
+
 3. Set up the filters to specify which rows should be deleted. Before deleting the rows, Keboola displays a preview
    of the records that will be removed based on your filters.
 4. Click **Delete rows** to confirm.

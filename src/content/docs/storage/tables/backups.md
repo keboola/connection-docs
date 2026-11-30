@@ -24,6 +24,9 @@ Time travel restore is not available on [Pay As You Go](/management/payg-project
 1. Open the table detail, click **⋮** (**More actions**, top right) and select **Restore**. The dialog
    **Restore Table Using Time Travel** opens.
    <!-- Checked 2026-11-20 in the UI of project 264: time travel is no longer a tab; ⋮ → Restore opens the dialog Restore Table Using Time Travel with Replication Date*, Table Name* and Destination Bucket*, and the button Create table. The dialog notes that the limit is the project's data retention and that data types must be re-created. -->
+
+   ![Screenshot - A table detail with its More actions menu open and Restore marked](/storage/tables/backups-restore.png)
+
 2. In **Replication Date**, pick the time point (format `YYYY-MM-DDTHH:mm`). The table will be replicated as it was at that time point.
 3. Check the **Table Name** (prefilled as `<table>_<YYYYMMDDHHMMSS>`) and select the **Destination Bucket** for the new table.
 4. Click **Create table**.
@@ -58,6 +61,9 @@ To rename a table, change its display name ([Update a table](https://api.keboola
 <!-- Checked 2026-11-20: Storage API renames a table through its display name, the only updatable table property (OpenAPI TableUpdateRequest). UI control not checked. -->
 
 1. Open the table detail, click **⋮** (**More actions**, top right) and select **Create snapshot**.
+
+   ![Screenshot - A table detail with its More actions menu open and Create snapshot marked](/storage/tables/backups-create-snapshot.png)
+
 2. In the **Create Snapshot** dialog, optionally enter a **Description**, and click **Create snapshot**.
    <!-- Checked 2026-11-20 in the UI of project 264: ⋮ → Create snapshot → dialog Create Snapshot with Description (optional) → Create snapshot. The Snapshots tab is a list only (columns Snapshot / Created; empty state "No snapshots created yet"). -->
 
