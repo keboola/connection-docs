@@ -11,6 +11,7 @@ redirect_from:
     - /storage/tables/uploads/
 ---
 
+import { Tabs, TabItem } from '@astrojs/starlight/components';
 import Prereqs from '../../../../components/Prereqs.astro';
 
 The *File Storage* is available in the **Files** section of Storage and contains all raw files uploaded to your project. This page shows how to upload a file, pass it on with a link and export a table as one file, and lists the limits.
@@ -20,10 +21,11 @@ The *File Storage* is available in the **Files** section of Storage and contains
 Files also keeps the CSV files behind table imports and exports, so it holds a history of the data loaded into your
 tables. How tables pass through Files is explained in the [Storage overview](/storage/#how-tables-pass-through-file-storage).
 
-<Prereqs id="before-you-start" needs={[]}>
+<Prereqs id="before-you-start" needs={[]} tabs={3}>
   <li><strong>A project role that can change data in Storage</strong>, to upload or delete files. The ReadOnly role can't; see <a href="/management/project/users/#user-roles">User roles</a>.</li>
   <li><strong>A file to upload,</strong> up to 2 GB in the upload dialog. See <a href="#limits">Limits</a>.</li>
   <li><strong>A table in Storage</strong>, to export it as one file.</li>
+  <span slot="cli"><a href="/cli/getting-started/">kbagent</a>, connected to your project. The checks only read.</span>
 </Prereqs>
 
 ## Upload a file
@@ -49,7 +51,33 @@ tables. How tables pass through Files is explained in the [Storage overview](/st
 
 **Result:** the file is listed in Files under the ID it got on upload.
 
-**Check:** the file is in the Files list. If you tagged it, searching for `tags:<your tag>` in the box above the list finds it.
+**Check:**
+
+<Tabs syncKey="howto">
+<TabItem label="Prompt">
+
+```text title="Prompt" wrap
+List the files in Storage tagged my-tag, with their names and upload dates.
+```
+
+Kai only reads here, so it asks for no approval, and its answer links to what it found in your project.
+
+</TabItem>
+<TabItem label="UI">
+
+The file is in the Files list. If you tagged it, searching for `tags:<your tag>` in the box above the list finds it.
+
+</TabItem>
+<TabItem label="CLI / API">
+
+```bash
+kbagent storage files --tag my-tag --limit 10
+```
+
+Use your tag. Each file in the output shows its `name`, `tags` and `created` time.
+
+</TabItem>
+</Tabs>
 
 **Important:** The name of an uploaded file does not have to be unique because
 files are identified by their ID assigned on upload.
@@ -132,7 +160,33 @@ The [Storage overview](/storage/#how-tables-pass-through-file-storage) explains 
 
 **Result:** one merged file with the table data, downloaded in the format you chose.
 
-**Check:** **Storage → Files** also lists the merged export, tagged `storage-merged-export`, which Keboola keeps for 14 days. The raw export tagged `table-export` expires after a day.
+**Check:**
+
+<Tabs syncKey="howto">
+<TabItem label="Prompt">
+
+```text title="Prompt" wrap
+Show the latest file in Storage tagged storage-merged-export: its name and how long it is kept.
+```
+
+Kai only reads here, so it asks for no approval, and its answer links to what it found in your project.
+
+</TabItem>
+<TabItem label="UI">
+
+**Storage → Files** also lists the merged export, tagged `storage-merged-export`, which Keboola keeps for 14 days. The raw export tagged `table-export` expires after a day.
+
+</TabItem>
+<TabItem label="CLI / API">
+
+```bash
+kbagent storage files --tag storage-merged-export --limit 1
+```
+
+The file's `tags` include the table and the run, and `maxAgeDays` says how long it is kept.
+
+</TabItem>
+</Tabs>
 {/* Checked 2026-11-20 in the UI of project 264: after Export the header shows Preparing export, then the toast "Table … is ready to download." with Download Now / Dismiss. Storage → Files then lists two .csv.gz files: one tagged table-export (expires in 1 day) and one storage-merged-export (expires in 14 days). Earlier API check: a table export through the Storage API creates a file in Files, sliced on Snowflake even for a 3-row table. */}
 
 ## Limits
