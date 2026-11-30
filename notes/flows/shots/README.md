@@ -51,4 +51,5 @@ the screen can't be reached without creating a flow.
 - `src/content/docs/flows/task-parameters.png` and `src/content/docs/flows/set-schedule.png`:
   unreferenced twins of the old shots, replaced in `public/flows/` by ringed stills.
 - `flows/flows-legacy/index.mdx` no longer uses `/getting-started/automate/automate1.png` (Create
-  Flow on the old list). The file stays: the Getting Started tutorial still uses it.
+  Flow on the old list), so no page references it now. The file is left in place for the Getting
+  Started pass to delete (it belongs to that section); check with `media-inventory.mjs --dist`.
