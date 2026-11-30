@@ -1,0 +1,62 @@
+# T6 page maps: summary and open questions
+
+Prepared 2026-11-27 for the docs owner's approval. These maps propose structure only. No page under `src/content/docs/` is edited by these maps. Each section becomes one PR, in the order below, once its map is approved.
+
+Evidence for every map: the `docs-diataxis-check` script, the `diataxis-checker` agent (8 runs, 162 pages), a read of each page's outline, in-repo link counts, and for Extending Keboola the `migration-placement` and `devdocs-rework` checks. Where the checker says a page "reads as mixed", the map proposes a split; the decision stays yours.
+
+## At a glance
+
+| Section | Map | Pages now → proposed | New | Removed (redirected) | Biggest change |
+|---|---|---|---|---|---|
+| Transformations | [transformations.md](transformations.md) | 24 → 30 | 7 | 1 (only if Q-T2a) | One "Create and run" how-to for all backends; DuckDB, Snowflake, Python/R and shared code split by type |
+| Extending Keboola | [extending-keboola.md](extending-keboola.md) | 47 → 45 | 5 | 7 | Variant A: keep slugs, fold the manifest family, pull config-file examples out; Variant B: rebuild flat (~40 redirects) |
+| Management | [management.md](management.md) | 18 → 23 | 5 | 0 | Users, tokens, organization and notifications each split into concept/how-to/reference |
+| Kai and AI | [kai-and-ai.md](kai-and-ai.md) | 13 → 19 | 6 | 0 | The MCP split from closed #1074, redone; Kai Getting Started becomes a tutorial plus a chat reference |
+| Overview and Flows | [overview-and-flows.md](overview-and-flows.md) | 14 → 16 | 3 | 1 | `flows/` becomes an overview + "Build, run and schedule" + a conditions reference |
+| Data Apps | [data-apps.md](data-apps.md) | 13 → 13 | 0 | 0 | Form only: type markers, titles in readers' words, duplicate blocks cut to one copy |
+| Stragglers | [stragglers.md](stragglers.md) | 33 typed | 0-3 | 0-1 | Types assigned; optional splits for MySQL, PostgreSQL and BigQuery policy tags |
+
+Slugs mostly stay. Every removed slug has its `redirect_from` in the map, and every split lists the anchors to repoint. External links from other `keboola` repos (files found by `gh search code`): Extend 53, Management 27, Data Apps 13, Transformations 8, Kai 0. MCP, Flows and Overview still need checking (GitHub rate limit).
+
+## Open questions for the owner
+
+### Across sections (placement calls)
+
+1. **One "connect your AI client" page?** Client setup for Claude Code, Cursor, VS Code and ChatGPT is written four times: MCP Server, `cli/for-agents`, `data-apps/build-locally`, AI Kit. Recommendation: keep each for now, merge after the CLI and Apps pages are reworked. *(Kai and AI Q1)*
+2. **An API group?** API pages are scattered across `overview/api/`, `storage/api/*`, `extend/jobs/`, `flows/schedule-api/` and `components/variables/api/`. Recommendation: no moves; make `overview/api/` the hub that maps them all. *(Overview and Flows Q1)*
+3. **Three jobs pages, two sections.** `management/jobs` (UI), `extend/jobs` (API how-to), `extend/job-queue` (explanation). Keep apart and cross-link, or group under Management? *(Management Q3, Extend Q3)*
+4. **Two nav entries named "Components".** Recommendation: retitle the Extend one "Build a component". *(Extend Q1)*
+5. **Encryption and Processors.** Both are used outside component development. Recommendation: Encryption stays in Extend, Processors move to Components with a redirect. *(Extend Q2)*
+6. **Native-type conversion tables.** 940 lines in Extend; base types already live in Storage. Recommendation: move them to `storage/tables/data-types/`. *(Extend Q4)*
+7. **AI rules.** Recommendation: keep under Project settings, link from the AI overview. *(Management Q1)*
+8. **Multi-project architecture has two homes** (onboarding guide and `/catalog/multi-project/`). Recommendation: the catalog page owns the concept; the guide keeps the design strategies. *(Overview Q2)*
+9. **Telemetry is explained twice** (governance guide and `management/telemetry`). Recommendation: Management owns it. *(Overview Q3)*
+10. **dbt Cloud duplicate.** The trigger half of `transformations/dbt/cloud/` repeats a component page. Recommendation: merge into the component page, give the API source its own connector page, redirect. *(Transformations Q2)*
+
+### Product facts (an owner has to answer these)
+
+11. **Is `kbc` (Keboola-as-Code) still the supported way to develop dbt locally?** If not, `dbt/cli/` needs a rewrite or retirement. *(Transformations Q4)*
+12. **Does the component tutorial survive?** It depends on a deleted example repo, Travis and quay.io images. Rewrite on `cookiecutter-python-component`, or retire it in favour of code patterns and AI Kit. *(Extend Q5)*
+
+### Per section (structure choices with a recommendation)
+
+13. Extend: Variant A (keep slugs) or B (flat, ~40 redirects)? Recommend A. *(Extend Q0)*
+14. Transformations: one tabbed "Create and run" how-to instead of five per-backend examples? Recommend yes. *(T Q1)*
+15. Transformations: shared-code API as its own reference page, or kept on the how-to behind a note? Recommend its own page. *(T Q3)*
+16. Transformations: merge the Python and R development sections into one tabbed how-to? Recommend yes. *(T Q5)*
+17. Management: webhooks on their own ~50-line reference page? Recommend yes. *(M Q4)*
+18. Management: Global search stays in Management? Recommend yes. *(M Q2)*
+19. Management and Kai: Kai budgets on two pages (Project limits, Kai pricing); Kai's spend-limit steps move into Kai Settings? Recommend both, cross-linked. *(M Q5, Kai Q2)*
+20. Kai: split Getting Started into a tutorial and a chat reference? Recommend yes. *(Kai Q3)*
+21. Flows: explanation at `flows/` and the how-to at `flows/build/`, or the reverse? Recommend the explanation at the root. *(Flows Q5)*
+22. Overview: keep the Google data policy in the nav? Its slug must not change either way. *(Overview Q4)*
+23. Extend: keep the component-in-a-branch page next to the user page on branches? Recommend yes, retitled. *(Extend Q6)*
+24. Data Apps: "Data apps" or "Apps" in titles; and is a structure pass wanted later? *(Data Apps Q1, Q2)*
+25. Stragglers: fold the 13-line AI applications category; split MySQL and PostgreSQL (after T3); where the terminal branch commands go; split BigQuery policy tags. *(Stragglers Q1-Q4)*
+
+## How to use these maps
+
+- Approve, change or reject per section; one approved map becomes one PR, with a verbatim-move commit first and the rewrite second.
+- Placement questions (1-10) change no nav until decided. A section can ship with its placement items left as they are.
+- Stragglers and the Getting Started branches tutorial overlap with the T3 and T4 sessions now running; their type markers land with whichever PR opens the page first, and the structural items wait until T3 and T4 merge.
+- Accuracy findings spotted on the way are listed at the end of each map for the accuracy stage; none was acted on.
