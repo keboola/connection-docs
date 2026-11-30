@@ -76,7 +76,9 @@ using the [`DROP`](https://docs.oracle.com/cd/B19306_01/server.102/b14200/statem
 This means that if the database is used by other applications which acquire table-level locks, the connector may
 fail with the following message:
 
-    Query failed: 'ORA-00955: name is already used by an existing object
+```
+Query failed: 'ORA-00955: name is already used by an existing object
+```
 
 Additionally, you can specify a **Primary key** of the table, a simple column **Data filter**, and a filter for
 [incremental processing](/storage/tables/incremental-loading/#incremental-processing).

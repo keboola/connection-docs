@@ -77,7 +77,9 @@ using the [`DROP`](https://www.postgresql.org/docs/11/sql-droptable.html) comman
 This means that if the database is used by other applications which acquire table-level locks, the connector may
 freeze waiting for the locks to be released. This will be recorded in the connector logs with a message similar to this:
 
-    Table "account" is locked by 1 transactions, waiting for them to finish
+```
+Table "account" is locked by 1 transactions, waiting for them to finish
+```
 
 Additionally, you can specify a **Primary key** of the table, a simple column **Data filter**, and a filter for
 [incremental processing](/storage/tables/incremental-loading/#incremental-processing).
