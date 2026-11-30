@@ -8,6 +8,7 @@ redirect_from:
     - /extend/custom-science/quick-start/
 ---
 
+import { Tabs, TabItem } from '@astrojs/starlight/components';
 import Prereqs from '../../../../../components/Prereqs.astro';
 
 
@@ -21,7 +22,7 @@ pushed there by the [deploy script](/extend/component/deployment/) in your CI pi
 
 {/* Tutorial-type page. Typed 2026-11-27 with its prerequisites and check step (T4/T5). */}
 
-<Prereqs id="before-you-start" needs={[]}>
+<Prereqs id="before-you-start" needs={[]} tabs={3}>
   <li><strong><a href="https://www.docker.com/why-docker">Docker</a>,</strong> for the component generator (PHP, R or CI-only templates) and to build and run the image locally. The <a href="#python">Python</a> template doesn't need it: CI builds the image.</li>
   <li><strong>An account in the <a href="https://components.keboola.com/">Keboola Developer Portal</a>,</strong> which manages the list of components available in Keboola. See <a href="#get-a-developer-portal-account">Get a Developer Portal account</a>.</li>
   <li><strong>Membership in a vendor in the Developer Portal,</strong> approved by the vendor administrator (or, for a new vendor, by Keboola).</li>
@@ -30,6 +31,7 @@ pushed there by the [deploy script](/extend/component/deployment/) in your CI pi
   <li><strong>A <a href="https://github.com/">GitHub</a> account</strong> for the Python template's CI; with the generator, GitHub, Bitbucket or GitLab.</li>
   <li><strong>For the <a href="#python">Python</a> template's CI, a <a href="https://hub.docker.com/">Docker Hub</a> account and access token</strong> for the <code>DOCKERHUB_USER</code> and <code>DOCKERHUB_TOKEN</code> secrets, unless your GitHub organization already sets them.</li>
   <li><strong>For the <a href="#python">Python</a> template, Python with <code>pip</code> and <a href="https://docs.astral.sh/uv/">uv</a>:</strong> <code>pip</code> installs the cookiecutter tool, and uv locks the template's dependencies and brings the Python 3.14 the component runs on.</li>
+  <span slot="cli"><a href="/cli/getting-started/">kbagent</a>, connected to your project. The checks only read.</span>
 </Prereqs>
 
 {/* Checked 2026-11-30: Docker only for the generator route (cookiecutter-python-component README; CI builds the image); Git 2.28 from the template's hooks (pre_gen_project.py checks 2.28, post_gen_project.py runs `git init -b main`); Docker Hub secrets from keboola/component-ci actions/push-to-ecr. */}
@@ -237,9 +239,40 @@ uppercase `#api_token`, the configuration form shows only **Print Hello** and **
 has no input table.
 {/* VERIFY(Nikita): how a reader gives a new component an input table in the UI (input mapping on a custom component). */}
 
-**Check:** for the generator template, the job ends with the status **Success** and its events include
-"Hello world from python". For an unchanged cookiecutter template, the job fails with one of the errors above;
-that is expected until the template has an input mapping and `#api_token`.
+**Check:**
+
+<Tabs syncKey="howto">
+<TabItem label="Prompt">
+
+```text title="Prompt" wrap
+Show the latest job of my component my-vendor.my-component: its status and when it ended.
+```
+
+Use your component ID, for example `keboola-test.ex-docs-tutorial`, in place of `my-vendor.my-component`.
+Kai only reads here, so by default it asks for no approval, and its answer links to what it found in your project.
+For the generator template, the answer shows the job with the status **Success**, and its events include the
+"Hello world from python" message.
+
+</TabItem>
+<TabItem label="UI">
+
+For the generator template, the job ends with the status **Success** and its events include
+"Hello world from python".
+
+</TabItem>
+<TabItem label="CLI / API">
+
+```bash
+kbagent job list --component-id my-vendor.my-component --limit 1
+```
+
+Replace `my-vendor.my-component` with your component ID. The **Status** column shows `success`, and **Created** and **Duration** show when the job ran.
+
+</TabItem>
+</Tabs>
+
+For an unchanged cookiecutter template, the job fails with one of the errors above; that is expected until the
+template has an input mapping and `#api_token`.
 {/* TODO(human-review, Nikita): rewrite this run step for the cookiecutter path with a ready configuration and input table, or keep the generator template as the example. Facts checked 2026-11-27 against keboola/cookiecutter-python-component main (src/configuration.py, src/component.py, component_config/configSchema.json) and keboola/component-generator templates/python-simple/main.py; hello-world.png (2020) shows the generator template. */}
 
 When you create a component, it will have assigned a memory limit of **256MB** and

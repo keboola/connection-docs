@@ -7,6 +7,7 @@ redirect_from:
     - /integrate/artifacts/tutorial/
 ---
 
+import { Tabs, TabItem } from '@astrojs/starlight/components';
 import Prereqs from '../../../../../../components/Prereqs.astro';
 
 {/* Tutorial-type page. Moved from developers.keboola.com/integrate/artifacts/tutorial/ (PRDCT-582); calls consistent with the artifact filesystem paths and the Storage configurations API (2026-06-22 audit, PRDCT-368). */}
@@ -19,11 +20,12 @@ But these principles would work inside any component.
 Artifacts configuration can be created or edited only through the [Storage API](https://api.keboola.com/?service=storage), not in the UI.
 :::
 
-<Prereqs id="before-you-start" needs={[]}>
+<Prereqs id="before-you-start" needs={[]} tabs={3}>
   <li><strong>The <code>artifacts</code> feature, enabled in your project:</strong> contact <a href="mailto:support@keboola.com">support@keboola.com</a> to enable it.</li>
   <li><strong>A <a href="/management/project/tokens/">Storage API token</a></strong> for the API calls in examples 2 to 4. New tokens have no access to component configurations, so give it access to the Python transformation (<code>keboola.python-transformation-v2</code>), or use a master token.</li>
   <li><strong><code>curl</code> in a terminal,</strong> for the API calls.</li>
   <li><strong>For example 4, a project where you can create a <a href="/flows/flows-legacy/">Legacy Flow</a>,</strong> or an existing Legacy Flow you can add tasks to. Newer projects can't create Legacy Flows.</li>
+  <span slot="cli"><a href="/cli/getting-started/">kbagent</a>, connected to your project. The checks only read.</span>
 </Prereqs>
 
 {/* Checked 2026-11-20 in project 264: the UI says "Legacy Flows can no longer be created in this project" (see components/configurations). */}
@@ -58,8 +60,35 @@ This file will be then uploaded as "artifact" to File Storage.
 
     ![Artifacts - Job](/extend/common-interface/artifacts/artifacts-tutorial-2.png)
 
-**Check:** File Storage (the **Files** tab in Storage) now has an archive of the `current` folder, tagged `artifact`, `branchId-…`,
+**Check:**
+
+<Tabs syncKey="howto">
+<TabItem label="Prompt">
+
+```text title="Prompt" wrap
+List the files in Storage tagged artifact, with their names, tags and upload dates.
+```
+
+Kai only reads here, so it asks for no approval, and its answer links to what it found in your project.
+The answer lists an archive tagged `artifact`, with `componentId-…` and `jobId-…` tags from your transformation's job.
+
+</TabItem>
+<TabItem label="UI">
+
+File Storage (the **Files** tab in Storage) now has an archive of the `current` folder, tagged `artifact`, `branchId-…`,
 `componentId-…`, `configId-…` and `jobId-…`.
+
+</TabItem>
+<TabItem label="CLI / API">
+
+```bash
+kbagent storage files --tag artifact --limit 5
+```
+
+The newest file's `tags` include `artifact` and the `branchId-…`, `componentId-…`, `configId-…` and `jobId-…` tags of your run.
+
+</TabItem>
+</Tabs>
 
 ![Artifacts - File Storage](/extend/common-interface/artifacts/artifacts-tutorial-3.png)
 
