@@ -1,11 +1,13 @@
 ---
 title: YourPass
-lastUpdated: 2026-11-19
+lastUpdated: 2026-11-27
 slug: 'components/writers/other/yourpass'
 description: 'Create, update or delete YourPass mobile wallet passes from a Keboola table through the YourPass API, using your account credentials and the required columns.'
 redirect_from:
     - /writers/other/yourpass/
 ---
+
+import Prereqs from '../../../../../../components/Prereqs.astro';
 
 
 
@@ -14,7 +16,13 @@ YourPass enables users to create passes for mobile wallets; e.g., for boarding p
 The YourPass data destination connector uses the [YourPass API](https://doc.yourpass.eu/) to
 create/delete/update [YourPass](https://www.yourpass.eu/) passes.
 
-<!-- How-to-type page. Source: keboola/connection-docs history; classified 2026-10-13. -->
+{/* How-to-type page. Source: keboola/connection-docs history; classified 2026-10-13. */}
+
+<Prereqs id="before-you-start" needs={[]}>
+  <li><strong>A YourPass account with API access</strong> for the environment you write to, production or the sandbox: your user name (email), password and client ID, plus the client secret if your account has one.</li>
+  <li><strong>The pass template in YourPass,</strong> for creating and updating passes; its ID goes into the <code>templateId</code> column. For updates and deletes, also the IDs of the existing passes.</li>
+  <li><strong>Exactly one Storage table per row,</strong> with the columns the action needs; see <a href="#input-file-properties">Input file properties</a>.</li>
+</Prereqs>
 
 ## Configuration
 
@@ -52,7 +60,7 @@ For each action there are specific requirements for the input tables, these are 
 Once all configurations are set, click **save** to save the configuration.
 
 ![Screenshot - Input mapping](/components/writers/other/yourpass/row.png)
-<!-- VERIFY(Nikita): reshoot this screenshot; it still shows the old New Table Input button, now Add Table Input. -->
+{/* VERIFY(Nikita): reshoot this screenshot; it still shows the old New Table Input button, now Add Table Input. */}
 
 
 ### Input table mapping
@@ -128,3 +136,9 @@ Will be
 }
 ```
 
+### Run and check the result
+
+**Check:** click **Run Component**. A job that ends with **Success** can still contain rejected passes, so look at the
+tables the connector writes to the configuration's default bucket in Storage. `successful_Pass_<Action>` (for example
+`successful_Pass_Create`) lists the passes YourPass accepted. `unsuccessful_Pass_<Action>` lists the passes YourPass
+rejected, and the job log has a warning for each. Each table appears only when it has at least one pass.

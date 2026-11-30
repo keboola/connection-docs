@@ -1,11 +1,13 @@
 ---
 title: Keboola Storage
-lastUpdated: 2026-11-19
+lastUpdated: 2026-11-27
 slug: 'components/writers/storage/storage-api'
 description: 'Copy tables into one bucket of another Keboola project, even in another organization or region, with a write token and update, replace or recreate mode.'
 redirect_from:
     - /writers/storage/storage-api/
 ---
+
+import Prereqs from '../../../../../../components/Prereqs.astro';
 
 
 
@@ -13,11 +15,15 @@ This data destination connector loads single or multiple tables from your curren
 The component can be used in situations where [Data Catalog](/catalog/)
 cannot, e.g., moving data between two different [organizations](/management/organization) or regions.
 
-<!-- How-to-type page. Source: keboola/connection-docs history; classified 2026-10-13. -->
+{/* How-to-type page. Source: keboola/connection-docs history; classified 2026-10-13. */}
 
-## Prepare API Token
-The data destination connector requires an [API Token](/management/project/tokens/) with **write** access to a **single bucket** only. 
-This limits the potential risks of token misuse.
+<Prereqs id="before-you-start" needs={[]}>
+  <li><strong>The Admin or Share role in the <em>target project</em></strong> (any organization or region), so you can create an API token there, or someone with that role who creates it for you. The bucket to write to must already exist in that project.</li>
+  <li><strong>A Storage API token</strong> from the target project with <strong>write</strong> access to that one bucket only. The next section shows how to create it.</li>
+</Prereqs>
+
+### Prepare API Token
+An [API token](/management/project/tokens/) scoped to a single bucket limits the potential risks of token misuse.
 
 To create such a token, go to **Users & Settings** in the *target project* and create a new token. Use a name that will
 help you identify the token later, and set the **write** access to the desired bucket.
@@ -64,3 +70,6 @@ Recreate mode creates a brief moments where the target table does not exist. Thi
 reading the table runs very often -- it may fail occasionally.
 
 ![Screenshot - Table detail](/components/writers/storage/storage-api/storage-api-5.png)
+
+**Check:** click **Run Component**. The job ends with **Success**, and in the target project the bucket holds the
+table under its destination name, with the rows from the source table.
