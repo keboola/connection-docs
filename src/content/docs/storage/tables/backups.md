@@ -1,6 +1,6 @@
 ---
 title: Back up and restore tables
-lastUpdated: 2026-11-20
+lastUpdated: 2026-11-30
 slug: 'storage/tables/backups'
 sidebar:
   label: Back Up and Restore
@@ -10,10 +10,7 @@ search_keywords: [backup, restore, time travel, snapshot, table snapshot, revert
 
 There are two methods available for backing up and restoring data: time travel restore, available for the Snowflake and BigQuery backends, and snapshots, available for all backends. This page shows both. Each starts from the table detail of the table you want to restore or copy.
 
-<!-- How-to-type page. Source: the former backups page on main; text carried over and checked against it 2026-11-19. Tab, menu and button names in the steps were checked in the UI of project 264 on 2026-11-20; the screenshots date from 2019. -->
-
-![Screenshot - Storage Backups](/storage/tables/snap-restore.png)
-<!-- TODO(human-review, Nikita): this screenshot shows the "Snapshot and Restore" tab, which no longer exists (checked 2026-11-20 in project 264: the table detail has a Snapshots tab, and time travel is under ⋮ → Restore). Replace or drop it. -->
+<!-- How-to-type page. Source: the former backups page on main; text carried over and checked against it 2026-11-19. Tab, menu and button names in the steps were checked in the UI of project 264 on 2026-11-20. The 2019 screenshots were removed on 2026-11-30: the steps name every control. -->
 
 ## Restore a table with time travel
 
@@ -27,12 +24,12 @@ Time travel restore is not available on [Pay As You Go](/management/payg-project
 1. Open the table detail, click **⋮** (**More actions**, top right) and select **Restore**. The dialog
    **Restore Table Using Time Travel** opens.
    <!-- Checked 2026-11-20 in the UI of project 264: time travel is no longer a tab; ⋮ → Restore opens the dialog Restore Table Using Time Travel with Replication Date*, Table Name* and Destination Bucket*, and the button Create table. The dialog notes that the limit is the project's data retention and that data types must be re-created. -->
+
+   ![Screenshot - A table detail with its More actions menu open and Restore marked](/storage/tables/backups-restore.png)
+
 2. In **Replication Date**, pick the time point (format `YYYY-MM-DDTHH:mm`). The table will be replicated as it was at that time point.
 3. Check the **Table Name** (prefilled as `<table>_<YYYYMMDDHHMMSS>`) and select the **Destination Bucket** for the new table.
 4. Click **Create table**.
-
-![Screenshot - Time Travel Restore](/storage/tables/time-travel-restore.png)
-<!-- TODO(human-review, Nikita): screenshot from 2019; replace it with the current Restore Table Using Time Travel dialog. -->
 
 **Result:** a new table in the bucket you selected, with the data as it was at the selected time point. Data types are
 not carried over: re-create them on the new table.
@@ -64,16 +61,14 @@ To rename a table, change its display name ([Update a table](https://api.keboola
 <!-- Checked 2026-11-20: Storage API renames a table through its display name, the only updatable table property (OpenAPI TableUpdateRequest). UI control not checked. -->
 
 1. Open the table detail, click **⋮** (**More actions**, top right) and select **Create snapshot**.
+
+   ![Screenshot - A table detail with its More actions menu open and Create snapshot marked](/storage/tables/backups-create-snapshot.png)
+
 2. In the **Create Snapshot** dialog, optionally enter a **Description**, and click **Create snapshot**.
    <!-- Checked 2026-11-20 in the UI of project 264: ⋮ → Create snapshot → dialog Create Snapshot with Description (optional) → Create snapshot. The Snapshots tab is a list only (columns Snapshot / Created; empty state "No snapshots created yet"). -->
 
-   ![Screenshot - Create Snapshot](/storage/tables/snapshot-create.png)
-
 3. To create a table from a snapshot, open the **Snapshots** tab of the table detail and, in the snapshot's row, click **Restore** (the curved-arrow icon). In the **Create Table from Snapshot** dialog, select the **Destination Bucket**, check the **Table Name** (prefilled as `<table>_<snapshot ID>`) and click **Create table**. New tables can be created from any snapshot.
    <!-- Checked 2026-11-20 in the UI of project 264 on a temporary table: the Snapshots row has the icons Restore (curved arrow) and Delete (bin); Restore opens Create Table from Snapshot <ID> ("Restores a table from this snapshot.") with Destination Bucket*, Table Name* (default <table>_<snapshot ID>) and Create table, closed with ×. -->
-   <!-- TODO(human-review, Nikita): both screenshots in these steps date from 2019; replace them with the current ⋮ → Create snapshot dialog and the Snapshots tab. -->
-
-   ![Screenshot - Storage Snapshots List](/storage/tables/snapshot-restore.png)
 
 **Result:** the snapshot is in the list on the **Snapshots** tab, and a table created from it holds the contents the table had when the snapshot was taken.
 

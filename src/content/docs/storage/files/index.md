@@ -1,6 +1,6 @@
 ---
 title: Files in Storage
-lastUpdated: 2026-11-20
+lastUpdated: 2026-11-30
 slug: 'storage/files'
 sidebar:
   label: Files
@@ -23,13 +23,11 @@ tables. How tables pass through Files is explained in the [Storage overview](/st
 **Goal:** an arbitrary file stored in your project, with the tags and the retention you choose.
 
 1. Select the **Files** tab in Storage and then click **Upload Files** in the top right corner.
-   <!-- Checked 2026-11-20: button "Upload Files", dialog "Upload new files", checkbox "Store permanently", button "Start upload" (active once a file is selected), read from the Aug 2024 screenshots files.png and files-detail.png. -->
+   <!-- Checked 2026-11-30 in the UI of project 264: button Upload Files opens the dialog Upload New Files with Files* (drag and drop or Select Files, max 2 GB), Tags (optional), Store permanently (otherwise deleted after 15 days) and Start upload. Screenshot files-upload.png taken the same day. -->
 
-   ![Screenshot - File uploads](/storage/files/files.png)
+   ![Screenshot - The Files tab of Storage with the Upload Files button marked](/storage/files/files-upload.png)
 
-2. In the following dialog, select a file to upload along with other options:
-
-   ![Screenshot - File upload detail](/storage/files/files-detail.png)
+2. In the **Upload New Files** dialog, drag the file into **Files** or click **Select Files** (2 GB at most), and set the other options.
 
    For each uploaded file, you can enter an arbitrary number of tags in the `Tags` field, 
    separating individual tags by pressing Enter. The tags can be used for filtering files later.
@@ -54,19 +52,17 @@ they uploaded themselves.
 
 **Goal:** download a file from Files, get a link to it that you can pass on, or delete it.
 
-1. Select the **Files** tab in Storage and find the file in the list. The search box above the list filters it; its placeholder, `tags:tag`, shows how to search by tag.
-   <!-- Checked 2026-11-20: search box "Search: tags:tag" above the Files list, Aug 2024 screenshot files.png. -->
+1. Select the **Files** tab in Storage and find the file in the list. The search box above the list filters it; its placeholder, `tags:"tag"`, shows how to search by tag.
+   <!-- Checked 2026-11-30 in the UI of project 264: search placeholder 'Search: tags:"tag" or click on the tag'. -->
 2. For each file in Files, you can
 
-   - *copy* its download link with the copy icon next to the file name,
-   - *download* the file with the download icon at the right end of its row, and
-   - *delete* the file with the bin icon beside it.
+   - *copy* its download link with the copy icon next to the file name (**Copy file URL to clipboard**),
+   - *download* the file with the download icon at the right end of its row (**Download file**), and
+   - *delete* the file with the bin icon beside it (**Delete file**).
 
-   The download and bin icons appear when you point at the row.
+   <!-- Checked 2026-11-30 in the UI of project 264: every row shows the buttons Copy file URL to clipboard (by the name), Download file and Delete file (at the row end) without hovering. files-download-file.png reshot the same day at 760 px (the Creator column is hidden there), ring on the first row. -->
 
-   <!-- Checked 2026-11-20: copy icon by the file name, download and bin icons at the row end on hover, Aug 2024 screenshot files-download-file.png; tooltip names not read. -->
-
-   ![Screenshot - File upload detail](/storage/files/files-download-file.png)
+   ![Screenshot - The Files list with one file row marked: the copy icon by its name, the download and bin icons at the row end](/storage/files/files-download-file.png)
 
 **Result:** the file is downloaded or deleted, or its link is copied. What the link looks like and how long it works depends on whether the file is public.
 
@@ -105,12 +101,12 @@ The [Storage overview](/storage/#how-tables-pass-through-file-storage) explains 
 1. Open the [table detail](/storage/tables/#what-a-table-is) of the table.
 2. Click **⋮** (**More actions**, top right) and select **Export table**. To make sure your tables are exported as
    merged files, always export them this way.
+
+   ![Screenshot - A table detail with its More actions menu open and Export table marked](/storage/files/files-export-table.png)
+
 3. In the **Export table** dialog, choose the **File Format**: **GZIP (CSV)** (the default), **CSV** or **XLSX**, and
    click **Export**.
    <!-- Checked 2026-11-20 in the UI of project 264: ⋮ (More actions) → Export table → dialog Export table with File Format GZIP (CSV) / CSV / XLSX → Export. The table list also has a bulk Export button. -->
-
-   ![Screenshot - Export table](/storage/tables/table-export.png)
-   <!-- TODO(human-review, Nikita): this screenshot shows the older UI with an "Actions" menu; replace it with the current ⋮ → Export table dialog. -->
 4. Wait while the table header shows **Preparing export**. When the toast "Table … is ready to download." appears,
    click **Download Now**.
 
