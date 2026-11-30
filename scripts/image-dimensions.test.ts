@@ -6,7 +6,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
-import imageDimensions, { readDimensions, sizeImages } from '../src/integrations/image-dimensions.mjs';
+import imageDimensions, { densityCorrected, readDimensions, readExif, sizeImages } from '../src/integrations/image-dimensions.mjs';
 
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'imgdims-'));
 after(() => fs.rmSync(dir, { recursive: true, force: true }));
@@ -184,4 +184,178 @@ test('reports a missing image even when the author set its width', () => {
   const res = sizeImages('<img src="/nope.png" width="45%" alt="x">', '/', dir);
   assert.deepEqual(res.missing, ['/nope.png']);
   assert.equal(res.sized, 0);
+});
+
+// --- EXIF density correction ---------------------------------------------------
+
+type Exif = { pixX?: number; pixY?: number; resX?: number; resY?: number; unit?: number; orientation?: number; be?: boolean };
+
+/** A TIFF structure: IFD0 (resolution, unit, orientation, Exif pointer) and an Exif IFD (PixelX/YDimension). */
+const tiffBytes = ({ pixX, pixY, resX = 144, resY = 144, unit = 2, orientation, be = false }: Exif) => {
+  const ifd0: [number, number, number][] = [
+    [0x011a, 5, 0],
+    [0x011b, 5, 0],
+    [0x0128, 3, unit],
+    ...(orientation ? [[0x0112, 3, orientation] as [number, number, number]] : []),
+    [0x8769, 4, 0],
+  ];
+  const exif: [number, number, number][] = [];
+  if (pixX !== undefined) exif.push([0xa002, 4, pixX]);
+  if (pixY !== undefined) exif.push([0xa003, 4, pixY]);
+  const ifd0At = 8;
+  const exifAt = ifd0At + 2 + 12 * ifd0.length + 4;
+  const ratAt = exifAt + 2 + 12 * exif.length + 4;
+  const b = Buffer.alloc(ratAt + 16);
+  const u16 = (v: number, o: number) => (be ? b.writeUInt16BE(v, o) : b.writeUInt16LE(v, o));
+  const u32 = (v: number, o: number) => (be ? b.writeUInt32BE(v, o) : b.writeUInt32LE(v, o));
+  b.write(be ? 'MM' : 'II', 0, 'latin1');
+  u16(42, 2);
+  u32(ifd0At, 4);
+  const writeIfd = (at: number, entries: [number, number, number][]) => {
+    u16(entries.length, at);
+    entries.forEach(([tag, type, v], i) => {
+      const e = at + 2 + 12 * i;
+      u16(tag, e);
+      u16(type, e + 2);
+      u32(1, e + 4);
+      if (tag === 0x011a) u32(ratAt, e + 8);
+      else if (tag === 0x011b) u32(ratAt + 8, e + 8);
+      else if (tag === 0x8769) u32(exifAt, e + 8);
+      else if (type === 3) u16(v, e + 8);
+      else u32(v, e + 8);
+    });
+  };
+  writeIfd(ifd0At, ifd0);
+  writeIfd(exifAt, exif);
+  u32(resX, ratAt);
+  u32(1, ratAt + 4);
+  u32(resY, ratAt + 8);
+  u32(1, ratAt + 12);
+  return b;
+};
+
+const pngChunk = (type: string, data: Buffer) => {
+  const head = Buffer.alloc(8);
+  head.writeUInt32BE(data.length, 0);
+  head.write(type, 4, 'latin1');
+  return Buffer.concat([head, data, Buffer.alloc(4)]); // CRC isn't checked
+};
+const pngWithExif = (w: number, h: number, exif: Exif) => {
+  const ihdr = Buffer.alloc(13);
+  ihdr.writeUInt32BE(w, 0);
+  ihdr.writeUInt32BE(h, 4);
+  const sig = pngBytes(w, h).subarray(0, 8);
+  return Buffer.concat([sig, pngChunk('IHDR', ihdr), pngChunk('eXIf', tiffBytes(exif)), pngChunk('IDAT', Buffer.alloc(4))]);
+};
+
+const jpegWithExif = (w: number, h: number, exif: Exif) => {
+  const body = Buffer.concat([Buffer.from('Exif\0\0', 'latin1'), tiffBytes(exif)]);
+  const app1 = Buffer.alloc(4);
+  app1.writeUInt16BE(0xffe1, 0);
+  app1.writeUInt16BE(body.length + 2, 2);
+  return Buffer.concat([Buffer.from([0xff, 0xd8]), app1, body, jpegBytes(w, h).subarray(2)]);
+};
+
+test('readExif reads both byte orders', () => {
+  for (const be of [false, true]) {
+    const t = readExif(tiffBytes({ pixX: 36, pixY: 24, resX: 144, resY: 216, be }));
+    assert.deepEqual(
+      [t?.[0x0128], t?.[0x011a], t?.[0x011b], t?.[0xa002], t?.[0xa003]],
+      [2, 144, 216, 36, 24],
+    );
+  }
+  assert.equal(readExif(Buffer.from('not a tiff')), null);
+});
+
+// Expected values below were checked against Chromium's naturalWidth/naturalHeight.
+test('JPEG: 144 dpi with PixelX/YDimension at the halved size is halved', () => {
+  assert.deepEqual(readDimensions(write('retina.jpg', jpegWithExif(72, 72, { pixX: 36, pixY: 36 }))), { width: 36, height: 36 });
+  assert.deepEqual(readDimensions(write('retina-be.jpg', jpegWithExif(72, 72, { pixX: 36, pixY: 36, be: true }))), { width: 36, height: 36 });
+});
+
+test('JPEG: per-axis resolution and rounding follow the browser', () => {
+  assert.deepEqual(readDimensions(write('xy.jpg', jpegWithExif(72, 72, { pixX: 36, pixY: 24, resY: 216 }))), { width: 36, height: 24 });
+  // 73 × 72 / 144 = 36.5, which rounds to 37.
+  assert.deepEqual(readDimensions(write('round.jpg', jpegWithExif(73, 72, { pixX: 37, pixY: 36 }))), { width: 37, height: 36 });
+  assert.deepEqual(readDimensions(write('round-no.jpg', jpegWithExif(73, 72, { pixX: 36, pixY: 36 }))), { width: 73, height: 72 });
+});
+
+test('JPEG: no density correction when a condition fails', () => {
+  // A macOS Retina screenshot: 144 dpi, but PixelX/YDimension hold the pixel size.
+  assert.deepEqual(readDimensions(write('mac.jpg', jpegWithExif(72, 72, { pixX: 72, pixY: 72 }))), { width: 72, height: 72 });
+  // Centimetres, not inches.
+  assert.deepEqual(readDimensions(write('cm.jpg', jpegWithExif(72, 72, { pixX: 36, pixY: 36, unit: 3 }))), { width: 72, height: 72 });
+  // No PixelX/YDimension at all.
+  assert.deepEqual(readDimensions(write('nodim.jpg', jpegWithExif(72, 72, {}))), { width: 72, height: 72 });
+});
+
+test('JPEG: EXIF orientation 5-8 swaps the axes', () => {
+  assert.deepEqual(readDimensions(write('rot.jpg', jpegWithExif(80, 40, { pixX: 40, pixY: 20, orientation: 6 }))), { width: 20, height: 40 });
+  assert.deepEqual(readDimensions(write('rot8.jpg', jpegWithExif(80, 40, { pixX: 80, pixY: 40, orientation: 8 }))), { width: 40, height: 80 });
+});
+
+test('PNG: a macOS Retina screenshot keeps its pixel size', () => {
+  // The Kai icons: 72 × 72, 144 dpi, PixelX/YDimension 72. Browsers show 72 × 72.
+  assert.deepEqual(readDimensions(write('kai.png', pngWithExif(72, 72, { pixX: 72, pixY: 72 }))), { width: 72, height: 72 });
+  assert.deepEqual(readDimensions(write('72dpi.png', pngWithExif(50, 40, { pixX: 50, pixY: 40, resX: 72, resY: 72 }))), { width: 50, height: 40 });
+});
+
+test('PNG: EXIF that would density-correct is left unsized (browsers disagree)', () => {
+  assert.equal(readDimensions(write('ambiguous.png', pngWithExif(72, 72, { pixX: 36, pixY: 36 }))), null);
+});
+
+test('densityCorrected applies the spec conditions', () => {
+  const size = { width: 288, height: 144 };
+  const tags = { 0x0128: 2, 0x011a: 144, 0x011b: 144, 0xa002: 144, 0xa003: 72 };
+  assert.deepEqual(densityCorrected(size, tags), { width: 144, height: 72 });
+  assert.equal(densityCorrected(size, { ...tags, 0x011a: 0 }), size);
+  assert.equal(densityCorrected(size, null), size);
+});
+
+// --- Tag scanning -------------------------------------------------------------
+
+test('an <img> inside an Expressive Code data-code attribute is not a tag', () => {
+  write('docs/page/real.png', pngBytes(12, 8));
+  const button = '<button data-code="&lt;div&gt;<img src=&#x22;x.png&#x22;>" title="Copy">';
+  const single = "<button data-code='<img src=\"y.png\" alt=\"z\">'>";
+  const html = `${button}${single}<img src="/docs/page/real.png" alt="r">`;
+  const res = sizeImages(html, '/docs/page/', dir);
+  assert.deepEqual(res.missing, []);
+  assert.equal(res.sized, 1);
+  assert.equal(res.html, `${button}${single}<img src="/docs/page/real.png" alt="r" width="12" height="8">`);
+});
+
+test('<script>, <style>, <template> and comments are skipped', () => {
+  const html = [
+    '<script>const s = "<img src=\'/nope1.png\'>";</script>',
+    '<style>/* <img src="/nope2.png"> */</style>',
+    '<template><img src="/nope3.png"></template>',
+    '<!-- <img src="/nope4.png"> -->',
+    '<SCRIPT type="module">x = "<img src=/nope5.png>"</SCRIPT >',
+  ].join('\n');
+  const res = sizeImages(html, '/', dir);
+  assert.deepEqual(res.missing, []);
+  assert.equal(res.html, html);
+});
+
+test('width counts only as an attribute, and a style width or height is an author size', () => {
+  write('docs/page/w.png', pngBytes(5, 6));
+  const res = sizeImages('<img alt="width = 100" src="/docs/page/w.png"><img src="/docs/page/w.png" style="width: 50%">', '/docs/page/', dir);
+  assert.equal(res.sized, 1);
+  assert.equal(res.html, '<img alt="width = 100" src="/docs/page/w.png" width="5" height="6"><img src="/docs/page/w.png" style="width: 50%">');
+  // max-width doesn't set a size.
+  assert.equal(sizeImages('<img src="/docs/page/w.png" style="max-width:100%">', '/docs/page/', dir).sized, 1);
+});
+
+test('src is entity-decoded and a stray % falls back to the raw path', () => {
+  write('docs/page/a&b.png', pngBytes(3, 4));
+  write('docs/page/100%.png', pngBytes(7, 9));
+  const res = sizeImages('<img src="/docs/page/a&amp;b.png"><img src="/docs/page/100%.png"><img src="/docs/page/a&#38;b.png">', '/docs/page/', dir);
+  assert.deepEqual(res.missing, []);
+  assert.equal(res.sized, 3);
+});
+
+test('SVG: the root tag is found past the first 8 KB', () => {
+  const svgFile = write('late.svg', `<?xml version="1.0"?>\n<!-- ${'x'.repeat(10000)} -->\n<svg width="64" height="32">`);
+  assert.deepEqual(readDimensions(svgFile), { width: 64, height: 32 });
 });
