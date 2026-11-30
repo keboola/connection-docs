@@ -5,6 +5,7 @@ description: 'Generate transformation code from a form with a Code Pattern: wher
 slug: 'transformations/code-patterns'
 ---
 
+import { Tabs, TabItem } from '@astrojs/starlight/components';
 import Prereqs from '../../../../components/Prereqs.astro';
 
 
@@ -16,9 +17,10 @@ Code Pattern is a special type of [component](/components/) that
 
 {/* How-to-type page. Typed 2026-11-27 with its prerequisites and check step (T4/T5). */}
 
-<Prereqs id="before-you-start" needs={[]}>
+<Prereqs id="before-you-start" needs={[]} tabs={3}>
   <li><strong>A transformation type that a code pattern supports.</strong> The public SCD code pattern works with Snowflake SQL and Synapse transformations. A pattern shows up in <strong>Use predefined code pattern</strong> only for the transformation types it lists.</li>
   <li><strong>A project role that can create configurations.</strong> The <strong>ReadOnly</strong> role cannot. In projects with Governed Change Management, Developers and Reviewers work in a development branch and can't edit the production branch. See <a href="/management/project/users/#user-roles">user roles</a>.</li>
+  <span slot="cli"><a href="/cli/getting-started/">kbagent</a>, connected to your project. The checks only read.</span>
 </Prereqs>
 
 ## List of Code Patterns
@@ -103,6 +105,32 @@ on the code pattern component with the actual parameters. The result is then sav
 
 After the code has been generated, you can [run the job](/management/jobs/#running-jobs) the standard way.
 
-**Check:** the generated code shows up read-only in the transformation, next to a **Regenerate Code** button,
+**Check:**
+
+<Tabs syncKey="howto">
+<TabItem label="Prompt">
+
+```text title="Prompt" wrap
+Does the transformation my-transformation have generated code, and did its latest job succeed?
+```
+
+Kai only reads here, so it asks for no approval, and its answer links to what it found in your project.
+
+</TabItem>
+<TabItem label="UI">
+
+The generated code shows up read-only in the transformation, next to a **Regenerate Code** button,
 and the job detail of the run shows the status **Success**.
+
+</TabItem>
+<TabItem label="CLI / API">
+
+```bash
+kbagent job list --component-id keboola.snowflake-transformation --config-id 12345 --limit 1
+```
+
+Use your transformation's component and configuration IDs; the job's **Status** is `success`.
+
+</TabItem>
+</Tabs>
 

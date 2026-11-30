@@ -7,6 +7,7 @@ redirect_from:
   - /management/project-export/
 ---
 
+import { Tabs, TabItem } from '@astrojs/starlight/components';
 import Prereqs from '../../../../../components/Prereqs.astro';
 
 
@@ -24,10 +25,11 @@ This can come in handy when
 **Important**: Do not confuse this feature with the project backup.
 Takeout data **cannot** be automatically imported into Keboola (recovering a project must be done by Keboola Support).
 
-<Prereqs id="before-you-start" needs={[]}>
+<Prereqs id="before-you-start" needs={[]} tabs={3}>
   <li><strong>A project role that can run components.</strong> ReadOnly users can't (see <a href="/management/project/users/#user-roles">User roles</a>).</li>
   <li><strong>Amazon S3 bucket</strong> in any region.</li>
   <li><strong>An IAM user's access key ID and secret access key</strong>, with <code>s3:ListBucket</code>, <code>s3:GetObject</code>, <code>s3:PutObject</code> and <code>s3:DeleteObject</code> on that bucket. <a href="#prepare-project">Prepare project</a> shows how to create the bucket, the user and its policy.</li>
+  <span slot="cli"><a href="/cli/getting-started/">kbagent</a>, connected to your project. The checks only read.</span>
 </Prereqs>
 
 {/* VERIFY(Nikita): whether Guest users can use Data Takeout in Users & Settings → Settings. It runs the component keboola.project-backup, so running components is the known gate (ReadOnly can't), and nothing shows that Guest is blocked. Check keboola/ui or try with a Guest user. */}
@@ -110,9 +112,35 @@ When ready, **Run Export**:
 To monitor the progress of the data export, click the *Export started* link.
 The data takeout may take a considerable amount of time if your project is large.
 
-**Check:** when the export finishes, the S3 path you set contains `buckets.json`, `tables.json`, `configurations.json`
+**Check:**
+
+<Tabs syncKey="howto">
+<TabItem label="Prompt">
+
+```text title="Prompt" wrap
+Did the latest Data Takeout job (component keboola.project-backup) in my project finish, and with what status?
+```
+
+Kai only reads here, so it asks for no approval, and its answer links to what it found in your project.
+
+</TabItem>
+<TabItem label="UI">
+
+When the export finishes, the S3 path you set contains `buckets.json`, `tables.json`, `configurations.json`
 and the `configurations/` folder, plus `in/` and `out/` folders for the stages that have tables, unless you exported the structure only
 (see [Exported Data](#exported-data)).
+
+</TabItem>
+<TabItem label="CLI / API">
+
+```bash
+kbagent job list --component-id keboola.project-backup --limit 1
+```
+
+**Status** is `success` once the export has finished; the files themselves are in your S3 bucket.
+
+</TabItem>
+</Tabs>
 
 ## Exported Data
 The exported project has the following general structure:

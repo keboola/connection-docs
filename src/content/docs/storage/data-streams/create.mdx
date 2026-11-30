@@ -7,18 +7,20 @@ sidebar:
 description: 'Create a data stream in the app, set its table, import conditions and payload test, choose a delivery guarantee, and send events from Apache Kafka.'
 ---
 
+import { Tabs, TabItem } from '@astrojs/starlight/components';
 import Prereqs from '../../../../components/Prereqs.astro';
 
 Work through these tasks in order for a new HTTP stream, or jump to the one you need. For what Data Streams are, see the [overview](/storage/data-streams/); for column types, templates and the Stream API, see the [reference](/storage/data-streams/reference/).
 
 {/* How-to-type page. Source: the Data Streams overview and the Data Streams reference as they stood before the 2026-11-19 section split. Text moved, steps not re-run in the app. */}
 
-<Prereqs id="before-you-start" needs={[]}>
+<Prereqs id="before-you-start" needs={[]} tabs={3}>
   <li><strong>The Admin or Share role in the project.</strong> Creating a stream and changing its settings are write operations, which need the master token of a user with one of those roles; see the <a href="/storage/data-streams/reference/">reference</a> and <a href="/management/project/users/#user-roles">User roles</a>.</li>
   <li><strong>Data Streams available in the project.</strong></li>
   <li><strong>An application or service that can send HTTP POST requests</strong>, such as a webhook, to deliver the events.</li>
   <li><strong>For a delivery guarantee:</strong> <code>curl</code> or another HTTP client, the master token of an Admin or Share user, the source ID (the segment after the project ID in the Data Stream URL) and your <a href="/overview/#stacks">stack's</a> Stream API host.</li>
   <li><strong>For Kafka:</strong> a Kafka Connect cluster with an HTTP Sink connector installed.</li>
+  <span slot="cli"><a href="/cli/getting-started/">kbagent</a>, connected to your project. The checks only read.</span>
 </Prereqs>
 
 {/* Checked 2026-11-27: keboola/keboola-as-code internal/pkg/service/stream/api/service/service.go canWrite() accepts the admin and share roles. */}
@@ -38,7 +40,33 @@ Work through these tasks in order for a new HTTP stream, or jump to the one you 
 
 **Result:** The stream is created. Configure an HTTP stream as described below. For an OTLP stream, continue with [Send OpenTelemetry (OTLP) data to Keboola](/storage/data-streams/opentelemetry/).
 
-**Check:** the stream has a **Data Stream URL**, which the next task copies.
+**Check:**
+
+<Tabs syncKey="howto">
+<TabItem label="Prompt">
+
+```text title="Prompt" wrap
+Is there a data stream named my-first-data-stream? Which destination tables does it write to?
+```
+
+Kai only reads here, so by default it asks for no approval, and its answer links to what it found in your project.
+
+</TabItem>
+<TabItem label="UI">
+
+The stream has a **Data Stream URL**, which the next task copies.
+
+</TabItem>
+<TabItem label="CLI / API">
+
+```bash
+kbagent stream detail --name my-first-data-stream
+```
+
+Use your stream's name. The output shows the stream's endpoint, without its secret unless you add `--reveal`.
+
+</TabItem>
+</Tabs>
 
 ## Configure an HTTP data stream
 
@@ -69,7 +97,35 @@ Work through these tasks in order for a new HTTP stream, or jump to the one you 
 
 **Result:** **Table statistics** shows the events you sent as waiting for import, and as imported once the first import condition is met.
 
-**Check:** once the import has run, the destination table in Storage has a row for each event you sent.
+**Check:**
+
+<Tabs syncKey="howto">
+<TabItem label="Prompt">
+
+```text title="Prompt" wrap
+How many rows does the destination table of the data stream my-first-data-stream have?
+```
+
+Kai only reads here, so by default it asks for no approval, and its answer links to what it found in your project.
+
+</TabItem>
+<TabItem label="UI">
+
+Once the import has run, the destination table in Storage has a row for each event you sent.
+
+</TabItem>
+<TabItem label="CLI / API">
+
+```bash
+kbagent stream detail --name my-first-data-stream
+kbagent --json storage table-detail --table-id in.c-my-bucket.my-table
+```
+
+Use your stream's name, and put the destination table that the first command shows into the second; in its `data`, `rows_count` grows by one for each event you sent.
+{/* VERIFY(Nikita): key names against kbagent 1.4.1 --json output */}
+
+</TabItem>
+</Tabs>
 
 ## Choose a delivery guarantee
 
@@ -117,6 +173,33 @@ To connect Keboola with [Apache Kafka®](https://kafka.apache.org/) and ingest d
 
 **Result:** The connector continuously reads data records from one or more Kafka topics and sends the data as a POST request in JSON format to Keboola's Data Stream API URL. Data records from Kafka topics are transformed into strings before being sent to Keboola.
 
-**Check:** the stream's **Table statistics** shows the records as waiting for import. Once an import condition is met, the destination table has one row per Kafka record.
+**Check:**
+
+<Tabs syncKey="howto">
+<TabItem label="Prompt">
+
+```text title="Prompt" wrap
+How many rows does the destination table of the data stream my-first-data-stream have?
+```
+
+Kai only reads here, so by default it asks for no approval, and its answer links to what it found in your project.
+
+</TabItem>
+<TabItem label="UI">
+
+The stream's **Table statistics** shows the records as waiting for import. Once an import condition is met, the destination table has one row per Kafka record.
+
+</TabItem>
+<TabItem label="CLI / API">
+
+```bash
+kbagent stream detail --name my-first-data-stream
+kbagent --json storage table-detail --table-id in.c-my-bucket.my-table
+```
+
+Use your stream's name, and put the destination table that the first command shows into the second; in its `data`, `rows_count` grows by one for each Kafka record.
+
+</TabItem>
+</Tabs>
 
 **Next:** [Send OpenTelemetry (OTLP) data to Keboola →](/storage/data-streams/opentelemetry/)

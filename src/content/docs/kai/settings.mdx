@@ -5,6 +5,7 @@ slug: 'kai/settings'
 description: Configure Kai's tool permissions, system instructions, context files (knowledge files), and skill files — in the UI or programmatically via the Storage Files API.
 ---
 
+import { Tabs, TabItem } from '@astrojs/starlight/components';
 import Prereqs from '../../../components/Prereqs.astro';
 
 
@@ -15,10 +16,11 @@ The settings panel has two tabs: **Tool Permissions** and **System Instructions*
 
 {/* How-to-type page. Typed 2026-11-27 with its prerequisites and check steps (T4/T5). */}
 
-<Prereqs id="before-you-start" needs={[]}>
+<Prereqs id="before-you-start" needs={[]} tabs={3}>
   <li><strong>Kai switched on in the project.</strong> An organization admin can turn it on from the chat screen, and it can also be enabled in <strong>Settings → Features</strong> in the project. See <a href="/kai/#getting-started">Kai</a>.</li>
   <li><strong>For <a href="#project-level-instructions">project-level instructions</a>, context files and skill files:</strong> a project role that can change project settings, so not Guest or ReadOnly. Your own tool permissions and instructions need no special role.</li>
   <li><strong>To manage the files through the API or a sync job:</strong> a Storage API token with access to all file uploads (<code>canReadAllFileUploads</code>). Without it, the token lists and deletes only the files it uploaded itself. For the CLI commands, install <a href="/cli/">kbagent</a> and connect it to the project (a browser sign-in works too).</li>
+  <span slot="cli"><a href="/cli/getting-started/">kbagent</a>, connected to your project. The checks only read.</span>
 </Prereqs>
 
 {/* VERIFY(Nikita): which project roles can edit project-level instructions and upload or delete context and skill files in Settings → Kai Agent. The User roles page says Guest and ReadOnly can't change project settings, which points to Admin and Share, plus Production Manager in Governed Change Management projects. Check keboola/ui. */}
@@ -133,7 +135,33 @@ To manage them, go to **Settings → Kai Agent** in the main Keboola navigation 
 2. The file is uploaded and takes effect in every **new** conversation (running conversations are not affected).
 3. To replace a file, upload the new version and delete the old one.
 
-**Check:** the file is listed on the **Context files** card.
+**Check:**
+
+<Tabs syncKey="howto">
+<TabItem label="Prompt">
+
+```text title="Prompt" wrap
+List the files in Storage tagged kai-context, with their names.
+```
+
+Kai only reads here, so it asks for no approval, and its answer links to what it found in your project.
+
+</TabItem>
+<TabItem label="UI">
+
+The file is listed on the **Context files** card.
+
+</TabItem>
+<TabItem label="CLI / API">
+
+```bash
+kbagent --json storage files --project myproj --tag kai-context
+```
+
+Under `data`, your file is listed by its `name`, with `kai-context` in its `tags`. To list files uploaded in the UI, the token needs `canReadAllFileUploads` (or use a browser sign-in); otherwise it lists only the files it uploaded itself. {/* VERIFY(Nikita): key names against kbagent 1.4.1 --json output */}
+
+</TabItem>
+</Tabs>
 
 Rules and limits:
 

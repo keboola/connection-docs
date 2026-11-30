@@ -8,6 +8,7 @@ description: 'Restore a Storage table to an earlier point in time with time trav
 search_keywords: [backup, restore, time travel, snapshot, table snapshot, revert table, copy table]
 ---
 
+import { Tabs, TabItem } from '@astrojs/starlight/components';
 import Prereqs from '../../../../components/Prereqs.astro';
 
 There are two methods available for backing up and restoring data: time travel restore, available for the Snowflake and BigQuery backends, and snapshots, available for all backends. This page shows both. Each starts from the table detail of the table you want to restore or copy.
@@ -17,11 +18,12 @@ There are two methods available for backing up and restoring data: time travel r
 ![Screenshot - Storage Backups](/storage/tables/snap-restore.png)
 {/* TODO(human-review, Nikita): this screenshot shows the "Snapshot and Restore" tab, which no longer exists (checked 2026-11-20 in project 264: the table detail has a Snapshots tab, and time travel is under ⋮ → Restore). Replace or drop it. */}
 
-<Prereqs id="before-you-start" needs={[]}>
+<Prereqs id="before-you-start" needs={[]} tabs={3}>
   <li><strong>The table you want to restore or copy.</strong></li>
   <li><strong>A project role that can change data in Storage.</strong> The ReadOnly role can't; see <a href="/management/project/users/#user-roles">User roles</a>.</li>
   <li><strong>For time travel:</strong> a project on Snowflake or BigQuery that is not a <a href="/management/payg-project/">Pay As You Go</a> project.</li>
   <li><strong>For a snapshot:</strong> a table that is not in an external bucket.</li>
+  <span slot="cli"><a href="/cli/getting-started/">kbagent</a>, connected to your project. The checks only read.</span>
 </Prereqs>
 
 {/* VERIFY(Nikita, Storage team): that time travel is not available on Pay As You Go projects. The sentence comes from main and is not in the Storage API spec; confirm with the Storage team or in a PAYG project. */}
@@ -46,7 +48,34 @@ You can restore a table as it was at any point in time up to the [limit set](/ma
 **Result:** a new table in the bucket you selected, with the data as it was at the selected time point. Data types are
 not carried over: re-create them on the new table.
 
-**Check:** the destination bucket lists the new table under the name you set in **Table Name**.
+**Check:**
+
+<Tabs syncKey="howto">
+<TabItem label="Prompt">
+
+```text title="Prompt" wrap
+List the tables in bucket in.c-my-bucket with their row counts.
+```
+
+Kai only reads here, so by default it asks for no approval, and its answer links to what it found in your project.
+
+</TabItem>
+<TabItem label="UI">
+
+The destination bucket lists the new table under the name you set in **Table Name**.
+
+</TabItem>
+<TabItem label="CLI / API">
+
+```bash
+kbagent --json storage tables --bucket-id in.c-my-bucket
+```
+
+Use the destination bucket. In the output's `data`, the new table is listed with its `rows_count`.
+{/* VERIFY(Nikita): key names against kbagent 1.4.1 --json output */}
+
+</TabItem>
+</Tabs>
 
 :::caution[The restore time uses your current time zone]
 The time input is interpreted as the wall clock in your current local timezone.
