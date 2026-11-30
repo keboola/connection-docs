@@ -24,7 +24,7 @@ The first four tasks start the same way: open **Storage → Tables & Buckets**, 
 
 1. Open the table (**Storage → Tables & Buckets** → bucket → table). In the table detail, click **⋮** (**More actions**, top right) and select **Create alias table**.
 
-   ![Screenshot - Create alias](/storage/tables/create-alias.png)
+   <img src="/storage/tables/create-alias.png" width="248" alt="Screenshot - The More actions menu of a table, with Create alias table">
 
 2. In the **Create Alias of Table** dialog, select the **Destination Bucket** and keep or change the **Name** (letters, numbers, dashes and underscores). Optionally, under **Filtering**, pick a column, an operator and a value. Leave **Synchronize columns with the source table** checked to keep the alias's columns in step with the source.
 
