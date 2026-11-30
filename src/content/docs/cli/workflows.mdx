@@ -1,17 +1,34 @@
 ---
 title: kbagent how-to guides
-lastUpdated: 2026-11-23
+lastUpdated: 2026-11-27
 slug: 'cli/workflows'
 sidebar:
   label: How-to Guides
 description: 'Task recipes for the kbagent CLI — onboard an organization, work in development branches, sync configs with GitOps, audit configs, monitor jobs, mint CI/CD tokens, and encrypt secrets.'
 ---
 
+import Prereqs from '../../../components/Prereqs.astro';
+
 
 
 Practical recipes for [kbagent](/cli/). Each is self-contained: a goal, the steps, and what you get. For the ideas behind them see [How kbagent works](/cli/concepts/); for every command and flag see the [reference](/cli/commands/).
 
-<!-- How-to-type page. Source: keboola/cli docs/guide.md + docs/use-cases.md. Flags flagged where not run live. -->
+{/* How-to-type page. Source: keboola/cli docs/guide.md + docs/use-cases.md. Flags flagged where not run live. */}
+
+<Prereqs id="before-you-start" needs={[]}>
+  <li><strong>kbagent, installed and connected to your projects:</strong> <a href="/cli/getting-started/">Get started with kbagent</a>.</li>
+  <li><strong>For onboarding a whole organization, a Manage API token of an organization admin</strong> (<code>org setup --org-id</code> requires one).</li>
+  <li><strong>For minting tokens (<code>token create</code>), a master <a href="/management/project/tokens/">token</a>:</strong> the token of your own user account, shown as <strong>Master</strong> in <code>kbagent token list</code>. The tokens <code>org setup</code> mints are not master tokens.</li>
+  <li><strong>Branches 2.0</strong> (the <code>branches-merge-requests</code> feature) in the project, for merge requests.</li>
+  <li><strong>Git,</strong> for the GitOps recipes and for linking a git branch to a dev branch.</li>
+  <li><strong>For scheduling an AI agent, the agent's own CLI</strong> (<code>claude</code>, <code>codex</code> or <code>gemini</code>) on the machine that runs <code>kbagent serve</code> or <code>kbagent agent run</code>.</li>
+</Prereqs>
+
+{/* Checked 2026-11-30: keboola/cli commands/token.py and services/token_service.py guard a master token only for `token create` (and `config oauth-url`); `branch create` and `workspace` have no such guard. Storage API spec: branch create needs the `canManageDevBranches` right, workspace create write access to an output bucket. */}
+
+{/* VERIFY(Nikita): whether a browser session (`auth login`) passes the `isMasterToken` check for `kbagent token create` (token_service.py reads `isMasterToken` from project info; docs/auth.md does not say). Settle by running `token create` on a session project. */}
+
+{/* Checked 2026-11-27 in keboola/cli: server/agent_runner.py starts claude, codex or gemini as local subprocesses, and services/agent_service.py uses the same runner for `agent run`. */}
 
 ## Onboard a whole organization
 
@@ -43,7 +60,7 @@ kbagent sync branch-link --project analytics
 
 With no `--branch-id`/`--branch-name`, `branch-link` maps your **current git branch** to a Keboola branch of the same name, creating it if it doesn't exist — check out a git branch and you're on the matching dev branch.
 
-**Result:** your edits live on the branch; production is untouched until you merge. Merge requests need a project with Branches 2.0 (the `branches-merge-requests` feature); without it, `merge-request` commands fail with `FEATURE_NOT_ENABLED` and you merge in the Keboola UI. Once the merge request has the approvals the project requires, `kbagent merge-request merge --project analytics --branch <branch-id> --yes` merges the whole branch into production, deletes it, and resets the active branch to production.
+**Result:** your edits live on the branch; production is untouched until you merge. Without Branches 2.0, `merge-request` commands fail with `FEATURE_NOT_ENABLED` and you merge in the Keboola UI. Once the merge request has the approvals the project requires, `kbagent merge-request merge --project analytics --branch <branch-id> --yes` merges the whole branch into production, deletes it, and resets the active branch to production.
 
 ## Version your configs with GitOps
 
@@ -152,13 +169,15 @@ kbagent encrypt values --project prod \
 **Goal:** allow reads and proposals but block anything destructive.
 
 ```bash
-kbagent --deny-writes config list         # reads only, this session
+kbagent --deny-writes config list         # reads only, this command only
 kbagent init --from-global --read-only    # a read-only local workspace
 ```
 
 `init --from-global` copies project tokens, not a browser sign-in. If you signed in with `kbagent auth login`, the local workspace has no session and its reads fail; use the session flags such as `--deny-writes` instead.
 
 See [Use with AI agents](/cli/for-agents/) for the full sandboxing story.
+
+**Check:** a write command run with `--deny-writes`, or any write command in a workspace set up with `init --read-only`, is refused with exit code 6 (`PERMISSION_DENIED` in `--json` output). `--deny-writes` lasts for one command, so a later command without it is not blocked.
 
 ---
 

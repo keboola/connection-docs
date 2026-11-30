@@ -1,24 +1,36 @@
 ---
 title: Debugging
-lastUpdated: 2026-10-13
+lastUpdated: 2026-11-27
 slug: 'extend/component/tutorial/debugging'
 description: 'Debug a component by downloading its data folder from a debug job, running the image locally with docker run, and trying a test image tag through the API.'
 ---
+
+import Prereqs from '../../../../../../components/Prereqs.astro';
 
 
 Because all components [run in an isolated environment](/extend/job-queue/), it may be harder to debug them. There is no way to
 examine the component while it is running. However, there are some options how the production environment can be
 replicated locally, so that you can analyze what is happening if something is not right.
 
-<!-- Tutorial-type page. Source: developers.keboola.com port; classified 2026-10-13. -->
+{/* Tutorial-type page. Source: developers.keboola.com port; classified 2026-10-13. */}
+
+<Prereqs id="before-you-start" needs={[]}>
+  <li><strong>A component deployed through the <a href="/extend/component/tutorial/">component quick start</a>.</strong> A saved configuration of it in a Keboola project helps (the examples refer to one by ID), but the debug job also takes the configuration inline as <code>configData</code>.</li>
+  <li><strong><a href="https://www.docker.com/">Docker</a> on your computer,</strong> to build and run the image locally.</li>
+  <li><strong>A <a href="/management/project/tokens/">Storage API token</a> that can run the component,</strong> for the Queue API calls. New tokens have no access to components; a master token has access to all of them.</li>
+  <li><strong><code>curl</code> or an API client such as Postman.</strong></li>
+  <li><strong>For <a href="#running-specific-tags">Running Specific Tags</a>, push access to the component's repository,</strong> to commit and tag a test version.</li>
+</Prereqs>
 
 ## Checking Errors and Version
 There are two [types of errors](/extend/common-interface/environment/#return-values). In the case of
 application errors, you (or any other end user) will only see a generic error message in the job result:
 
-    Internal Error Something is broken. Our developers were notified about this error and will let you know what went wrong.
+```
+Internal Error Something is broken. Our developers were notified about this error and will let you know what went wrong.
+```
 
-At the same moment, you should get a full error message on your vendor [channel for receiving errors](/extend/component/tutorial/#before-you-start) (typically a Slack
+At the same moment, you should get a full error message on your vendor [channel for receiving errors](/extend/component/tutorial/#get-a-developer-portal-account) (typically a Slack
 or email message). If you have not received a message or you don't have a channel for receiving errors, contact us to set it up.
 
 Also, if the component is misbehaving, please double check that you are running the correct version. This can be done in
@@ -41,6 +53,8 @@ You can see it in our [API request collection](https://documenter.getpostman.com
 In the [API call](https://api.keboola.com/?service=job-queue#post-/jobs), either specify the
 full configuration (using the `configData` node) or refer to an existing configuration
 of the component (using the `config` node). See an [example](https://documenter.getpostman.com/view/3086797/kbc-samples/77h845D?version=latest#9b9f3e7b-de3b-4c90-bad6-a8760e3852eb).
+Add `"mode": "debug"` to the request body; the job modes are `run` (the default), `debug` and `forceRun`.
+{/* Checked 2026-11-27: keboola/job-queue-internal-api-php-client PlainJobInterface MODE_DEBUG = 'debug'; NewJobDefinition accepts "run", "forceRun" or "debug". */}
 
 The Run Job API call in debug mode will prepare the data folder for the component, put it inside an archive and upload it to Keboola Storage.
 When running the request with valid parameters, you should receive a response similar to this:
@@ -49,7 +63,7 @@ When running the request with valid parameters, you should receive a response si
 {
     "id": "176883685",
     "status": "waiting",
-    "mode": "run",
+    "mode": "debug",
     "tag": "1.2.3",
     "isFinished": false,
     "url": "https://queue.keboola.com/jobs/176883685"
@@ -100,11 +114,15 @@ The above request corresponds to the following setting in the UI:
 ### Step 2 -- Build Image
 Then you can build your component code locally:
 
-    docker build path/to/component/code --tag=my-component
+```
+docker build path/to/component/code --tag=my-component
+```
 
 or
 
-    docker build . --tag=my-component
+```
+docker build . --tag=my-component
+```
 
 in the component directory. It should produce an output similar to the one below:
 
@@ -117,13 +135,17 @@ In addition to the options shown in the example, there are many [other options](
 When you run an image, a **container** is created in which the component is running isolated.
 Use the following command to run the image:
 
-    docker run --volume=physicalhostpath:/data/ imageTag
+```
+docker run --volume=physicalhostpath:/data/ imageTag
+```
 
 An image tag is the tag you supplied in the `--tag` parameter for `docker build` (`my-component` in the above example).
 The physical host path depends on the system you are running. In our example image with default Windows
 installation of Docker, this would be:
 
-    docker run --volume=C:\Users\JohnDoe\data\:/data/ my-component
+```
+docker run --volume=C:\Users\JohnDoe\data\:/data/ my-component
+```
 
 Where the contents of the sample data folder are put in the user's home directory. If you have set everything correctly,
 you should see **Hello world from python**, and a `destination.csv` file will appear in the `data/out/tables/` folder.
@@ -140,11 +162,15 @@ them to be.
 
 To work with the component container interactively, use the following command:
 
-    docker run --volume=physicalhostpath:/data/ -i -t --entrypoint=/bin/bash imageTag
+```
+docker run --volume=physicalhostpath:/data/ -i -t --entrypoint=/bin/bash imageTag
+```
 
 For instance:
 
-    docker run --volume=C:\Users\JohnDoe\data\:/data/ -i -t --entrypoint=/bin/bash my-component
+```
+docker run --volume=C:\Users\JohnDoe\data\:/data/ -i -t --entrypoint=/bin/bash my-component
+```
 
 This will override the default command specified in the `Dockerfile` -- `CMD ["python", "-u", "/code/main.py"]`
 to launch [Bash](https://en.wikipedia.org/wiki/Bash_(Unix_shell)) instead. The [`-i` and `-t` flags](https://docs.docker.com/engine/reference/commandline/run/)
@@ -155,14 +181,21 @@ You can then inspect the container contents: 'ls /data/'.
 Chances are that you want to modify the component code often. If you modify the component code, you have to rebuild the
 docker image. To avoid the slow and tedious work, run the image with the following command:
 
-    docker run --volume=physicalhostpathtodata:/data/ --volume=physicalhostpathtocode:/code/ -i -t my-component
+```
+docker run --volume=physicalhostpathtodata:/data/ --volume=physicalhostpathtocode:/code/ -i -t my-component
+```
 
 For instance:
 
-    docker run --volume=C:\Users\JohnDoe\data\:/data/ --volume=D:\wwwroot\ex-docs-tutorial\:/code/ -i -t my-component
+```
+docker run --volume=C:\Users\JohnDoe\data\:/data/ --volume=D:\wwwroot\ex-docs-tutorial\:/code/ -i -t my-component
+```
 
 This means that the directory with the component code will shadow the one inside the image (defined by the `COPY . /code/`
 instruction in `Dockerfile`) and you will run the current code in the image environment.
+
+**Check:** after you edit the code, the same `docker run` command runs the edited version, without a new
+`docker build`.
 
 ## Running Specific Tags
 The Run Job API call in debug mode is very powerful but it always runs the production version of the component. There are cases where you might want to
@@ -190,21 +223,21 @@ If you added the above debug code to the component `keboola-test.ex-docs-tutoria
 tagged the release `0.0.7-test`, you can run the configuration `354678919` by issuing the
 following API call:
 
-    curl -X POST \
-    https://queue.keboola.com/jobs \
-    -H 'Content-Type: application/json' \
-    -H 'X-StorageApi-Token: your-token' \
-    -d '{
-    "component": "keboola-test.ex-docs-tutorial",
-    "config": "354678919",
-    "tag": "0.0.7-test",
-    "mode": "run"
-    }'
+```
+curl -X POST \
+https://queue.keboola.com/jobs \
+-H 'Content-Type: application/json' \
+-H 'X-StorageApi-Token: your-token' \
+-d '{
+"component": "keboola-test.ex-docs-tutorial",
+"config": "354678919",
+"tag": "0.0.7-test",
+"mode": "run"
+}'
+```
 
-In the job detail -- under **Parameters & Results**, , you'll see that a specific tag was requested. In the job events, you can then
+**Check:** in the job detail, under **Parameters & Results**, you'll see that a specific tag was requested. In the job events, you can then
 see that it was indeed used and that the script printed out all files in the `/data/in/tables/` folder.
-
-![Screenshot -- Image Results](/extend/component/tutorial/debug-4.png)
 
 ## Summary
 You can find more information about running components in the corresponding part of the [documentation](/extend/component/running/).
