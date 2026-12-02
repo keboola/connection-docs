@@ -119,9 +119,9 @@ When the flow runs, the task starts a stopped or sleeping app and restarts a run
 - The task restarts the version that is deployed now, with the same code and the same configuration version. New code or settings saved since the last deploy need a **Redeploy** first.
 - The app loads its Input Mapping again and gets a new `KBC_TOKEN`.
 - The task waits until the new container serves the app, up to five minutes. The next task in the flow can count on the restarted app.
-- The task fails if the app was never deployed. Deploy it first. It also fails if the app was deleted, or if the app fails to start or does not make it in time. A failed restart leaves the app stopped. Use a [condition](/flows/#conditions), such as [Continue on Failure](/flows/#4-continue-on-failure), if the rest of the flow should go on.
+- The task fails if the app has no deployment; it waits for one that is still starting. Deploy the app first. It also fails if the app was deleted, or if the app fails to start or does not make it in time. A failed restart leaves the app stopped. Use a [condition](/flows/#conditions), such as [Continue on Failure](/flows/#4-continue-on-failure), if the rest of the flow should go on.
 
-The flows **Automate** creates use the same task, so each scheduled run restarts the app. Redeploy the app when you change its code or settings. Open sessions may have to reconnect when the new container takes over.
+The flows **Automate** creates use the same task, so each scheduled run restarts the app. People keep using the running container until the new one serves. Redeploy the app when you change its code or settings. Open sessions may have to reconnect when the new container takes over.
 
 In the flow's configuration, the task runs the **Data App Control** component, `keboola.data-app-control`, with the **App ID** from the app's **App Info** panel and no `configId`:
 
