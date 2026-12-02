@@ -1,0 +1,73 @@
+---
+title: Pipedrive
+lastUpdated: 2026-11-27
+slug: 'components/extractors/marketing-sales/pipedrive'
+description: 'Import organizations, persons, deals, activities and pipelines from Pipedrive with an API token and your company domain.'
+redirect_from:
+    - /extractors/marketing-sales/pipedrive/
+---
+
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+import Prereqs from '../../../../../../components/Prereqs.astro';
+
+
+
+The connector calls the [Pipedrive API](https://developers.pipedrive.com/docs/api/v1).
+
+{/* How-to-type page. Source: keboola/connection-docs history; classified 2026-10-13. */}
+
+<Prereqs id="before-you-start" needs={[]} tabs={3}>
+  <li><strong>A Pipedrive API token.</strong> Pipedrive explains <a href="https://pipedrive.readme.io/docs/how-to-find-the-api-token">where to find it</a>. The connector sees what the token's user can see.</li>
+  <li><strong>Your company domain,</strong> the first part of your Pipedrive URL: <code>keboola</code> for `https://keboola.pipedrive.com`.</li>
+  <span slot="cli"><a href="/cli/getting-started/">kbagent</a>, connected to your project. The checks only read.</span>
+</Prereqs>
+
+## Configuration
+[Create a new configuration](/components/configurations/#create-a-configuration) of the **Pipedrive** connector.
+
+To configure this connector, you need to provide an **API token**. You can get it by clicking the *Get API Token* link. 
+Then enter your **company domain**.
+
+![Screenshot - Pipedrive configuration](/components/extractors/marketing-sales/pipedrive/pipedrive-1.png)
+
+To configure what data you want to extract, select one of the configuration templates. 
+There are two templates available:
+
+- **Basic** -- downloads organizations, persons, users, deals, pipelines, activities, stages, etc.
+- **Extended** -- downloads the same objects with additional fields.
+
+When done, **save** the configuration. You can also [switch to the JSON editor](/components/extractors/generic-extractor/#template-mode).
+
+**Important:** Data is always imported incrementally.
+
+Click **Run Component**.
+
+**Check:**
+
+<Tabs syncKey="howto">
+<TabItem label="Prompt">
+
+```text title="Prompt" wrap
+Did the latest job of my Pipedrive configuration succeed, and which tables did it load, such as organizations, persons and deals, with row counts?
+```
+
+Kai only reads here, so it asks for no approval, and its answer links to what it found in your project.
+
+</TabItem>
+<TabItem label="UI">
+
+The job ends with status **Success** and Storage has tables such as `organizations`, `persons`, `users`,
+`deals`, `pipelines`, `activities` and `stages`.
+
+</TabItem>
+<TabItem label="CLI / API">
+
+```bash
+kbagent job list --component-id keboola.ex-pipedrive --config-id 123456789 --limit 1
+kbagent storage tables
+```
+
+Replace `123456789` with your configuration ID: `status` shows whether the job succeeded, and the tables it loaded have the latest `last_import_date`, with their rows in `rows_count`.
+
+</TabItem>
+</Tabs>

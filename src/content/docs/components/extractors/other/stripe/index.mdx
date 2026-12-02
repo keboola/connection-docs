@@ -1,0 +1,71 @@
+---
+title: Stripe
+lastUpdated: 2026-11-27
+slug: 'components/extractors/other/stripe'
+description: 'Import almost all Stripe data, or only charges, through the Stripe API with an API token, using a configuration template with full load.'
+redirect_from:
+    - /extractors/other/stripe/
+---
+
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+import Prereqs from '../../../../../../components/Prereqs.astro';
+
+
+
+The connector calls the [Stripe API](https://stripe.com/docs/api).
+
+{/* How-to-type page. Source: keboola/connection-docs history; classified 2026-10-13. */}
+
+<Prereqs id="before-you-start" needs={[]} tabs={3}>
+  <li><strong>A Stripe API key.</strong> A <a href="https://docs.stripe.com/keys/restricted-api-keys">restricted key</a> with <strong>Read</strong> access to the objects you extract (charges, customers, balance, disputes, events, refunds, transfers) is enough; you don't need the full secret key. Create it on the <a href="https://dashboard.stripe.com/apikeys">API keys</a> page.</li>
+  <span slot="cli"><a href="/cli/getting-started/">kbagent</a>, connected to your project. The checks only read.</span>
+</Prereqs>
+
+{/* Checked 2026-11-30: the templates only GET charges, customers, balance/history, disputes, events, refunds and transfers (keboola/components ex-stripe/templates); Stripe docs, Restricted API keys: all Stripe APIs accept restricted keys, and GET needs Read. */}
+
+## Configuration
+[Create a new configuration](/components/configurations/#create-a-configuration) of the **Stripe** connector.
+Enter your API key.
+
+To configure what data you want to extract, you can select one of the configuration templates:
+
+- Only Charges -- FULL LOAD
+- Almost ALL Data -- FULL LOAD
+
+![Screenshot - Stripe Confguration](/components/extractors/other/stripe/stripe-1.png)
+
+When done, **Save** the configuration. 
+
+You can also [switch to the JSON editor](/components/extractors/generic-extractor/#template-mode).
+
+Click **Run Component**.
+
+**Check:**
+
+<Tabs syncKey="howto">
+<TabItem label="Prompt">
+
+```text title="Prompt" wrap
+Did the latest job of my Stripe configuration succeed, and which tables did it load, such as charges, with row counts?
+```
+
+Kai only reads here, so it asks for no approval, and its answer links to what it found in your project.
+
+</TabItem>
+<TabItem label="UI">
+
+The job ends with status **Success** and Storage has a `charges` table. **Almost ALL Data** also adds
+tables for customers, balance history, disputes, events, refunds and transfers.
+
+</TabItem>
+<TabItem label="CLI / API">
+
+```bash
+kbagent job list --component-id keboola.ex-stripe --config-id 123456789 --limit 1
+kbagent storage tables
+```
+
+Replace `123456789` with your configuration ID: `status` shows whether the job succeeded, and the tables it loaded have the latest `last_import_date`, with their rows in `rows_count`.
+
+</TabItem>
+</Tabs>
