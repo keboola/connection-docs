@@ -1,0 +1,154 @@
+---
+title: OneDrive Excel Sheets
+lastUpdated: 2026-11-27
+slug: 'components/writers/storage/onedrive'
+description: 'Write Keboola tables to an Excel worksheet in OneDrive, Office 365 or SharePoint, pick or create the workbook and worksheet, and overwrite or append rows.'
+redirect_from:
+    - /writers/storage/onedrive/
+---
+
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+import Prereqs from '../../../../../../components/Prereqs.astro';
+
+
+
+This data destination connector exports tables from your [Storage tables](/storage/tables) as Excel sheets to 
+[Microsoft OneDrive](https://www.microsoft.com/en-us/microsoft-365/onedrive/online-cloud-storage).
+
+**[Microsoft OneDrive](https://www.microsoft.com/en-us/microsoft-365/onedrive/online-cloud-storage)**
+cloud storage integrates
+**[Office365](https://www.office.com/)**
+and **[SharePoint](https://www.microsoft.com/en-us/microsoft-365/sharepoint/collaboration)** sites,
+so with this connector you can write to any Excel sheet on your personal or business account.
+
+The contents of the sheet can be overwritten or new lines can be added at the end.
+
+
+{/* How-to-type page. Source: keboola/connection-docs history; classified 2026-10-13. */}
+
+<Prereqs id="before-you-start" needs={[]} tabs={3}>
+  <li><strong>A Microsoft account with OneDrive</strong> that you can <a href="/components/authorization/">authorize</a>: a personal account, or a work or school (Office 365) account. To write to a SharePoint site, the account needs access to that site. The connector asks for the Microsoft Graph permissions <code>offline_access</code>, <code>User.Read</code>, <code>Files.ReadWrite.All</code> and <code>Sites.ReadWrite.All</code>. If your organization restricts user consent to apps, a Microsoft Entra admin must approve these permissions before the authorization succeeds.</li>
+  <li><strong>An Excel workbook (XLSX)</strong> to write to, or a path where the connector should <a href="#create-a-new-workbook">create one</a>.</li>
+  <span slot="cli"><a href="/cli/getting-started/">kbagent</a>, connected to your project. The checks only read.</span>
+</Prereqs>
+
+{/* Checked 2026-11-30: https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/configure-user-consent (admin consent); scopes in keboola/components wr-onedrive/src/Auth/RefreshTokenProvider.php:24 */}
+
+## Configuration
+[Create a new configuration](/components/configurations/#create-a-configuration) of the **OneDrive Excel Sheets** data destination connector.  
+Then, click **Authorize Account** to [authorize the configuration](/components/authorization/). 
+
+Click **Add Table** to configure the export.
+
+![Screenshot - Empty configuration](/components/writers/storage/onedrive/onedrive-01.png)
+
+Select a **Table** from your buckets and click **Add Table**.
+
+![Screenshot - Add table popup](/components/writers/storage/onedrive/onedrive-02.png)
+
+**Use the file picker** to list accessible Excel files – workbooks.  
+Alternatively, you can [create a new workbook](#create-a-new-workbook).
+
+![Screenshot - Use file picker](/components/writers/storage/onedrive/onedrive-03.png)
+
+Go through the list and select a file. Click **Open** to confirm the file you want to write to.
+
+![Screenshot - Select file](/components/writers/storage/onedrive/onedrive-04.png)
+
+The target file is specified by **Drive ID** and **File ID**. They are automatically filled in.   
+**File Name** is for your information only and its change doesn't affect functionality.
+
+![Screenshot - Workbook config](/components/writers/storage/onedrive/onedrive-05.png)
+
+Click **Load Worksheets** to select a worksheet from the workbook configured in the previous step.  
+Alternatively, you can [create a new worksheet](#create-a-new-worksheet).
+
+![Screenshot - Empty worksheet config](/components/writers/storage/onedrive/onedrive-06.png)
+
+In the list that appeared, **click the name** of the worksheet you want to set as the target.
+
+![Screenshot - Select worksheet](/components/writers/storage/onedrive/onedrive-07.png)
+
+The worksheet is specified by **Worksheet ID**. It is automatically filled in.   
+**Worksheet Name** is for your information only and its change doesn't affect functionality.
+
+You can check the **Append** checkbox to append new rows after the existing ones;  
+otherwise, the contents of the worksheet will be overwritten.
+
+![Screenshot - Select worksheet](/components/writers/storage/onedrive/onedrive-08.png)
+
+Click **Save** when you're done.
+
+![Screenshot - Select worksheet](/components/writers/storage/onedrive/onedrive-09.png)
+
+Then click **Run Component**.
+
+**Check:**
+
+<Tabs syncKey="howto">
+<TabItem label="Prompt">
+
+```text title="Prompt" wrap
+Did the last job of the OneDrive Excel Sheets data destination configuration my-onedrive-config end with success? Give its end time.
+```
+
+Kai only reads here, so it asks for no approval, and its answer links to what it found in your project.
+
+</TabItem>
+<TabItem label="UI">
+
+The job ends with **Success**, and the worksheet in OneDrive holds the table's
+rows: in place of the old contents, or below them if you checked **Append**.
+
+</TabItem>
+<TabItem label="CLI / API">
+
+```bash
+kbagent job list --component-id keboola.wr-onedrive --limit 1
+```
+
+If you have several configurations, add `--config-id` with yours; the job's `status` shows `success`, and then check the destination as in the UI tab.
+
+</TabItem>
+</Tabs>
+
+## Modify Configuration
+When a table is added to the connector, it is displayed in the list of tables. 
+
+Configured tables are stored as [configuration rows](/components/#configuration-rows).
+
+![Screenshot - Save](/components/writers/storage/onedrive/onedrive-10.png)
+
+Each table has a different setting, but all tables share the same authorization to OneDrive account.
+
+The list shows the row name, and the source table in [Storage](/storage/).
+
+You can **click the row to modify** the configuration.
+
+## Create a New Workbook
+
+You can create a new workbook instead of using the existing one. 
+
+Click **Create Workbook**.
+
+![Screenshot - Create workbook button](/components/writers/storage/onedrive/onedrive-11.png)
+
+Specify the full file **Path** and click **Create**.
+
+![Screenshot - Create workbook popup](/components/writers/storage/onedrive/onedrive-12.png)
+
+**File Name**, **Drive ID**, and **File ID** are automatically filled in.
+
+## Create a New Worksheet
+
+You can create a new worksheet instead of using an existing one.
+
+Click **Create Worksheet**.
+
+![Screenshot - Create worksheet button](/components/writers/storage/onedrive/onedrive-13.png)
+
+Specify the worksheet's **Name** and click **Create**.
+
+![Screenshot - Create worksheet popup](/components/writers/storage/onedrive/onedrive-14.png)
+
+**Worksheet Name**, and **Worksheet ID** are automatically filled in.
