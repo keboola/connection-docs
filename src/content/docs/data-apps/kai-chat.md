@@ -139,10 +139,13 @@ You can change the chat at three levels.
 To change colors or the corner radius, set the design CSS variables on `.kai-chat`. Their values are RGB channels separated by spaces, not hex:
 
 ```css
-.kai-chat {
-  --primary: 31 143 255;
+.kai-chat,
+.kai-chat[data-theme='dark'] {
+  --primary: 234 88 12;
 }
 ```
+
+Put the rule in a stylesheet imported after `@keboola/kai-app-chat/styles.css`; otherwise the chat keeps its default color. The second selector applies the color in dark mode too. For a different color in each mode, write a separate rule for each selector.
 
 The chat uses your app's `--font-sans` CSS variable when the app defines one, otherwise Inter.
 
@@ -239,7 +242,7 @@ The **Kai in the app** setting says why. If it says "This project doesn't allow 
 
 The backend no longer knows the chat. It was started in another browser, the cookie was cleared, the browser has started 5 newer chats since, or the app was deployed again.
 
-When this happens on page load, the chat starts a new chat by itself. Only a chat lost while the tab is open shows an error. The visitor then starts a new chat with **New chat**.
+When this happens on page load, the chat starts a new chat by itself. Only a chat lost while the tab is open shows an error. The error has no button: the visitor starts a new chat with the pencil icon (**New chat**) in the chat's header.
 
 If you build your own UI, create chats one at a time. When two new chats are created at the same moment, the browser keeps only the second, and the first answers 404.
 
