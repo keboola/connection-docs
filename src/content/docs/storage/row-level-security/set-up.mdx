@@ -31,6 +31,12 @@ Row-level and column-level security is in free public beta until 28 February 202
 
 A project admin opens **Project settings → Features**, finds `row-level-security` and turns it on. During the beta you do this yourself.
 
+:::caution[It applies to the whole project]
+The feature is not only for Data Apps. With it on, [Kai](/kai/) in the Keboola UI and the [MCP Server](/ai/mcp-server/) read only the tables a policy allows, and that includes project administrators. A table without a policy disappears from table lists and search, and a query on it is refused, so Kai may say that the table does not exist.
+
+Give every table that Kai and the MCP Server should keep reading a policy, either before you turn the feature on (with the Keboola CLI or the API) or right after it (in **Data access**) with a rule that selects them: `"*"` (every identified reader, see [A table everyone may read](/storage/row-level-security/policy-reference/#a-table-everyone-may-read)) or `keboola|<administrator ID>`. A rule by group does not match them, because their groups are unknown. See [Who a rule selects](/storage/row-level-security/policy-reference/#who-a-rule-selects). The other way back is to turn the feature off again.
+:::
+
 **Result:** The project has the `row-level-security` feature. It unlocks:
 
 - **Data access** in Project settings, where you write row policies.
