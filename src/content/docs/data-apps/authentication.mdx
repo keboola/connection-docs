@@ -247,7 +247,7 @@ How Keboola checks it:
 
 - Your provider must put a `groups` claim in the ID token, as a list of strings. Keboola reads only a claim with this exact name. If the ID token has none, Keboola asks the provider's `userinfo` endpoint for it.
 - A user in at least one of the listed groups gets in. The values must match the claim exactly, including case.
-- A user in none of them gets **Access denied** (HTTP 403). So does every user if the provider sends no `groups` claim. The page offers **Sign in with a different account**.
+- A user in none of them gets **Access denied** (HTTP 403). So does every user if the provider sends no `groups` claim. The page says which of the two happened and offers **Sign in with a different account**.
 - An empty field lets in any user the provider signs in.
 - Keboola asks for the `groups` scope only if the provider lists it under `scopes_supported` in its discovery document (`/.well-known/openid-configuration`). Most providers send the claim without that scope once you set it up on their side.
 - The restriction adds to what the provider already enforces, such as assignment in Entra ID or Okta. A user has to pass both.
@@ -379,7 +379,7 @@ Restrict access to your app using GitLab OAuth. Users authenticate via their Git
 | Field | Description | Example |
 |---|---|---|
 | **Groups** | Only members of these groups can access the app. Use the URL path, not the display name. Separate multiple groups with commas. | `my-org/data-team` |
-| **Projects** | Restrict access to members of these projects. Format: `namespace/project-slug`. To require a minimum role in the project, add its access level: `namespace/project-slug=30` lets in Developer and above. | `my-org/analytics-app` |
+| **Projects** | Restrict access to members of these projects. Format: `namespace/project-slug`. Without a level, Reporter and above get in. To require another minimum role, add its access level (10 Guest, 20 Reporter, 30 Developer, 40 Maintainer): `namespace/project-slug=30` lets in Developer and above. | `my-org/analytics-app` |
 
 ### Setup instructions
 
