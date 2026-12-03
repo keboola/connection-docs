@@ -1,6 +1,6 @@
 ---
 title: Troubleshooting
-lastUpdated: 2026-10-08
+lastUpdated: 2026-12-03
 slug: 'data-apps/troubleshooting'
 description: "What to do when a Keboola app doesn't start, doesn't behave, or won't let people in: where the evidence is, the usual causes, and the fix for each."
 ---
@@ -55,7 +55,8 @@ Most app problems fall into a handful of patterns. Find where the evidence is fi
 
 - **Basic (Password):** once the app is deployed, copy the password from the **Password** field in the **App access** card on the app's **Overview** tab, or click **Open** in the header of its configuration page and copy it from the dialog. If the card asks you to start or redeploy the app instead, do that first; it generates the password.
 - **OIDC:** the Google, Entra, Okta and Auth0 tabs on [Authentication](/data-apps/authentication/) each end with an "If sign-in fails" list covering that provider's error texts, redirect-URI mismatches, and audience settings.
-- **GitHub, GitLab, JumpCloud:** each has its own required fields and its own optional restrictions, which are the first thing to check when the right person is turned away. GitHub filters by organization, team, repository and allowed users; GitLab by group, project and allowed roles; JumpCloud by allowed roles. All three are in their sections of [Authentication](/data-apps/authentication/).
+- **Access denied (403) after a successful sign-in:** the app has **Allowed Roles** set, and the user passed the provider but not the group check. Either the provider sends no `groups` claim, or the claim has none of the listed values. If everyone is denied, the claim is usually missing: set it up in the provider as in [Limit sign-in to groups](/data-apps/authentication/#limit-sign-in-to-groups-allowed-roles). If only some people are denied, compare their groups with the field: spelling and case must match, and Entra ID needs group object IDs, not names. An Entra ID user in more than 200 groups gets no claim at all. Azure OIDC, Okta, Auth0 and Generic OIDC have the field; Google SSO doesn't. With Auth0, leave it empty: Auth0 can't send a `groups` claim, so the field denies everyone.
+- **GitHub, GitLab, JumpCloud:** each has its own required fields and its own optional restrictions, which are the first thing to check when the right person is turned away. GitHub filters by organization, team, repository and allowed users; GitLab by group and project; JumpCloud by allowed roles. All three are in their sections of [Authentication](/data-apps/authentication/).
 - **Nobody can get in after you changed the authentication settings:** the change takes effect on the next start. Click **Redeploy** (running app) or **Start** (stopped or sleeping app).
 
 ## Sleeping and waking
