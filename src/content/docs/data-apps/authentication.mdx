@@ -224,7 +224,7 @@ Pick your provider:
     - "Callback URL Mismatch" on an Auth0 error page, with a line reading "`{URL}` is not in the list of allowed callback URLs" — the URL in **Allowed Callback URLs** differs from the app's callback URL. Fix it under **Settings → Application URIs**.
     - Issuer mismatch or discovery error when the app starts the sign-in — the **Issuer URL** must match the `issuer` in Auth0's discovery document character for character: `https://`, your Auth0 domain, trailing slash.
     - Users of one connection can't sign in — that connection isn't enabled for this application. Turn it on under the application's **Connections** tab.
-    - Everyone gets **Access denied** right after signing in — **Allowed Roles** is filled in. Auth0 can't send the `groups` claim it needs; clear the field, save, and redeploy.
+    - Everyone gets **Access denied** right after signing in — the app still has allowed roles from an earlier version of the form or from the API. Auth0 can't send the `groups` claim they need. Open the app's **Authentication** settings, paste the **Client secret** again, and click **Save**: the Auth0 form saves no roles. Then redeploy.
     *Checked against Auth0's documentation on 2026-09-23. Not yet walked through a live tenant, so check the menu names as you go.*
   </TabItem>
   <TabItem label="Another provider">
@@ -241,7 +241,7 @@ Pick your provider:
 
 ### Limit sign-in to groups (Allowed Roles)
 
-By default, anyone your provider signs in can open the app. To let in only members of some groups, fill in **Allowed Roles**. The **Azure OIDC**, **Okta**, **Auth0** and **Generic OIDC** options have it, below their other fields. **Google SSO** has no such field. Type a group value and press **Enter**; repeat for each group.
+By default, anyone your provider signs in can open the app. To let in only members of some groups, fill in **Allowed Roles**. The **Azure OIDC**, **Okta** and **Generic OIDC** options have it, below their other fields. **Google SSO** and **Auth0** have no such field. Type a group value and press **Enter**; repeat for each group.
 
 How Keboola checks it:
 
@@ -292,7 +292,7 @@ Set up the claim and pick the values for your provider:
     Enter the Okta group names in **Allowed Roles**, as they appear under **Directory → Groups**.
   </TabItem>
   <TabItem label="Auth0">
-    Leave **Allowed Roles** empty with Auth0. Auth0 doesn't let you add a claim named `groups` to a token: the name is on its list of restricted claims, and an Action that sets it is ignored without an error. Keboola then gets no `groups` claim and denies every user.
+    The **Auth0** option has no **Allowed Roles**. Auth0 doesn't let you add a claim named `groups` to a token: the name is on its list of restricted claims, and an Action that sets it is ignored without an error. Keboola would get no `groups` claim and deny every user.
 
     Restrict access in Auth0 instead:
 
@@ -324,7 +324,7 @@ The change takes effect when the app next starts: click **Redeploy** for a runni
 | **Google Cloud** | Google SSO | Nothing; the issuer `https://accounts.google.com` is preset | Not available |
 | **Microsoft Entra ID** | Azure OIDC | **Tenant ID**; Keboola derives the issuer `https://login.microsoftonline.com/<tenant ID>/v2.0` | Group object IDs |
 | **Okta** | Okta | **Domain/Org URL**: `https://<yourOktaDomain>/oauth2/default` | Okta group names |
-| **Auth0** | Auth0 | **Issuer URL**: `https://<yourAuth0Domain>/` | Leave empty; restrict in Auth0 |
+| **Auth0** | Auth0 | **Issuer URL**: `https://<yourAuth0Domain>/` | Not available; restrict in Auth0 |
 | Any other | Generic OIDC | **Issuer URL** from the provider; **Logout URL** optional | Values of the `groups` claim |
 
 `<yourOktaDomain>` and `<yourAuth0Domain>` are your tenant hosts, for example `acme.okta.com` or `acme.us.auth0.com`.
