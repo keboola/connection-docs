@@ -16,7 +16,7 @@ project in Keboola. Having a project is not strictly necessary, but it helps: yo
 You can apply for one if you do not belong to a company that already has a Keboola project, you will
 use it fairly rather than for production, and you stay active in the development.
 
-Once you [register](/extend/component/tutorial/#before-you-start) (and join a vendor) in the
+Once you [register](/extend/component/tutorial/#get-a-developer-portal-account) (and join a vendor) in the
 [Developer Portal](https://components.keboola.com/), you will gain access to a development project. If you
 don't have one, or need a development project for other reasons, [send us an email](mailto:support@keboola.com).
 Not into creative writing? Feel free to use our template:

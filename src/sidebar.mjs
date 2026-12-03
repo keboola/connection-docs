@@ -666,6 +666,7 @@ export const sidebar = [
             items: [
               { slug: "data-apps/getting-started" },
               { slug: "data-apps/build-locally" },
+              { slug: "data-apps/kai-chat" },
             ],
           },
           {
@@ -724,6 +725,7 @@ export const sidebar = [
       { slug: "ai/ai-kit" },
       { slug: "ai/mcp-server" },
       { slug: "ai/semantic-layer" },
+      { slug: "ai/docs-for-agents" },
     ],
   },
   {

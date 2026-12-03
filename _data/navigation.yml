@@ -881,6 +881,8 @@ items:
                 title: With Kai
               - url: /data-apps/build-locally/
                 title: Locally
+              - url: /data-apps/kai-chat/
+                title: Add a Kai chat
           - title: Run & share
             items:
               - url: /data-apps/authentication/
@@ -951,6 +953,9 @@ items:
 
       - url: /ai/semantic-layer/
         title: Semantic Layer
+
+      - url: /ai/docs-for-agents/
+        title: Use these docs with your AI agent
 
   - title: Develop and integrate
     collapsed: false
