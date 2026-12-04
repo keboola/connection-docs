@@ -50,7 +50,7 @@ Your app's **Overview** tab tells you which way it runs. An app with a Keboola-m
 
 **Your own repository.** Point the app at a repository you host, on GitHub, GitLab, or any Git server, and Keboola clones it on every deploy. You develop wherever you like, with your own editor and review process, and with coding assistants such as Claude Code (see [Build an app locally](/data-apps/build-locally/#with-an-ai-agent)). The Kai builder and its live preview aren't part of this path; you push a change and redeploy the app. Your repository has to follow a small layout contract so Keboola knows how to start it; the app-building skill's [reference](https://github.com/keboola/ai-kit/blob/main/plugins/dataapp-developer/skills/dataapp-development/references/python-js-apps.md) spells it out, and [Build locally](/data-apps/build-locally/) covers developing and syncing your own repository; deploying and running it from a terminal with `kbagent data-app` is on [Operate and update an app](/data-apps/operate/).
 
-Which kind of repository an app uses is decided when the app is created. Everything after the code is the same on both paths: the same runtime, the same [authentication](/data-apps/authentication/) options, the same App URL, deploy, redeploy, sleep, and logs.
+You can move an app from a Keboola-managed repository to your own later: see [Move the app to your own repository](/data-apps/operate/#move-the-app-to-your-own-repository). Everything after the code is the same on both paths: the same runtime, the same [authentication](/data-apps/authentication/) options, the same App URL, deploy, redeploy, sleep, and logs.
 
 | | A Keboola-managed repository | Your own repository |
 |---|---|---|
