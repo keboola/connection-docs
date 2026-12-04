@@ -79,8 +79,8 @@ Before you start:
    kbagent data-app git-change --project <alias> --app-id <id> --git-repo <your-repository-url> --git-branch main --git-auth organization --dry-run
    ```
 
-   `--dry-run` only shows the change. Run the command again without it to save. `--git-auth organization` is for GitHub with organization authentication. For a token use `--git-pat-env`, `--git-pat-file` or `--git-pat-stdin`; for an SSH key, `--git-ssh-key-file` or `--git-ssh-key-env`. `--yes` skips the confirmation.
-5. Deploy the app: click **Redeploy**, or run `kbagent data-app deploy --project <alias> --app-id <id> --wait`. Adding `--deploy` to the `git-change` command does this in one step. The app now runs the code from your repository.
+   `--dry-run` only shows the change. Run the command again without it to save. `--git-auth organization` is for GitHub with organization authentication; `--git-auth none` is for a public repository. For a token, pass `--git-username` and one of `--git-pat-env`, `--git-pat-file` or `--git-pat-stdin`. For an SSH key, pass `--git-ssh-key-file` or `--git-ssh-key-env` alone. These replace `--git-auth`. `--yes` skips the confirmation.
+5. Deploy the app: click **Redeploy**, or run `kbagent data-app deploy --project <alias> --app-id <id> --wait`. Adding `--deploy` to the `git-change` command does this in one step, after a real change. The app now runs the code from your repository.
 
 {/* VERIFY(Jakub Kotek): the name and place of the UI action for AJDA-3847 once it ships. */}
 
