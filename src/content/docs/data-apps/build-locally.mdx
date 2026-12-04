@@ -214,7 +214,7 @@ To add the skill to an agent by hand, download it below. The download is a copy 
 
 <a class="skill-download-btn" href="/data-apps/keboola-dataapp-development-skill.zip" download="keboola-dataapp-development-skill.zip">⬇ Download the app-building skill (with templates)</a>
 
-{/* The zip is a snapshot of keboola/ai-kit commit 3067483 (branch of keboola/ai-kit#194), folder plugins/dataapp-developer/skills/dataapp-development (built 2026-12-04). VERIFY(Michal Ševčík): whether the UI's Download Skill serves the whole folder or only SKILL.md. */}
+{/* The zip is a snapshot of keboola/ai-kit commit 99fe8ba (branch of keboola/ai-kit#194), folder plugins/dataapp-developer/skills/dataapp-development (built 2026-12-04). VERIFY(Michal Ševčík): whether the UI's Download Skill serves the whole folder or only SKILL.md. */}
 
 ![The Create Python / JS App dialog, with a "Build Apps faster with AI" panel offering Download Skill and View on GitHub](/data-apps/python-js-ai-skill.png)
 
@@ -283,8 +283,6 @@ kbagent creates the app with a Keboola-managed repository, and you push your cod
    ```bash
    kbagent data-app git-change --project <alias> --app-id <id> --managed
    ```
-
-   {/* VERIFY(AJDA-3848 owner): that `git-change --managed` on an app that is already on its managed repository writes the missing git block (the API puts the managed URL back; the CLI's "Nothing changed" case must not skip it). */}
 
 6. Deploy, then print the app's URL:
 
