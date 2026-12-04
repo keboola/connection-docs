@@ -88,13 +88,23 @@ After the move:
 
 - **Kai.** The Kai builder, live preview and drafts work only with a Keboola-managed repository, or with a GitHub repository that uses [organization authentication](/management/organization/#connect-github). An app on any other repository loses them.
 - **Changes.** Push to the branch you set, then **Redeploy**, as in [Ship a code change](#ship-a-code-change).
-- **Don't edit the configuration by hand.** Change the repository with this action. A hand edit can leave the repository, its sign-in and the app's managed-repository flag out of step, and the deploy then fails.
+- **Don't edit the configuration by hand.** See [Change the repository, branch or sign-in](#change-the-repository-branch-or-sign-in).
 
 If the switch is refused, the message says why. An open draft, a repository or branch Keboola can't read, and another change running at the same time (wait a moment and try again) are the usual causes.
 
+## Change the repository, branch or sign-in
+
+Make every Git change to an app through the repository action: the repository URL, switching between a Keboola-managed and your own repository, the branch, the entrypoint, and the sign-in (organization authentication, token or SSH key). Use the action in the app's page, or `kbagent data-app git-change`, or the `change_data_app_git_repository` tool of the Keboola MCP server. Don't edit the Git section of the app's configuration, in the JSON editor or with `kbagent config update`. The action checks that Keboola can read the repository, keeps the managed repository's credentials consistent and locks the app while it changes, and a hand edit can leave the repository, its sign-in and the managed-repository flag out of step so that the deploy fails.
+
+```bash
+kbagent data-app git-change --project <alias> --app-id <id> --git-repo <repository-url> --git-branch <branch> --git-auth organization
+```
+
+For a token, pass `--git-username` and one of `--git-pat-env`, `--git-pat-file` or `--git-pat-stdin` instead of `--git-auth`; for an SSH key, `--git-ssh-key-file` or `--git-ssh-key-env`. `--dry-run` shows the change without saving it. A change takes effect at the next deploy.
+
 ## Change settings
 
-Authentication, secrets, environment variables and the Git branch are edited on the app's page; the backend size and the inactivity timeout are set in the deploy wizard ([pay-as-you-go](/management/payg-project/) projects have no backend size field). Nothing you edit on the page takes effect until the app runs again, so after saving click **Redeploy** on a running app or **Start** on a stopped or sleeping one. **Redeploy** opens the wizard with the current backend version, backend size and inactivity timeout in a collapsed **Deploy settings** section; keep them unless you mean to change them. **Start** skips the wizard and uses the saved values, unless Kai has undeployed drafts of the app. To change the size or timeout of a stopped or sleeping app, start it, then redeploy.
+Authentication, secrets and environment variables are edited on the app's page, and the Git repository, branch and sign-in are changed as in [Change the repository, branch or sign-in](#change-the-repository-branch-or-sign-in); the backend size and the inactivity timeout are set in the deploy wizard ([pay-as-you-go](/management/payg-project/) projects have no backend size field). Nothing you edit on the page takes effect until the app runs again, so after saving click **Redeploy** on a running app or **Start** on a stopped or sleeping one. **Redeploy** opens the wizard with the current backend version, backend size and inactivity timeout in a collapsed **Deploy settings** section; keep them unless you mean to change them. **Start** skips the wizard and uses the saved values, unless Kai has undeployed drafts of the app. To change the size or timeout of a stopped or sleeping app, start it, then redeploy.
 
 Secrets deserve one note: after you save one, the field is masked, and revealing it shows an encrypted value starting with `KBC::ProjectSecure`. That's the secret stored [encrypted](/extend/encryption/), not a replacement, and the rest of the prefix depends on which cloud your stack runs on. To rotate it, paste the new value over the encrypted one and redeploy. How secret names become environment variables: [Secrets](/data-apps/reference/#secrets).
 
