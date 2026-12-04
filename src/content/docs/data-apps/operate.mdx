@@ -73,7 +73,7 @@ Before you start:
    git push --mirror <your-repository-url>
    ```
 
-4. Change the app's repository. In the app's page, use the action that changes the repository, or run `kbagent data-app git-change`. Keboola checks that it can read the repository and the branch before it saves anything.
+4. Change the app's repository. On the app's page, click **Use your own Git repository**. It is shown only for an app with a Keboola-managed repository. The dialog repeats the copy steps, then asks for the repository, the branch and the sign-in. Or run `kbagent data-app git-change`. Keboola checks that it can read the repository and the branch before it saves anything.
 
    ```bash
    kbagent data-app git-change --project <alias> --app-id <id> --git-repo <your-repository-url> --git-branch main --git-auth organization --dry-run
@@ -81,8 +81,6 @@ Before you start:
 
    `--dry-run` only shows the change. Run the command again without it to save. `--git-auth organization` is for GitHub with organization authentication; `--git-auth none` is for a public repository. For a token, pass `--git-username` and one of `--git-pat-env`, `--git-pat-file` or `--git-pat-stdin`. For an SSH key, pass `--git-ssh-key-file` or `--git-ssh-key-stdin` alone. These replace `--git-auth`. `--yes` skips the confirmation.
 5. Deploy the app: click **Redeploy**, or run `kbagent data-app deploy --project <alias> --app-id <id> --wait`. Adding `--deploy` to the `git-change` command does this in one step, after a real change. The app now runs the code from your repository.
-
-{/* VERIFY(Jakub Kotek): the name and place of the UI action for AJDA-3847 once it ships. */}
 
 After the move:
 
@@ -94,7 +92,7 @@ If the switch is refused, the message says why. An open draft, a repository or b
 
 ## Change the repository, branch or sign-in
 
-Make every Git change to an app through the repository action: the repository URL, switching between a Keboola-managed and your own repository, the branch, the entrypoint, and the sign-in (organization authentication, token or SSH key). Use the action in the app's page, or `kbagent data-app git-change`, or the `change_data_app_git_repository` tool of the Keboola MCP server. Don't edit the Git section of the app's configuration, in the JSON editor or with `kbagent config update`. The action checks that Keboola can read the repository, keeps the managed repository's credentials consistent and locks the app while it changes, and a hand edit can leave the repository, its sign-in and the managed-repository flag out of step so that the deploy fails.
+Make every Git change to an app through the repository change: the repository URL, switching between a Keboola-managed and your own repository, the branch, the entrypoint, and the sign-in (organization authentication, token or SSH key). In the app's page, an app with a Keboola-managed repository has **Use your own Git repository**, and an app on your own repository has the **Git Repository** card, which saves through the same check. Moving an app from your own repository back to a Keboola-managed one is not in the page yet: use `kbagent data-app git-change --managed` or the `change_data_app_git_repository` tool of the Keboola MCP server. Both also change a repository, branch or sign-in from a terminal or an agent: `kbagent data-app git-change`. Don't edit the Git section of the app's configuration, in the JSON editor or with `kbagent config update`. The action checks that Keboola can read the repository, keeps the managed repository's credentials consistent and locks the app while it changes, and a hand edit can leave the repository, its sign-in and the managed-repository flag out of step so that the deploy fails.
 
 ```bash
 kbagent data-app git-change --project <alias> --app-id <id> --git-repo <repository-url> --git-branch <branch> --git-auth organization
