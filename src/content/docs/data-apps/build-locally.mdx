@@ -214,7 +214,7 @@ To add the skill to an agent by hand, download it below. The download is a copy 
 
 <a class="skill-download-btn" href="/data-apps/keboola-dataapp-development-skill.zip" download="keboola-dataapp-development-skill.zip">⬇ Download the app-building skill (with templates)</a>
 
-{/* The zip is a snapshot of keboola/ai-kit commit e2f666a, folder plugins/dataapp-developer/skills/dataapp-development (built 2026-12-03). VERIFY(Michal Ševčík): whether the UI's Download Skill serves the whole folder or only SKILL.md. */}
+{/* The zip is a snapshot of keboola/ai-kit commit 96589bb (branch of keboola/ai-kit#194), folder plugins/dataapp-developer/skills/dataapp-development (built 2026-12-04). VERIFY(Michal Ševčík): whether the UI's Download Skill serves the whole folder or only SKILL.md. */}
 
 ![The Create Python / JS App dialog, with a "Build Apps faster with AI" panel offering Download Skill and View on GitHub](/data-apps/python-js-ai-skill.png)
 
@@ -334,7 +334,7 @@ If the app still reads no data, or you didn't create it with kbagent, Storage Ac
 
 ## Change the app later
 
-If an agent built the app, ask it for the change. It pushes to the same repository and deploys again, and the app restarts on each deploy. To edit the code in a Keboola-managed repository yourself, clone it from `kbagent data-app git-repo` with a fresh token from `git-credentials-create`, clearing Git's credential helper as in steps 3 and 4 of [From a terminal](#from-a-terminal): `git -c credential.helper= clone <https-url>`. With your own repository, push to the connected branch and **Redeploy**, as in [Sync to your project](#sync-to-your-project).
+If an agent built the app, ask it for the change. It pushes to the same repository and deploys again, and the app restarts on each deploy. To edit the code in a Keboola-managed repository yourself, clone it from `kbagent data-app git-repo` with a fresh token from `git-credentials-create`, clearing Git's credential helper as in steps 3 and 4 of [From a terminal](#from-a-terminal): `git -c credential.helper= clone <https-url>`. With your own repository, push to the connected branch and **Redeploy**, as in [Sync to your project](#sync-to-your-project). To move an app from the managed repository to your own, see [Move the app to your own repository](/data-apps/operate/#move-the-app-to-your-own-repository).
 
 Stopping and waking the app, secrets, settings and deleting are in [Operate and update an app](/data-apps/operate/). kbagent's `data-app` commands don't cover drafts or copying an app, and `kbagent data-app deploy --config-version` runs an older configuration for one deploy without restoring it. Drafts, copying and a real [rollback](/data-apps/operate/#see-what-changed-and-go-back) happen in the Keboola UI.
 
