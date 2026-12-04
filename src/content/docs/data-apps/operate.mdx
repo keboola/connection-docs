@@ -73,8 +73,14 @@ Before you start:
    git push --mirror <your-repository-url>
    ```
 
-4. Change the app's repository. In the app's page, use the action that changes the repository, or run `kbagent data-app git-change`, which takes the new repository, the branch and the way Keboola signs in to it (`kbagent data-app git-change --help` lists them). Keboola checks that it can read the repository and the branch before it saves anything.
-5. Deploy the app: click **Redeploy**, or run `kbagent data-app deploy --project <alias> --app-id <id> --wait`. The app now runs the code from your repository.
+4. Change the app's repository. In the app's page, use the action that changes the repository, or run `kbagent data-app git-change`. Keboola checks that it can read the repository and the branch before it saves anything.
+
+   ```bash
+   kbagent data-app git-change --project <alias> --app-id <id> --git-repo <your-repository-url> --git-branch main --git-auth organization --dry-run
+   ```
+
+   `--dry-run` only shows the change. Run the command again without it to save. `--git-auth organization` is for GitHub with organization authentication. For a token use `--git-pat-env`, `--git-pat-file` or `--git-pat-stdin`; for an SSH key, `--git-ssh-key-file` or `--git-ssh-key-env`. `--yes` skips the confirmation.
+5. Deploy the app: click **Redeploy**, or run `kbagent data-app deploy --project <alias> --app-id <id> --wait`. Adding `--deploy` to the `git-change` command does this in one step. The app now runs the code from your repository.
 
 {/* VERIFY(Jakub Kotek): the name and place of the UI action for AJDA-3847 once it ships. */}
 
