@@ -1,6 +1,6 @@
 # kbagent command reference
 
-Generated from kbagent v1.4.1 by `scripts/gen_command_reference.py`.
+Generated from kbagent v1.4.2 by `scripts/gen_command_reference.py`.
 Derived from the CLI's own command tree -- do not edit by hand.
 
 ## Global options
@@ -1282,6 +1282,7 @@ Upload a CSV (or gzipped CSV) file into a storage table.
 | `--enclosure` `<str>` |  | CSV value enclosure character (default: '"')' |
 | `--auto-create` / `--no-auto-create` |  | Auto-create bucket and table if they don't exist (default: on). Columns are inferred as STRING from the CSV header row. |
 | `--branch` `<int>` |  | Dev branch ID (defaults to active branch if set via 'branch use') |
+| `--import-method` `<auto|single_statement|multi_statement>` |  | How a Snowflake import writes the table. auto (default): the platform default, nothing is sent. single_statement: one MERGE (incremental) or INSERT OVERWRITE (full). multi_statement: a deduplication table and separate statements. Snowflake only: another value than auto on another backend is refused (INVALID_ARGUMENT, exit 2) and nothing is imported. |
 | `--wait` / `--no-wait` |  | Wait for the Storage import job to finish. Default: wait. --no-wait returns as soon as the job is queued and prints its job ID; follow it with `storage job-detail --wait`. The upload of the file itself is always awaited. |
 | `--timeout` `<float>` |  | Seconds to wait for the import job. Default: 600. On timeout the import keeps running server-side; the error names its job ID. |
 | `--progress` |  | Always report transfer progress on stderr (percent, speed, elapsed, ETA), also with --json and without a terminal: a bar on a terminal, otherwise one line every 10s. stdout is untouched. |
@@ -1455,6 +1456,7 @@ Load a Storage File into a table.
 | `--delimiter` `<str>` |  | CSV column delimiter |
 | `--enclosure` `<str>` |  | CSV value enclosure character |
 | `--branch` `<int>` |  | Dev branch ID (defaults to active branch if set via 'branch use') |
+| `--import-method` `<auto|single_statement|multi_statement>` |  | How a Snowflake import writes the table. auto (default): the platform default, nothing is sent. single_statement: one MERGE (incremental) or INSERT OVERWRITE (full). multi_statement: a deduplication table and separate statements. Snowflake only: another value than auto on another backend is refused (INVALID_ARGUMENT, exit 2) and nothing is imported. |
 | `--wait` / `--no-wait` |  | Wait for the Storage import job to finish. Default: wait. --no-wait returns as soon as the job is queued and prints its job ID; follow it with `storage job-detail --wait`. The upload of the file itself is always awaited. |
 | `--timeout` `<float>` |  | Seconds to wait for the import job. Default: 600. On timeout the import keeps running server-side; the error names its job ID. |
 
@@ -1589,6 +1591,20 @@ Convert legacy KBC.column.* descriptions to the native definition endpoint.
 | `--dry-run` |  | Show what would be migrated without writing |
 | `--yes` / `-y` |  | Skip confirmation prompt |
 | `--branch` `<int>` |  | Dev branch ID (defaults to active branch if set via 'branch use') |
+
+### `kbagent storage clustering-set`
+
+Set or remove the clustering of a BigQuery table in place (waits for the job).
+
+| Option | Required | Description |
+|---|---|---|
+| `--project` / `-p` `<str>` |  | Project alias or ID (default: KBAGENT_PROJECT, then the active project, then the sole project) |
+| `--table-id` `<str>` | yes | Table ID (e.g. 'in.c-bucket.table') |
+| `--clustering-field` `<str>` |  | Column to cluster by, in order (BigQuery, 1 to 4). Repeatable. Replaces the current clustering. |
+| `--clear` |  | Remove the clustering. Mutually exclusive with --clustering-field. |
+| `--branch` `<int>` |  | Dev branch ID (defaults to active branch; 0 is production) |
+| `--dry-run` |  | Show the current and the requested clustering without writing |
+| `--timeout` `<float>` |  | Seconds to wait for the storage job (default 60). On timeout the job KEEPS RUNNING server-side -- kbagent stops watching, it does not cancel. |
 
 ### `kbagent storage job-detail`
 
