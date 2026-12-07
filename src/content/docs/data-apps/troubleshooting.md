@@ -1,6 +1,6 @@
 ---
 title: Troubleshooting
-lastUpdated: 2026-12-03
+lastUpdated: 2026-12-04
 slug: 'data-apps/troubleshooting'
 description: "What to do when a Keboola app doesn't start, doesn't behave, or won't let people in: where the evidence is, the usual causes, and the fix for each."
 ---
