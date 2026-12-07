@@ -1,6 +1,6 @@
 ---
 title: Add a Kai chat to your app
-lastUpdated: 2026-12-02
+lastUpdated: 2026-12-03
 slug: 'data-apps/kai-chat'
 description: 'Give the visitors of your Python/JS app a ready-made Kai chat: turn on Kai in the app, mount the server relay, render the chat component, and know what Kai can read.'
 ---
@@ -40,7 +40,7 @@ Each deploy gives the app its own Kai token, valid for 90 days. The platform put
 
 If Kai can't be turned on, the setting says why, for example "Kai needs Storage access. Turn it on first."
 
-In an app with a Keboola-managed repository, **Set up with Kai** under the setting opens the Builder and asks Kai to check or add the app's chat.
+In an app with a Keboola-managed repository, **Set up with Kai** under the setting opens the Builder and asks Kai to check or add the app's chat, then show it working in the draft's [Preview](/data-apps/getting-started/#step-4--preview-the-draft-and-refine-it). The chat works there before you publish: when the draft starts, it gets a Kai token of its own, the same way a deploy does. The token is revoked when the draft is deleted.
 
 ## 2. Mount the relay on the backend
 
