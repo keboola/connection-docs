@@ -206,18 +206,32 @@ A table created with a tag, or a column added with one, carries the tag before a
 
 ### Errors
 
-A refused request changes nothing, except where a row below says otherwise.
+A refused request changes nothing, except where an item below says otherwise.
 
-| Error | What it means | What to do |
-|---|---|---|
-| `storage.policyTags.unknownTag` | The tag is not in the backend's taxonomy, or it no longer exists there. | Choose a tag from the taxonomy. The picker reloads its list. |
-| `storage.policyTags.readerMissing` | The taxonomy enforces fine-grained access and the project cannot read data that the tag protects. The error names the tag, the columns and the project's service account. | Ask the owner of the taxonomy to grant the project the Fine-Grained Reader role, as described in [Fine-grained access](#fine-grained-access). |
-| `storage.policyTags.assignmentNotAvailable` | Tags cannot be set here. Either the backend is not enabled or the project does not have the feature, or the table is an alias, a view or a table in an external bucket. | Ask Keboola to turn the feature on. For an alias, set the tag on its source table. For a view, set it on the tables the view reads. For an external bucket, set it in BigQuery. |
-| `storage.policyTags.unrepresentable` | Keboola cannot tag this column. On a change of an existing column, the column carries several tags or a tag on a nested field. On a change or when a column is added, the column is a `RECORD` column. | Change the tags in BigQuery. A `RECORD` column cannot take a tag. |
-| `storage.policyTags.existenceNotVerified` | Keboola could not check the tag, or one of its parent tags, with Google Data Catalog. | Try again. |
-| `storage.policyTags.currentTagsNotVerified` | Keboola could not read the column's current tags from BigQuery. | Try again. |
-| `storage.policyTags.catalogUnavailable` | The list of tags could not be loaded from Google Data Catalog. | Try again. |
-| `storage.policyTags.assignmentFailed` | BigQuery refused the tag while the job ran, for example a tag on a `RECORD` column of a table created from a definition. A table that was being created does not exist, and a column that was being added is removed again. If the same request changed other attributes of the table, those changes were applied. The job is not retried. | Read the BigQuery message in the job error, fix its cause, and send the tag again. |
+- **The tag is not in the taxonomy** (`storage.policyTags.unknownTag`). The tag does not belong to the backend's
+  taxonomy, or it no longer exists there. Choose a tag from the taxonomy; the picker reloads its list.
+- **The project cannot read the tag** (`storage.policyTags.readerMissing`). The taxonomy enforces fine-grained access
+  and the project cannot read data that the tag protects. The error names the tag, the columns and the project's
+  service account. Ask the owner of the taxonomy to grant the project the Fine-Grained Reader role, as described in
+  [Fine-grained access](#fine-grained-access).
+- **Tags cannot be set here** (`storage.policyTags.assignmentNotAvailable`). Either the backend is not enabled or the
+  project does not have the feature, or the table is an alias, a view or a table in an external bucket. Ask Keboola to
+  turn the feature on. For an alias, set the tag on its source table. For a view, set it on the tables the view reads.
+  For an external bucket, set it in BigQuery.
+- **Keboola cannot tag the column** (`storage.policyTags.unrepresentable`). When you change a column, it carries
+  several tags or a tag on a nested field. When you change or add a column, it is a `RECORD` column. Change the tags in
+  BigQuery; a `RECORD` column cannot take a tag.
+- **The tag could not be checked** (`storage.policyTags.existenceNotVerified`). Keboola could not check the tag, or
+  one of its parent tags, with Google Data Catalog. Try again.
+- **The current tags could not be read** (`storage.policyTags.currentTagsNotVerified`). Keboola could not read the
+  column's current tags from BigQuery. Try again.
+- **The tags could not be listed** (`storage.policyTags.catalogUnavailable`). The list of tags could not be loaded
+  from Google Data Catalog. Try again.
+- **BigQuery refused the tag** (`storage.policyTags.assignmentFailed`). BigQuery refused the tag while the job ran,
+  for example a tag on a `RECORD` column of a table created from a definition. A table that was being created does not
+  exist, and a column that was being added is removed again. If the same request changed other attributes of the
+  table, those changes were applied. The job is not retried. Read the BigQuery message in the job error, fix its cause,
+  and send the tag again.
 
 ## Column protection in the table detail
 
