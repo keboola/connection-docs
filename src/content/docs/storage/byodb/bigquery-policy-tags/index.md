@@ -330,7 +330,8 @@ Policy-tag support keeps protection on the copies Keboola makes within your BigQ
   masked values. Keboola cannot see
   [data policies](https://cloud.google.com/bigquery/docs/column-data-masking-intro). Where a data policy masks a child
   tag for the project and the reader is granted on a parent tag, Keboola reports the tag as readable and sets it, and
-  BigQuery returns masked values. A copy or an export then carries the masked values, with no error.
+  BigQuery returns masked values. Keboola reads the table as the project, so a data preview, an export, a snapshot or a
+  load to a workspace can then contain the masked values, with no error.
 
 ---
 
