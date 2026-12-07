@@ -164,7 +164,8 @@ dash for a column without a tag, or **Unknown** when Keboola cannot state the co
 
 The picker lists a tag that the project cannot read, but you cannot choose it. A tag that Keboola could not check
 stays selectable, and the check runs when you confirm. A column in the **Unknown** state offers
-only **Assign**, and the new tag replaces a tag that was set in BigQuery in the meantime.
+only **Assign**. Where Keboola has not read the column yet, the new tag replaces a tag that was set in BigQuery. Where
+the column carries several tags or a tag on a nested field, the request is refused (see [Errors](#errors)).
 
 The controls appear only when the project has the feature turned on, you have write access to the bucket, and the
 table is not an alias, a view or a table in an external bucket.
@@ -182,7 +183,8 @@ definition update, `null` removes the tag. Creating a table from a file or a wor
 column name to tag instead. A tag is always named for a top-level column. Each of these requests starts a Storage job.
 
 `GET /v2/storage/policy-tags` lists the tags of the backend's taxonomy. Each tag reports `readable`: whether the
-project can read data that the tag protects.
+project can read data that the tag protects. It is `null` when Keboola could not find out; the check then runs when
+you set the tag.
 
 ### What Keboola checks
 
