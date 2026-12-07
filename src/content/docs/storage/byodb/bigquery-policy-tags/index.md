@@ -134,6 +134,10 @@ of the project's data project, named by project number:
 principalSet://cloudresourcemanager.googleapis.com/projects/{project number}/type/ServiceAccount
 ```
 
+You can also bind the role on a single tag. A binding on a parent tag covers the tags below it, in BigQuery and in
+Keboola alike: when Keboola checks whether a project can read a tag, before it sets that tag on a column, it accepts
+the role on the tag itself or on any of its parent tags.
+
 When Keboola turns on `bigquery-policy-tags` in a project of an enforcing taxonomy, it checks this grant and warns when it
 is missing. It still turns the feature on. The check reads the grant on the taxonomy's test tag, so a role bound per tag
 rather than on the taxonomy can cause a warning that does not apply to your data tags. Binding on the taxonomy avoids
@@ -210,6 +214,11 @@ Policy-tag support keeps protection on the copies Keboola makes within your BigQ
   BigQuery checks that permission on the taxonomy of each tag. A copy that Keboola rebuilds with a tag from another
   taxonomy therefore fails. Keep every tag on data Keboola copies in that taxonomy. Support for several taxonomies on one
   backend is planned.
+- **Keboola does not see BigQuery data masking.** Keboola reads the Fine-Grained Reader grants on your tags, not your
+  [data policies](https://cloud.google.com/bigquery/docs/column-data-masking-intro). BigQuery applies the first role it
+  finds going up from a tag, so a Masked Reader on a tag overrides a Fine-Grained Reader on its parent. Where a data
+  policy masks a tag for the project, Keboola still treats the tag as readable and sets it, and BigQuery returns masked
+  values to the project. A copy into a workspace or an export then carries the masked values, with no error.
 
 ---
 
