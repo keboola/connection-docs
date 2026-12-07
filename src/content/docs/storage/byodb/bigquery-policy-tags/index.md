@@ -2,11 +2,11 @@
 title: BigQuery policy tags
 lastUpdated: 2026-11-19
 slug: 'storage/byodb/bigquery-policy-tags'
-description: Keep BigQuery column-level access control on the copies Keboola makes of a protected table within your BigQuery backend.
+description: Keep BigQuery column-level access control on the copies Keboola makes within your BigQuery backend, and set policy tags on columns from Keboola.
 ---
 
 BigQuery [policy tags](https://cloud.google.com/bigquery/docs/column-level-security-intro) restrict who can read a column.
-You attach them in BigQuery.
+You attach them in BigQuery, or from Keboola once this feature is turned on.
 
 Without this feature, Keboola copies a tagged column within your backend without its tag. The copy is unprotected, and
 the only trace is a `storage.policyTagsNotPropagated` event in the project (see [Events](#events)).
@@ -14,7 +14,7 @@ This holds only when the project's service account can read the column: on a tax
 access, a project without the Fine-Grained Reader gets `storage.backend.policyTagAccessDenied` instead, with or without
 the feature.
 
-With policy-tag support turned on, Keboola does three things:
+With policy-tag support turned on, Keboola does four things:
 
 - It keeps the policy tag when it pulls a protected table into a development branch, loads it into a workspace
   (clone or copy, including from a linked bucket), or creates a table from it with the Storage API. A Storage load into
@@ -22,8 +22,11 @@ With policy-tag support turned on, Keboola does three things:
   [What this feature does not cover](#what-this-feature-does-not-cover).
 - When it cannot keep the tag on one of those copies, it refuses to make the copy.
 - It reports each column's protection state in the table detail.
+- It lets you set, change and remove the policy tag of a column of a Storage table, in the table detail or through the
+  Storage API. See [Assigning policy tags](#assigning-policy-tags).
 
-Keboola keeps tags that a source already carries. It never adds a tag to a table whose source has none.
+On a copy, Keboola keeps the tags that the source already carries. It never adds a tag to a copy whose source has none.
+A column gets a new tag only when you set one.
 
 The feature is available only on your own BigQuery backend ([BYODB](/storage/byodb/)). It is off by default. See
 [Enable BigQuery policy tags](/storage/byodb/bigquery-policy-tags/enable/).
@@ -34,8 +37,8 @@ The feature is switched on at two levels, and Keboola support handles both on re
 
 - **The backend.** You grant one custom role on your taxonomy, and Keboola verifies the grant and enables the backend.
   This is done once per backend.
-- **Each project.** Tags are carried over only in projects where Keboola also turns on the project feature
-  `bigquery-policy-tags`. The other projects on the backend keep the previous behavior: a copy loses its tag, and a
+- **Each project.** Tags are carried over, and can be set from Keboola, only in projects where Keboola also turns on
+  the project feature `bigquery-policy-tags`. The other projects on the backend keep the previous behavior: a copy loses its tag, and a
   `storage.policyTagsNotPropagated` event names the exposed columns, provided the project can read them (see above).
   You can start with one project and add more later; adding a project needs nothing on your side beyond asking for it.
 
@@ -134,14 +137,81 @@ of the project's data project, named by project number:
 principalSet://cloudresourcemanager.googleapis.com/projects/{project number}/type/ServiceAccount
 ```
 
-You can also bind the role on a single tag. A binding on a parent tag covers the tags below it, in BigQuery and in
-Keboola alike: when Keboola checks whether a project can read a tag, before it sets that tag on a column, it accepts
-the role on the tag itself or on any of its parent tags.
+You can also bind the role on a single tag. A binding on a parent tag covers the tags below it.
 
 When Keboola turns on `bigquery-policy-tags` in a project of an enforcing taxonomy, it checks this grant and warns when it
 is missing. It still turns the feature on. The check reads the grant on the taxonomy's test tag, so a role bound per tag
 rather than on the taxonomy can cause a warning that does not apply to your data tags. Binding on the taxonomy avoids
 that.
+
+## Assigning policy tags
+
+In a project that has the feature turned on, you can set, change and remove the policy tag of a column of a Storage
+table. Keboola writes the change to the BigQuery table as the project's service account. The tags you can choose are
+the tags of the taxonomy you named for the backend.
+
+### In the table detail
+
+On the **Schema** tab of a BigQuery table, the **Policy tag** column shows the tag of each column: the tag's name, a
+dash for a column without a tag, or **Unknown** when Keboola cannot state the column's protection (see
+[Column protection in the table detail](#column-protection-in-the-table-detail)).
+
+- **Assign** opens the tag picker for a column without a tag. The picker shows the taxonomy's tags as a tree and has a
+  search box. Choose a tag and confirm.
+- The pencil icon next to a tag opens the same picker to change the tag.
+- The cross icon removes the tag, after a confirmation. Without the tag, everyone with access to the table can read
+  the column.
+
+The picker lists a tag that the project cannot read, but you cannot choose it. A column in the **Unknown** state offers
+only **Assign**, and the new tag replaces a tag that was set in BigQuery in the meantime.
+
+The controls appear only when the project has the feature turned on, you have write access to the bucket, and the
+table is not an alias, a view or a table in an external bucket.
+
+### Through the Storage API
+
+The Storage API takes the tag as the column attribute `policyTag`, which holds the tag's full resource name:
+
+```
+projects/{project}/locations/{location}/taxonomies/{taxonomy}/policyTags/{tag}
+```
+
+You can send it when you create a table from a definition, add a column, or update a column or table definition. In a
+definition update, `null` removes the tag. Creating a table from a file or a workspace takes a `policyTags` map of
+column name to tag instead. A tag is always named for a top-level column. Each of these requests starts a Storage job.
+
+`GET /v2/storage/policy-tags` lists the tags of the backend's taxonomy. Each tag reports `readable`: whether the
+project can read data that the tag protects.
+
+### What Keboola checks
+
+Before it sets a tag that the column does not carry yet, Keboola checks that:
+
+- the backend is enabled and the project has the feature;
+- the tag belongs to the backend's taxonomy and exists there;
+- on a taxonomy that enforces fine-grained access, the project can read data that the tag protects. The project's
+  service account must hold the Fine-Grained Reader role on the tag itself or on any of its parent tags. Without this
+  check, setting the tag would lock the project out of its own column.
+
+If a check fails, nothing is changed. Removing a tag needs only the first check. Sending the tag that a column already
+carries changes nothing and records no event.
+
+A table created with a tag, or a column added with one, carries the tag before any row exists.
+
+### Errors
+
+A refused request changes nothing, except where a row below says otherwise.
+
+| Error | What it means | What to do |
+|---|---|---|
+| `storage.policyTags.unknownTag` | The tag is not in the backend's taxonomy, or it no longer exists there. | Choose a tag from the taxonomy. The picker reloads its list. |
+| `storage.policyTags.readerMissing` | The taxonomy enforces fine-grained access and the project cannot read data that the tag protects. The error names the tag, the columns and the project's service account. | Ask the owner of the taxonomy to grant the project the Fine-Grained Reader role, as described in [Fine-grained access](#fine-grained-access). |
+| `storage.policyTags.assignmentNotAvailable` | Tags cannot be set here. Either the backend is not enabled or the project does not have the feature, or the table is an alias, a view or a table in an external bucket. | Ask Keboola to turn the feature on. For an alias, set the tag on its source table. For a view, set it on the tables the view reads. For an external bucket, set it in BigQuery. |
+| `storage.policyTags.unrepresentable` | Keboola cannot tag this column. It carries several tags or a tag on a nested field, or it is a `RECORD` column. | Change the tags in BigQuery. |
+| `storage.policyTags.existenceNotVerified` | Keboola could not check the tag with Google Data Catalog. | Try again. |
+| `storage.policyTags.currentTagsNotVerified` | Keboola could not read the column's current tags from BigQuery. | Try again. |
+| `storage.policyTags.catalogUnavailable` | The list of tags could not be loaded from Google Data Catalog. | Try again. |
+| `storage.policyTags.assignmentFailed` | BigQuery refused the tag while the job ran. A table that was being created does not exist, and a column that was being added is removed again. If the same request changed other attributes of the table, those changes were applied. The job is not retried. | Read the BigQuery message in the job error, fix its cause, and send the tag again. |
 
 ## Column protection in the table detail
 
@@ -153,7 +223,11 @@ bucket listing does not carry it, and workspace tables report no state.
 - `unknown`: Keboola has not observed the table yet, or the column's protection cannot be stated, for example a tag inside
   a `STRUCT`. Columns of a view are always `unknown`, because a view's own schema never carries a tag.
 
-The table's Schema tab in the Keboola UI shows the same state.
+A `protected` column also reports the tag's resource name as `policyTag` and, when Keboola knows it, the tag's name as
+`policyTagDisplayName`. Keboola reads the names of the tags from your taxonomy twice a day and whenever the tags are listed,
+so a renamed tag shows its previous name until then.
+
+The table's **Schema** tab in the Keboola UI shows the tag and the state in the **Policy tag** column.
 
 The state reflects what Keboola last observed, not what BigQuery says right now. If you change a tag directly in
 BigQuery, refresh the bucket's table information to update it. The refresh runs a small query that is billed to the
@@ -161,8 +235,8 @@ project.
 
 ## Events
 
-Keboola records an event in the project when a policy tag affects a copy within your BigQuery backend. Each event names
-the source table, the destination table and the columns involved.
+Keboola records an event in the project when a policy tag affects a copy within your BigQuery backend, and when a tag
+is set, changed or removed. Each event names the tables and the columns involved.
 
 | Event | What happened | What to do |
 |---|---|---|
@@ -170,6 +244,9 @@ the source table, the destination table and the columns involved.
 | `storage.policyTagPropagationFailed` | Keboola tried to keep the tag, failed, and copied nothing. | Read the error in the event, fix its cause, and run the job again. |
 | `storage.workspacePolicyTagsAdded` | An incremental load added the source's tags to columns of an existing workspace table that had no tag. The tags stay even if the load that follows fails. | Nothing. The event records which columns are protected from now on. |
 | `storage.workspacePolicyTagMismatch` | An incremental load was refused, because a column of the existing workspace table carries a different tag than its source. Keboola does not replace an existing tag. | Ask someone with the rights to change policy tags in your Google Cloud project to change or remove that tag on the workspace table, then run the load again. The workspace's own credentials normally cannot change a tag. See [Incremental loads into an existing workspace table](#incremental-loads-into-an-existing-workspace-table). |
+| `storage.policyTagsChanged` | A tag was set, changed or removed on a column of a Storage table. The event names each column with its previous and its new tag. | Nothing. |
+| `storage.policyTagAssignmentFailed` | A job could not apply a tag, usually because BigQuery refused it. | Read the error in the event, fix its cause, and send the tag again. See [Errors](#errors). |
+| `storage.policyTagsRemovedFromTaxonomy` | A tag was deleted from your taxonomy in BigQuery. The columns that carried it are no longer protected and report `unprotected`. | Check who can read those columns, and set another tag where they must stay protected. |
 
 ## What this feature does not cover
 
@@ -182,7 +259,8 @@ Policy-tag support keeps protection on the copies Keboola makes within your BigQ
 - **Snapshot restore.** A table restored from a snapshot carries no tag.
 - **Transformation outputs.** A table that a transformation or another component writes back to Storage through output
   mapping carries no tag, even when a column passes through unchanged, and Keboola records no event. Writing into an
-  existing tagged Storage table keeps that table's tags. Tag new output tables in BigQuery yourself.
+  existing tagged Storage table keeps that table's tags. Tag new output tables yourself, in the table detail or in
+  BigQuery.
 - **Data Apps.** Data Apps are not covered.
 - **Data leaving BigQuery.** Keboola does not stop protected values from leaving through components such as the Google
   Sheets writer, through a Storage API table export, or through the data preview in the UI, if the project service
@@ -214,6 +292,11 @@ Policy-tag support keeps protection on the copies Keboola makes within your BigQ
   BigQuery checks that permission on the taxonomy of each tag. A copy that Keboola rebuilds with a tag from another
   taxonomy therefore fails. Keep every tag on data Keboola copies in that taxonomy. Support for several taxonomies on one
   backend is planned.
+- **Tags are set on top-level columns only.** A request names a column, not a field inside a `STRUCT`. BigQuery tags
+  only leaf fields, so a `RECORD` column cannot take a tag. Keboola cannot change a column that carries several tags or
+  a tag on a nested field. Change those tags in BigQuery.
+- **No tags on aliases, views and external buckets.** You cannot set a tag on them from Keboola. Set it on the source
+  table of an alias or on the tables a view reads. For a table in an external bucket, set it in BigQuery.
 - **Keboola does not see BigQuery data masking.** Keboola reads the Fine-Grained Reader grants on your tags, not your
   [data policies](https://cloud.google.com/bigquery/docs/column-data-masking-intro). BigQuery applies the first role it
   finds going up from a tag, so a Masked Reader on a tag overrides a Fine-Grained Reader on its parent. Where a data
