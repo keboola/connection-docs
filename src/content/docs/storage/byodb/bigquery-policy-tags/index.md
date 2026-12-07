@@ -162,7 +162,8 @@ dash for a column without a tag, or **Unknown** when Keboola cannot state the co
 - The cross icon removes the tag, after a confirmation. Without the tag, everyone with access to the table can read
   the column.
 
-The picker lists a tag that the project cannot read, but you cannot choose it. A column in the **Unknown** state offers
+The picker lists a tag that the project cannot read, but you cannot choose it. A tag that Keboola could not check
+stays selectable, and the check runs when you confirm. A column in the **Unknown** state offers
 only **Assign**, and the new tag replaces a tag that was set in BigQuery in the meantime.
 
 The controls appear only when the project has the feature turned on, you have write access to the bucket, and the
@@ -208,7 +209,7 @@ A refused request changes nothing, except where a row below says otherwise.
 | `storage.policyTags.readerMissing` | The taxonomy enforces fine-grained access and the project cannot read data that the tag protects. The error names the tag, the columns and the project's service account. | Ask the owner of the taxonomy to grant the project the Fine-Grained Reader role, as described in [Fine-grained access](#fine-grained-access). |
 | `storage.policyTags.assignmentNotAvailable` | Tags cannot be set here. Either the backend is not enabled or the project does not have the feature, or the table is an alias, a view or a table in an external bucket. | Ask Keboola to turn the feature on. For an alias, set the tag on its source table. For a view, set it on the tables the view reads. For an external bucket, set it in BigQuery. |
 | `storage.policyTags.unrepresentable` | Keboola cannot tag this column. It carries several tags or a tag on a nested field, or it is a `RECORD` column. | Change the tags in BigQuery. |
-| `storage.policyTags.existenceNotVerified` | Keboola could not check the tag with Google Data Catalog. | Try again. |
+| `storage.policyTags.existenceNotVerified` | Keboola could not check the tag, or one of its parent tags, with Google Data Catalog. | Try again. |
 | `storage.policyTags.currentTagsNotVerified` | Keboola could not read the column's current tags from BigQuery. | Try again. |
 | `storage.policyTags.catalogUnavailable` | The list of tags could not be loaded from Google Data Catalog. | Try again. |
 | `storage.policyTags.assignmentFailed` | BigQuery refused the tag while the job ran. A table that was being created does not exist, and a column that was being added is removed again. If the same request changed other attributes of the table, those changes were applied. The job is not retried. | Read the BigQuery message in the job error, fix its cause, and send the tag again. |
@@ -297,11 +298,13 @@ Policy-tag support keeps protection on the copies Keboola makes within your BigQ
   a tag on a nested field. Change those tags in BigQuery.
 - **No tags on aliases, views and external buckets.** You cannot set a tag on them from Keboola. Set it on the source
   table of an alias or on the tables a view reads. For a table in an external bucket, set it in BigQuery.
-- **Keboola does not see BigQuery data masking.** Keboola reads the Fine-Grained Reader grants on your tags, not your
-  [data policies](https://cloud.google.com/bigquery/docs/column-data-masking-intro). BigQuery applies the first role it
-  finds going up from a tag, so a Masked Reader on a tag overrides a Fine-Grained Reader on its parent. Where a data
-  policy masks a tag for the project, Keboola still treats the tag as readable and sets it, and BigQuery returns masked
-  values to the project. A copy into a workspace or an export then carries the masked values, with no error.
+- **Keboola does not see BigQuery data masking.** A Fine-Grained Reader granted on a parent tag also covers its child
+  tags, in BigQuery and in Keboola. Data masking is the exception: BigQuery uses the first role it finds going up from a
+  column's tag, so a Masked Reader on a child tag wins over a Fine-Grained Reader on its parent, and the project reads
+  masked values. Keboola cannot see
+  [data policies](https://cloud.google.com/bigquery/docs/column-data-masking-intro). Where a data policy masks a child
+  tag for the project and the reader is granted on a parent tag, Keboola reports the tag as readable and sets it, and
+  BigQuery returns masked values. A copy or an export then carries the masked values, with no error.
 
 ---
 
