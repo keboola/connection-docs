@@ -60,28 +60,25 @@ Before you start:
    kbagent data-app git-credentials-create --project <alias> --app-id <id> --type http_token --permissions readOnly --yes
    ```
 
-2. Clone the managed repository with all its branches and tags. When Git asks for a password, enter the token. Use `x-access-token` as the username. Don't put the token in the URL or the command:
+2. Clone the managed repository with all its branches and tags, then push them to your repository. Use the name of the managed repository as the username, for example `app-7329024-6b16995fe2bb2`. It is the last part of the repository URL, without `.git`. When Git asks for a password, enter the token. Don't put the token in the URL or the command. Don't use `--mirror` to push: it deletes branches in your repository, and it pushes hidden refs that GitHub refuses.
 
    ```bash
-   git clone --mirror https://x-access-token@<managed-host>/<path>.git app-mirror
-   cd app-mirror
-   ```
-
-3. Push the branches and the tags to your repository. Don't use `--mirror`: it deletes branches in your repository, and it pushes hidden refs that GitHub refuses.
-
-   ```bash
-   git push <your-repository-url> --all
+   git clone --mirror https://<repository-name>@<managed-host>/<path>.git app-mirror && \
+   cd app-mirror && \
+   git push <your-repository-url> --all && \
    git push <your-repository-url> --tags
    ```
 
-4. Change the app's repository. On the app's page, click **Use your own Git repository**. It is shown only for an app with a Keboola-managed repository. The dialog repeats the copy steps, then asks for the repository, the branch and the sign-in. Or run `kbagent data-app git-change`. Keboola checks that it can read the repository and the branch before it saves anything.
+   If Git doesn't ask for the password, it uses an old saved one. Run the push again and type the new password.
+
+3. Change the app's repository. On the app's page, click **Use your own Git repository**. It is shown only for an app with a Keboola-managed repository. The dialog repeats the copy steps, then asks for the repository, the branch and the sign-in. Or run `kbagent data-app git-change`. Keboola checks that it can read the repository and the branch before it saves anything.
 
    ```bash
    kbagent data-app git-change --project <alias> --app-id <id> --git-repo <your-repository-url> --git-branch main --git-auth organization --dry-run
    ```
 
    `--dry-run` only shows the change. Run the command again without it to save. `--git-auth organization` is for GitHub with organization authentication; `--git-auth none` is for a public repository. For a token, pass `--git-username` and one of `--git-pat-env`, `--git-pat-file` or `--git-pat-stdin`. For an SSH key, pass `--git-ssh-key-file` or `--git-ssh-key-stdin` alone. These replace `--git-auth`. `--yes` skips the confirmation.
-5. Deploy the app: click **Redeploy**, or run `kbagent data-app deploy --project <alias> --app-id <id> --wait`. Adding `--deploy` to the `git-change` command does this in one step, after a real change. The app now runs the code from your repository.
+4. Deploy the app: click **Redeploy**, or run `kbagent data-app deploy --project <alias> --app-id <id> --wait`. Adding `--deploy` to the `git-change` command does this in one step, after a real change. The app now runs the code from your repository.
 
 After the move:
 
@@ -102,14 +99,16 @@ kbagent data-app git-change --project <alias> --app-id <id> --git-repo <reposito
 
 For a token, pass `--git-username` and one of `--git-pat-env`, `--git-pat-file` or `--git-pat-stdin` instead of `--git-auth`; for an SSH key, `--git-ssh-key-file` or `--git-ssh-key-stdin`. `--dry-run` shows the change without saving it. A change takes effect at the next deploy.
 
-To move an app from your own repository back to a Keboola-managed one, click **Use a Keboola-managed repository**, or run `kbagent data-app git-change --managed` instead of `--git-repo`. Keboola creates a new, empty managed repository. It doesn't copy your code, and the app keeps its branch name. The running app keeps running until you deploy. After the switch, the dialog shows the username `x-access-token` and **Generate token**, which gives a read and write token that is shown once. Copy the code into the new repository. When Git asks for a password, enter the token. Don't put the token in the URL or the command, and don't use `--mirror` to push:
+To move an app from your own repository back to a Keboola-managed one, click **Use a Keboola-managed repository**, or run `kbagent data-app git-change --managed` instead of `--git-repo`. Keboola creates a new, empty managed repository. It doesn't copy your code, and the app keeps its branch name. The running app keeps running until you deploy. After the switch, the dialog shows the username, which is the name of the managed repository, and **Generate token**, which gives a read and write token that is shown once. Copy the code into the new repository. When Git asks for a password, enter the token. Don't put the token in the URL or the command, and don't use `--mirror` to push:
 
 ```bash
-git clone --mirror <your-repository-url> app-mirror
-cd app-mirror
-git push https://x-access-token@<managed-host>/<path>.git --all
-git push https://x-access-token@<managed-host>/<path>.git --tags
+git clone --mirror <your-repository-url> app-mirror && \
+cd app-mirror && \
+git push https://<repository-name>@<managed-host>/<path>.git --all && \
+git push https://<repository-name>@<managed-host>/<path>.git --tags
 ```
+
+If Git doesn't ask for the password, it uses an old saved one. Run the push again and type the new password.
 
 You can deploy once the app's branch is in the managed repository.
 
