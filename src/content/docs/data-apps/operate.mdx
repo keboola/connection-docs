@@ -60,17 +60,18 @@ Before you start:
    kbagent data-app git-credentials-create --project <alias> --app-id <id> --type http_token --permissions readOnly --yes
    ```
 
-2. Clone the managed repository with all its branches and tags. When Git asks, use any username and the token as the password:
+2. Clone the managed repository with all its branches and tags. When Git asks for a password, enter the token. Use `x-access-token` as the username. Don't put the token in the URL or the command:
 
    ```bash
-   git -c credential.helper= clone --mirror <managed-https-url> app-mirror
+   git clone --mirror https://x-access-token@<managed-host>/<path>.git app-mirror
+   cd app-mirror
    ```
 
-3. Push everything to your repository:
+3. Push the branches and the tags to your repository. Don't use `--mirror`: it deletes branches in your repository, and it pushes hidden refs that GitHub refuses.
 
    ```bash
-   cd app-mirror
-   git push --mirror <your-repository-url>
+   git push <your-repository-url> --all
+   git push <your-repository-url> --tags
    ```
 
 4. Change the app's repository. On the app's page, click **Use your own Git repository**. It is shown only for an app with a Keboola-managed repository. The dialog repeats the copy steps, then asks for the repository, the branch and the sign-in. Or run `kbagent data-app git-change`. Keboola checks that it can read the repository and the branch before it saves anything.
