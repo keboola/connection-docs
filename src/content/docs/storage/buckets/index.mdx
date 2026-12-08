@@ -1,0 +1,101 @@
+---
+title: Buckets
+lastUpdated: 2026-11-27
+slug: 'storage/buckets'
+description: Create a Storage bucket, pick its in or out stage, and open a bucket's details.
+---
+
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+import Prereqs from '../../../../components/Prereqs.astro';
+
+Buckets are containers for tables in Storage. They are further organized into the following two **stages**:
+
+{/* How-to-type page. Source: the Buckets page on main; body unchanged, checked against it 2026-11-19. Not yet in recipe form. */}
+
+1. **in** — for input data (usually data source connector results)
+2. **out** — for processed data (usually results of transformations or applications)
+
+The distinction between the input and output stages is purely conventional differentiation between raw and processed data.
+When creating a new bucket, select one of the stages. If the dialog also asks for a [database backend](/storage/#storage-backend-types-and-features), pick one based on its properties.
+For information on how to load data into Storage, see the corresponding part of our [tutorial](/getting-started/load/).
+{/* VERIFY(Jordan Burger): the Create Bucket dialog in project 264 (2026-10-20) has only Name and Stage, no backend choice. Does a backend field appear in projects with more than one backend? If not, drop the backend sentence above. */}
+
+<Prereqs id="before-you-start" needs={['project']} tabs={3}>
+  <li><strong>To create a bucket, a project role that can change Storage:</strong> Admin, Share or Guest. ReadOnly cannot, and in projects with Governed Change Management, Developer and Reviewer cannot change the production branch: see <a href="/management/project/users/#user-roles">User roles</a>.</li>
+  <span slot="cli"><a href="/cli/getting-started/">kbagent</a>, connected to your project. The checks only read.</span>
+</Prereqs>
+
+## Create a bucket
+
+To create a bucket, click **Create bucket** on the **Storage** page, enter a name, choose the stage, and click **Create bucket** in the dialog:
+
+<video autoplay loop muted playsinline controls poster="/storage/buckets/create-bucket-poster.png" aria-label="The Storage page with the Create bucket button marked, then the Create Bucket dialog with the name my-tutorial-bucket, stage IN, and its Create bucket button marked (an example project: the bucket names, counts and dates vary)">
+  <source src="/storage/buckets/create-bucket.mp4" type="video/mp4" />
+</video>
+
+**Check:**
+
+<Tabs syncKey="howto">
+<TabItem label="Prompt">
+
+```text title="Prompt" wrap
+Is there a bucket named my-tutorial-bucket in Storage? Give its ID and stage.
+```
+
+Kai only reads here, so by default it asks for no approval, and its answer links to what it found in your project.
+
+</TabItem>
+<TabItem label="UI">
+
+The **Storage** page lists the new bucket with an **In** or **Out** badge for its stage.
+
+</TabItem>
+<TabItem label="CLI / API">
+
+```bash
+kbagent --json storage bucket-detail --bucket-id in.c-my-tutorial-bucket
+```
+
+Use your bucket ID. The output's `data` shows `bucket_id` and `stage` (`in` or `out`).
+{/* VERIFY(Nikita): key names against kbagent 1.4.1 --json output */}
+
+</TabItem>
+</Tabs>
+
+## Open a bucket's details
+
+To review information about an existing bucket, hover over the bucket name and select **Bucket detail**:
+
+![Screenshot - Bucket information](/storage/buckets/bucket-info.png)
+
+**Check:**
+
+<Tabs syncKey="howto">
+<TabItem label="Prompt">
+
+```text title="Prompt" wrap
+What is the ID of the bucket my-tutorial-bucket, and which tables does it hold?
+```
+
+Kai only reads here, so by default it asks for no approval, and its answer links to what it found in your project.
+
+</TabItem>
+<TabItem label="UI">
+
+The bucket detail shows the bucket's **ID**, made of the stage, `c-` and the name, such as `in.c-my-tutorial-bucket`.
+
+</TabItem>
+<TabItem label="CLI / API">
+
+```bash
+kbagent --json storage bucket-detail --bucket-id in.c-my-tutorial-bucket
+```
+
+The output's `data` shows `bucket_id`, `stage` and the bucket's `tables`.
+
+</TabItem>
+</Tabs>
+
+Apart from being used for organizing tables, buckets can also be used for [sharing tables](/catalog/).
+
+**Next:** [Files in Storage →](/storage/files/)
