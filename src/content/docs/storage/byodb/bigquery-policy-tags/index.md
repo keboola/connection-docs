@@ -174,7 +174,7 @@ replaces a tag that was set in BigQuery; refresh the bucket's table information 
 the column carries several tags or a tag on a nested field, the request is refused (see [Errors](#errors)).
 
 The controls appear only when the project has the feature turned on, you have write access to the bucket, and the
-table is not an alias, a view or a table in an external bucket. Such a table still shows its tags.
+table is not an alias, a view or a table in an external bucket. The column itself is shown on every BigQuery table.
 
 ### Through the Storage API
 
