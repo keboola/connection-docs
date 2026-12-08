@@ -96,6 +96,7 @@ export const sidebar = [
               { slug: "storage/tables/csv-files" },
               { slug: "storage/tables/csv-files/excel" },
               { slug: "storage/tables/backups" },
+              { slug: "storage/tables/bigquery-repartition" },
             ],
           },
           { slug: "storage/buckets" },
@@ -570,7 +571,19 @@ export const sidebar = [
         collapsed: true,
         items: [
           { label: "Overview", slug: "transformations" },
-          { slug: "transformations/mappings" },
+          {
+            label: "Input and Output Mapping",
+            collapsed: true,
+            items: [
+              { label: "Overview", slug: "transformations/mappings" },
+              { slug: "transformations/mappings/input" },
+              { slug: "transformations/mappings/output" },
+              { slug: "transformations/mappings/partition-aware-import" },
+              { slug: "transformations/mappings/direct-mode" },
+              { slug: "transformations/mappings/direct-mode/set-up" },
+              { slug: "transformations/mappings/bigquery-partitioning-clustering" },
+            ],
+          },
           { slug: "transformations/shared-code" },
           {
             label: "dbt Transformation",
@@ -653,6 +666,7 @@ export const sidebar = [
             items: [
               { slug: "data-apps/getting-started" },
               { slug: "data-apps/build-locally" },
+              { slug: "data-apps/kai-chat" },
             ],
           },
           {
@@ -711,6 +725,7 @@ export const sidebar = [
       { slug: "ai/ai-kit" },
       { slug: "ai/mcp-server" },
       { slug: "ai/semantic-layer" },
+      { slug: "ai/docs-for-agents" },
     ],
   },
   {

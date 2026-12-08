@@ -1,0 +1,93 @@
+---
+title: Google Ad Manager 
+lastUpdated: 2026-11-27
+slug: 'components/extractors/marketing-sales/google-ad-manager'
+description: 'Export Google Ad Manager report data with a Google service account key, setting the report type, dimensions, metrics, ad unit view and date range.'
+redirect_from:
+    - /extractors/marketing-sales/google-ad-manager/
+
+---
+
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+import Prereqs from '../../../../../../components/Prereqs.astro';
+
+
+
+Setting it up takes two steps: link a Google service account to your Google Ad Manager account, then add one configuration row per report.
+
+{/* How-to-type page. Source: keboola/connection-docs history; classified 2026-10-13. */}
+
+<Prereqs id="before-you-start" needs={[]} tabs={3}>
+  <li><strong>A Google service account with a JSON key.</strong> You copy its <code>client_email</code> and <code>private_key</code> into the configuration; the token URI is pre-filled.</li>
+  <li><strong>API access in Google Ad Manager,</strong> turned on, with the service account added as a service account user that may run reports. Both are on the Admin tab; see Google's <a href="https://developers.google.com/ad-manager/api/authentication">Ad Manager API authentication guide</a>.</li>
+  <li><strong>Your network code,</strong> the number in the Ad Manager URL, for example <code>1234</code> in `https://admanager.google.com/1234#home`.</li>
+  <span slot="cli"><a href="/cli/getting-started/">kbagent</a>, connected to your project. The checks only read.</span>
+</Prereqs>
+
+{/* VERIFY(Nikita): which Ad Manager role the service account user needs to run reports. */}
+
+## Authorization Configuration
+[Create a new configuration](/components/configurations/#create-a-configuration) of the **Google Ad Manager** connector. 
+To authenticate the component you must create a Google Service Account and link it to the Google Ad Manager account in the API settings. 
+Next fill in the authorization parameters into the corresponding fields in the user interface: the client email, private key, network code,
+and token URI that are specified in the JSON service account key. 
+
+![Screenshot - Customer configuration](/components/extractors/marketing-sales/google-ad-manager/auth_config.png)
+
+Once the authorization is set up, click **Save** to save the authorization parameters and then click **Add Row** to create a
+new report.
+
+## Report Configuration
+It is recommended to first create a report on the Google Ad Manager report page to test whether all dimension and metric combinations 
+are available for the given report type, as well as the date ranges matching the dimensions (e.g., WEEK dimension must have 
+one or more week sun-sat. If a date range of mon-fri is given, it will result in an error).
+
+After you create a valid report on the Google Ad Manager report page, go to the 
+[API docs](https://developers.google.com/ad-manager/api/reference/v202602/ReportService.ReportQuery#dimensions)
+to find the proper names of the dimensions and metrics for the API.
+E.g., CTR in the Ad exchange report type is AD_EXCHANGE_CTR in the API. 
+
+Once you have all the parameters of your report, fill them in to the corresponding fields. First set the **Output name**, which 
+will be the name of the report in Keboola Storage, e.g., historical_report. Then fill in the report settings. Start by selecting 
+the type of report you wish to download in the dropdown menu. Fill in the **dimensions**, **dimension attributes**,
+and **metrics**, they should be written comma separated (no quotation marks), e.g., DIMENSION1, DIMENSION2 ... After that fill in the 
+**ad-unit view** based on the granularity you wish to download. Finally, in the date settings select the **timezone** and the **dynamic date range** type.
+You can either select a pre-set date range like last week, or last month, or set a custom date range. In the custom date range 
+you can set a start date: **Date from** and an end date: **Date to**. In both you can add either a relative date, such as 4 days ago, 
+1 week ago, or yesterday, or you can set an exact day like August 14, 2020 EST. 
+
+When all settings are filled in, click **Save** to save the configuration row parameters.
+
+![Screenshot - Report configuration](/components/extractors/marketing-sales/google-ad-manager/row_config.png)
+
+Click **Run Component**.
+
+**Check:**
+
+<Tabs syncKey="howto">
+<TabItem label="Prompt">
+
+```text title="Prompt" wrap
+Did the latest job of my Google Ad Manager configuration succeed, and which tables did it load, with row counts?
+```
+
+Kai only reads here, so it asks for no approval, and its answer links to what it found in your project.
+
+</TabItem>
+<TabItem label="UI">
+
+The job ends with status **Success** and Storage has a table with the **Output name** you set, for
+example `historical_report`.
+
+</TabItem>
+<TabItem label="CLI / API">
+
+```bash
+kbagent job list --component-id kds-team.ex-google-ad-manager --config-id 123456789 --limit 1
+kbagent storage tables --bucket-id in.c-kds-team-ex-google-ad-manager-123456789
+```
+
+Replace `123456789` with your configuration ID: `status` shows whether the job succeeded, and `id` and `rows_count` list the tables it loaded.
+
+</TabItem>
+</Tabs>
