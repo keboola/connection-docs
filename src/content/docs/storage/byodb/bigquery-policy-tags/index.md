@@ -155,23 +155,26 @@ the tags of the taxonomy you named for the backend.
 
 ### In the table detail
 
-On the **Schema** tab of a BigQuery table, the **Policy tag** column shows the tag of each column: the tag's name, a
-dash for a column without a tag, or **Unknown** when Keboola cannot state the column's protection (see
-[Column protection in the table detail](#column-protection-in-the-table-detail)).
+On the **Schema** tab of a BigQuery table, the **Policy tag** column shows the tag of each column: a shield icon and
+the tag's name, a dash for a column without a tag, or **Unknown** when Keboola cannot state the column's protection
+(see [Column protection in the table detail](#column-protection-in-the-table-detail)).
 
-- **Assign** opens the tag picker for a column without a tag. The picker shows the taxonomy's tags as a tree and has a
-  search box. Choose a tag and confirm.
-- The pencil icon next to a tag opens the same picker to change the tag.
+- **Assign** opens the tag picker for a column without a tag. The picker lists the taxonomy's tags and has a search
+  box. Choose a tag and confirm with **Assign**.
+- The pencil icon next to a tag opens the same picker to change the tag, with the current tag selected. Choose
+  another tag and confirm with **Save**.
 - The cross icon removes the tag, after a confirmation. Without the tag, everyone with access to the table can read
   the column.
 
 The picker lists a tag that the project cannot read, but you cannot choose it. A tag that Keboola could not check
-stays selectable, and the check runs when you confirm. A column in the **Unknown** state offers
-only **Assign**. Where Keboola has not read the column yet, the new tag replaces a tag that was set in BigQuery. Where
+stays selectable, and the check runs when you confirm.
+
+A column in the **Unknown** state offers only **Assign**. Where Keboola has not read the column yet, the new tag
+replaces a tag that was set in BigQuery; refresh the bucket's table information first to see the current tag. Where
 the column carries several tags or a tag on a nested field, the request is refused (see [Errors](#errors)).
 
 The controls appear only when the project has the feature turned on, you have write access to the bucket, and the
-table is not an alias, a view or a table in an external bucket.
+table is not an alias, a view or a table in an external bucket. Such a table still shows its tags.
 
 ### Through the Storage API
 
