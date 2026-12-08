@@ -1,6 +1,8 @@
 ---
 title: BigQuery Partitioning and Clustering in Output Mapping
 slug: 'transformations/mappings/bigquery-partitioning-clustering'
+sidebar:
+  label: BigQuery Partitioning and Clustering
 description: 'Set the partitioning and clustering of a BigQuery table created by a table output mapping, in the configuration or in the table manifest.'
 ---
 

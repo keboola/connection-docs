@@ -60,12 +60,16 @@ on the table.
   [BigQuery policy tags](/storage/byodb/bigquery-policy-tags/) are enabled for the backend and the project. Otherwise
   the copy is created without them.
 
+Every kbagent command in this guide has `--branch 0`, which runs it in production. Without it, a command that
+follows the dev branch set by `kbagent branch use` would create the copy in that branch, and the swap and the
+cleanup would not find it.
+
 ### 1. Create the copy
 
 Create a table from the source table with the new layout, in the same bucket. With [kbagent](/cli/):
 
 ```bash
-kbagent storage create-table --project my-project --bucket-id out.c-traffic --name traffic_deal_repart --source-table-id out.c-traffic.traffic_deal --time-partitioning-type DAY --time-partitioning-field report_date --clustering-field country_code --primary-key deal_id --primary-key report_date
+kbagent storage create-table --project my-project --bucket-id out.c-traffic --name traffic_deal_repart --source-table-id out.c-traffic.traffic_deal --time-partitioning-type DAY --time-partitioning-field report_date --clustering-field country_code --primary-key deal_id --primary-key report_date --branch 0
 ```
 
 The same call through the
@@ -92,7 +96,7 @@ table.
 Compare the copy with the original before the swap:
 
 ```bash
-kbagent --json storage table-detail --project my-project --table-id out.c-traffic.traffic_deal_repart
+kbagent --json storage table-detail --project my-project --table-id out.c-traffic.traffic_deal_repart --branch 0
 ```
 
 - The row count equals the row count of the original. A difference means that a write landed after the copy.
@@ -146,8 +150,8 @@ when the copy was created; an earlier state can be restored only from the old ta
 sure about the new one (the kbagent skill keeps it for 7 days). Then preview the deletion and delete it:
 
 ```bash
-kbagent storage delete-table --project my-project --table-id out.c-traffic.traffic_deal_repart --dry-run
-kbagent storage delete-table --project my-project --table-id out.c-traffic.traffic_deal_repart --yes
+kbagent storage delete-table --project my-project --table-id out.c-traffic.traffic_deal_repart --branch 0 --dry-run
+kbagent storage delete-table --project my-project --table-id out.c-traffic.traffic_deal_repart --branch 0 --yes
 ```
 
 After the old table is deleted, it can be restored within its time travel window (2 to 7 days). After that, the only
@@ -173,7 +177,7 @@ The pencil is not available for an alias and for a table in a linked bucket.
 
 <!-- kbagent-check: skip-next -->
 ```bash
-kbagent storage clustering-set --project my-project --table-id out.c-traffic.traffic_deal --clustering-field country_code
+kbagent storage clustering-set --project my-project --table-id out.c-traffic.traffic_deal --clustering-field country_code --branch 0
 ```
 
 Repeat `--clustering-field` for each column, in clustering order. `--clear` removes the clustering. Add `--dry-run`
