@@ -28,9 +28,11 @@ The connector requires an [API Token](/management/project/tokens/) with **read-o
 This limits the potential risks of token misuse.
 
 To create such a token, in the *source project*, open the user menu (your avatar in the top right) and click **Project Settings**, then under **Developer settings** choose **API tokens** and click **New Token**. Use a name that will
-help you identify the token later, and set the **read** access to the desired bucket.
+help you identify the token later, and set the **read** access to the desired bucket: under **Components & Buckets**, pick it in **Buckets with read access**.
 
-{/* Checked 2026-12-09: in the screenshot project (production), the user menu has Project Settings; its Developer settings group holds API tokens, with a New Token button. VERIFY(Nikita): still no screenshot of the New Token form; the token list shows user names, so a capture needs that column redacted. */}
+![The New Token page, with Buckets with read access ringed under Components & Buckets](/components/extractors/storage/storage-api/storage-api-new-token.png)
+
+{/* Checked 2026-12-09: in the screenshot project (production), the user menu has Project Settings; its Developer settings group holds API tokens, with a New Token button. New Token opens a New Token page with General (Description, Expires In), Files, Components & Buckets (Custom Access preselected, with Components, Buckets with read access and Buckets with write access) and Trash. The screenshot shows only that form, no token list. */}
 
 After creating the token, copy it somewhere safe as you won't be able to see it again. If you lose the token,
 you can refresh it -- the current token will be deactivated and a new token will be issued.

@@ -9,6 +9,8 @@ The plans open configurations in project 264, development branch `docs-screensho
 of them are empty configurations named `docs-shot <component>`, created for these shots with
 `kbagent config new ... --push --no-files --branch 434234` (no credentials, never run). The HTTP and
 Google Sheets plans use the project's own `[TUTORIAL] Sample data` and `My Google Sheets Data Source`.
+`storage-api-new-token.json` opens the New Token page in the production branch (`branch/default`), the
+only place it exists; it clicks New Token to open the form and never Create, and the form shows no names.
 
 ## Data source connectors (other, social, storage)
 
@@ -44,6 +46,7 @@ Google Sheets plans use the project's own `[TUTORIAL] Sample data` and `My Googl
 | `http-base-url.json` | `public/components/extractors/storage/http/http-base-url.png` | `components/extractors/storage/http/index.mdx`, Configuration, Base URL and Connection Options |
 | `http-path.json` | `public/components/extractors/storage/http/http-path.png` | `components/extractors/storage/http/index.mdx`, Specify File to Download, Path (row opportunity) |
 | `onedrive-add-row.json` | `public/components/extractors/storage/onedrive-excel-sheets/onedrive-add-row.png` | `components/extractors/storage/onedrive-excel-sheets/index.mdx`, Configuration, Add row |
+| `storage-api-new-token.json` | `public/components/extractors/storage/storage-api/storage-api-new-token.png` | `components/extractors/storage/storage-api/index.mdx`, Prepare API token, Buckets with read access (production branch) |
 | `storage-api-add-row.json` | `public/components/extractors/storage/storage-api/storage-api-add-row.png` | `components/extractors/storage/storage-api/index.mdx`, Add Tables, Add row |
 | `storage-api-project-stack.json` | `public/components/extractors/storage/storage-api/storage-api-project-stack.png` | `components/extractors/storage/storage-api/index.mdx`, Configuration, Project stack |
 
@@ -170,7 +173,7 @@ Removed from `public/components/extractors/` and their byte-identical twins unde
 - `storage/onedrive-excel-sheets/onedrive-09.png`: same screen, table name; name
 - `storage/onedrive-excel-sheets/onedrive-10.png`: **Save** named in text; name
 - `storage/onedrive-excel-sheets/onedrive-11.png`: 2019 UI; e-mail, name; ring the row in the list; no replacement yet, see the VERIFY comment on the page
-- `storage/storage-api/storage-api-1.png`: old New Token form; ring the bucket read-access field (Project Settings, API Tokens: open form, never Create); no replacement yet, see the VERIFY comment on the page
+- `storage/storage-api/storage-api-1.png`: old New Token form; ring the bucket read-access field (Project Settings, API Tokens: open form, never Create); no replacement yet, see the VERIFY comment on the page Replaced on 2026-12-09 by `storage-api-new-token.png`.
 - `storage/storage-api/storage-api-2.png`: 2019 UI; avatar, name; replaced by `storage-api-project-stack.png`
 - `storage/storage-api/storage-api-3.png`: add-table dialog
 - `storage/storage-api/storage-api-4.png`: 2019 row page; avatar, name; no replacement yet, see the VERIFY comment on the page
