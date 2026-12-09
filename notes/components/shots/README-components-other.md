@@ -79,8 +79,9 @@ The other plans use configurations the branch copied from production (Google She
 ## Tasks still without a picture
 
 - Data Gateway (`components/applications/data-gateway/index.md`): every task. Data Gateway
-  configurations do not open in the docs-screenshots branch (the page redirects to the dashboard),
-  and **Add Table**, **Clean up workspace** and an enabled **Run Component** appear only after
+  configurations do not open in the docs-screenshots branch (the page redirects to the dashboard;
+  the Developer Portal lists the feature `dev-branch-configuration-unsafe` for
+  `keboola.app-data-gateway`), and **Add Table**, **Clean up workspace** and an enabled **Run Component** appear only after
   **Set Up Credentials**, which creates a Snowflake reader account.
 - Switching between a branch and production, and deleting a branch
   (`components/branches/manage/index.md`): the switcher sits in the top bar beside the organization

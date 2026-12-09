@@ -18,8 +18,8 @@ Keboola, where you can set other parameters and run the configuration. OAuth aut
 credentials to your account. The consumer—the Keboola component—obtains only the minimal required
 access.
 
-The OAuth authorization process begins with the **Authorize Account** button of the configuration (the first two screenshots show the
-[Google Calendar data source connector](/components/extractors/communication/google-calendar/)).
+OAuth authorization starts with the **Authorize Account** button of the configuration. The first two screenshots show the
+[Google Calendar data source connector](/components/extractors/communication/google-calendar/).
 
 In the next step, you can choose the authorization method:
 
@@ -36,7 +36,7 @@ Instant authorization requires you to log in to the service you want to use.
 
    ![Screenshot - Authorize Account in a configuration](/components/authorization-authorize-account.png)
 
-2. With instant authorization, you have to enter a name describing the account you're going to use.
+2. Enter a name that describes the account you are going to use.
 3. Next, you are taken to the actual authorization screen. This is provided by the service itself and varies widely.
 
 **Result:** the service sends you back to Keboola with the configuration authorized.
@@ -58,8 +58,8 @@ In such cases, you can ask the account owner to authorize the component configur
 3. Then, you can copy the link and send it to the account owner. The link is valid for 48 hours. If it expires, you must
    regenerate and resend it.
 4. When the *account owner* clicks the link, they're taken to a special page. There, they can confirm what
-   they are authorizing and who requested the action. Then, they can click **Authorize Account** to proceed.
-5. In the next step, the account owner has to enter the account name.
+   they are authorizing and who requested the action. Then they click **Authorize Account**.
+5. The account owner then enters the account name.
 6. Then they are taken to the actual authorization screen. This is provided by the service itself and varies widely.
 
 **Result:** the configuration is authorized with the owner's account, and the owner never had to share the credentials. In the configuration, the **Authorization** panel shows the badge **Authorized**; expand it to see the authorized account and the date.

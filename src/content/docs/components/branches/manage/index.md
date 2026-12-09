@@ -19,7 +19,7 @@ This page has the steps for the life of a [development branch](/components/branc
 
    <!-- VERIFY(Nikita): on 2026-11-30 the project 264 UI had no avatar in the left sidebar; check how Project settings is reached today (the page itself opens at /settings/features). -->
 
-2. Look for the **Branched storage** toggle under the **Features** section and turn it on.
+2. Under **Features**, turn on the **Branched storage** toggle.
 
    ![Screenshot - Branched storage on the Features list of Project settings](/components/branches/branched-storage-feature.png)
 

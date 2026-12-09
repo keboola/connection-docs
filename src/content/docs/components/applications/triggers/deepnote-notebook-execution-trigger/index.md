@@ -35,8 +35,9 @@ The project ID is a UUID with dashes (e.g. 25fcb3b2-cf3d-4c08-9b24-4306f1518caa)
 **Goal:** run the notebook in Deepnote from Keboola.
 
 [Create a new configuration](/components/configurations/#create-a-configuration) of the **Deepnote Notebook Trigger** application (its name in the component list).
+<!-- Checked 2026-12-09: Developer Portal (apps-api.keboola.com/apps/kds-team.app-deepnote-notebook-trigger) names the component Deepnote Notebook Trigger and the field API Key. -->
 Fill in your Deepnote **API Key**, the **Notebook ID** of the notebook you wish to execute and the **Project ID** of 
-the project the notebook is in. Once filled in click **Save** to save the configuration and click **Run component** to execute the trigger.
+the project the notebook is in. Click **Save**, then click **Run Component** to run the trigger.
 
 ![Screenshot - API Key field of a Deepnote Notebook Trigger configuration](/components/applications/triggers/deepnote-notebook-execution-trigger/deepnote-config.png)
 

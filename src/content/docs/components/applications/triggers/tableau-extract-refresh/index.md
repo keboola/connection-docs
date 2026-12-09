@@ -29,10 +29,11 @@ Tableau allows only one active session per token, so configurations that share t
 
 ![Screenshot - PAT Token Name field of a Tableau extract refresh trigger configuration](/components/applications/triggers/tableau-extract-refresh/tableau-pat-token.png)
 
-<!-- VERIFY(Nikita): on 2026-11-30 the form in project 264 started with an Authentication Type field (showing Personal Access Token, greyed out) above PAT Token Name, which this page does not describe. -->
+<!-- Checked 2026-12-09: Developer Portal (apps-api.keboola.com/apps/kds-team.app-tableau-extract-refresh-trigger): authentication_type, titled Authentication Type, has the single value Personal Access Token, also its default. -->
 
 ### Authentication
 
+- **Authentication Type**: preset to **Personal Access Token**, the only option.
 - **PAT Token Name** — Tableau user's Personal Access Token name.
 - **PAT Token Secret** — Tableau user's Personal Access Token secret.
 - **Tableau server API endpoint URL** — The domain of your Tableau server, e.g., `https://dub01.online.tableau.com`.

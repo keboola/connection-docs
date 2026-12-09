@@ -24,11 +24,11 @@ To use a [component](/components/), you create a configuration of it and run it.
 
    ![Screenshot - Add Component on the Components page](/components/configurations-add-component.png)
 
-3. The **Add New Component** page lists the components as cards. Find the component you want to use (the Currency Rates data source connector, for example) and click **Create Configuration** on its card.
+3. The **Add New Component** page lists the components as cards. Find the component you want to use (the Currency Rates data source connector, for example) and click **Create Configuration** on its card. A component with no configuration in the project shows **Add Component** there instead.
 
    ![Screenshot - Create Configuration on a component card](/components/configurations-create-configuration.png)
 
-   <!-- VERIFY(Nikita): on 2026-11-30 (project 264) the card of a component that already has a configuration showed Create Configuration, and the card of one without shows Add Component; check what Add Component opens, and how to search the page (only Filters and a sort were visible at 760 px). -->
+   <!-- VERIFY(Nikita): on 2026-11-30 (project 264) the card of a component that already has a configuration showed Create Configuration, and the card of one without showed Add Component. Still open: what Add Component opens (getting-started/load and getting-started/write describe a Connect To My Data step and a search box), and how to search the page (only Filters and a sort were visible at 760 px). -->
 
 4. In the dialog, enter a name for the configuration. The name is unimportant if a component has a single configuration in your project. However, the names should meaningfully distinguish one configuration from another for components with multiple configurations (e.g., configured with different credentials). Then click **Create Configuration**.
 
@@ -165,7 +165,7 @@ either of them without affecting the other one.
 
 **Goal:** move a configuration to Trash, and bring it back or remove it for good.
 
-1. To delete and move a configuration to Trash, open the configuration and click **Delete configuration** in its right-hand panel.
+1. To delete a configuration (move it to Trash), open it and click **Delete configuration** in its right-hand panel.
 
    ![Screenshot - Delete configuration in the right-hand panel](/components/configurations-delete.png)
 
@@ -183,7 +183,7 @@ either of them without affecting the other one.
 
    <!-- Checked 2026-11-20 in the UI of project 264: the sidebar item Trash opens Recently Deleted (filters All and Created by me, button Empty Trash); rows have Restore Configuration and Delete Forever, the bulk bar has Restore and Delete Forever, and the Delete Forever dialog has Cancel and Delete. -->
 
-**Result:** when you restore a configuration, its new version is created. Therefore, you can see the complete history in the configuration versions.
+**Result:** restoring a configuration creates a new version of it, so its versions keep the complete history.
 
 Deleted conditional flows can be restored from Trash like any other configuration. Legacy flows are listed in Trash in their own **Flow** section, but they cannot be restored: **Restore Configuration** is disabled there, because legacy flows can no longer be created in the project, and the section's bulk bar offers only **Delete Forever**.
 

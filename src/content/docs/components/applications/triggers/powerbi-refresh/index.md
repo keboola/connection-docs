@@ -20,7 +20,7 @@ The Power BI Refresh application automatically triggers dataset refreshes in you
 
 ## Authorization
 
-[Create a new configuration](/components/configurations/#create-a-configuration) of the **Power BI Refresh** application and authorize it using OAuth2. Click **Authorize Account** and sign in with the Microsoft account that has access to the Power BI workspace you want to refresh.
+[Create a new configuration](/components/configurations/#create-a-configuration) of the **PowerBI Refresh** application (its name in the component list) and authorize it using OAuth2. Click **Authorize Account** and sign in with the Microsoft account that has access to the Power BI workspace you want to refresh.
 
 ![Screenshot - Authorize Account in a PowerBI Refresh configuration](/components/applications/triggers/powerbi-refresh/powerbi-authorize.png)
 
@@ -28,8 +28,9 @@ The Power BI Refresh application automatically triggers dataset refreshes in you
 
 Once authorized, fill in the configuration parameters.
 
-<!-- VERIFY(Nikita): on 2026-11-30 the form in project 264 (component listed as PowerBI Refresh) also had the field Tenant ID (optional, external/B2B guest accounts only), which this list does not describe. -->
+<!-- Checked 2026-12-09: Developer Portal (apps-api.keboola.com/apps/kds-team.app-powerbi-refresh) names the component PowerBI Refresh; its schema has tenant_id, titled Tenant ID (optional, external/B2B guest accounts only), ordered before PowerBI workspace. -->
 
+- **Tenant ID (optional, external/B2B guest accounts only)**: leave it blank unless you authorized with an external (B2B guest) account. In that case, enter the Microsoft Entra tenant ID (GUID) or the domain name of the tenant that hosts the workspace. Set it before you load the workspace and dataset lists, because they list the tenant this field points at.
 - **PowerBI workspace** — Enter the workspace ID (UUID) or use the **Load workspaces** button to select from available workspaces. Leave it blank, or set it to `Default Workspace`, to refresh a dataset that is not assigned to a workspace.
 - **PowerBI datasets** — Enter the dataset ID (UUID) of the dataset to refresh. Use the **Reload dataset names** button to select from datasets available in the selected workspace. You can add multiple datasets to refresh them in sequence.
 - **Wait for refresh jobs to finish** — Set to **Yes** to poll the refresh status after sending the request and wait until all refreshes complete. **No** (default) finishes as soon as the refresh requests are sent.

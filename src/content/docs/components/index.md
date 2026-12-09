@@ -66,7 +66,7 @@ Components that support configuration rows also let you set job parallelism at t
 
 ### Configuration rows versions
 Changes to configuration rows are part of the [configuration versioning](#configuration-versions). The versions on the configuration page
-list changes to the configuration rows – both that a table was added and that it was modified.
+also list changes to the configuration rows, such as a table that was added or modified.
 
 That means that each configuration version contains a complete set of its rows. This is important when copying or rolling back a 
 version – you can do these operations safely without worrying about rows.
