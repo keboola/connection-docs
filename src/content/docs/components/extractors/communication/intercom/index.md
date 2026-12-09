@@ -19,7 +19,7 @@ Then click **Authorize Account** to [authorize the configuration](/components/au
 Choose one of the configuration templates available: **Basic** or **Conversations** and **Save** the configuration.
 You can also [switch to the JSON editor](/components/extractors/generic-extractor/#template-mode).
 
-<!-- VERIFY(Nikita): this task has no picture. It needs a ringed still of **Authorize Account** on a new Intercom configuration. The old shot (2019 UI, a person's e-mail and avatar) was removed; project 264 (GCP europe-west3) has no Intercom component to shoot. -->
+<!-- VERIFY(Nikita): this task has no picture. It needs a ringed still of **Authorize Account** on a new Intercom configuration. The old shot (2019 UI, a person's e-mail and avatar) was removed; the screenshot project has no Intercom component to shoot. -->
 
 ### Basic
 

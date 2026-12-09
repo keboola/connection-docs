@@ -195,7 +195,7 @@ fetched value is recorded in the configuration state. Only new rows are fetched 
 To configure incremental fetching, open the table details and select the ordering column.
 The configuration then shows the last fetched value.
 
-<!-- VERIFY(Nikita): this task has no picture. It needs a ringed still of a table row in a database connector's table list (the step that opens the table details), and that list appears only after the connector has working credentials to a reachable test database, which project 264 lacks. Also name the control: "go to table details" does not say what to click. -->
+<!-- VERIFY(Nikita): this task has no picture. It needs a ringed still of a table row in a database connector's table list (the step that opens the table details), and that list appears only after the connector has working credentials to a reachable test database, which the screenshot project lacks. Also name the control: "go to table details" does not say what to click. -->
 
 The rows are fetched from the source table, including the last fetched value. Therefore, it is
 ideal to set the ordering column as a primary key so you don't receive duplicated rows in

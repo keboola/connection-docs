@@ -14,7 +14,7 @@ Ads, ad sets and campaigns come from the [ads](https://developers.facebook.com/d
 [ads insights](https://developers.facebook.com/docs/marketing-api/reference/adgroup/insights).
 
 ## Configuration
-[Create a new configuration](/components/configurations/#create-a-configuration) of the **Facebook Ads** connector.
+[Create a new configuration](/components/configurations/#create-a-configuration) of the **Meta Ads V2 (formerly Facebook Ads)** connector.
 Then click **Authorize Account** to [authorize the configuration](/components/authorization/) with access to the Ad Account you want to extract.
 You will be asked for the `public_profile,ads_management` [permissions](https://developers.facebook.com/docs/facebook-login/permissions). 
 Optionally, you can use `Direct token insert` to specify a manually generated access token.
@@ -27,7 +27,7 @@ You can always revoke the authorization by going to the
 
 Click on **Select Ad accounts** to load a list of Ad accounts associated with the authorization.
 
-<!-- VERIFY(Nikita): the Select Ad accounts and Create new query steps have no picture. Both screens appear only after an authorized Meta account, which project 264 lacks. The old shots (2019 UI, a person's e-mail, name and ad-account ID) were removed. -->
+<!-- VERIFY(Nikita): the Select Ad accounts and Create new query steps have no picture. Both screens appear only after an authorized Meta account, which the screenshot project lacks. The old shots (2019 UI, a person's e-mail, name and ad-account ID) were removed. -->
 
 From the list of fetched Ad Accounts associated with the authorized account, select the Ad Accounts
 you wish to extract.

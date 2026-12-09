@@ -33,7 +33,7 @@ refer to the [official documentation](https://learn.microsoft.com/en-us/sql/rela
 
 Tables with CDC enabled are indicated in the `Table` dropdown with a `[CDC]` prefix. 
 
-<!-- VERIFY(Nikita): cdc_table.png below is kept unchecked. Today's UI could not be shown: it needs an MS SQL configuration with credentials to a CDC-enabled test database, which project 264 lacks. Replace it with a ringed still of the CDC Mode option once such a database exists. -->
+<!-- VERIFY(Nikita): cdc_table.png below is kept unchecked. Today's UI could not be shown: it needs an MS SQL configuration with credentials to a CDC-enabled test database, which the screenshot project lacks. Replace it with a ringed still of the CDC Mode option once such a database exists. -->
 
 ![Screenshot - CDC Table Detail](/components/extractors/database/ms-sql/cdc_table.png)
 

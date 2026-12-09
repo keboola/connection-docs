@@ -44,11 +44,10 @@ The part in form `/gdc/md/zggxxxxxxxxxxxxxxxxxxxxxxxxxmox/obj/71` is the report 
 ### Credentials
 Continue by providing your own GoodData **credentials**.
 
-{/* VERIFY(Nikita): this option no longer works; keboola/gooddata-extractor reads only host, username, #password and reports, and the configSchema marks pid and writer_id "deprecated, ignored". Delete the paragraph and its screenshots, and the "provisioned project" part of the description, once the owner agrees. */}
-You can also choose an ID of the **GoodData Project** provisioned in one of the existing GoodData data destination connector configurations 
-and use its credentials. The project ID (PID) of the provisioned project can be found in a GoodData data destination connector configuration.
-
-Copy the project ID from the data destination connector to the data source connector.
+{/* VERIFY(Nikita): keboola/gooddata-extractor reads only host, username, #password and reports, and the configSchema marks pid and writer_id "deprecated, ignored". Once the owner agrees, remove this paragraph and the "provisioned project" part of the description. */}
+The form still shows a **Provisioned GoodData Project Id** field, marked as deprecated and ignored. It used to take the project ID (PID)
+of a project provisioned in a GoodData data destination connector configuration, so that the connector could use that project's credentials.
+The connector no longer reads this field, so fill in your own credentials instead.
 
 When finished, remember to **Save** the configuration before you run the extraction. The data source connector will download the report contents as a
 CSV file and store it as a table in Keboola Storage.

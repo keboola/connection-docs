@@ -42,7 +42,7 @@ Select the desired Google Analytics account and GA4 properties from which you wo
 ![Google Analytics configuration with the Authorize Account button ringed](/components/extractors/marketing-sales/google-analytics/google-analytics-authorize.png)
 
 ## Create a New Query
-<!-- VERIFY(Nikita): this task has no picture. The screen for a new query appears only after an authorized Google account, which project 264 lacks; the old UA-era shots were removed. Name the button that creates a query. -->
+<!-- VERIFY(Nikita): this task has no picture. The screen for a new query appears only after an authorized Google account, which the screenshot project lacks; the old UA-era shots were removed. Name the button that creates a query. -->
 Each query consists of metrics, dimensions, and a date range. Optionally, it can be filtered.
 
 1. Name your output table in Storage, for example, `sessions_overview`.
