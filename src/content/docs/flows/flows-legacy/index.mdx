@@ -190,10 +190,10 @@ The run you started is listed in **All Runs**, and its tasks run in the order of
 
 ```bash
 kbagent --json config list --component-id keboola.orchestrator
-kbagent job list --component-id keboola.orchestrator --config-id 12345 --limit 5
+kbagent --json job list --component-id keboola.orchestrator --config-id 12345 --limit 20
 ```
 
-Replace `12345` with your flow's `config_id`, under `data` in the first command's output. The list shows the run's own job and one job per phase: the run's own job is the row with the flow's component and the earliest **Created**, the others are its phases. The run's **Status** is `success`. {/* VERIFY(Nikita): key names against kbagent 1.4.1 --json output */}
+Replace `12345` with your flow's `config_id`, under `data` in the first command's output. Jobs are listed newest first, and each run has one job with `type` `orchestrationContainer` (the run itself) and one `phaseContainer` job per phase. The first `orchestrationContainer` job in the list is the latest run, and its `status` is `success`. For a flow with more than 19 phases, raise `--limit`. {/* The job types are from the Job Queue (see /extend/jobs/#job-type) and were checked live on keboola.flow runs on 2026-11-30. VERIFY(Nikita): run it once on a Legacy Flow; projects 264 and 6015 have no keboola.orchestrator jobs. */}
 
 </TabItem>
 </Tabs>
