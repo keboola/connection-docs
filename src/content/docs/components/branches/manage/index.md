@@ -15,11 +15,11 @@ This page has the steps for the life of a [development branch](/components/branc
 
 **Goal:** give every new branch in the project its own isolated storage.
 
-1. Branched Storage is enabled per project in [Project Settings](/management/project/): click your avatar icon at the upper right corner and select **Project Settings**.
+1. Branched Storage is enabled per project in [Project Settings](/management/project/). Open **Project settings** and choose **Features**.
 
-   <!-- VERIFY(Nikita): on 2026-11-30 the project 264 UI had no avatar in the left sidebar; check how Project settings is reached today (the page itself opens at /settings/features). -->
+   <!-- VERIFY(Nikita): the screenshot below was taken by opening the project's /settings/features URL directly, not through a menu. On 2026-11-30 the screenshot project's UI had no avatar menu in the left sidebar. Check which menu item opens Project settings today and name it in this step. -->
 
-2. Under **Features**, turn on the **Branched storage** toggle.
+2. Under **Features**, turn on the **Branched storage** toggle. The toggle may already be on and locked, as in the screenshot; then branched storage is already enabled and there is nothing to change.
 
    ![Screenshot - Branched storage on the Features list of Project settings](/components/branches/branched-storage-feature.png)
 
@@ -45,7 +45,7 @@ Now you can start modifying your configurations, run them, and analyze the resul
 
 If you want to learn more about working in a branch, follow our [tutorial](/getting-started/branches/).
 
-<!-- Checked 2026-11-20 in the UI of project 264: with no branches the top bar has a plain New Development Branch button; with a branch it reads Production with a menu that has + New Development Branch. The dialog Create Development Branch has the fields Name and Notes and the button Create development branch; after creation the UI switches into the branch. TODO(human-review, Nikita): the three screenshots above show the older top-menu UI and need replacing. -->
+<!-- Checked 2026-11-20 in the UI of the screenshot project: with no branches the top bar has a plain New Development Branch button; with a branch it reads Production with a menu that has + New Development Branch. The dialog Create Development Branch has the fields Name and Notes and the button Create development branch; after creation the UI switches into the branch. TODO(human-review, Nikita): the three screenshots above show the older top-menu UI and need replacing. -->
 
 ## Switch between a branch and production
 
@@ -54,11 +54,11 @@ If you want to learn more about working in a branch, follow our [tutorial](/gett
 1. Open the branch switcher: in the top bar, click the control to the right of the project name. In production it reads **Production** ⌄; inside a branch it shows the branch name ⌄. If the project has no branches yet, the control is a plain **New Development Branch** button and there is nothing to switch to.
 2. Under **Switch To**, select **Production** or the branch you want.
 
-<!-- VERIFY(Nikita): this task has no screenshot. The branch switcher sits in the top bar next to the organization and project names, which a shot from project 264 would publish; it needs a plan that hides them (top below 52 plus a CSS redact of the top bar breadcrumbs). -->
+<!-- VERIFY(Nikita): this task has no screenshot. The branch switcher sits in the top bar next to the organization and project names, which a shot from the screenshot project would publish; it needs a plan that hides them (top below 52 plus a CSS redact of the top bar breadcrumbs). -->
 
 **Result:** the project opens in what you selected, and the switcher lists it under **Current**.
 
-<!-- Checked 2026-11-20 in the UI of project 264: in production with at least one branch the control reads Production, and its menu has Current: Production, Switch To: <branch> and + New Development Branch; with no branches it is a plain New Development Branch button. -->
+<!-- Checked 2026-11-20 in the UI of the screenshot project: in production with at least one branch the control reads Production, and its menu has Current: Production, Switch To: <branch> and + New Development Branch; with no branches it is a plain New Development Branch button. -->
 
 ## Close a branch
 
@@ -72,7 +72,7 @@ If you want to learn more about working in a branch, follow our [tutorial](/gett
 
 3. To delete a branch: inside the branch, open the branch switcher, hover over the branch under **Current** and click **Delete branch** (the trash icon). In the **Delete Development Branch** dialog, click **YES, delete**. The **Branch diff** page has no delete action; it offers only **Merge to production**.
 
-   <!-- Checked 2026-11-20 in the UI of project 264: hovering the Current row in the switcher shows Edit branch, Delete branch, Branch Diff and Pull from Prod; the Delete Development Branch dialog warns that the changes are deleted permanently and has Cancel and YES, delete. -->
+   <!-- Checked 2026-11-20 in the UI of the screenshot project: hovering the Current row in the switcher shows Edit branch, Delete branch, Branch Diff and Pull from Prod; the Delete Development Branch dialog warns that the changes are deleted permanently and has Cancel and YES, delete. -->
 
    <!-- VERIFY(Nikita): this step has no screenshot, for the same reason as the switch task above: the switcher opens from the top bar, next to the organization and project names. -->
 

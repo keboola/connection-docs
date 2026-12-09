@@ -34,7 +34,7 @@ empty, never run or authorized); see "Configurations the plans need" below.
 | `deepnote-config.json` | `public/components/applications/triggers/deepnote-notebook-execution-trigger/deepnote-config.png` | `components/applications/triggers/deepnote-notebook-execution-trigger/index.md`, Create New Configuration |
 | `exasol-config.json` | `public/components/applications/triggers/exasol-cluster-starter/exasol-config.png` | `components/applications/triggers/exasol-cluster-starter/index.md`, Create New Configuration |
 | `powerbi-authorize.json` | `public/components/applications/triggers/powerbi-refresh/powerbi-authorize.png` | `components/applications/triggers/powerbi-refresh/index.md`, Authorization |
-| `tableau-config.json` | `public/components/applications/triggers/tableau-extract-refresh/tableau-pat-token.png` | `components/applications/triggers/tableau-extract-refresh/index.md`, Create New Configuration |
+| `tableau-pat-token.json` | `public/components/applications/triggers/tableau-extract-refresh/tableau-pat-token.png` | `components/applications/triggers/tableau-extract-refresh/index.md`, Create New Configuration |
 
 Re-render (keboola-docs plugin, a logged-in debug Chrome on port 9222), from the repo root:
 
@@ -71,7 +71,7 @@ has a non-active row (**Restore this version** shows only there).
 | `kds-team.app-deepnote-notebook-trigger` | `01m8q6ggvbany1h2mxk2p2pfqv` | `deepnote-config.json` |
 | `kds-team.app-exasol-cluster-starter` | `01m8q6gjqyew47v3kn8hpq0faj` | `exasol-config.json` |
 | `kds-team.app-powerbi-refresh` | `01m8q6gmdzj59nb6vcjyq08t1z` | `powerbi-authorize.json` |
-| `kds-team.app-tableau-extract-refresh-trigger` | `01m8q6gp4t04bw6xw0vr5hew0c` | `tableau-config.json` |
+| `kds-team.app-tableau-extract-refresh-trigger` | `01m8q6gp4t04bw6xw0vr5hew0c` | `tableau-pat-token.json` |
 
 The other plans use configurations the branch copied from production (Google Sheets data source
 `01kxn095j07rwn4avzawxwmce3`).

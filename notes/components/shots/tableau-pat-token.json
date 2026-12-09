@@ -20,7 +20,7 @@
       "text": "ago by"
     }
   ],
-  "out": "/tmp/keboola-clips/tableau-config",
+  "out": "/tmp/keboola-clips/tableau-pat-token",
   "steps": [
     {
       "goto": "https://connection.europe-west3.gcp.keboola.com/admin/projects/264/branch/434234/components/kds-team.app-tableau-extract-refresh-trigger/01m8q6gp4t04bw6xw0vr5hew0c"

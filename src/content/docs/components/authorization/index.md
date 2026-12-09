@@ -64,7 +64,7 @@ In such cases, you can ask the account owner to authorize the component configur
 
 **Result:** the configuration is authorized with the owner's account, and the owner never had to share the credentials. In the configuration, the **Authorization** panel shows the badge **Authorized**; expand it to see the authorized account and the date.
 
-<!-- Checked 2026-11-20 in the UI of project 264: Authorize Account opens the Authorize dialog with the tabs Instant authorization, External authorization, Custom authorization and Service account; the External authorization tab has the Generate Link button and says the link is valid for 48 hours and is not stored. An authorized configuration shows the badge Authorized on its Authorization panel, with the account, the date and a Reset button when expanded. -->
+<!-- Checked 2026-11-20 in the UI of the screenshot project: Authorize Account opens the Authorize dialog with the tabs Instant authorization, External authorization, Custom authorization and Service account; the External authorization tab has the Generate Link button and says the link is valid for 48 hours and is not stored. An authorized configuration shows the badge Authorized on its Authorization panel, with the account, the date and a Reset button when expanded. -->
 
 ## Reset an authorization
 

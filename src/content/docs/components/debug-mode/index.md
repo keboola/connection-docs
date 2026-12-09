@@ -41,7 +41,7 @@ In most cases, you will not need to use this option directly. However, our team 
 
 2. In the **Set Tag** dialog, enter the tag and click **Run With Tag**.
 
-<!-- Checked 2026-11-20 in the UI of project 264: Debug mode (right panel) opens a full-screen editor with the tabs Update Configuration and Update State; its run button is Run Job, with Run debug job and Run custom tag in the dropdown, next to a Save split button. Outside debug mode the button is Run Component (Run transformation for transformations). -->
+<!-- Checked 2026-11-20 in the UI of the screenshot project: Debug mode (right panel) opens a full-screen editor with the tabs Update Configuration and Update State; its run button is Run Job, with Run debug job and Run custom tag in the dropdown, next to a Save split button. Outside debug mode the button is Run Component (Run transformation for transformations). -->
 
 **Result:** the job runs under the tag you entered. You can confirm that the job ran under the custom tag in the job's **Parameters & Results** section.
 

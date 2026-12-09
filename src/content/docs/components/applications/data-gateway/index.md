@@ -27,22 +27,22 @@ As the application uses Snowflake database backend, there are a couple of prereq
 1. [Create a new configuration](/components/configurations/#create-a-configuration) of the **Data Gateway** application.
 2. The first step is to set up a reader account workspace that will be used for sharing the data by clicking the **Set Up Credentials** button.
 
-   <!-- VERIFY(Nikita): this step needs a ringed screenshot of Set Up Credentials. The old one (2025 top-navigation UI, a photo avatar, an internal project) was removed on 2026-11-30; Data Gateway configurations do not open in the docs-screenshots development branch of project 264 (the page redirects to the dashboard), so no new one could be taken. -->
+   <!-- VERIFY(Nikita): this step needs a ringed screenshot of Set Up Credentials. The old one (2025 top-navigation UI, a photo avatar, an internal project) was removed on 2026-11-30; Data Gateway configurations do not open in the screenshot project's development branch (the page redirects to the dashboard), so no new one could be taken. -->
 
 3. A new key-pair is immediately generated and displayed. It is important to download the private key and keep it in a safe place as it is shown only once.
 4. After downloading the private key, click the **Create Read-Only Workspace** button to create the reader account workspace with the generated public key.
 
 **Result:** you are then presented with the credentials for the reader account workspace. You can access the credentials (excluding the private key) later on from the right side menu by clicking the **Database Credentials** menu item.
 
-<!-- VERIFY(Nikita): the 2025 screenshots labelled this menu item Database credentials (lower-case c); not re-checked, the configuration in project 264 has no credentials. -->
+<!-- VERIFY(Nikita): the 2025 screenshots labelled this menu item Database credentials (lower-case c); not re-checked, the configuration in the screenshot project has no credentials. -->
 
 ## Add tables to share
 
 **Goal:** choose the tables the gateway shares, and how each one is loaded.
 
-1. To add data to be shared by the Data Gateway, click the **Add Table** button.
+1. To add data to be shared by the Data Gateway, click the **Add Row** button.
 
-   <!-- VERIFY(Nikita): this step needs a ringed screenshot. The old one (2025 UI, photo avatar) was removed on 2026-11-30 and showed the button as Add Row, not Add Table; the button appears only after Set Up Credentials, which project 264 cannot do in the docs-screenshots branch. Check the label too. -->
+   <!-- VERIFY(Nikita): this step needs a ringed screenshot. The old one (2025 UI, photo avatar) was removed on 2026-11-30; it showed the button as Add Row under Tables, and the Developer Portal uiOptions of keboola.app-data-gateway include genericDockerUI-rows. The button appears only after Set Up Credentials, which the screenshot project cannot do in its development branch. Check the label in today's UI. -->
 
 2. Select the table you want to add and click the **Create** button.
 
@@ -67,7 +67,7 @@ As the application uses Snowflake database backend, there are a couple of prereq
        - **Default value** - the default value of the column.
 
 4. Changes to columns need to be confirmed by clicking the **Save** button.
-5. You can add additional tables to the Data Gateway by clicking the **Add Table** button from the main configuration page.
+5. You can add additional tables to the Data Gateway by clicking the **Add Row** button from the main configuration page.
 
 Alternatively, you can add all tables from existing [Snowflake Writer](/components/writers/database/snowflake/) configuration by selecting **Import Snowflake Writer Tables** tab, selecting the existing configuration from a dropdown and clicking the **Create** button.
 
@@ -81,7 +81,7 @@ This is especially helpful when you are migrating from Snowflake Writer to Data 
 
 1. To load the selected tables and columns to the read-only workspace, click the **Run Component** button on the main configuration page.
 
-   <!-- VERIFY(Nikita): this step needs a ringed screenshot of Run Component; the old one (2025 UI, photo avatar) was removed on 2026-11-30. Blocked: Data Gateway does not open in the docs-screenshots branch of project 264, and Run Component is enabled only after Set Up Credentials. -->
+   <!-- VERIFY(Nikita): this step needs a ringed screenshot of Run Component; the old one (2025 UI, photo avatar) was removed on 2026-11-30. Blocked: Data Gateway does not open in the screenshot project's development branch, and Run Component is enabled only after Set Up Credentials. -->
 
 2. You can load data only for a selected table if you click the **Run Component** button on the table detail page.
 
@@ -93,7 +93,7 @@ This is especially helpful when you are migrating from Snowflake Writer to Data 
 
 1. If you need to clean the workspace and remove previously loaded tables, you can do so by clicking the **Clean up workspace** menu item on the right side.
 
-   <!-- VERIFY(Nikita): this step needs a ringed screenshot of Clean up workspace; the old one (2025 UI, photo avatar) was removed on 2026-11-30. Blocked: the item appears only after Set Up Credentials, and Data Gateway does not open in the docs-screenshots branch of project 264. -->
+   <!-- VERIFY(Nikita): this step needs a ringed screenshot of Clean up workspace; the old one (2025 UI, photo avatar) was removed on 2026-11-30. Blocked: the item appears only after Set Up Credentials, and Data Gateway does not open in the screenshot project's development branch. -->
 
 **Result:** this operation removes all **tables** and **views** from the workspace schema. However, **stored procedures** and **user-defined functions (UDFs)** are not removed and will persist. This is because Keboola does not create these objects, so it does not manage or remove them. If you need to remove these objects, you must drop them manually.
 
@@ -107,7 +107,7 @@ Cleaning up all tables will also remove those loaded by every other configuratio
 
 1. You can copy the configuration to create a new configuration with the same settings by clicking the **Copy configuration** button on the main configuration page.
 
-   <!-- VERIFY(Nikita): this step needs a ringed screenshot of Copy configuration in the right-hand panel; Data Gateway does not open in the docs-screenshots branch of project 264. -->
+   <!-- VERIFY(Nikita): this step needs a ringed screenshot of Copy configuration in the right-hand panel; Data Gateway does not open in the screenshot project's development branch. -->
 
 **Result:** the new configuration will be created with the same settings as the original configuration and will be using the **same read-only workspace**. That means that the new configuration will be loading data into the same workspace as the original configuration. And resetting the Key Pair Authentication will affect all configurations using the same reader account workspace (all will be sharing the same credentials).
 

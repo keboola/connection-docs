@@ -55,7 +55,7 @@ action you wish to perform on the cluster; either **Start** or **Stop**. Then sa
 
 ![Screenshot - Personal Access Token field of an Exasol Cluster Starter configuration](/components/applications/triggers/exasol-cluster-starter/exasol-config.png)
 
-<!-- Checked 2026-11-30 in the UI of project 264: the form fields are Personal Access Token, Account ID, Database host and Cluster Action. -->
+<!-- Checked 2026-11-30 in the UI of the screenshot project: the form fields are Personal Access Token, Account ID, Database host and Cluster Action. -->
 
 **Result:** when the configuration runs, the cluster starts or stops, as you selected.
 

@@ -24,21 +24,21 @@ To use a [component](/components/), you create a configuration of it and run it.
 
    ![Screenshot - Add Component on the Components page](/components/configurations-add-component.png)
 
-3. The **Add New Component** page lists the components as cards. Find the component you want to use (the Currency Rates data source connector, for example) and click **Create Configuration** on its card. A component with no configuration in the project shows **Add Component** there instead.
+3. The **Add New Component** page lists the components as cards. Find the component you want to use (the Google Sheets data source connector, for example) and click **Create Configuration** on its card. A component with no configuration in the project shows **Add Component** there instead.
 
    ![Screenshot - Create Configuration on a component card](/components/configurations-create-configuration.png)
 
-   <!-- VERIFY(Nikita): on 2026-11-30 (project 264) the card of a component that already has a configuration showed Create Configuration, and the card of one without showed Add Component. Still open: what Add Component opens (getting-started/load and getting-started/write describe a Connect To My Data step and a search box), and how to search the page (only Filters and a sort were visible at 760 px). -->
+   <!-- VERIFY(Nikita): on 2026-11-30 (in the screenshot project) the card of a component that already has a configuration showed Create Configuration, and the card of one without showed Add Component. Still open: what Add Component opens (getting-started/load and getting-started/write describe a Connect To My Data step and a search box), and how to search the page (only Filters and a sort were visible at 760 px). -->
 
 4. In the dialog, enter a name for the configuration. The name is unimportant if a component has a single configuration in your project. However, the names should meaningfully distinguish one configuration from another for components with multiple configurations (e.g., configured with different credentials). Then click **Create Configuration**.
 
 5. The next page shows a form for configuring the component, this varies heavily between different components.
    Component configuration can range from trivial (as in the [Currency Rates data source connector](/components/extractors/other/currency-rates/)) to very complex ones
-   (e.g., [Google Ads data source connector](/components/extractors/marketing-sales/google-ads/)). The configuration complexity badge shown in the component list gives you a rough idea of what to expect.
+   (e.g., [Google Ads data source connector](/components/extractors/marketing-sales/google-ads/)).
 
 6. Set the parameters and **Save** them.
 
-<!-- Checked 2026-11-20 in the UI of project 264: clicking the configuration name in the header opens the inline field Configuration name with Save and Cancel. Checked 2026-11-30 in the UI of project 264: Components is in the left sidebar, and the Components page has Add Component at the top right. -->
+<!-- Checked 2026-11-20 in the UI of the screenshot project: clicking the configuration name in the header opens the inline field Configuration name with Save and Cancel. Checked 2026-11-30 in the UI of the screenshot project: Components is in the left sidebar, and the Components page has Add Component at the top right. -->
 
 **Result:** the configuration is saved, and you can run the component.
 
@@ -154,7 +154,7 @@ creates new row versions that show the time of the rollback and the user or toke
 
 2. In the **Version Copy** dialog, set **New configuration name** and optionally a **Folder**, then click **Copy configuration**.
 
-   <!-- Checked 2026-11-20 in the UI of project 264: the Versions row icon Copy to new configuration opens the dialog Version Copy with New configuration name and Folder (optional), confirmed by Copy configuration. The row also has Show raw configuration, Compare with previous and Restore this version. -->
+   <!-- Checked 2026-11-20 in the UI of the screenshot project: the Versions row icon Copy to new configuration opens the dialog Version Copy with New configuration name and Folder (optional), confirmed by Copy configuration. The row also has Show raw configuration, Compare with previous and Restore this version. -->
 
 **Result:** the copy of the configuration is created as a new isolated configuration—i.e., there is no link
 between the original configuration and the copy, and changes to one have no effect on the other.
@@ -169,7 +169,7 @@ either of them without affecting the other one.
 
    ![Screenshot - Delete configuration in the right-hand panel](/components/configurations-delete.png)
 
-   <!-- VERIFY(Nikita): the page also said the configuration list has a bin icon; on 2026-11-30 the list rows in project 264 had More actions (⋮) instead. Check whether that menu offers a delete item. -->
+   <!-- VERIFY(Nikita): the page also said the configuration list has a bin icon; on 2026-11-30 the list rows in the screenshot project had More actions (⋮) instead. Check whether that menu offers a delete item. -->
 
    Each configuration moved to Trash acts as deleted: it is removed from flows, cannot be run, and is not displayed.
 
@@ -181,13 +181,13 @@ either of them without affecting the other one.
    If your Trash is filled with many configurations and you want to quickly find the one you need to restore or permanently remove,
    use the filter and search options in the upper part of the page.
 
-   <!-- Checked 2026-11-20 in the UI of project 264: the sidebar item Trash opens Recently Deleted (filters All and Created by me, button Empty Trash); rows have Restore Configuration and Delete Forever, the bulk bar has Restore and Delete Forever, and the Delete Forever dialog has Cancel and Delete. -->
+   <!-- Checked 2026-11-20 in the UI of the screenshot project: the sidebar item Trash opens Recently Deleted (filters All and Created by me, button Empty Trash); rows have Restore Configuration and Delete Forever, the bulk bar has Restore and Delete Forever, and the Delete Forever dialog has Cancel and Delete. -->
 
 **Result:** restoring a configuration creates a new version of it, so its versions keep the complete history.
 
 Deleted conditional flows can be restored from Trash like any other configuration. Legacy flows are listed in Trash in their own **Flow** section, but they cannot be restored: **Restore Configuration** is disabled there, because legacy flows can no longer be created in the project, and the section's bulk bar offers only **Delete Forever**.
 
-<!-- Checked 2026-11-20: live in project 264, a keboola.flow configuration deleted with the API was listed in Trash and restored with the API. In the UI of project 264, the legacy Flow section of Trash has Restore Configuration disabled, with the tooltip "Legacy Flows can no longer be created in this project, so a deleted one cannot be restored.", and its bulk bar has only Delete Forever. -->
+<!-- Checked 2026-11-20: live in the screenshot project, a keboola.flow configuration deleted with the API was listed in Trash and restored with the API. In the UI of the screenshot project, the legacy Flow section of Trash has Restore Configuration disabled, with the tooltip "Legacy Flows can no longer be created in this project, so a deleted one cannot be restored.", and its bulk bar has only Delete Forever. -->
 
 ---
 

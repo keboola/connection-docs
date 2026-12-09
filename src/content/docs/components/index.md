@@ -47,7 +47,7 @@ example is database data source connectors, where multiple tables are extracted 
 In such components, the configuration contains only the credentials and tables stored in **configuration rows**.
 The *configuration* acts as an envelope for the *configuration rows*.
 
-In the following example, a configuration of the [Google Sheets data source connector](/components/extractors/storage/google-drive/)
+In the following example, a configuration of the [Google Drive Sheets data source connector](/components/extractors/storage/google-drive/)
 has one configuration row per sheet it extracts; **New Sheet** adds another row:
 
 ![Screenshot - Configuration rows of a Google Sheets configuration](/components/configuration-rows.png)

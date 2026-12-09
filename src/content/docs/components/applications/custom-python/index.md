@@ -42,7 +42,7 @@ Select the Python version for your code under **Python Version & Environment Iso
 - **Python 3.12**: isolated environment.
 - **Python 3.10**: shared environment with many pre-installed packages in legacy versions. It used to be the default. Not recommended, as it will be deprecated in the future.
 
-<!-- Checked 2026-11-30 in the UI of project 264: the options read Python 3.14 – Isolated environment (just the packages of your choice) – This is the recommended choice; Python 3.13 / 3.12 – Isolated environment; Python 3.10 – Shared environment (contains many pre-installed packages in legacy versions) – This used to be the default choice. The source options are Enter manually into text areas below and Get from Git repository. Checked 2026-12-09: the same labels are the venv and source enum_titles in the Developer Portal (apps-api.keboola.com/apps/kds-team.app-custom-python). -->
+<!-- Checked 2026-11-30 in the UI of the screenshot project: the options read Python 3.14 – Isolated environment (just the packages of your choice) – This is the recommended choice; Python 3.13 / 3.12 – Isolated environment; Python 3.10 – Shared environment (contains many pre-installed packages in legacy versions) – This used to be the default choice. The source options are Enter manually into text areas below and Get from Git repository. Checked 2026-12-09: the same labels are the venv and source enum_titles in the Developer Portal (apps-api.keboola.com/apps/kds-team.app-custom-python). -->
 
 :::tip
 Use an isolated environment (Python 3.12 or newer) to avoid package version conflicts and keep your code maintainable.
