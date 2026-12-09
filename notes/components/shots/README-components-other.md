@@ -28,6 +28,8 @@ empty, never run or authorized); see "Configurations the plans need" below.
 | `authorization-reset.json` | `public/components/authorization-reset.png` | `components/authorization/index.md`, Reset an authorization, step 1 (rings **Reset**; never click it) |
 | `debug-mode-open.json` | `public/components/debug-mode-open.png` | `components/debug-mode/index.md`, Edit the JSON configuration, step 1 |
 | `debug-mode-run-custom-tag.json` | `public/components/debug-mode-run-custom-tag.png` | `components/debug-mode/index.md`, Run a custom tag, step 1 |
+| `branches-switch.json` | `public/components/branches/branches-switch.png` | `components/branches/manage/index.md`, Switch between a branch and production, step 2 (top bar names redacted) |
+| `branches-delete.json` | `public/components/branches/branches-delete.png` | `components/branches/manage/index.md`, Close a branch, step 3 (hover only; never click Delete branch) |
 | `branched-storage-feature.json` | `public/components/branches/branched-storage-feature.png` | `components/branches/manage/index.md`, Enable branched storage, step 2 (never toggle) |
 | `custom-python-git.json` | `public/components/applications/custom-python/custom-python-git.png` | `components/applications/custom-python/index.md`, Git Configuration |
 | `dbt-trigger-config.json` | `public/components/applications/triggers/dbt-cloud-job-trigger/dbt-trigger-config.png` | `components/applications/triggers/dbt-cloud-job-trigger/index.md`, Create New Configuration |
@@ -76,6 +78,12 @@ has a non-active row (**Restore this version** shows only there).
 The other plans use configurations the branch copied from production (Google Sheets data source
 `01kxn095j07rwn4avzawxwmce3`).
 
+The two branch-switcher plans (`branches-switch.json`, `branches-delete.json`) keep the top bar
+(`top` 0), because the switcher opens from it. They `redact` the organization and project names in
+the top bar breadcrumbs by CSS (to My Organization and My Project) and open the Jobs page, not the
+dashboard, whose greeting names the signed-in user. They only open the switcher and hover its
+Current row; they never click Delete branch.
+
 ## Tasks still without a picture
 
 - Data Gateway (`components/applications/data-gateway/index.md`): every task. Data Gateway
@@ -83,9 +91,6 @@ The other plans use configurations the branch copied from production (Google She
   the Developer Portal lists the feature `dev-branch-configuration-unsafe` for
   `keboola.app-data-gateway`), and **Add Table**, **Clean up workspace** and an enabled **Run Component** appear only after
   **Set Up Credentials**, which creates a Snowflake reader account.
-- Switching between a branch and production, and deleting a branch
-  (`components/branches/manage/index.md`): the switcher sits in the top bar beside the organization
-  and project names.
 
 Each has a `VERIFY(Nikita)` comment on its page.
 

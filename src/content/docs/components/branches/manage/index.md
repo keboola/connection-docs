@@ -54,7 +54,9 @@ If you want to learn more about working in a branch, follow our [tutorial](/gett
 1. Open the branch switcher: in the top bar, click the control to the right of the project name. In production it reads **Production** ⌄; inside a branch it shows the branch name ⌄. If the project has no branches yet, the control is a plain **New Development Branch** button and there is nothing to switch to.
 2. Under **Switch To**, select **Production** or the branch you want.
 
-<!-- VERIFY(Nikita): this task has no screenshot. The branch switcher sits in the top bar next to the organization and project names, which a shot from the screenshot project would publish; it needs a plan that hides them (top below 52 plus a CSS redact of the top bar breadcrumbs). -->
+![The branch switcher open inside a branch, with Production ringed under Switch To](/components/branches/branches-switch.png)
+
+<!-- Checked 2026-12-09 in the screenshot project: inside a branch the switcher shows the branch under Current with Changes and Pull from Prod buttons, then Switch To with Production, then New Development Branch, Branch Protection and Merge Requests. The screenshot replaces the organization and project names in the top bar with My Organization and My Project. -->
 
 **Result:** the project opens in what you selected, and the switcher lists it under **Current**.
 
@@ -72,9 +74,11 @@ If you want to learn more about working in a branch, follow our [tutorial](/gett
 
 3. To delete a branch: inside the branch, open the branch switcher, hover over the branch under **Current** and click **Delete branch** (the trash icon). In the **Delete Development Branch** dialog, click **YES, delete**. The **Branch diff** page has no delete action; it offers only **Merge to production**.
 
-   <!-- Checked 2026-11-20 in the UI of the screenshot project: hovering the Current row in the switcher shows Edit branch, Delete branch, Branch Diff and Pull from Prod; the Delete Development Branch dialog warns that the changes are deleted permanently and has Cancel and YES, delete. -->
+   <!-- Checked 2026-11-20 in the UI of the screenshot project: the Delete Development Branch dialog warns that the changes are deleted permanently and has Cancel and YES, delete. -->
 
-   <!-- VERIFY(Nikita): this step has no screenshot, for the same reason as the switch task above: the switcher opens from the top bar, next to the organization and project names. -->
+   ![The branch switcher with the pointer on the Current row, Delete branch ringed](/components/branches/branches-delete.png)
+
+   <!-- Checked 2026-12-09 in the screenshot project: hovering the Current row shows two icons, Edit branch (pencil) and Delete branch (trash); Changes and Pull from Prod are buttons below the row, shown without hovering. The screenshot replaces the organization and project names with My Organization and My Project. -->
 
 **Result:** a deleted branch takes its data with it. A merged branch leaves new versions of the changed configurations in production; what else a merge leaves behind is described in [After a merge](/components/branches/#after-a-merge).
 
