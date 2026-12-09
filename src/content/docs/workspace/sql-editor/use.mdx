@@ -38,8 +38,8 @@ The SQL Editor is accessed via a dedicated SQL workspace. To get started, you mu
     ![The Workspaces list with Create Workspace ringed](/workspace/create-workspace.png)
 
 3.  Select **Snowflake SQL Workspace** or **Google BigQuery Workspace**, depending on your project's backend.
-4.  In the configuration dialog, provide a **Name** for your workspace (e.g., "Demo"). You can optionally add a description and select the **Backend Size** (Snowflake only).
-    {/* VERIFY(Nikita): create.mdx records no Backend Size on the Snowflake SQL Workspace form of the screenshot project (2026-11-20), while this step offers it; the workspace detail shows Backend Size: Small (2026-11-30). Settle which is right. */}
+4.  In the configuration dialog, provide a **Name** for your workspace (e.g., "Demo"). You can optionally add a description, pick a **Folder** and tick **Share with all project users**.
+    {/* Checked 2026-12-09 in the development branch of the screenshot project: the New Snowflake SQL Workspace form has Name, Description (optional), Folder (optional), Share with all project users and Create Workspace, with no Backend Size; the workspace detail shows Backend Size: Small under Workspace Info. VERIFY(Nikita): whether projects with dynamic backends add Backend Size to this form (see create.mdx). */}
 5.  Click **Create Workspace**.
 
     The workspace will be scheduled and created. Once active, you can access the SQL Editor.
@@ -81,7 +81,7 @@ To quickly inspect the contents of a table in the Storage Explorer:
 
     ![The SQL Editor header with Run ringed](/workspace/sql-editor/run.png)
 
-    {/* VERIFY(Nikita): the old text also named a green run icon next to the code block; an empty block showed none on 2026-11-30. Check the icon and the Ctrl + Enter shortcut with a query in the block. */}
+    {/* Checked 2026-12-09: the SQL editor's Keyboard Shortcuts dialog lists Run focused query (⌘ + ⏎ on a Mac), Run with all preceding queries (⌘ + ⇧ + ⏎) and Run all queries. VERIFY(Nikita): the old text also named a green run icon next to the code block; an empty block showed none on 2026-11-30. Check the icon and the Ctrl + Enter shortcut with a query in the block. */}
 
 3.  To work with multiple queries, add code with **New Code** below the existing block, or a new block with **New Code Block**.
 
@@ -162,7 +162,7 @@ To query and work with the filtered/mapped data interactively in the editor, you
 
 6. In the **Working Tables** section, locate the Input Mapped table (e.g., `account`).
 7. Click the **Load Data** option that appears near the table.
-   {/* VERIFY(Nikita): the removed screenshot (24-load-data-confirmation.jpg, 2026-11-30) showed Load Data in the Working Tables header, not next to the table. Not checkable in the screenshot project without saving an input mapping. */}
+   {/* Checked 2026-12-09: with no working tables, the Working Tables ⋮ menu offers Revert Working Tables, Add Input Tables and Add Output Tables, and no Load Data. VERIFY(Nikita): the removed screenshot (24-load-data-confirmation.jpg, 2026-11-30) showed Load Data in the Working Tables header, not next to the table. Not checkable in the screenshot project without saving an input mapping. */}
 
 8. Confirm the loading by clicking **Load Latest Data**.
 
@@ -203,7 +203,7 @@ Once temporary working tables are created, you must map them to a destination in
 
 5.  In the Output Mapping dialog, configure the destination bucket and table name in Storage. You can also define the primary key and set incremental loading options.
 6.  Click **Add Output**.
-    {/* VERIFY(Nikita): the button label and its casing (Add Output). No still shows the Output Mapping dialog. */}
+    {/* Checked 2026-12-09 in the development branch of the screenshot project: the Output Mapping dialog (opened from Add Output Tables under Working Tables, then closed) offers Guided Mode and Direct Mode, and in Guided Mode the confirm button is Add Output, disabled until a table is chosen. */}
 
 **Check:** once mapped, the table icon in the Working Tables section changes to **OM** (Output Mapping), confirming it is ready to be saved as a transformation.
 
@@ -220,7 +220,7 @@ into a Storage table using [Direct Mode output mapping](/transformations/mapping
     {/* VERIFY(Nikita): picture missing: a ringed still on Create writable table in a working table's ⋮ menu. It needs a working table (a query run) and Direct Mode, neither available to the screenshot pass in the screenshot project on 2026-11-30. */}
 2.  Set the destination bucket and table name in Storage, and adjust the column definitions and the primary key.
 3.  Click **Create Writable Table**.
-    {/* VERIFY(Nikita): the button label and its casing (Create Writable Table). No still shows the dialog. */}
+    {/* Checked 2026-12-09: in the screenshot project the Output Mapping dialog's Direct Mode (Beta) shows only an explanation and Unlock Direct Mode, which was not pressed. VERIFY(Nikita): the button label and its casing (Create Writable Table), in a project with Direct Mode on. */}
 
 **Result:** Keboola creates the Storage table (creating the bucket first if it does not exist yet) and registers it as a
 Direct Mode output mapping, which grants the workspace write access to that table. The working table you started
