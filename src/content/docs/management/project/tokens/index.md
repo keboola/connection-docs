@@ -123,9 +123,12 @@ selecting **Full Access** for Trash. This is rarely needed.
 Every token can be **refreshed**: a new token value (token string) is generated, and the old token becomes 
 immediately invalid. That means you have to update all places where the token was used.
 
-To refresh a token, click its **Refresh token** icon in the token list:
+To refresh a token, click its **Refresh token** icon in the token list.
+In the screenshot, the **Refresh token** icon appears only on the row of your own master token; the other rows show a share icon:
 
-![The API tokens list with the Refresh token icon of a token row ringed](/management/project/tokens/tokens-refresh.png)
+![The API tokens list with the Refresh token icon on the master token row ringed](/management/project/tokens/tokens-refresh.png)
+
+<!-- VERIFY(Nikita): where the Refresh token icon appears for other tokens. On 2026-11-30 the list showed it only on your own master token row. Check whether other rows show it on hover or only from the token's detail, and whether "Every token can be refreshed" still holds in the UI. -->
 
 A confirmation dialog is displayed. When you click **Refresh**, the old token will become invalid.
 A new token is generated. Copy the new value now; it is shown only once.

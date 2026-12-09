@@ -49,7 +49,10 @@ Name it *keboola-data-takeout*, for example, and choose a region compatible with
 If unsure, choose *US Standard (N. Virginia)*.
 
 - **Create an IAM User** (Identity and Access Management) following the [Amazon documentation](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_users_create.html#id_users_create_console).
-You get an *Access Key ID* and *Secret Access Key* with the new user. You can always regenerate them in the IAM Management Console.
+Creating the user does not issue keys. To get an *Access Key ID* and *Secret Access Key*, open the user, go to the **Security credentials** tab and click **Create access key**.
+You can create a new key there at any time.
+
+{/* Checked 2026-12-09: AWS IAM User Guide, "Manage access keys for IAM users" (Users, user name, Security credentials tab, Access keys, Create access key). */}
 
 - **Create and Assign a User Policy**. In Amazon IAM, select *Users* and user *data-takeout*.
 Then, on the *Permissions* tab, choose *Add permissions* and *Create inline policy*.
@@ -57,7 +60,7 @@ In the policy editor, choose *JSON*.
 
 {/* Checked 2026-12-09: AWS IAM User Guide, "Adding and removing IAM identity permissions" (embed an inline policy: Permissions tab, Add permissions, Create inline policy, JSON editor). The old AWS screenshots were removed: they showed an AWS account ID and an access key ID. */}
 
-Name the policy and paste the following definition in JSON format as the *policy document*:
+Paste the following definition into the JSON editor, click **Next**, name the policy, then click **Create policy**.
 
 ```json
 {
@@ -149,6 +152,9 @@ A sample folder structure (folder names depend on your components and buckets):
 
 ```text
 data-takeout/
+├── buckets.json
+├── tables.json
+├── configurations.json
 ├── configurations/
 │   ├── keboola.ex-db-mysql/
 │   ├── keboola.ex-google-drive/

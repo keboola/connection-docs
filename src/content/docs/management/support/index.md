@@ -30,9 +30,9 @@ Some organizations may prefer to have a starker demarcation for their projects w
 the support team. To facilitate this transparency, we have introduced the option to require approval for
 all temporary access by Keboola support accounts and maintainers.
 The setting can be found in the [organization settings](/management/organization/#organization-settings) 
-on the **Account Settings** page.
+under **My Account & Organizations** in the user menu.
 
-<!-- VERIFY(Nikita): the path to the organization settings for an organization admin today (the account used on 2026-11-30 is not one, so the organization page was not seen). -->
+<!-- VERIFY(Nikita): the path to the organization settings for an organization admin today. The old text said the Account Settings page; the 2026 user menu has My Account & Organizations instead. The account used on 2026-11-30 is not an organization admin, so the organization page was not seen. -->
 
 With Auto Join off, a joining support account will require approval by an existing project user in
 order to gain access. When a support user requests access, each active project user will receive an
@@ -41,7 +41,7 @@ email notification.
 The requesting user will appear in the user list. Any active project user can use
 the links provided in the requesting user's row to either approve or reject the access request.
 
-<!-- VERIFY(Nikita): picture missing. Add a ringed still of Approve in a pending access request's row on Project settings → Users; project 264 had no pending request on 2026-11-30, and the 2019 shot showed people's names. Also check the labels of the approve and reject links. -->
+<!-- VERIFY(Nikita): picture missing. Add a ringed still of Approve in a pending access request's row on Project settings → Users; the screenshot project had no pending request on 2026-11-30, and the 2019 shot showed people's names. Also check the labels of the approve and reject links. -->
 
 When the request is approved or rejected, the requester receives an email notification.
 If the request is approved, the requester becomes a user of the project. The list then shows both the

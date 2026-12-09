@@ -15,7 +15,7 @@
       "with": "2 hours ago"
     },
     {
-      "pattern": "\\[Keboola\\] GROWTH - KBC Toy Co\\.",
+      "pattern": "\\[Keboola\\] .*",
       "with": "My Organization"
     }
   ],

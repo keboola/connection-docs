@@ -29,7 +29,7 @@ Filter the list with the fields above it: **Status**, **User**, **Component**, *
 
 <!-- VERIFY(Nikita): whether the query syntax below still works anywhere. The Jobs page showed only the filter fields above and no free-text search box on 2026-11-30. If the syntax is gone from the UI, move it to the Jobs API page or remove it. -->
 
-Using the search box and advanced patterns you can easily find job based on various parameters. 
+The query patterns below come from the earlier jobs log, which had a free-text search box. The current Jobs page has only the filter fields above, so the patterns may no longer work in the UI.
 
 ### Search attributes
 
@@ -71,7 +71,7 @@ Jobs are either run [manually from any configuration](/getting-started/) or auto
 
 Until a job is finished (i.e., it is waiting or processing), it can be terminated with the **Terminate** button.
 
-<!-- VERIFY(Nikita): picture missing. Add a ringed still of the Terminate button on a running job's detail; project 264 had no running job on 2026-11-30 (running one is not allowed for screenshots), and the 2019 shot showed an old UI with a person's name. -->
+<!-- VERIFY(Nikita): picture missing. Add a ringed still of the Terminate button on a running job's detail; the screenshot project had no running job on 2026-11-30 (running one is not allowed for screenshots), and the 2019 shot showed an old UI with a person's name. -->
 
 *Note that a job is not terminated immediately upon clicking the **Terminate** button. Its termination usually takes 
 a few seconds.*
