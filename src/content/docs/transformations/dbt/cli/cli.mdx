@@ -114,12 +114,15 @@ TestProject:
 send_anonymous_usage_stats: false
 ```
 
-{/* VERIFY(Nikita): transcribed from a 2022 terminal screenshot (removed 2026-11-30). There, the WAREHOUSE, DATABASE, ACCOUNT, USER and PASSWORD exports read DBT_TARGET1_… without KBC_ while profiles.yml reads DBT_KBC_TARGET1_…; check the variable names that today's kbc dbt init prints. */}
+{/* Checked 2026-12-09: keboola/keboola-as-code (pkg/lib/operation/dbt/generate/env/operation.go) names every variable DBT_KBC_<TARGET>_…, writes them to .env.local, and uses a private key file (DBT_KBC_<TARGET>_PRIVATE_KEY_PATH) instead of a password. VERIFY(Nikita): the examples on this page are transcribed from 2022 terminal screenshots (removed 2026-11-30); rerun kbc dbt init, kbc dbt generate env and kbc remote workspace create and replace them. */}
+
+Current CLI versions write these variables to `.env.local` in the project folder instead of printing them, and tell you
+to load them with `source .env.local`.
 
 Store credentials to your zsh env profile (or your respective environment):
 ---------------------------------------------------------------------------
 
-The file is located (Unix) in `~/.zshrc`. Paste the `export` lines that `kbc dbt init` printed, for example for the
+The file is located (Unix) in `~/.zshrc`. Older CLI versions printed `export` lines to paste there, for example for the
 target `beer_demo`:
 
 ```bash

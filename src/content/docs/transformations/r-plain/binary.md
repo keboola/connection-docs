@@ -75,7 +75,7 @@ and add the (`predictionModel`) tag to select stored files: click **New File Inp
 ![Screenshot - An R transformation with New File Input marked](/transformations/r-plain/new-file-input.png)
 
 <!-- Checked 2026-11-30 in the UI of project 264: New File Input opens a dialog with the choice Tags (load all files matching the given tags and filters) or Files (specific files by their Storage ID), then Tags, Created and Maximum Loaded Files, and the button Add File Input. -->
-<!-- VERIFY(Nikita): the tag rules below (one file, the latest per tag) predate the Maximum Loaded Files field; check them against today's file input mapping. -->
+<!-- VERIFY(Nikita): the tag rules below (one file, the latest per tag) predate the Maximum Loaded Files field. Checked 2026-12-09: keboola/input-mapping loads every file that matches the tags and caps the count only when `limit` is set; it has no latest-file-only rule. Check the default of Maximum Loaded Files in the UI, then rewrite the rules. -->
 
 **Important:** In the transformation, you reference only the file tag, not the actual uploaded file. 
 The rules for transforming a tag to a file are as follows: 

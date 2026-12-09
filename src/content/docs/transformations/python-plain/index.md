@@ -54,7 +54,7 @@ main()
 You can organize the script into [blocks](/transformations/#writing-scripts).
 
 ### Packages
-You can list extra packages in the **Packages** field of the transformation (**Add packages**). These packages are installed using [pip](https://pypi.org/project/pip/).
+You can list extra packages in the transformation's **Packages** field (its placeholder reads **Add packages**). These packages are installed using [pip](https://pypi.org/project/pip/).
 Generally, any package available on [PyPI](https://pypi.org/) can be installed. However, some packages have external dependencies, 
 which might not be available. Feel free to [contact us](/management/support/) if you run into problems. When the 
 package is installed, you still need to `import` from it.

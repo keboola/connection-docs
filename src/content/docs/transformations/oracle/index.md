@@ -24,9 +24,9 @@ GRANT CREATE SESSION TO KEBOOLA_TRANSFORMATION;
 GRANT CREATE TABLE TO KEBOOLA_TRANSFORMATION;
 ```
  
-Fill in the credentials to the database (**Hostname**, **Port**, **Username**, **Password**, **Database** and
+Fill in the credentials to the database (**Hostname**, **Port**, **Username**, **Password**, **Database** and, optionally,
 **Schema**). After testing the credentials, save them.
-<!-- VERIFY(Nikita): field names are from a 2019 screenshot (removed 2026-11-30); check them in an Oracle transformation. -->
+<!-- Checked 2026-12-09: keboola/oracle-transformation README: parameters.db has host, port, user, #password and database (required) and schema (optional). VERIFY(Nikita): the labels are from a 2019 screenshot (removed 2026-11-30); check them in an Oracle transformation. -->
 
 After you save the credentials, follow these steps to create a simple Oracle transformation:
 

@@ -17,10 +17,10 @@ open the component, for example **dbt Cloud Job Trigger**, and click **Create Co
 
 ## dbt Cloud Trigger
 
-The component configuration is pretty straightforward. You must authorize the component by providing your **Account ID**, **Job ID**, and **API Key**.
-Optionally, set a **Cause** (a string sent along with the job trigger request), select **Wait for result**, and set the
-**Max wait time**.
-<!-- VERIFY(Nikita): field names Account ID, Job ID, API Key, Cause, Wait for result and Max wait time are from a 2024 screenshot (removed 2026-11-30); the configuration form needs dbt Cloud credentials, so it was not opened in project 264. -->
+To authorize the component, enter your **Account ID**, **Job ID**, and **API Key**. **Cause** is required too: a string
+sent along with the job trigger request, `Triggered from Keboola` by default. Optionally, select **Wait for result**
+and set the **Max wait time**.
+<!-- Checked 2026-12-09: Developer Portal configurationSchema of kds-team.app-dbt-cloud-job-trigger and the component README: Account ID, Job ID, API Key and Cause are required (Cause defaults to "Triggered from Keboola"); Wait for result, Max wait time, DBT Cloud URL and Don't store artifacts are the other fields. The table columns match src/mapping.py. -->
 
 The component generates a status table called `dbt_cloud_trigger` storing the job trigger API response, with the
 columns `id`, `trigger_id`, `account_id`, `environment_id`, `project_id`, `job_definition_id`, `status`,

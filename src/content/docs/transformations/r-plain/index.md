@@ -189,7 +189,7 @@ Sys.sleep(3)
 TRUE
 ```
 
-produces the following events in the transformation job (oldest first; timestamps from an example run):
+produces the following events in the transformation job (in the order they arrive; timestamps from an example run):
 
 ```text
 2021-04-23 09:08:54.232 : Initializing R transformation
@@ -207,6 +207,7 @@ Using "local" file output staging.
 ```
 
 The last two script lines, written to `stderr()` and by `app$logError`, arrive together as one error event.
+<!-- Checked 2026-12-09: keboola/r-docker-application prints app$logInfo to stdout and app$logError to stderr. -->
 
 The `app$logInfo` and `app$logError` functions are also internally available; they can be useful if you need to know 
 the precise server time of when an event occurred. The standard event timestamp in job events is the time when the event was received

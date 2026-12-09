@@ -122,7 +122,7 @@ inside the transformation. Also, when you need more complex filters (filtering b
 remove the filter completely from the input mapping, take advantage of the clone loading, and do the filtering inside of the
 transformation.
 
-You can verify the table loading type in the job's events. A copied table logs:
+Older jobs show the loading type in their events. A copied table logged:
 
 ```text
 Table "in.c-main.user" will be copied.
@@ -130,14 +130,14 @@ Fetched table in.c-main.user.
 Copying 1 tables to snowflake workspace.
 ```
 
-A cloned table logs:
+A cloned table logged:
 
 ```text
 Table "in.c-main.user" will be cloned.
 Fetched table in.c-main.user.
 Cloning 1 tables to snowflake workspace.
 ```
-<!-- VERIFY(Nikita): event messages transcribed from a 2020 Snowflake job log (screenshots removed 2026-11-30); check the wording in a current job. -->
+<!-- Checked 2026-12-09: keboola/input-mapping commit 93bafee (2026-06-17) moved the load-type decision to the workspace input-mapping-load endpoint and removed the "will be copied/cloned" and "Copying/Cloning N tables" messages; the library now logs "Loading N tables to workspace." and "Fetched table ...". The lines above are from a 2020 Snowflake job log (screenshots removed 2026-11-30). VERIFY(Nikita): check whether a current job shows the load type anywhere, then update or drop these examples. -->
 
 The `CLONE` mapping will execute almost instantly for a table of any size (typically under 10 seconds)
 as it physically does not move any data.
@@ -195,7 +195,7 @@ You have read access to all the tables in your project's Storage directly on the
 In the transformation code (Snowflake), we select from the table **"in.c-main"."users"** and create a new table: `create table "cities" as select "city" from "in.c-main"."users";`.
 Depending on the backend, the SQL format is different. More info regarding access to individual tables depending on the backend can be found in the documentation of those individual backends ( [Snowflake](/transformations/snowflake-plain/#bucket-objects-for-read-only-input-mapping), [BigQuery](/transformations/bigquery/#bucket-objects-for-read-only-input-mapping) ).
 
-A **read-only input mapping** allows you to read a table created in Storage directly in the transformation.
+A **read-only input mapping** lets you read a table created in Storage directly in the transformation.
 
 ## File input mapping
 
