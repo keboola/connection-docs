@@ -372,7 +372,7 @@
     const cached = sessionStorage.getItem(KAI_FLAG);
     let kaiEnabled = cached !== 'false';
     const removeKaiEntrypoints = () =>
-      document.querySelectorAll('#ak-header-kai, .ak-search-cta').forEach(el => el.remove());
+      document.querySelectorAll('#ak-header-kai, .ak-search-cta, [data-kai-entry]').forEach(el => el.remove());
     if (cached === null) {
       // Not probed yet this session — ask the backend once. Fail CLOSED: a
       // non-ok response (e.g. a static deploy with no /api/chat, or the S3
@@ -403,6 +403,13 @@
     } else if (!kaiEnabled) {
       removeKaiEntrypoints();
     }
+    // This script runs once, but each ClientRouter navigation brings a fresh
+    // page head with its own Ask about this page button (PageActions.astro).
+    // After an uncached network failure the session flag is still empty, so
+    // only this in-memory state knows Kai is off: remove them again.
+    document.addEventListener('astro:page-load', () => {
+      if (!kaiEnabled) removeKaiEntrypoints();
+    });
 
     // ─── Header KAI button ───────────────────────────────────────
     const ensureHeaderKaiBtn = () => {

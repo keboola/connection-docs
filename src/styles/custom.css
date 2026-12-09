@@ -627,75 +627,223 @@ nav.sidebar {
   border-color: rgba(0,0,0,0.15);
 }
 
-/* CopyMarkdown button placement */
-.page-title-row > :last-child button {
-  font-size: 12.5px;
-  color: var(--fg-2);
-  background: var(--bg-1);
-  border: 1px solid var(--border-1);
-  border-radius: 6px;
-  padding: 6px 12px;
-  font-weight: 500;
+/* ───────── Page actions (PageActions.astro) ─────────
+   A row of text actions under the title and lede, with thin dividers:
+   Ask about this page · Copy for LLM · View as Markdown · Set up agent. */
+.pa-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 28px;
+  /* 4px of side padding (cancelled by the margin) leaves room for the focus
+     outline, while overflow-x: clip hides the divider of whichever action
+     starts a row, including a wrapped second row. */
+  margin: -6px -4px 4px;
+  padding: 0 4px 14px;
+  overflow-x: clip;
+  border-bottom: 1px solid var(--border-1);
 }
-.page-title-row > :last-child button:hover {
-  border-color: var(--border-2);
-}
-
-/* Page actions split-button: [Copy as Markdown][▾] + dropdown menu */
-.copy-md-group {
+.pa-btn {
   position: relative;
   display: inline-flex;
-  align-items: stretch;
-}
-/* Specificity note: these must beat `.page-title-row > :last-child button`
-   above (0-2-1), hence the class-based 0-3-0 selectors. */
-.page-title-row .copy-md-group .copy-md-btn {
-  border-top-right-radius: 0;
-  border-bottom-right-radius: 0;
-}
-.page-title-row .copy-md-group .copy-md-toggle {
-  display: inline-flex;
   align-items: center;
-  border-top-left-radius: 0;
-  border-bottom-left-radius: 0;
-  border-left: 0;
-  padding: 6px 7px;
+  gap: 6px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 18px;
+  color: var(--fg-3);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 0.15s;
+}
+.pa-btn svg { flex-shrink: 0; opacity: 0.85; }
+.pa-btn:hover,
+.pa-btn:focus-visible { color: var(--fg-1); }
+.pa-btn:hover svg { opacity: 1; }
+.pa-btn:focus-visible { outline: 2px solid var(--kbc-blue-500); outline-offset: 3px; border-radius: 3px; }
+.pa-btn[hidden] { display: none; }
+/* Divider before every visible action that follows another visible one,
+   so hiding Ask (Kai off) doesn't leave a stray line at the start. */
+.pa-bar > .pa-btn:not([hidden]) ~ .pa-btn:not([hidden])::before {
+  content: '';
+  position: absolute;
+  left: -14px;
+  top: 2px;
+  bottom: 2px;
+  border-left: 1px solid var(--border-2);
+}
+.pa-btn .pa-icon-done { display: none; }
+.pa-btn.pa-done { color: #16a34a; }
+.pa-btn.pa-done .pa-icon-idle { display: none; }
+.pa-btn.pa-done .pa-icon-done { display: inline; }
+.pa-btn.pa-failed { color: #dc2626; }
+.pa-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Set up agent dialog */
+.pa-dialog {
+  /* Starlight's reset zeroes margins, which pins a modal <dialog> to the
+     top-left corner; auto margins centre it again. */
+  margin: auto;
+  width: min(500px, calc(100vw - 32px));
+  max-height: calc(100vh - 64px);
+  /* Padding sits on .pa-dialog-body, which fills the dialog, so a click whose
+     target is the <dialog> itself is always on the backdrop. */
+  padding: 0;
+  border: 1px solid var(--border-1);
+  border-radius: 12px;
+  background: var(--bg-1);
+  color: var(--fg-2);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.18);
+  font-family: var(--font-sans);
+}
+.pa-dialog-body { padding: 20px 22px 18px; }
+/* Same backdrop as the Ask Kai drawer. */
+.pa-dialog::backdrop { background: rgba(0, 0, 0, 0.32); backdrop-filter: blur(2px); }
+.pa-dialog-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.pa-dialog h2 {
+  margin: 0;
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 600;
+  color: var(--fg-1);
+}
+.pa-dialog-close {
+  display: inline-flex;
+  padding: 4px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--fg-3);
   cursor: pointer;
 }
-.copy-md-group .copy-md-toggle[aria-expanded='true'] {
-  color: var(--fg-1);
+.pa-dialog-close:hover { background: var(--bg-2); color: var(--fg-1); }
+.pa-dialog-lede {
+  margin: 8px 0 14px;
+  font-size: 13.5px;
+  line-height: 21px;
+  color: var(--fg-3);
+}
+.pa-dialog a { color: var(--kbc-blue-600); text-decoration: none; }
+.pa-dialog a:hover { text-decoration: underline; }
+.pa-tabs {
+  display: flex;
+  gap: 18px;
+  overflow-x: auto;
+  border-bottom: 1px solid var(--border-1);
+  scrollbar-width: none;
+}
+.pa-tabs [role='tab'] {
+  margin-bottom: -1px;
+  padding: 6px 0 8px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--fg-3);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.pa-tabs [role='tab']:hover { color: var(--fg-1); }
+.pa-tabs [role='tab'][aria-selected='true'] {
+  color: var(--kbc-blue-600);
+  border-bottom-color: var(--kbc-blue-600);
+}
+.pa-tabs [role='tab']:focus-visible { outline: 2px solid var(--kbc-blue-500); outline-offset: 2px; border-radius: 3px; }
+.pa-panel { padding-top: 12px; }
+.pa-panel p {
+  margin: 0 0 10px;
+  font-size: 13.5px;
+  line-height: 21px;
+  color: var(--fg-2);
+}
+.pa-panel code {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  padding: 1px 4px;
+  border-radius: 4px;
   background: var(--bg-2);
 }
-.copy-md-menu {
-  position: absolute;
-  top: calc(100% + 6px);
-  right: 0;
-  z-index: 20;
-  min-width: 190px;
-  padding: 4px;
-  background: var(--bg-1);
+.pa-code {
+  position: relative;
   border: 1px solid var(--border-1);
   border-radius: 8px;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+  background: var(--bg-2);
 }
-.copy-md-menu a {
+.pa-code pre {
+  margin: 0;
+  padding: 10px 44px 10px 12px;
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 20px;
+  color: var(--fg-1);
+  background: none;
+  border: 0;
+  white-space: pre;
+}
+.pa-code-copy {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  display: inline-flex;
+  padding: 6px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--fg-3);
+  cursor: pointer;
+}
+.pa-code-copy:hover { background: var(--bg-3); color: var(--fg-1); }
+.pa-code-copy.pa-done { color: #16a34a; }
+.pa-code-copy.pa-failed { color: #dc2626; }
+.pa-panel .pa-step { margin-top: 12px; }
+.pa-stack {
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 7px 10px;
+  margin: 0 0 8px;
+  font-size: 12.5px;
+  color: var(--fg-3);
+}
+.pa-stack select {
+  padding: 4px 8px;
+  border: 1px solid var(--border-2);
   border-radius: 6px;
+  background: var(--bg-1);
+  color: var(--fg-1);
+  font: inherit;
+}
+:root[data-theme='dark'] .pa-dialog a,
+:root[data-theme='dark'] .pa-tabs [role='tab'][aria-selected='true'] {
+  /* blue-600 is about 3.4:1 on the dark background; blue-450 clears 4.5:1. */
+  color: var(--kbc-blue-450);
+  border-bottom-color: var(--kbc-blue-450);
+}
+.pa-more {
+  display: inline-block;
+  margin-top: 12px;
   font-size: 12.5px;
   font-weight: 500;
-  color: var(--fg-2);
-  text-decoration: none;
-  white-space: nowrap;
 }
-.copy-md-menu a:hover {
-  background: var(--bg-2);
-  color: var(--fg-1);
-}
-.copy-md-menu a svg { flex-shrink: 0; opacity: 0.7; }
-.copy-md-menu a:hover svg { opacity: 1; }
 
 /* ───────── Markdown content ───────── */
 .sl-markdown-content {

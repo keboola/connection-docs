@@ -1,0 +1,394 @@
+---
+/**
+ * Page actions: a row of text buttons under the page title, for readers who
+ * work with an AI assistant.
+ *
+ *   Ask about this page  opens Kai (AskKaiDrawer) with the page named in the
+ *                        question. Hidden when Kai's backend is off, through the
+ *                        same `kbc-kai-enabled` session flag the drawer sets.
+ *   Copy for LLM         copies the page's markdown twin (<page>/index.md, from
+ *                        src/integrations/page-markdown.mjs). The twin only
+ *                        exists in a build, so in `npm run dev`, or if the fetch
+ *                        fails, the rendered page is converted instead.
+ *   View as Markdown     opens that twin.
+ *   Set up agent         opens a dialog with the commands that connect a coding
+ *                        agent to Keboola: the kbagent plugin from AI Kit
+ *                        (Claude Code, ChatGPT app, Cursor), the MCP Server URL
+ *                        per stack, and the docs index (llms.txt).
+ *
+ * Dialog content sources (checked 2026-12-09): src/content/docs/cli/for-agents.mdx
+ * (per-client kbagent routes), src/content/docs/ai/mcp-server/index.mdx (stack
+ * URLs), src/content/docs/ai/docs-for-agents.mdx (llms.txt). Change them there
+ * first, then here. Styles live in src/styles/custom.css (.pa-*).
+ */
+const stacks = [
+  ['https://mcp.keboola.com/mcp', 'US Virginia, AWS'],
+  ['https://mcp.us-east4.gcp.keboola.com/mcp', 'US Virginia, GCP'],
+  ['https://mcp.eu-central-1.keboola.com/mcp', 'EU Frankfurt, AWS'],
+  ['https://mcp.europe-west3.gcp.keboola.com/mcp', 'EU Frankfurt, GCP'],
+  ['https://mcp.north-europe.azure.keboola.com/mcp', 'EU Ireland, Azure'],
+];
+---
+<div class="pa-bar" role="group" aria-label="Page actions" data-pagefind-ignore>
+  <button type="button" class="pa-btn" data-pa="ask" data-kai-entry title="Ask Kai a question about this page">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">
+      <path d="M11 3.5l1.9 4.9 4.9 1.9-4.9 1.9L11 17.1l-1.9-4.9L4.2 10.3l4.9-1.9z"></path>
+      <path d="M18.5 14.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"></path>
+    </svg>
+    <span>Ask about this page</span>
+  </button>
+  <button type="button" class="pa-btn" data-pa="copy" title="Copy this page as Markdown, ready to paste into an AI chat">
+    <svg class="pa-icon-idle" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <rect x="8" y="2" width="8" height="4" rx="1"></rect>
+      <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path>
+      <path d="M9 12h6M9 16h4"></path>
+    </svg>
+    <svg class="pa-icon-done" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="20 6 9 17 4 12"></polyline>
+    </svg>
+    <span class="pa-copy-label">Copy for LLM</span>
+  </button>
+  <a class="pa-btn" data-pa="view" href="index.md" target="_blank" rel="noopener" title="Open this page as plain Markdown">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <rect x="2" y="5" width="20" height="14" rx="2.5"></rect>
+      <path d="M6 15V9l2.5 3L11 9v6"></path>
+      <path d="M16.5 9v6M14.5 13l2 2 2-2"></path>
+    </svg>
+    <span>View as Markdown</span>
+  </a>
+  <button type="button" class="pa-btn" data-pa="agent" aria-haspopup="dialog" title="Connect your coding agent to Keboola">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <rect x="2" y="3" width="20" height="18" rx="2.5"></rect>
+      <path d="M6.5 9.5l3 2.5-3 2.5M12 15h5"></path>
+    </svg>
+    <span>Set up agent</span>
+  </button>
+  <span class="pa-status" role="status" aria-live="polite"></span>
+</div>
+
+<dialog class="pa-dialog" id="pa-agent-dialog" aria-labelledby="pa-agent-title" data-pagefind-ignore>
+<div class="pa-dialog-body">
+  <div class="pa-dialog-head">
+    <h2 id="pa-agent-title">Set up your AI agent</h2>
+    <button type="button" class="pa-dialog-close" data-pa-close aria-label="Close">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg>
+    </button>
+  </div>
+  <p class="pa-dialog-lede">
+    Connect your coding agent to your Keboola projects, or give it these docs.
+    <a href="/cli/for-agents/">Learn more</a>
+  </p>
+
+  <div class="pa-tabs" role="tablist" aria-label="Agent">
+    <button type="button" role="tab" id="pa-tab-claude" aria-controls="pa-panel-claude" aria-selected="true">Claude Code</button>
+    <button type="button" role="tab" id="pa-tab-codex" aria-controls="pa-panel-codex" aria-selected="false" tabindex="-1">ChatGPT app</button>
+    <button type="button" role="tab" id="pa-tab-cursor" aria-controls="pa-panel-cursor" aria-selected="false" tabindex="-1">Cursor</button>
+    <button type="button" role="tab" id="pa-tab-mcp" aria-controls="pa-panel-mcp" aria-selected="false" tabindex="-1">MCP Server</button>
+    <button type="button" role="tab" id="pa-tab-docs" aria-controls="pa-panel-docs" aria-selected="false" tabindex="-1">Docs only</button>
+  </div>
+
+  <div class="pa-panel" role="tabpanel" id="pa-panel-claude" aria-labelledby="pa-tab-claude">
+    <p>Installs the kbagent plugin from AI Kit. In a terminal:</p>
+    <div class="pa-code"><pre>claude plugin marketplace add keboola/ai-kit
+claude plugin install kbagent@keboola-claude-kit</pre><button type="button" class="pa-code-copy" aria-label="Copy commands"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button></div>
+    <p class="pa-step">Then, in Claude Code's chat, sign in and connect your projects. On another stack, pass its URL instead:</p>
+    <div class="pa-code"><pre>/kbagent:setup https://connection.keboola.com</pre><button type="button" class="pa-code-copy" aria-label="Copy command"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button></div>
+    <a class="pa-more" href="/cli/for-agents/#claude-code">All steps for Claude Code →</a>
+  </div>
+
+  <div class="pa-panel" role="tabpanel" id="pa-panel-codex" aria-labelledby="pa-tab-codex" hidden>
+    <p>Installs the kbagent plugin from AI Kit with the Codex CLI, in a terminal. In the ChatGPT app itself, turn on <strong>Developer mode</strong> in Settings and add <code>https://github.com/keboola/ai-kit</code> as a marketplace instead. Either way, first install kbagent and sign in from a terminal.</p>
+    <div class="pa-code"><pre>codex plugin marketplace add https://github.com/keboola/ai-kit
+codex plugin add kbagent@keboola-claude-kit</pre><button type="button" class="pa-code-copy" aria-label="Copy commands"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button></div>
+    <a class="pa-more" href="/cli/for-agents/#chatgpt-app">All steps for the ChatGPT app →</a>
+  </div>
+
+  <div class="pa-panel" role="tabpanel" id="pa-panel-cursor" aria-labelledby="pa-tab-cursor" hidden>
+    <p>In Cursor, open <strong>Customise → Browse Marketplace → Add Marketplace → Import from GitHub</strong>, paste this URL, then add <code>kbagent</code>. First install kbagent and sign in from a terminal.</p>
+    <div class="pa-code"><pre>https://github.com/keboola/ai-kit</pre><button type="button" class="pa-code-copy" aria-label="Copy URL"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button></div>
+    <a class="pa-more" href="/cli/for-agents/#cursor">All steps for Cursor →</a>
+  </div>
+
+  <div class="pa-panel" role="tabpanel" id="pa-panel-mcp" aria-labelledby="pa-tab-mcp" hidden>
+    <p>Works in any MCP client that supports remote connections with OAuth. Paste your stack's URL into the client and sign in; the agent gets your role's permissions.</p>
+    <label class="pa-stack">
+      <span>Stack</span>
+      <select data-pa-stack>
+        {stacks.map(([url, label]) => <option value={url}>{label}</option>)}
+      </select>
+    </label>
+    <div class="pa-code"><pre data-pa-stack-url>{stacks[0][0]}</pre><button type="button" class="pa-code-copy" aria-label="Copy URL"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button></div>
+    <a class="pa-more" href="/ai/mcp-server/">Client-by-client setup →</a>
+  </div>
+
+  <div class="pa-panel" role="tabpanel" id="pa-panel-docs" aria-labelledby="pa-tab-docs" hidden>
+    <p>No Keboola project needed. Give your agent the docs index: it lists every page and links to its Markdown copy.</p>
+    <div class="pa-code"><pre data-pa-llms>https://help.keboola.com/llms.txt</pre><button type="button" class="pa-code-copy" aria-label="Copy URL"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button></div>
+    <a class="pa-more" href="/ai/docs-for-agents/">More ways to give an agent the docs →</a>
+  </div>
+  <span class="pa-status" role="status" aria-live="polite"></span>
+</div>
+</dialog>
+
+<script is:inline>
+  (function () {
+    /* Rendered page → Markdown. Fallback for Copy for LLM when the twin
+       can't be fetched (dev server, offline, static fallback deploy). */
+    function htmlToMd(node) {
+      if (node.nodeType === 3) return node.textContent || '';
+      if (node.nodeType !== 1) return '';
+      var el = node;
+      var tag = el.tagName.toLowerCase();
+      var kids = function () { return Array.from(el.childNodes).map(htmlToMd).join(''); };
+      switch (tag) {
+        case 'h1': return '# ' + kids() + '\n\n';
+        case 'h2': return '## ' + kids() + '\n\n';
+        case 'h3': return '### ' + kids() + '\n\n';
+        case 'h4': return '#### ' + kids() + '\n\n';
+        case 'h5': return '##### ' + kids() + '\n\n';
+        case 'h6': return '###### ' + kids() + '\n\n';
+        case 'p': return kids() + '\n\n';
+        case 'br': return '\n';
+        case 'strong': case 'b': return '**' + kids() + '**';
+        case 'em': case 'i': return '*' + kids() + '*';
+        case 'code':
+          if (el.parentElement && el.parentElement.tagName.toLowerCase() === 'pre') return kids();
+          return '`' + kids() + '`';
+        case 'pre':
+          var codeEl = el.querySelector('code');
+          var lang = codeEl && codeEl.className ? (codeEl.className.match(/language-(\w+)/) || [])[1] || '' : '';
+          var text = codeEl ? codeEl.textContent : el.textContent;
+          return '```' + lang + '\n' + (text || '').trim() + '\n```\n\n';
+        case 'a': return '[' + kids() + '](' + (el.getAttribute('href') || '') + ')';
+        case 'img': return '![' + (el.getAttribute('alt') || '') + '](' + (el.getAttribute('src') || '') + ')';
+        case 'ul': case 'ol': return kids() + '\n';
+        case 'li':
+          var parentTag = el.parentElement ? el.parentElement.tagName.toLowerCase() : '';
+          var prefix = parentTag === 'ol' ? (Array.from(el.parentElement.children).indexOf(el) + 1) + '. ' : '- ';
+          return prefix + kids().trim() + '\n';
+        case 'blockquote':
+          return kids().trim().split('\n').map(function (l) { return '> ' + l; }).join('\n') + '\n\n';
+        case 'table':
+          var rows = Array.from(el.querySelectorAll('tr'));
+          if (!rows.length) return '';
+          var lines = [];
+          rows.forEach(function (row, i) {
+            var cells = Array.from(row.querySelectorAll('th, td')).map(function (c) { return c.textContent.trim(); });
+            lines.push('| ' + cells.join(' | ') + ' |');
+            if (i === 0) lines.push('| ' + cells.map(function () { return '---'; }).join(' | ') + ' |');
+          });
+          return lines.join('\n') + '\n\n';
+        case 'hr': return '---\n\n';
+        case 'aside':
+          return ':::' + (el.getAttribute('aria-label') || 'note').toLowerCase() + '\n' + kids().trim() + '\n:::\n\n';
+        case 'script': case 'style': case 'nav': case 'template': case 'svg': case 'dialog':
+          return '';
+        default: return kids();
+      }
+    }
+
+    function pageTitle() {
+      // The title's last span, so the decorative page icon stays out.
+      var h1 = document.querySelector('h1.b-title > span:last-child') || document.querySelector('h1');
+      return h1 ? h1.textContent.trim() : document.title.split(' | ')[0];
+    }
+    // /page/ and /page/index.html are the same page; the twin is /page/index.md.
+    function pagePath() { return location.pathname.replace(/index\.html$/, '').replace(/\/?$/, '/'); }
+    function pageUrl() { return location.origin + pagePath(); }
+    function twinPath() { return pagePath() + 'index.md'; }
+
+    function renderedMd() {
+      var content = document.querySelector('.sl-markdown-content');
+      var body = content ? htmlToMd(content).replace(/\n{3,}/g, '\n\n').trim() : '';
+      return '# ' + pageTitle() + '\n\n' + body;
+    }
+
+    /* One fetch per page, started on hover/focus so the click can copy
+       synchronously (Safari drops clipboard access after an await). */
+    var cache = { path: null, text: null, promise: null };
+    function loadMd() {
+      var path = twinPath();
+      if (cache.path === path && cache.promise) return cache.promise;
+      cache = { path: path, text: null, promise: null };
+      cache.promise = fetch(path, { headers: { Accept: 'text/markdown, text/plain' } })
+        .then(function (r) {
+          var type = r.headers.get('content-type') || '';
+          if (!r.ok || type.indexOf('text/html') !== -1) throw new Error('no twin');
+          return r.text();
+        })
+        .then(function (t) { if (/^\s*</.test(t)) throw new Error('no twin'); return t.trim(); })
+        .catch(renderedMd)
+        .then(function (t) {
+          var text = t + '\n\nSource: ' + pageUrl() + '\n';
+          if (cache.path === path) cache.text = text;
+          return text;
+        });
+      return cache.promise;
+    }
+
+    function legacyCopy(text) {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      return ok ? Promise.resolve() : Promise.reject(new Error('copy failed'));
+    }
+    function copyText(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        return navigator.clipboard.writeText(text).catch(function () { return legacyCopy(text); });
+      }
+      return legacyCopy(text);
+    }
+    function copyPage() {
+      if (cache.path === twinPath() && cache.text) return copyText(cache.text);
+      // Not fetched yet: hand the clipboard a promise, which keeps the click's
+      // user activation in Safari and Chrome.
+      if (window.ClipboardItem && navigator.clipboard && navigator.clipboard.write) {
+        var blob = loadMd().then(function (t) { return new Blob([t], { type: 'text/plain' }); });
+        return navigator.clipboard.write([new ClipboardItem({ 'text/plain': blob })])
+          .catch(function () { return loadMd().then(copyText); });
+      }
+      return loadMd().then(copyText);
+    }
+
+    function flash(btn, labelEl, done, failed) {
+      // The live region next to the button: a modal dialog makes the rest of
+      // the page inert, so the toolbar's region would go unannounced.
+      var scope = btn.closest('.pa-dialog, .pa-bar');
+      var status = scope && scope.querySelector('.pa-status');
+      if (labelEl && !labelEl.dataset.idle) labelEl.dataset.idle = labelEl.textContent;
+      btn.classList.toggle('pa-done', !failed);
+      btn.classList.toggle('pa-failed', !!failed);
+      if (labelEl) labelEl.textContent = failed ? 'Copy failed' : done;
+      if (status) status.textContent = failed ? 'Copy failed' : done;
+      clearTimeout(btn._paTimer);
+      btn._paTimer = setTimeout(function () {
+        btn.classList.remove('pa-done', 'pa-failed');
+        if (labelEl) labelEl.textContent = labelEl.dataset.idle;
+        if (status) status.textContent = '';
+      }, 2000);
+    }
+
+    /* ── Set up agent dialog ─────────────────────────────────────────── */
+    var TAB_KEY = 'kbc-agent-tab';
+    function selectTab(dialog, tab, focus) {
+      dialog.querySelectorAll('[role="tab"]').forEach(function (t) {
+        var on = t === tab;
+        t.setAttribute('aria-selected', String(on));
+        t.tabIndex = on ? 0 : -1;
+        var panel = document.getElementById(t.getAttribute('aria-controls'));
+        if (panel) panel.hidden = !on;
+      });
+      if (focus) tab.focus();
+      try { localStorage.setItem(TAB_KEY, tab.id); } catch (e) {}
+    }
+
+    function initDialog(dialog) {
+      if (dialog.dataset.bound) return;
+      dialog.dataset.bound = '1';
+
+      var saved = null;
+      try { saved = localStorage.getItem(TAB_KEY); } catch (e) {}
+      var savedTab = saved && document.getElementById(saved);
+      if (savedTab && dialog.contains(savedTab)) selectTab(dialog, savedTab, false);
+
+      var tablist = dialog.querySelector('[role="tablist"]');
+      tablist.addEventListener('click', function (e) {
+        var tab = e.target.closest('[role="tab"]');
+        if (tab) selectTab(dialog, tab, false);
+      });
+      tablist.addEventListener('keydown', function (e) {
+        var tabs = Array.from(dialog.querySelectorAll('[role="tab"]'));
+        var i = tabs.indexOf(document.activeElement);
+        if (i < 0) return;
+        var next = null;
+        if (e.key === 'ArrowRight') next = tabs[(i + 1) % tabs.length];
+        else if (e.key === 'ArrowLeft') next = tabs[(i - 1 + tabs.length) % tabs.length];
+        else if (e.key === 'Home') next = tabs[0];
+        else if (e.key === 'End') next = tabs[tabs.length - 1];
+        if (next) { e.preventDefault(); selectTab(dialog, next, true); }
+      });
+
+      var stack = dialog.querySelector('[data-pa-stack]');
+      var stackUrl = dialog.querySelector('[data-pa-stack-url]');
+      if (stack && stackUrl) stack.addEventListener('change', function () { stackUrl.textContent = stack.value; });
+
+      // The body fills the dialog, so a target of the <dialog> itself is the
+      // backdrop. Require the press to start there too, or a text selection
+      // dragged out of a code block would close the dialog.
+      var pressedBackdrop = false;
+      dialog.addEventListener('pointerdown', function (e) { pressedBackdrop = e.target === dialog; });
+      dialog.addEventListener('click', function (e) {
+        if ((e.target === dialog && pressedBackdrop) || e.target.closest('[data-pa-close]')) { dialog.close(); return; }
+        var copyBtn = e.target.closest('.pa-code-copy');
+        if (copyBtn) {
+          var pre = copyBtn.parentElement.querySelector('pre');
+          copyText(pre.textContent.trim()).then(
+            function () { flash(copyBtn, null, 'Copied'); },
+            function () { flash(copyBtn, null, '', true); }
+          );
+        }
+      });
+    }
+
+    /* ── Toolbar ─────────────────────────────────────────────────────── */
+    function initBar() {
+      var bar = document.querySelector('.pa-bar');
+      if (!bar) return;
+
+      // View as Markdown: the relative "index.md" works without JS; make it
+      // absolute so a copied link points at the twin too.
+      var view = bar.querySelector('[data-pa="view"]');
+      if (view) view.setAttribute('href', twinPath());
+
+      // Same gate as AskKaiDrawer: hide Ask once the session knows Kai is off.
+      var ask = bar.querySelector('[data-pa="ask"]');
+      var kaiOff = false;
+      try { kaiOff = sessionStorage.getItem('kbc-kai-enabled') === 'false'; } catch (e) {}
+      if (ask && kaiOff) ask.hidden = true;
+
+      if (bar.dataset.bound) return;
+      bar.dataset.bound = '1';
+
+      var copyBtn = bar.querySelector('[data-pa="copy"]');
+      if (copyBtn) {
+        copyBtn.addEventListener('pointerenter', loadMd);
+        copyBtn.addEventListener('focus', loadMd);
+        copyBtn.addEventListener('click', function () {
+          var label = copyBtn.querySelector('.pa-copy-label');
+          copyPage().then(
+            function () { flash(copyBtn, label, 'Copied'); },
+            function () { flash(copyBtn, label, '', true); }
+          );
+        });
+      }
+
+      if (ask) {
+        ask.addEventListener('click', function () {
+          var prefill = 'I’m reading “' + pageTitle() + '” (' + pageUrl() + '). ';
+          document.dispatchEvent(new CustomEvent('kbc:ask-kai', { detail: { prefill: prefill } }));
+        });
+      }
+
+      var agentBtn = bar.querySelector('[data-pa="agent"]');
+      var dialog = document.getElementById('pa-agent-dialog');
+      if (agentBtn && dialog) {
+        initDialog(dialog);
+        agentBtn.addEventListener('click', function () {
+          if (!dialog.open) dialog.showModal();
+          var tab = dialog.querySelector('[role="tab"][aria-selected="true"]');
+          if (tab) tab.focus();
+        });
+      }
+    }
+
+    initBar();
+    document.addEventListener('astro:page-load', initBar);
+  })();
+</script>

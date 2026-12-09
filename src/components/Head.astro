@@ -11,7 +11,7 @@ const importMap = JSON.stringify({
 /* The page's markdown twin (src/integrations/page-markdown.mjs writes it to
    <page>/index.md). Utility pages under <StarlightPage> (404, changelog) have
    no twin and opt out of the page chrome with `hideMeta`, the same flag
-   PageTitle.astro reads for View as Markdown. */
+   PageTitle.astro reads for the page actions (PageActions.astro). */
 const route: any = (Astro as any).locals?.starlightRoute;
 const hasTwin = route?.entry && (route.entry.data as any)?.hideMeta !== true;
 const twinUrl = hasTwin && Astro.site
