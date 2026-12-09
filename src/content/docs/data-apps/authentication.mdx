@@ -1,6 +1,6 @@
 ---
 title: Authentication
-lastUpdated: 2026-10-06
+lastUpdated: 2026-12-03
 slug: 'data-apps/authentication'
 description: "Control who can open your Keboola app: a shared password, single sign-on with Google, Microsoft Entra ID, Okta or Auth0, or GitHub, GitLab and JumpCloud accounts."
 redirect_from:
@@ -32,9 +32,9 @@ Once an app is deployed, its URL is publicly available. Protect it so only the r
 
 - **None (Public Access)** — the app is public to anyone with the URL. You can still add your own authorization inside the app; for Streamlit, use the [Streamlit authenticator](https://github.com/mkhorasani/Streamlit-Authenticator) ([example](https://github.com/keboola/mkt-bi-ocr/blob/master/Select_Invoices.py)).
 - **Basic (Password)** — the **default** for new apps. Keboola generates a shared password; users enter it before the app opens. Once the app is deployed, copy the password from the **Password** field in the **App access** card on its **Overview** tab, or click **Open** in the header of its configuration page: the dialog has the app's address and the password, each with a copy button. When Kai builds an app, it shows the password as the last step.
-- **OIDC (Custom)** — users sign in with your identity provider (Google, Microsoft Entra ID, Okta, Auth0, or any other OIDC provider). Recommended for anything beyond a quick share.
+- **OIDC (Custom)** — users sign in with your identity provider (Google, Microsoft Entra ID, Okta, Auth0, or any other OIDC provider), with optional filtering by identity-provider group. Recommended for anything beyond a quick share.
 - **GitHub** — restrict access with GitHub OAuth by organization, team, repository, or allowed users.
-- **GitLab** — restrict access with GitLab OAuth by groups, projects, or roles.
+- **GitLab** — restrict access with GitLab OAuth by groups or projects.
 - **JumpCloud** — restrict access with JumpCloud OIDC, with optional role-based filtering.
 
 ## OIDC (single sign-on)
@@ -160,7 +160,7 @@ Pick your provider:
 
     **Optional — restrict who can sign in.** Out of the box, anyone in your tenant can open the app. To let in only specific people or groups, go to **Entra ID → Enterprise apps**, open your app, and under **Manage → Properties** set **Assignment required?** to **Yes**. Then, under **Manage → Users and groups**, click **Add user/group**, pick who may sign in, leave **Select a role** on its default, and click **Assign**. Nothing is saved until you do. Assigning groups, rather than single users, needs a Microsoft Entra ID P1 or P2 license. Everyone else now gets `AADSTS50105` at sign-in, with one exception that will mislead you: the requirement doesn't apply to Global Administrators, so test with an ordinary account rather than your own.
 
-    **Back in Keboola** — on the app's configuration page, under **Authentication**, set **Authentication Type** to **OIDC (Custom)**, select **Azure OIDC** in the **Provider** dropdown, and paste the **Client ID**, **Client secret**, and **Tenant ID**. Keboola builds the issuer from the tenant ID (`https://login.microsoftonline.com/<tenant ID>/v2.0`). Click **Save**.
+    **Back in Keboola** — on the app's configuration page, under **Authentication**, set **Authentication Type** to **OIDC (Custom)**, select **Azure OIDC** in the **Provider** dropdown, and paste the **Client ID**, **Client secret**, and **Tenant ID**. Keboola builds the issuer from the tenant ID (`https://login.microsoftonline.com/<tenant ID>/v2.0`). To let in only members of some groups, also fill in **Allowed Roles**; see [Limit sign-in to groups](#limit-sign-in-to-groups-allowed-roles). Click **Save**.
 
     **If sign-in fails:**
 
@@ -190,7 +190,7 @@ Pick your provider:
 
     You now have: a Client ID and a Client secret, and Okta knows your callback URL.
 
-    **Back in Keboola** — on the app's configuration page, under **Authentication**, set **Authentication Type** to **OIDC (Custom)**, select **Okta** in the **Provider** dropdown, and paste the **Client ID** and **Client secret**. Set **Domain/Org URL** to the issuer of the authorization server you want to use; your Okta domain is shown in the Admin Console when you click your name at the top right. For plain single sign-on, Okta points you at the **org authorization server**, whose issuer is the bare domain with no path, for example `https://acme.okta.com`. Custom authorization servers need API Access Management, a paid add-on in production orgs. If your org has one, its issuer is `https://acme.okta.com/oauth2/default`, which is also what the field's example shows, and you can check under **Security → API → Authorization Servers**. One trap on an Integrator Free Plan org: the `default` server there ships **without an access policy**, and every token request fails until you add one. Open **Security → API → default → Access Policies** and add a policy that applies to your app. **Logout URL** is optional: use the `end_session_endpoint` from the discovery document of whichever server you chose, at `https://<yourOktaDomain>/oauth2/default/.well-known/openid-configuration` or `https://<yourOktaDomain>/.well-known/openid-configuration` for the org server. Okta returns people to a URI registered under **Sign-out redirect URIs**, so keep one there that matches. Click **Save**.
+    **Back in Keboola** — on the app's configuration page, under **Authentication**, set **Authentication Type** to **OIDC (Custom)**, select **Okta** in the **Provider** dropdown, and paste the **Client ID** and **Client secret**. Set **Domain/Org URL** to the issuer of the authorization server you want to use; your Okta domain is shown in the Admin Console when you click your name at the top right. For plain single sign-on, Okta points you at the **org authorization server**, whose issuer is the bare domain with no path, for example `https://acme.okta.com`. Custom authorization servers need API Access Management, a paid add-on in production orgs. If your org has one, its issuer is `https://acme.okta.com/oauth2/default`, which is also what the field's example shows, and you can check under **Security → API → Authorization Servers**. One trap on an Integrator Free Plan org: the `default` server there ships **without an access policy**, and every token request fails until you add one. Open **Security → API → default → Access Policies** and add a policy that applies to your app. **Logout URL** is optional: use the `end_session_endpoint` from the discovery document of whichever server you chose, at `https://<yourOktaDomain>/oauth2/default/.well-known/openid-configuration` or `https://<yourOktaDomain>/.well-known/openid-configuration` for the org server. Okta returns people to a URI registered under **Sign-out redirect URIs**, so keep one there that matches. To let in only members of some Okta groups, also fill in **Allowed Roles**; see [Limit sign-in to groups](#limit-sign-in-to-groups-allowed-roles). Click **Save**.
 
     **If sign-in fails:**
 
@@ -224,6 +224,7 @@ Pick your provider:
     - "Callback URL Mismatch" on an Auth0 error page, with a line reading "`{URL}` is not in the list of allowed callback URLs" — the URL in **Allowed Callback URLs** differs from the app's callback URL. Fix it under **Settings → Application URIs**.
     - Issuer mismatch or discovery error when the app starts the sign-in — the **Issuer URL** must match the `issuer` in Auth0's discovery document character for character: `https://`, your Auth0 domain, trailing slash.
     - Users of one connection can't sign in — that connection isn't enabled for this application. Turn it on under the application's **Connections** tab.
+    - Everyone gets **Access denied** right after signing in — the app's configuration still has a list of allowed groups. Auth0 never sends groups, so nobody matches. Only an older app can have such a list: one set up while the Auth0 form still had an **Allowed Roles** field, or one configured through the API. For such an app, the form still shows **Allowed Roles** with the saved groups. Remove them, click **Save**, and redeploy the app.
     *Checked against Auth0's documentation on 2026-09-23. Not yet walked through a live tenant, so check the menu names as you go.*
   </TabItem>
   <TabItem label="Another provider">
@@ -232,11 +233,81 @@ Pick your provider:
     1. In the provider's console, register an OIDC / OAuth 2.0 **web application** and set the callback URL from step 1 as its redirect URI.
     2. Copy the **Client ID** and **Client secret**.
     3. Find the provider's **issuer URL**. It's the `issuer` value in the provider's discovery document, usually at `https://<provider-host>/.well-known/openid-configuration`. Copy it exactly, trailing slash included or omitted as the document has it — Keboola verifies it character for character.
-    4. Back in Keboola, set **Authentication Type** to **OIDC (Custom)**, select **Generic OIDC** in the **Provider** dropdown, and paste the **Client ID**, **Client secret**, and **Issuer URL**. **Logout URL** is optional; it ends the provider's session when someone signs out of the app. Click **Save**.
+    4. Back in Keboola, set **Authentication Type** to **OIDC (Custom)**, select **Generic OIDC** in the **Provider** dropdown, and paste the **Client ID**, **Client secret**, and **Issuer URL**. **Logout URL** is optional; it ends the provider's session when someone signs out of the app. **Allowed Roles** is optional too; see [Limit sign-in to groups](#limit-sign-in-to-groups-allowed-roles). Click **Save**.
 
     The Okta and Auth0 tabs walk through the same flow with a real console, so they make a useful template.
   </TabItem>
 </Tabs>
+
+### Limit sign-in to groups (Allowed Roles)
+
+By default, anyone your provider signs in can open the app. To let in only members of some groups, fill in **Allowed Roles**. The **Azure OIDC**, **Okta** and **Generic OIDC** options have it, below their other fields. **Google SSO** and **Auth0** have no such field. Type a group value and press **Enter**; repeat for each group.
+
+How Keboola checks it:
+
+- Your provider must put a `groups` claim in the ID token, as a list of strings. Keboola reads only a claim with this exact name. If the ID token has none, Keboola asks the provider's `userinfo` endpoint for it.
+- A user in at least one of the listed groups gets in. The values must match the claim exactly, including case.
+- A user in none of them gets **Access denied** (HTTP 403). So does every user if the provider sends no `groups` claim. The page says which of the two happened and offers **Sign in with a different account**.
+- An empty field lets in any user the provider signs in.
+- Keboola asks for the `groups` scope only if the provider lists it under `scopes_supported` in its discovery document (`/.well-known/openid-configuration`). Most providers send the claim without that scope once you set it up on their side.
+- The restriction adds to what the provider already enforces, such as assignment in Entra ID or Okta. A user has to pass both.
+
+Set up the claim and pick the values for your provider:
+
+<Tabs syncKey="oidc-provider">
+  <TabItem label="Microsoft Entra ID">
+    Entra ID sends group **object IDs**, not names.
+
+    1. In the Microsoft Entra admin center, go to **Entra ID → App registrations**, open your app, and under **Manage** open **Token configuration**.
+    2. Click **Add groups claim** and pick the group types. **Groups assigned to the application** is the best fit: the token then lists only the groups you assigned to the app under **Enterprise apps → your app → Users and groups**. Don't pick only **Directory roles**; it sends a `wids` claim, not `groups`.
+    3. Leave the **ID** token on **Group ID** and click **Add**.
+    4. Copy each group's **Object ID** from **Entra ID → Groups** and enter it in **Allowed Roles**.
+
+    Watch for these limits:
+
+    - A user in more than 200 groups gets no `groups` claim at all, so Keboola denies them. **Groups assigned to the application** avoids this, because the token holds only the app's groups.
+    - With **Groups assigned to the application**, the user must be a direct member of an assigned group; nested groups don't count. Assigning groups needs a Microsoft Entra ID P1 or P2 license.
+    - Names instead of IDs work only for groups synced from on-premises Active Directory (for example, **sAMAccountName**), or for cloud-only groups through the app manifest (`cloud_displayname`, with `groupMembershipClaims` set to `ApplicationGroup`). Enter whatever the token carries.
+  </TabItem>
+  <TabItem label="Okta">
+    Okta sends group **names**. Where you add the claim depends on the authorization server in **Domain/Org URL**.
+
+    **Org authorization server** (`https://acme.okta.com`, no path):
+
+    1. Open **Applications and Resources → Applications**, then your app integration, then the **Sign On** tab.
+    2. In the **OpenID Connect ID Token** section, click **Edit**.
+    3. Set **Group claim type** to **Filter**. Keep the name `groups`, choose **Matches regex**, and enter `.*` to send every group of the user, or a narrower filter.
+    4. Click **Save**.
+
+    This server lists the `groups` scope, so Keboola requests it for you.
+
+    **Custom authorization server** (for example `https://acme.okta.com/oauth2/default`):
+
+    1. Go to **Security → API**, open the server, and open the **Claims** tab.
+    2. Click **Add Claim**. Set **Name** to `groups`, in lower case. Set **Include in token type** to **ID Token** and **Always**, **Value type** to **Groups**, and the filter to **Matches regex** `.*`. Under **Include in**, keep **Any scope**.
+    3. Click **Create**.
+
+    The `default` server doesn't list a `groups` scope, so the claim must be in **Any scope**. If you tie it to a scope, Okta never sends it, and Keboola denies everyone.
+
+    Enter the Okta group names in **Allowed Roles**, as they appear under **Directory → Groups**.
+  </TabItem>
+  <TabItem label="Auth0">
+    The **Auth0** option has no **Allowed Roles**, except on an older app that already has groups saved, where it shows them so you can remove them. Auth0 doesn't let you add a claim named `groups` to a token: the name is on its list of restricted claims, and an Action that sets it is ignored without an error. Keboola would get no `groups` claim and deny every user.
+
+    Restrict access in Auth0 instead:
+
+    - Enable only the connections that should reach the app, on the application's **Connections** tab.
+    - For a finer rule, add a Post Login Action that calls `api.access.deny()` for users who shouldn't get in, for example users without a given role. Auth0 then stops them before they reach the app.
+  </TabItem>
+  <TabItem label="Another provider">
+    1. In the provider, set up a claim named `groups` in the ID token, as a list of strings. Most providers call this a groups claim or a group mapper on the client.
+    2. Sign in once and look at the claim in the decoded ID token, or in the `userinfo` response. Enter those values in **Allowed Roles**, exactly as they appear.
+
+    One provider setup doesn't work: a provider that sends groups only for a `groups` scope it doesn't list in `scopes_supported`. Keboola doesn't request that scope, so the claim never arrives and everyone is denied. Change the provider so it sends the claim for any scope.
+  </TabItem>
+</Tabs>
+
+The change takes effect when the app next starts: click **Redeploy** for a running app.
 
 ### Step 3 — Deploy and test
 
@@ -248,13 +319,13 @@ Pick your provider:
 
 ### Provider settings at a glance
 
-| Provider | Keboola provider option | What you enter besides Client ID and Client secret |
-|---|---|---|
-| **Google Cloud** | Google SSO | Nothing; the issuer `https://accounts.google.com` is preset |
-| **Microsoft Entra ID** | Azure OIDC | **Tenant ID**; Keboola derives the issuer `https://login.microsoftonline.com/<tenant ID>/v2.0` |
-| **Okta** | Okta | **Domain/Org URL**: `https://<yourOktaDomain>/oauth2/default` |
-| **Auth0** | Auth0 | **Issuer URL**: `https://<yourAuth0Domain>/` |
-| Any other | Generic OIDC | **Issuer URL** from the provider; **Logout URL** optional |
+| Provider | Keboola provider option | What you enter besides Client ID and Client secret | **Allowed Roles** (optional) |
+|---|---|---|---|
+| **Google Cloud** | Google SSO | Nothing; the issuer `https://accounts.google.com` is preset | Not available |
+| **Microsoft Entra ID** | Azure OIDC | **Tenant ID**; Keboola derives the issuer `https://login.microsoftonline.com/<tenant ID>/v2.0` | Group object IDs |
+| **Okta** | Okta | **Domain/Org URL**: `https://<yourOktaDomain>/oauth2/default` | Okta group names |
+| **Auth0** | Auth0 | **Issuer URL**: `https://<yourAuth0Domain>/` | Not available; restrict in Auth0 |
+| Any other | Generic OIDC | **Issuer URL** from the provider; **Logout URL** optional | Values of the `groups` claim |
 
 `<yourOktaDomain>` and `<yourAuth0Domain>` are your tenant hosts, for example `acme.okta.com` or `acme.us.auth0.com`.
 
@@ -293,7 +364,7 @@ Restrict access to your app using GitHub OAuth. Users authenticate via their Git
 
 ## GitLab authentication
 
-Restrict access to your app using GitLab OAuth. Users authenticate via their GitLab account, and you can optionally restrict access by groups, projects, or roles.
+Restrict access to your app using GitLab OAuth. Users authenticate via their GitLab account, and you can optionally restrict access by groups or projects.
 
 ### Required fields
 
@@ -308,8 +379,7 @@ Restrict access to your app using GitLab OAuth. Users authenticate via their Git
 | Field | Description | Example |
 |---|---|---|
 | **Groups** | Only members of these groups can access the app. Use the URL path, not the display name. Separate multiple groups with commas. | `my-org/data-team` |
-| **Projects** | Restrict access to members of these projects. Format: `namespace/project-slug`. | `my-org/analytics-app` |
-| **Allowed Roles** | Leave empty to allow any role. Valid values: `guest`, `reporter`, `developer`, `maintainer`, `owner`. | `developer, maintainer` |
+| **Projects** | Restrict access to members of these projects. Format: `namespace/project-slug`. Without a level, Reporter and above get in. To require another minimum role, add its access level (10 Guest, 20 Reporter, 30 Developer, 40 Maintainer): `namespace/project-slug=30` lets in Developer and above. | `my-org/analytics-app` |
 
 ### Setup instructions
 
@@ -319,7 +389,7 @@ Restrict access to your app using GitLab OAuth. Users authenticate via their Git
 4. Copy the **Application ID** and **Secret**.
 5. In your Keboola app configuration, select **GitLab** as the authentication method.
 6. Paste the **Client ID**, **Client Secret**, and **GitLab Instance URL**.
-7. Optionally configure groups, projects, or allowed roles restrictions.
+7. Optionally configure groups or projects restrictions.
 8. Save and redeploy your app.
 
 ## JumpCloud authentication

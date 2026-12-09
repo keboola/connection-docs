@@ -1,6 +1,6 @@
 ---
 title: Components
-lastUpdated: 2026-11-19
+lastUpdated: 2026-12-03
 slug: 'components'
 description: 'What Keboola components are, how configurations, rows, versions and jobs fit together, what the release stages mean, and where each task is documented.'
 redirect_from:
@@ -74,7 +74,8 @@ That means that each configuration version contains a complete set of its rows. 
 version – you can do these operations safely without worrying about rows.
 
 When you edit a configuration row, a list of **row versions** appears. Row versions show changes only to the single
-row. You can roll back a row to a previous version without interacting with the other rows.
+row. You can roll back a row to a previous version without interacting with the other rows. The rollback creates a new
+row version, which shows when the rollback happened and who did it, as described in [Roll back to an earlier version](/components/configurations/#roll-back-to-an-earlier-version).
 
 ![Screenshot - Rows Versions](/components/configuration-16.png)
 
