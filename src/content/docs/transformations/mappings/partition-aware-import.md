@@ -71,10 +71,8 @@ runs as before, without an error.
       (`timePartitioning` or `rangePartitioning`). Always set the partitioning column
       (`--time-partitioning-field` in kbagent): without it the table is partitioned by ingestion time, which
       partition-aware import does not support.
-    - Existing table: create a partitioned copy with `kbagent storage create-table --source-table-id`, then replace
-      the original with `kbagent storage swap-tables`. The swap always runs in a branch (`--branch`, or the one set
-      by `kbagent branch use`), and aliases are not transferred: they keep pointing at the old position and show
-      the other table's data after the swap. See the [kbagent command reference](/cli/commands/).
+    - Existing table: copy it with the new partitioning and swap the copy with the original, as described in
+      [Repartition a BigQuery Table](/storage/tables/bigquery-repartition/).
 2. **Include the partitioning column in the primary key**, both on the table (`--primary-key` when creating it) and in
    the output mapping. This changes the deduplication: two rows with the same key but a different partitioning value
    (e.g., a different `date`) are kept as two rows.
