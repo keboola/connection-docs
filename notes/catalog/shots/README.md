@@ -1,19 +1,37 @@
 # Data Catalog screenshots
 
-No capture plans yet. Every click task on `catalog/share-and-link.mdx` needs a ringed still, and none
-could be taken on 2026-11-30:
+Capture plans behind the ringed stills in `public/catalog/`:
+
+| Plan | Output | Page |
+|---|---|---|
+| `catalog-create-alias-table.json` | `public/catalog/catalog-create-alias-table.png` | `catalog/share-and-link.mdx`, Add tables to a shared bucket, step 1 |
+
+The plan opens a bucket page in the production branch of project 264 (read-only: it only loads the
+page, nothing is clicked), because the development branch has no **Create alias table**. The
+bucket is not shared; the button is the same on a shared bucket. Re-render from the repo root:
+
+```bash
+node <plugin>/skills/docs-clip/scripts/capture-states.mjs notes/catalog/shots/catalog-create-alias-table.json
+uv run --with pillow python <plugin>/skills/docs-clip/scripts/ring-frames.py /tmp/keboola-clips/catalog-create-alias-table
+cp /tmp/keboola-clips/catalog-create-alias-table/ring-frames/g009.png public/catalog/catalog-create-alias-table.png
+```
+
+`g009.png` is the frame where the ring is fully drawn; open it before copying.
+
+Every other click task on `catalog/share-and-link.mdx` still needs a ringed still. None could be
+taken on 2026-11-30:
 
 - The `docs-screenshots` development branch (434234) of project 264 has no Data Catalog (the URL
   opens the dashboard), and its bucket page offers only **Export bucket** and **Delete bucket**, so
-  **+ Create alias table** and the sharing controls are missing there too.
+  **+ Create alias table** and the sharing controls are missing there too (the production branch
+  has **Create alias table**, shot above).
 - In production, **Share bucket** is disabled for a project Admin without organization admin rights,
   and nothing is shared with or from project 264.
 
 Each task that lost its picture has a `VERIFY(Nikita)` comment at the step saying which still it
 needs: **Share bucket** (Share a bucket, step 1), the link control (Link a shared bucket, step 1),
-**Edit Sharing** (Edit a shared bucket's metadata, step 3), the control that stops sharing (Stop
-sharing a bucket, step 2) and **+ Create alias table** (Add tables to a shared bucket, step 1). They
-need a user with the Share role or organization admin, and a second project that shares a bucket.
+**Edit Sharing** (Edit a shared bucket's metadata, step 3) and the control that stops sharing (Stop
+sharing a bucket, step 2). They need a user with the Share role or organization admin, and a second project that shares a bucket.
 
 When they are taken, put the plans here as in `notes/workspace/shots/` (viewport 760, ring on the
 control, `hideAvatars`, names redacted by CSS, never named in a mask).
