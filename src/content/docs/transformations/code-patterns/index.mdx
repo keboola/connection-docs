@@ -78,8 +78,16 @@ and [Output](/transformations/mappings/output/#table-output-mapping) Mapping can
 
 Follow the instructions at the top of the configuration page.
 
-The `Snapshot - SCD` code pattern, for example, generates its mapping together with the code.
-{/* VERIFY(Nikita): the example mapping was a 2019 screenshot (removed 2026-11-30); write the tables it maps here once checked in a project with the Snapshot - SCD code pattern. */}
+The `Snapshot - SCD` code pattern, for example, generates its mapping together with the code. You add one input table, and the
+pattern turns it into this mapping:
+
+- Input: your source table as `input_table`.
+- Input: the snapshot table as `current_snapshot`, filtered to rows whose actual-record flag is set. The snapshot table lives
+  in the output bucket that matches the source bucket and is named `<source table>_<hash>_snapshot`, where the hash comes
+  from the pattern's parameters; if you set your own snapshot table name, it is the source table name plus that suffix.
+- Output: `new_snapshot`, loaded incrementally back into the same snapshot table with the primary key `snapshot_pk`.
+
+{/* Checked 2026-12-09: keboola/app-transformation-pattern-scd (src/Mapping/InputMapping.php, OutputMapping.php, TableIdGenerator.php, Patterns/Pattern.php) generates exactly this mapping for both SCD2 and SCD4; the 2019 screenshot was removed on 2026-11-30. */}
 
 ### Parameters Form
 

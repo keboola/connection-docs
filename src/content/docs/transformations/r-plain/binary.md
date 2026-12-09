@@ -78,21 +78,22 @@ and add the (`predictionModel`) tag to select stored files: click **New File Inp
 **Important:** In the transformation, you reference only the file tag, not the actual uploaded file. 
 The rules for transforming a tag to a file are as follows: 
 
-<!-- Checked 2026-12-09: keboola/input-mapping (src/File/Options/RewrittenInputFileOptions.php) loads every file that matches the tags and caps the count only when `limit` (Maximum Loaded Files) is set; it has no latest-file-only rule. The older rules (one file, the latest per tag) were replaced. VERIFY(Nikita): the default of Maximum Loaded Files in the UI, which file wins when the limit is 1 (newest first is assumed), whether a tag with no matching file still fails the job, and the in/user/ path in the sample script below (file inputs land in in/files/). -->
+<!-- Checked 2026-12-09: keboola/input-mapping (src/File/Options/RewrittenInputFileOptions.php) loads every file that matches the tags and caps the count only when `limit` (Maximum Loaded Files) is set; it has no latest-file-only rule. The older rules (one file, the latest per tag) were replaced. Also in keboola/input-mapping: with no limit the Storage API client lists at most 100 files (ListFilesOptions default); its test DownloadFilesTest::testReadFilesLimit loads only the newer of two files when the limit is 1; a tag with no matching file loads nothing and raises no error; files land in in/files/ as <file ID>_<file name> (Local::getFileDestinationPath). VERIFY(Nikita): the value the UI puts in Maximum Loaded Files by default. -->
 - Every file in **Storage → Files** that matches the tag is loaded into the R transformation, up to the number set in
-**Maximum Loaded Files**.
+**Maximum Loaded Files** (at most 100 when the field is empty).
 - To load only the newest file with a tag, set **Maximum Loaded Files** to 1. To roll back, delete the new file or
 re-upload an old one.
 - To keep files apart in the transformation, give each one a different tag and add a file input per tag.
-- If there is no file with a given tag in **Storage → Files**, the transformation will fail.
+- If no file in **Storage → Files** has the tag, the input mapping loads nothing and doesn't fail; the script fails when it tries to read the missing file.
+- Each file lands in `in/files/` under the name `<file ID>_<file name>`, for example `in/files/1234567_time_model.rda`.
 
-The following sample script demonstrates the use of the pre-computed model. The `lm` variable is loaded from the `predictionModel` file.
+The following sample script demonstrates the use of the pre-computed model. The `lm` variable is loaded from the file tagged `predictionModel`.
 
 ```r
 data <- read.csv(file = "in/tables/cashier-data-predict.csv");
 
 # Load the pre-computed model
-load("in/user/predictionModel")
+load(list.files("in/files", pattern = "_time_model\\.rda$", full.names = TRUE)[1])
 
 # Predict unknown values
 predicted <- predict(lm, data, interval = "confidence")
