@@ -30,7 +30,8 @@ you save them to Keboola Storage.
 [Create a new configuration](/components/configurations/#create-a-configuration) of the **Azure Data Lake Gen2** connector.
 
 ### Authentication 
-Fill in the **Account Name**, **Account Key** and **File System** you wish to retrieve data from.
+Fill in the **Account Name**, **Access Key** and **File System** you wish to retrieve data from.
+{/* Checked 2026-12-09: Developer Portal configurationSchema of kds-team.ex-azure-data-lake-gen2 (titles Account Name, Access Key, File System). */}
 
 
 ## Add Tables
@@ -44,7 +45,7 @@ Each table has different settings (key, load type, etc.) but they all share the 
 
 ### Source
 
-{/* VERIFY(Nikita): no screenshot of the row page (Search Key, additional source settings). The old 2019 shot (a person's name) was removed; the row page needs a configuration row, and only empty configurations may be created in project 264. Also check there: **Reset State** (the old UI said Clear State), the row-number column name (`azure_row_filename` below; the old UI said `azure_row_number`) and the undocumented **Add Timestamp To Filename** option. */}
+{/* VERIFY(Nikita): no screenshot of the row page (Search Key, additional source settings). The old 2019 shot (a person's name) was removed; the row page needs a configuration row, and only empty configurations may be created in project 264. Also check there: **Reset State** (the old UI said Clear State), the row-number column name (`azure_row_filename` below; the old UI and the processor example in the component's README on GitHub say `azure_row_number`) and the **Add Timestamp To Filename** option, which the row schema on the Developer Portal has but this page does not describe. */}
 
 For each table you have to specify the folder in the Azure Datalake Gen2 and a **Search Key**.
 The **Search Key** can be a path to a single file or a prefix to multiple files

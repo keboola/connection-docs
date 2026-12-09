@@ -110,7 +110,7 @@ Removed from `public/components/extractors/` and their byte-identical twins unde
 - `other/google-search-console/config.png`: 2019 UI; e-mail; replaced by `google-search-console-add-row.png`
 - `other/google-search-console/row_config.png`: text lists every field; name
 - `other/google-search-console/filters.png`: duplicate of filter1 in the full row page; name
-- `other/google-search-console/filter1.png`: row page,; no replacement yet, see the VERIFY comment on the page
+- `other/google-search-console/filter1.png`: row page; no replacement yet, see the VERIFY comment on the page
 - `other/google-search-console/filter2.png`: text names **Add Filter** and dimension/operator/expression
 - `other/google-search-console/loading_options.png`: wrong subject (shows filters, not loading options); name
 - `other/google-search-console/row_config_sitemaps.png`: 2019 UI; name; no replacement yet, see the VERIFY comment on the page
@@ -119,7 +119,7 @@ Removed from `public/components/extractors/` and their byte-identical twins unde
 - `other/pingdom/pingdom-1.png`: 2019 UI; e-mail in User e-mail field, photo avatar; replaced by `pingdom-template.png`
 - `other/servicenow/servicenow_tables_1.png`: old UI; text lists row fields; names
 - `other/stripe/stripe-1.png`: 2019 UI; photo avatar, name; replaced by `stripe-template.png`
-- `other/time-doctor-2/time-doctor-2.png`: old form crop; text lists fields; e-mail 
+- `other/time-doctor-2/time-doctor-2.png`: old form crop; text lists fields; e-mail
 - `other/what3words/what3words-1.png`: old UI; name, encrypted KBC::ProjectSecure value; replaced by `what3words-add-table-input.png`
 - `other/what3words/what3words-2.png`: same screen; text names **reverse**; e-mail, encrypted value
 - `other/yourpass/yourpass_auth.png`: old UI; text names fields; replaced by `yourpass-add-row.png`
@@ -127,11 +127,11 @@ Removed from `public/components/extractors/` and their byte-identical twins unde
 - `social/facebook/facebook-1.png`: 2019 UI; e-mail, photo avatar; replaced by `facebook-authorize.png`
 - `social/facebook/facebook-2.png`: Setup Pages dialog; text says select pages
 - `social/facebook/facebook-3.png`: New Query dialog; fields described in sections below
-- `social/facebook/facebook-4.png`: API version dialog; replaced by a ringed still on the version link
+- `social/facebook/facebook-4.png`: API version dialog; no replacement yet, see the VERIFY comment on the page
 - `social/instagram/instagram-1.png`: 2019 UI; e-mail, photo avatar; replaced by `instagram-authorize.png`
 - `social/instagram/instagram-2.png`: account dialog; a person's account name
 - `social/instagram/instagram-3.png`: New Query dialog; fields described below; name in background
-- `social/instagram/instagram-4.png`: API version dialog; replaced by a ringed still
+- `social/instagram/instagram-4.png`: API version dialog; no replacement yet, see the VERIFY comment on the page
 - `social/youtube/youtube-1.png`: 2019 UI; e-mail, photo avatar; replaced by `youtube-template.png`
 - `storage/aws-s3/aws-s3-1.png`: old UI; name; replaced by `aws-s3-login-type.png`
 - `storage/aws-s3/aws-s3-2.png`: old UI; name; no replacement yet, see the VERIFY comment on the page

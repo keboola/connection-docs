@@ -33,14 +33,14 @@ in Keboola.
 [Create a new configuration](/components/configurations/#create-a-configuration) of the **Pingdom** data source.
 Provide credentials of your Pingdom account and the Application Key.
 
-- **User e-mail** -- your account login name
+- **User e-mail**: your account login name
 - **Password**
-- **App Key** -- the application key
+- **App Key**: the application key
 
 In **Data period**, choose the period you want to fetch data for.
 
 - `Last 24 hours`
-- `Last 30 days` -- *Pingdom API provides history only for up to 30 days before the current day*
+- `Last 30 days`: *Pingdom API provides history only for up to 30 days before the current day*
 
 And finally, select the data **Basic** template and click on **Save**.
 
