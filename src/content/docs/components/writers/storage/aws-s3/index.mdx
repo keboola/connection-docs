@@ -100,10 +100,10 @@ In your project, fill in your **Account ID** and **Role Name**.
 [Create a new configuration](/components/configurations/#create-a-configuration) of the **AWS S3** connector.
 In the next step, provide the target S3 bucket and [AWS credentials](#obtain-aws-credentials) with write permissions to it.
 
-**Save** the credentials. To configure tables, click **Add row** and search for the table you want to upload:
+**Save** the credentials. To configure tables, click **Add row**, select the table you want to upload (or a bucket, to add one row for each of its tables), and click **Create**:
 
 ![Screenshot - Add row](/components/writers/storage/aws-s3/aws-s3-add-row.png)
-{/* VERIFY(Nikita): the capture plan rings **Add row** but never opens it (2026-11-30). Check that the dialog it opens asks for a table, as this step says. */}
+{/* Checked 2026-12-09: in the screenshot project, Add row opens a dialog titled Add row with one required field, Select a table or a bucket (a bucket adds a row for each of its tables), and a Create button. */}
 
 Then you can modify the table destination path, write the table, or go back to the configuration to add additional tables to the connector.
 Configured tables are stored as [configuration rows](/components/#configuration-rows).

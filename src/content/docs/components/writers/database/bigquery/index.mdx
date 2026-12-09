@@ -60,11 +60,11 @@ Before you add tables, fill in the **Dataset** in **Google BigQuery Dataset**, p
 All tables in this configuration will be written to this dataset. 
 
 ## Add Tables
-To add a new table to the connector, click **Add row** and select the table. 
+To add a new table to the connector, click **Add row**, select a table (or a bucket, to add one row for each of its tables), and click **Create**. 
 The table name will be used to create the destination table name in BigQuery and can be modified.
 
 ![Screenshot - Add row](/components/writers/database/bigquery/bigquery-add-row.png)
-{/* VERIFY(Nikita): the capture plan rings **Add row** but never opens it (2026-11-30). Check that the dialog it opens asks for a table, as this step says. */}
+{/* Checked 2026-12-09: in the screenshot project, Add row opens a dialog titled Add row with one required field, Select a table or a bucket (a bucket adds a row for each of its tables), and a Create button. */}
 
 Configured tables are stored as [configuration rows](/components/#configuration-rows).
 
