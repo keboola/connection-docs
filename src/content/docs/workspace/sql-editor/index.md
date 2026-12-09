@@ -34,7 +34,7 @@ The left pane, known as the Table Explorer, is divided into two sections:
 
 ![The SQL Editor: Table Explorer on the left, a code block and the results pane on the right](/workspace/sql-editor/editor-overview.png)
 
-<!-- Checked 2026-11-30 in the development branch of project 264: the header has Run (with a menu), Save Queries (with a menu) and Kai - AI Agent; the results pane toolbar has the icons Export Results, Query Details, Query history and Close results panel; the footer has Keyboard Shortcuts, Documentation and Connect from SQL Client. At 760 px the header is cut off after Save Queries. -->
+<!-- Checked 2026-11-30 in the development branch of the screenshot project: the header has Run (with a menu), Save Queries (with a menu) and Kai - AI Agent; the results pane toolbar has the icons Export Results, Query Details, Query history and Close results panel; the footer has Keyboard Shortcuts, Documentation and Connect from SQL Client. At 760 px the header is cut off after Save Queries. -->
 
 ### Right pane: code blocks and results
 

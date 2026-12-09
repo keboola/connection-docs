@@ -39,7 +39,7 @@ The SQL Editor is accessed via a dedicated SQL workspace. To get started, you mu
 
 3.  Select **Snowflake SQL Workspace** or **Google BigQuery Workspace**, depending on your project's backend.
 4.  In the configuration dialog, provide a **Name** for your workspace (e.g., "Demo"). You can optionally add a description and select the **Backend Size** (Snowflake only).
-    {/* VERIFY(Nikita): create.mdx records no Backend Size on the Snowflake SQL Workspace form of project 264 (2026-11-20), while this step offers it; the workspace detail shows Backend Size: Small (2026-11-30). Settle which is right. */}
+    {/* VERIFY(Nikita): create.mdx records no Backend Size on the Snowflake SQL Workspace form of the screenshot project (2026-11-20), while this step offers it; the workspace detail shows Backend Size: Small (2026-11-30). Settle which is right. */}
 5.  Click **Create Workspace**.
 
     The workspace will be scheduled and created. Once active, you can access the SQL Editor.
@@ -68,8 +68,8 @@ To quickly inspect the contents of a table in the Storage Explorer:
 
 **Goal:** your SQL run against the tables in the workspace, with the result in the pane below the code block.
 
-1.  Insert the table name. Instead of manually typing full table names, you can insert the fully qualified name directly into the editor: click the three dots next to the table name and select **Place name in editor**.
-    {/* Seen 2026-11-30 in the development branch of project 264: the table menu has Copy table identifier, Place name in editor, Place columns in editor, Add table to Input Mapping, Explore in storage and Data preview; Place name in editor was greyed out while no code block had focus. */}
+1.  Insert the table name. Instead of manually typing full table names, you can insert the fully qualified name directly into the editor: click the three dots next to the table name and select **Place name in editor**. Click into a code block first; **Place name in editor** stays greyed out until one has focus.
+    {/* Seen 2026-11-30 in the development branch of the screenshot project: the table menu has Copy table identifier, Place name in editor, Place columns in editor, Add table to Input Mapping, Explore in storage and Data preview; Place name in editor was greyed out while no code block had focus. */}
 
     The editor automatically populates the code block with the table's fully qualified identifier. The exact format depends on your backend; the example below shows Snowflake.
 
@@ -119,11 +119,13 @@ If you need to make modifications to the code for a specific transformation, you
 
 1.  Click **Run**.
 2.  In the results panel toolbar, click **Export Results** and choose a format:
-    {/* Checked 2026-11-20 in the UI of project 264: after Run, the results panel toolbar has the icon Export Results (next to Query Details, Query history and Close results panel), with Export as CSV / Export as CSV (Gzip). */}
+    {/* Checked 2026-11-20 in the UI of the screenshot project: after Run, the results panel toolbar has the icon Export Results (next to Query Details, Query history and Close results panel), with Export as CSV / Export as CSV (Gzip). */}
     *   **Export as CSV**: standard comma-separated values
     *   **Export as CSV (Gzip)**: compressed CSV for large exports
 
     ![The results pane toolbar with Export Results ringed](/workspace/sql-editor/export-results.png)
+
+    The icon becomes active after the query runs.
 
 **Check:** your browser downloads the query results as a CSV file, gzipped if you picked **Export as CSV (Gzip)**.
 
@@ -149,7 +151,6 @@ Input Mapping is also commonly used when migrating older transformations that re
    *   **Table Name:** The alias used for this table in your SQL queries within the workspace (e.g., `account`).
    *   **Columns (optional):** Specify which columns to import, or leave empty to import all.
    *   **Changed in Last (optional):** Filter the data based on when it was last changed in Storage. This is useful for incremental loads.
-
    *   **Data Filter (optional):** Apply column-based filtering using specific values.
    *   **Data Types:** Define column data types (optional).
 
@@ -161,7 +162,7 @@ To query and work with the filtered/mapped data interactively in the editor, you
 
 6. In the **Working Tables** section, locate the Input Mapped table (e.g., `account`).
 7. Click the **Load Data** option that appears near the table.
-   {/* VERIFY(Nikita): the removed screenshot (24-load-data-confirmation.jpg, 2026-11-30) showed Load Data in the Working Tables header, not next to the table. Not checkable in project 264 without saving an input mapping. */}
+   {/* VERIFY(Nikita): the removed screenshot (24-load-data-confirmation.jpg, 2026-11-30) showed Load Data in the Working Tables header, not next to the table. Not checkable in the screenshot project without saving an input mapping. */}
 
 8. Confirm the loading by clicking **Load Latest Data**.
 
@@ -178,7 +179,8 @@ The SQL Editor supports creating persistent tables that are saved back into Kebo
 To create a persistent table, you must convert your `SELECT` statements into `CREATE TABLE AS SELECT` statements, specifying a temporary output table name. These tables are automatically created in the workspace schema upon successful execution.
 
 1.  Define a new table with a `CREATE TABLE … AS SELECT` statement. Insert the source table name with
-    **Place name in editor**. On Snowflake:
+    **Place name in editor**. Click into a code block first; **Place name in editor** stays greyed out until one has
+    focus. On Snowflake:
 
     ```sql
     CREATE TABLE "out" AS SELECT * FROM "<database>"."<bucket>"."<table>";
@@ -197,10 +199,11 @@ Once temporary working tables are created, you must map them to a destination in
 3.  In the Working Tables section, click the three dots next to the temporary table (e.g., `out`).
 4.  Select **Add table to Output Mapping**.
 
-    {/* VERIFY(Nikita): picture missing: a ringed still on Add table to Output Mapping in a working table's ⋮ menu. The old screenshot (project 10495, a browser profile photo) was removed on 2026-11-30; a working table needs a query run, which the screenshot pass may not do in project 264. */}
+    {/* VERIFY(Nikita): picture missing: a ringed still on Add table to Output Mapping in a working table's ⋮ menu. The old screenshot (another project, a browser profile photo) was removed on 2026-11-30; a working table needs a query run, which the screenshot pass may not do in the screenshot project. */}
 
 5.  In the Output Mapping dialog, configure the destination bucket and table name in Storage. You can also define the primary key and set incremental loading options.
-6.  Click **ADD OUTPUT**.
+6.  Click **Add Output**.
+    {/* VERIFY(Nikita): the button label and its casing (Add Output). No still shows the Output Mapping dialog. */}
 
 **Check:** once mapped, the table icon in the Working Tables section changes to **OM** (Output Mapping), confirming it is ready to be saved as a transformation.
 
@@ -214,9 +217,10 @@ into a Storage table using [Direct Mode output mapping](/transformations/mapping
 1.  In the **Working Tables** section, click the three dots next to a working table and select
     **Create writable table**.
 
-    {/* VERIFY(Nikita): picture missing: a ringed still on Create writable table in a working table's ⋮ menu. It needs a working table (a query run) and Direct Mode, neither available to the screenshot pass in project 264 on 2026-11-30. */}
+    {/* VERIFY(Nikita): picture missing: a ringed still on Create writable table in a working table's ⋮ menu. It needs a working table (a query run) and Direct Mode, neither available to the screenshot pass in the screenshot project on 2026-11-30. */}
 2.  Set the destination bucket and table name in Storage, and adjust the column definitions and the primary key.
-3.  Click **CREATE WRITABLE TABLE**.
+3.  Click **Create Writable Table**.
+    {/* VERIFY(Nikita): the button label and its casing (Create Writable Table). No still shows the dialog. */}
 
 **Result:** Keboola creates the Storage table (creating the bucket first if it does not exist yet) and registers it as a
 Direct Mode output mapping, which grants the workspace write access to that table. The working table you started
@@ -240,7 +244,7 @@ validation on direct writes. Read the
 
     ![The SQL Editor header with Save Queries ringed](/workspace/sql-editor/save-queries.png)
 
-2.  To add a note to the version, open the arrow next to the button and select **Save with description** instead.
+2.  To add a note to the version, open the arrow to the right of **Save Queries** and select **Save with description** instead.
 3.  Close the editor and, in the workspace detail, click **Create new transformation**, or **Copy to existing transformation** to update one you have. See [Create a transformation from a workspace](/workspace/create/#create-a-transformation-from-a-workspace).
 
 **Check:**
