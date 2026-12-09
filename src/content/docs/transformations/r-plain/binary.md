@@ -121,7 +121,7 @@ make sure to
 - put the R code in the working directory in a file, for example, `script.R`.
 - download the table `in.c-r-transformations.cashier-data-predict` from the input mapping, and place it inside the `in/tables` 
 subdirectory of the working directory into the `cashier-data-predict.csv` file.
-- download a file with the `predictionModel` tag from **Storage → Files** and place that
-file inside the `in/user` subdirectory of the working directory in the `predictionModel` file. Make sure the
- downloaded file has **no extension**.
+- download the file with the `predictionModel` tag from **Storage → Files** and place it
+inside the `in/files` subdirectory of the working directory, keeping a name that ends in `_time_model.rda`
+(for example `in/files/1234567_time_model.rda`), so the script's `list.files` pattern finds it.
 - store the result R `data.frame` inside the `out/tables` subdirectory in `data-predicted.csv`.
