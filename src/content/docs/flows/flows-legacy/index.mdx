@@ -20,10 +20,10 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
 import Prereqs from '../../../../components/Prereqs.astro';
 
 :::caution
-**Important:** This is the Legacy Flow Builder. It is being replaced by [Conditional Flows](/flows/), which offer conditional logic, branching, retries, and more robust error handling. We recommend using [Conditional Flows](/flows/) for all new workflows. An automatic migration from Legacy Flows to Conditional Flows is planned.
+**Important:** This is the Legacy Flow Builder. It is being replaced by [Conditional Flows](/flows/), which offer conditional logic, branching, retries, and more robust error handling. We recommend using [Conditional Flows](/flows/) for all new workflows. Keboola is migrating Legacy Flows to Conditional Flows automatically, in batches of projects, so your flows may already be migrated.
 :::
 
-{/* VERIFY(Nikita): the caution and the Migration section below call the automatic migration planned. On 2026-11-30 both legacy flows in project 264 showed "This Flow has been migrated to a Conditional Flow" with an Open Conditional Flow link. Check whether the migration has run for all projects and reword both places. */}
+{/* Checked 2026-12-09: keboola/cli-utils docs/flow-migration-runbook.md migrates legacy flows stack by stack in batches of projects; its status table of 2026-11-19 lists stacks done and stacks not started. On 2026-11-30 both legacy flows in project 264 were migrated. VERIFY(Nikita): once every stack is done, say so here and in the Migration section. */}
 
 {/* How-to-type page. Source: keboola/connection-docs history; classified 2026-10-13. */}
 
@@ -37,7 +37,7 @@ import Prereqs from '../../../../components/Prereqs.astro';
 
 ## Migration to Conditional Flows
 
-We're planning an automatic migration from Legacy Flows to [Conditional Flows](/flows/) to ensure a smooth transition without requiring manual intervention from users. This migration will preserve the logic, scheduling, and component configurations of existing flows while upgrading them to support conditional branching, retries, and other advanced features. In most cases, the migrated flows will look and behave the same — but with added flexibility under the hood.
+Keboola migrates Legacy Flows to [Conditional Flows](/flows/) automatically, in batches of projects. The migration keeps the logic, schedules, and component configurations of each flow, and the new flow supports conditional branching, retries, and other advanced features. In most cases, a migrated flow looks and behaves the same. A migrated Legacy Flow shows **This Flow has been migrated to a Conditional Flow** with an **Open Conditional Flow** link. To migrate a flow yourself, follow the [Migration Guide](/flows/flow-migration-guide/).
 
 News and more information about the migration will be posted to our [changelog](https://changelog.keboola.com/).
 
@@ -115,7 +115,7 @@ execute more jobs in parallel. Keboola will then concurrently execute the jobs t
 
 Click a task in the **Builder** tab to open its panel.
 
-- If you need to temporarily skip something, turn off the **Component Enabled** switch. The task will then be excluded from the flow.
+- To skip a task for a while, turn off its **Component Enabled** switch. The flow then runs without it.
 
 - If you are working with APIs that are inconsistent or prone to frequent errors, consider enabling the **Continue on Failure** flag. Each phase (or step) of the flow will only run successfully if all jobs within that phase complete successfully. If a phase fails, no subsequent phases will continue. However, enabling this flag for each task (off by default) allows the flow to continue to subsequent phases, ending with a warning status if errors are encountered.
 

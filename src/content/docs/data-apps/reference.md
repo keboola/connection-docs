@@ -208,9 +208,9 @@ The Suspend/Resume feature saves resources by putting your app to sleep after a 
 
 If you open the URL of a sleeping app, it triggers wakeup and shows a **waking up** page.
 
-If something goes wrong, a **wakeup error** page appears; click **Show More** for details.
+If something goes wrong, an error page names the problem and shows the app, project and exception IDs. When it has more details, open **Technical details** to see them.
 
-<!-- VERIFY(Nikita): the picture that stood here showed a 404 "not found in the stack" page, not a wakeup error page with Show More. Check what a failed wakeup shows today, and shoot it with a ring on Show More if the button still exists. -->
+<!-- Checked 2026-12-09: keboola/keboola-as-code main, internal/pkg/service/appsproxy/proxy/pagewriter/template/error.gohtml (redesigned in August 2026) has a "Technical details" disclosure and no Show More link. VERIFY(Nikita): confirm the redesigned page is what a failed wakeup shows on the stacks, then shoot it with a ring on Technical details. -->
 
 If a deploy or start of a stopped or sleeping app fails, Keboola stops trying, and visits no longer wake the app. Its URL shows a page headed **This app is not running** instead, which tells visitors to contact the app's maintainer. The app's page in Keboola warns that it "was disabled because it failed to start automatically multiple times", though one failed start is enough. It stays off until someone fixes the cause and starts it by hand with **Start**, which turns waking on visits back on (`kbagent data-app deploy` starts it from a terminal); [Troubleshooting](/data-apps/troubleshooting/#sleeping-and-waking) explains how to find the cause. A failed **Redeploy** of a running app doesn't disable it: the previous version keeps running.
 
