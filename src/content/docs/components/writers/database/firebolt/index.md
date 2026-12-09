@@ -14,7 +14,7 @@ This data destination connector sends data to a [Firebolt](https://www.firebolt.
 ## Configuration
 [Create a new configuration](/components/configurations/#create-a-configuration) of the **Firebolt** data destination connector.
 
-The first step is to click **Set up Credentials**:
+First, click **Set up Credentials**:
 
 ![Screenshot - Set up Credentials](/components/writers/database/firebolt/firebolt-set-up-credentials.png)
 

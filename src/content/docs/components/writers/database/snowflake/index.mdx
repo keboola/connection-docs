@@ -55,7 +55,7 @@ GRANT ROLE WRITER_SAMPLE TO USER WRITER_SAMPLE;
 ## Configuration
 [Create a new configuration](/components/configurations/#create-a-configuration) of the **Snowflake** data destination connector.
 
-The first step is to click **Set up Credentials**:
+First, click **Set up Credentials**:
 
 ![Screenshot - Set up Credentials](/components/writers/database/snowflake/snowflake-set-up-credentials.png)
 
@@ -72,7 +72,7 @@ Keep in mind that Snowflake is case sensitive and if identifiers are not quoted,
 query `CREATE SCHEMA john.doe;`, you need to enter the schema name as `DOE` in the connector configuration.
 
 ### Keboola Snowflake Database
-A Keboola Snowflake schema is created in project's database by the component and the credentials are provisioned for you.
+The component creates a Keboola Snowflake schema in the project's database and provisions the credentials for you.
 
 You can share the credentials with whatever service that needs to access your data.
 

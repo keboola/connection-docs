@@ -54,7 +54,8 @@ Open the [downloaded key](#create-service-account) in a text editor, copy & past
 **Important:** The private key is stored in an **encrypted** form and only the non-sensitive parts are visible in the UI for your verification. 
 The key can be deleted or replaced by a new one at any time. Don't forget to *Save* the credentials.
 
-There is one more thing left to do before you can start adding tables. In **Google BigQuery Dataset**, fill in the **Dataset**, pick its **Location** if the dataset should live in a specific region (the default is **Auto**), and **Save** it.
+Before you add tables, fill in the **Dataset** in **Google BigQuery Dataset**, pick its **Location** if the dataset should live in a specific region (the default is **Auto**), and **Save** it.
+{/* Checked 2026-12-09: the ringed still bigquery-set-service-account-key.png (2026-11-30) shows Dataset and Location (Auto); the configSchema of keboola.wr-google-bigquery-v2 has the location enum. */}
 
 All tables in this configuration will be written to this dataset. 
 
@@ -63,6 +64,7 @@ To add a new table to the connector, click **Add row** and select the table.
 The table name will be used to create the destination table name in BigQuery and can be modified.
 
 ![Screenshot - Add row](/components/writers/database/bigquery/bigquery-add-row.png)
+{/* VERIFY(Nikita): the capture plan rings **Add row** but never opens it (2026-11-30). Check that the dialog it opens asks for a table, as this step says. */}
 
 Configured tables are stored as [configuration rows](/components/#configuration-rows).
 

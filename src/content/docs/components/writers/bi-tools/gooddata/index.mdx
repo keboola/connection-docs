@@ -44,7 +44,8 @@ The first step is to configure the GoodData project the connector writes to. Cli
 ## Project Setup
 
 The **Set Up GoodData Project** dialog asks for the **Project ID**, the **Username** and **Password** of the GoodData user,
-an optional **Backend URL** (when empty, `https://secure.gooddata.com` is used), and a **Read LDM model** checkbox.
+an optional **Backend URL** (when empty, the connector uses the GoodData backend set for your Keboola stack, `https://secure.gooddata.com` on most stacks), and a **Read LDM model** checkbox.
+{/* Checked 2026-12-09: Developer Portal stackParameters of keboola.gooddata-writer set gooddata_url per stack (https://keboola.eu.gooddata.com on connection.eu-central-1, https://keboola-us2.na.gooddata.com on connection.east-us-2.azure, https://secure.gooddata.com elsewhere); keboola/components wr-gooddata Component.php uses it unless backendUrl is set. */}
 Then click **Save settings**.
 
 When using an **existing** GoodData project, the project should be empty, or you should take extra care when setting
@@ -119,7 +120,7 @@ From the table configuration page, you can also **Run** a load of a single table
 tables, it will fail with the message: `Schema reference of column 'X' of dataset Y is invalid.`
 
 ## Writing Data
-There are multiple options how you can write data to a GoodData project.
+You can write data to a GoodData project in several ways.
 
 By default, the LDM is updated with each run of the data destination connector. If your project structure settled down and does not
 change often, you may wish to switch to **Load data only** mode. This saves some time from each run and also

@@ -2,7 +2,7 @@
 
 Each `writers-*.json` file here is the capture plan behind one ringed screenshot in
 `public/components/writers/`: a blue ring on the control the step tells the reader to click, on the
-whole screen at 760 px. When the UI changes, re-render from the plan instead of reshooting by hand. If a
+whole screen, 760 px wide. When the UI changes, re-render from the plan instead of reshooting by hand. If a
 step fails, the control it names has moved or been renamed: check the page text too.
 
 The plans run in project 264's development branch `docs-screenshots` (434234), against empty
@@ -55,7 +55,7 @@ cp /tmp/keboola-clips/writers-dropbox-add-table-input/ring-frames/g009.png publi
 
 `g009.png` is the frame where the ring is fully drawn. Open it before copying. The masks cover e-mail
 addresses and relative times. The configuration pages show a **Versions** box with the name of whoever
-created the configuration; at 720 px it stays below the frame in every plan here (checked by eye and
+created the configuration; in the 720 px-high frame it stays out of view in every plan here (checked by eye and
 OCR on 2026-11-30). If a re-render brings it into view, `redact` that line by CSS: never put the name in
 a mask, the repo is public.
 
@@ -113,7 +113,7 @@ Each has a `VERIFY(Nikita)` comment on its page saying which picture is missing 
 
 ## Removed
 
-Every file below was a pre-2026 screen (2019–21 top bar or the 2024–25 top navigation), and most showed
+Every file below was a pre-2026 screen (the 2019 to 2021 top bar or the 2024 and 2025 top navigation), and most showed
 a person's name, an e-mail, a photo avatar, a key or a token. Their byte-identical copies under
 `src/content/docs/components/writers/` were removed too. Kept: `gooddata-model.png`, `looker/10.png`,
 `bigquery/google-1.png` to `google-3.png` and `aws-s3/aws-ui-2.png` (third-party screens, not checked).
