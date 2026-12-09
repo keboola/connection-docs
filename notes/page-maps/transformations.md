@@ -4,16 +4,23 @@ Draft for owner approval, 2026-11-27. Stage: structure only. Builds on #1237 (me
 
 Evidence: the `docs-diataxis-check` script (24 pages, 16 FAIL, 33 WARN, 4 EVIDENCE), the `diataxis-checker` agent (five pages read as mixed: DuckDB, Snowflake-to-DuckDB, Python, R, Shared Code), and a read of each page's outline. Most step lists on these pages are bullets, so the script undercounts them; the agent's reading is the better evidence here.
 
+
+**Refreshed 2026-12-09 against main `a049cb8d1`.** The script now reads 25 pages, 15 FAIL, 34 WARN, 5 EVIDENCE. What changed since 2026-11-27:
+
+- **New page `mappings/bigquery-partitioning-clustering`** (189 lines, last under Input and Output Mapping, untyped). It belongs in the mappings subtree, which this map leaves alone; it needs a type marker (reference, with one how-to section, "Create a table with a layout in the UI"). Counts: 25 pages now, 31 proposed.
+- `code-patterns` and `dbt/cli` now declare How-to, open with a Before you start box and end with a **Check:** step (T4/T5; on `code-patterns` it has Prompt and UI tabs). `duckdb/snowflake-migration` got the box and a Check step too. Line counts below are refreshed.
+- **Open PRs on these pages:** #1231 edits `duckdb` (billed rates), which row 2 and the DuckDB split take apart; #1094 flips developers.keboola.com links on `transformations/`, `code-patterns`, `dbt/cli`, `mappings`, `mappings/output`, `python-plain` and `r-plain`. Both are smaller than the restructure and should land first.
+
 ## Current pages
 
 | Page | Lines | Reads as | Problem |
 |---|---|---|---|
 | `transformations/` | 278 | explanation | Carries a feature/availability table, the code-blocks editor and autocompletion keys (reference); never links dbt, Oracle, shared code or code patterns |
-| `mappings/` + 5 children | 100-224 | one type each | Done in #1237. Small form items only |
+| `mappings/` + 6 children | 100-224 | one type each, except the new BigQuery partitioning page | Done in #1237. Small form items only; the BigQuery page (added 2026-12) needs its marker |
 | `snowflake-plain/` | 253 | reference + how-to + explanation | Limits, abort variable, dynamic backends (reference); "Example" create steps (how-to); ~110 lines of case-sensitivity, data-type and timestamp advice (explanation) |
 | `bigquery/` | 137 | reference + how-to | Same shape as Snowflake, smaller |
 | `duckdb/` | 428 | mixed | Create steps + config/type reference + 190 lines of best practices + "When to use DuckDB vs Snowflake" at the bottom |
-| `duckdb/snowflake-migration/` | 282 | mixed, not in nav | A migration tutorial (steps 1-5) + a dialect-difference reference |
+| `duckdb/snowflake-migration/` | 330 | mixed, not in nav | A migration tutorial (steps 1-5) + a dialect-difference reference |
 | `python-plain/` | 245 | mixed | Environment and limits (reference) + development in a workspace or locally (how-to) + three CSV examples |
 | `r-plain/` | 201 | mixed | Same shape as Python; development section is nearly the same text |
 | `r-plain/array-splitter/` | 91 | how-to | Title misses "R" and "rows" |
@@ -21,10 +28,10 @@ Evidence: the `docs-diataxis-check` script (24 pages, 16 FAIL, 33 WARN, 4 EVIDEN
 | `r-plain/binary/` | 126 | tutorial | Really "use a pre-trained model"; the title says "binary files" |
 | `oracle/` | 50 | how-to | Fine; the one thing that sets it apart (runs on your server) comes last |
 | `shared-code/` | 293 | mixed | UI how-to (create, use, modify, examples) + 140 lines of API calls and config nodes |
-| `code-patterns/` | 97 | how-to | Fine; title doesn't say what a code pattern does |
+| `code-patterns/` | 136 | how-to | Fine; title doesn't say what a code pattern does |
 | `dbt/` | 148 | explanation | Never links its four children |
 | `dbt/transformation/` | 153 | how-to (config walkthrough) | Title nearly the same as the parent's |
-| `dbt/cli/` | 167 | tutorial + command reference | Uses the `kbc` CLI, not kbagent; trailing command reference |
+| `dbt/cli/` | 183 | tutorial + command reference | Uses the `kbc` CLI, not kbagent; trailing command reference |
 | `dbt/cloud/` | 73 | reference | **Duplicate:** its trigger half repeats `components/applications/triggers/dbt-cloud-job-trigger/`; its API half is a connector with no component page |
 | `dbt/troubleshooting/` | 37 | troubleshooting | Title has no "dbt" |
 
@@ -35,7 +42,7 @@ Evidence: the `docs-diataxis-check` script (24 pages, 16 FAIL, 33 WARN, 4 EVIDEN
 | 1 | explanation | How transformations work | `transformations` | Current concept text (mapping, backends, development, read-only input mapping), plus a map that links every child | none |
 | 2 | how-to | Create and run a transformation | `transformations/create` (new) | The five "Example" sections (Snowflake, BigQuery, DuckDB create steps) as `<Tabs syncKey="backend">`, "Writing scripts" (code blocks), versioning and rollback pointers | none (new) |
 | 3 | reference | Transformation features and editor | `transformations/features` (new) | The feature/availability table and autocompletion from the overview | none (new; anchor `transformations/#transformations-features` repointed) |
-| 4-9 | as now | Mappings subtree | `transformations/mappings/**` | Unchanged from #1237; form fixes only (output.md drops its explanation opener, input.md moves its limit to the end) | none |
+| 4-9 | as now | Mappings subtree (seven pages since 2026-12; the BigQuery partitioning page shares the range) | `transformations/mappings/**` | Unchanged from #1237; form fixes only (output.md drops its explanation opener, input.md moves its limit to the end; the new BigQuery partitioning page gets its type marker) | none |
 | 10 | reference | Snowflake transformation reference | `transformations/snowflake-plain` | Limits, abort variable, dynamic backends, read-only input mapping objects | none |
 | 11 | explanation | Write Snowflake SQL for Keboola: case, data types, timestamps | `transformations/snowflake-plain/best-practices` (new) | The "Best Practices" block | none (new; anchors `#case-sensitivity`, `#working-with-data-types`, `#timestamp-columns` repointed) |
 | 12 | reference | BigQuery transformation reference | `transformations/bigquery` | Limits, abort, data types, UDFs, read-only input mapping; too short to split | none |

@@ -4,23 +4,30 @@ Draft for owner approval, 2026-11-27. Stage: structure only. Covers the AI nav g
 
 Evidence: the `docs-diataxis-check` script (13 pages, 10 FAIL, 43 WARN, 6 EVIDENCE), the `diataxis-checker` agent (four pages read as mixed: MCP Server, Kai Settings, Semantic Layer, Getting Started with Kai; Kai Pricing at the margin), and the closed MCP split, #1074. That PR was closed on 2026-11-24 as stale against the August restructuring, with a note that the split would be redone on current main. Its page map is reused here.
 
+
+**Refreshed 2026-12-09 against main `a049cb8d1`.** The script now reads 13 pages, 8 FAIL, 42 WARN, 6 EVIDENCE. What changed since 2026-11-27:
+
+- `ai/mcp-server` and `kai/settings` now declare How-to and have a Before you start box and Check tabs (T4/T5), which is why they grew. Both are still the mixed pages this map splits; the marker goes to the how-to half when they are split.
+- A new Data Apps page, `data-apps/kai-chat`, covers putting a Kai chat into an app. It stays in Data Apps; the Kai overview and the proposed chat reference should link it.
+- **Open PRs on these pages:** #1119 removes the AI rules page (Q4); #1094 flips developers.keboola.com links on `ai/ai-kit`; #1300 edits `data-apps/build-locally`, which Q1 counts as one of the four client-setup copies.
+
 ## Current pages
 
 | Page | Lines | Reads as | Problem |
 |---|---|---|---|
 | `ai/` | 68 | explanation | One line per feature; nothing helps a reader choose between Kai, MCP Server, AI Kit and the CLI; doesn't list "Use these docs with your AI agent" |
-| `ai/mcp-server/` | 598 | mixed (all four smells) | What it is + setup for 6 clients + tool and header reference + running it locally + SDK use; "the rest of this page is for developers" divider |
+| `ai/mcp-server/` | 625 | mixed (all four smells) | What it is + setup for 6 clients + tool and header reference + running it locally + SDK use; "the rest of this page is for developers" divider |
 | `ai/semantic-layer/` | 213 | mixed | Concept + four build routes (Kai, UI, CLI, AI Kit) + MCP tools table |
 | `ai/ai-kit/` | 151 | reference + install how-to | Declared explanation; it's a plugin catalogue with an install command |
 | `ai/docs-for-agents/` | 87 | how-to | Fine |
 | `kai/` | 70 | explanation | Map is five bare links, Pricing missing; enablement steps repeated from Getting Started |
 | `kai/getting-started/` | 273 | mixed | A chat user guide: steps + control tables + concepts (compaction, contextual awareness); its "Usage and Limits" repeats Pricing |
-| `kai/settings/` | 309 | mixed | Setting steps + skills and instructions concepts + three separate limits blocks + API calls |
+| `kai/settings/` | 360 | mixed | Setting steps + skills and instructions concepts + three separate limits blocks + API calls |
 | `kai/pricing/` | 169 | explanation + short how-to | How Kai is billed + setting spend limits |
 | `kai/use-cases/` | 139 | reference (prompt catalogue) | Ends in tips that repeat Best Practices |
 | `kai/best-practices/` | 91 | explanation | Fine; example prompts and secrets advice also appear on two other pages |
-| `kai/security-and-privacy/` | 75 | reference (fact sheet) | Carries "Security best practices" advice mid-page |
-| `kai/python-client/` | 166 | how-to | Fine; also covers the `kai` CLI and Claude Code use |
+| `kai/security-and-privacy/` | 77 | reference (fact sheet) | Carries "Security best practices" advice mid-page |
+| `kai/python-client/` | 168 | how-to | Fine; also covers the `kai` CLI and Claude Code use |
 
 Repeated across the Kai pages: example prompts (getting-started, use-cases, best-practices), "don't type secrets in chat" (getting-started, best-practices, security-and-privacy), enabling Kai (index, getting-started).
 

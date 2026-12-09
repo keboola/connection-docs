@@ -8,6 +8,13 @@ Conventions used for the types: typed connector pages are mostly how-to (87) or 
 
 **Overlap with running work:** T3 (connector prerequisites) and T4 (task-page prerequisites, which adds type markers to untyped task pages) are editing some of these pages right now. Type markers and `Before you start` sections on the same page should land in one PR. Whoever opens the page first adds the marker using the type below; the structural items wait until T3 and T4 have merged.
 
+
+**Refreshed 2026-12-09 against main `a049cb8d1`.** What changed since 2026-11-27:
+
+- `cli/for-agents` now declares How-to (added with its Before you start box), so one of the 33 is done.
+- **New untyped page `storage/tables/bigquery-repartition`** (235 lines, last under Tables & Aliases). It is a how-to (copy, validate, swap; change clustering in place) and joins the Storage list below: 34 pages listed, 33 still to type.
+- **Open PRs on these pages:** #1306 edits `storage/byodb/bigquery-policy-tags` (Q4 proposes splitting it); #1284 edits `storage/tables/incremental-loading`. Add the type markers in those PRs or after them, not in parallel.
+
 ## Components (15)
 
 | Page | Lines | Type | Change |
@@ -44,7 +51,7 @@ All seven are one tutorial in parts. Each gets `<PageMeta genre="tutorial">` (G1
 | `project-diff` | 45 | tutorial | Lede describes this page, not the next one |
 | `merge-to-production` | 90 | tutorial | None |
 
-## Storage (7)
+## Storage (8)
 
 | Page | Lines | Type | Change |
 |---|---|---|---|
@@ -55,13 +62,14 @@ All seven are one tutorial in parts. Each gets `<PageMeta genre="tutorial">` (G1
 | `storage/api/clients/r-client/` | 133 | how-to | Retitle "Storage API client for R"; a lede before the maintenance note |
 | `storage/byodb/bigquery-policy-tags/` | 216 | explanation + reference | Split (Q4): `bigquery-policy-tags/` explanation (how it works, fine-grained access, what it doesn't cover) + `bigquery-policy-tags/reference/` (grants, events, known gaps, limits) (new) |
 | `storage/byodb/bigquery-policy-tags/enable/` | 57 | how-to | None |
+| `storage/tables/bigquery-repartition/` (new) | 235 | how-to | Type marker only; at 235 lines it is just over the band, and its "kbagent skill" closing section could become a link |
 
 ## CLI (2)
 
 | Page | Lines | Type | Change |
 |---|---|---|---|
 | `cli/` | 84 | explanation | None; it's the template overview other sections copy. Add the marker |
-| `cli/for-agents` | 178 | mixed | Keep it a how-to, "Use kbagent from Claude Code, Cursor or another AI agent": plugin install, client setup, sandboxing, conversation ID. The `context` reference moves to `cli/commands` (no new page; anchor `for-agents/#the-context-reference` repointed). See Kai and AI Q1 on one shared client-setup page |
+| `cli/for-agents` | 200 | mixed | Keep it a how-to, "Use kbagent from Claude Code, Cursor or another AI agent": plugin install, client setup, sandboxing, conversation ID. The `context` reference moves to `cli/commands` (no new page; anchor `for-agents/#the-context-reference` repointed). See Kai and AI Q1 on one shared client-setup page |
 
 ## Workspace (1)
 

@@ -4,6 +4,12 @@ Draft for owner approval, 2026-11-27. Stage: structure only. This section is a 1
 
 Evidence: the `docs-diataxis-check` script (47 pages, 32 FAIL, 65 WARN, 8 EVIDENCE), two `diataxis-checker` runs (six pages read as mixed: configuration-schema, logging, code-patterns/interface, deployment, processors, and the tutorial pages carrying alternative paths), the known-rot sweep below, and a search of the rest of help for the same concepts.
 
+
+**Refreshed 2026-12-09 against main `a049cb8d1`.** The script now reads 47 pages, 31 FAIL, 64 WARN, 9 EVIDENCE; no page was added or removed. What changed since 2026-11-27:
+
+- The tutorial pages (`component/tutorial`, its `debugging` child, `code-patterns/tutorial`, `artifacts/tutorial`) and `publish` moved to MDX and got Before you start boxes and **Check:** steps. On the component tutorial, its `debugging` child and the artifacts tutorial the check is a set of tabs with a Kai prompt and a kbagent command. The component tutorial grew from 255 to 314 lines; Q5 (rewrite or retire it) still stands, and a rewrite now has to keep those tabs working.
+- **Open PRs on these pages:** #1094 flips developers.keboola.com links across `extend/` and the pages that link into it. It should land before either variant starts moving pages.
+
 ## Known rot (decides whether some pages survive)
 
 | Pattern | Pages | Why it matters |

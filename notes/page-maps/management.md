@@ -4,25 +4,31 @@ Draft for owner approval, 2026-11-27. Stage: structure only. No page is edited u
 
 Evidence: the `docs-diataxis-check` script (18 pages, 14 FAIL, 22 WARN, 2 EVIDENCE), the `diataxis-checker` agent (four pages read as mixed or mistyped), and a read of every page's outline. FAILs are form work (missing `Next`, ledes) and get fixed while each page is open; they don't change the map.
 
+
+**Refreshed 2026-12-09 against main `a049cb8d1`.** The script now reads 18 pages, 11 FAIL, 22 WARN, 3 EVIDENCE. What changed since 2026-11-27:
+
+- `account`, `organization` and `project/export` now declare How-to, open with a Before you start box and end their tasks with a **Check:** step (T4/T5); `export` checks with Prompt, UI and CLI tabs. Line counts below are refreshed. The splits proposed for these pages don't change.
+- **Open PRs on these pages:** #1119 deletes `project/ai-rules` and folds it into Project settings. If it merges, Q1 is settled and row 23 goes. #1231 edits `project/limits` (DuckDB rates). #1094 flips developers.keboola.com links on `project/` and `project/tokens`. All three should land before the restructure.
+
 ## Current pages
 
 | Page | Lines | Reads as | Problem |
 |---|---|---|---|
 | `management/` | 66 | explanation (overview) | Doesn't link 5 of its children |
-| `management/account/` | 189 | how-to | U2F browser table and session rules inside; explains management vs Storage tokens instead of linking |
+| `management/account/` | 211 | how-to | U2F browser table and session rules inside; explains management vs Storage tokens instead of linking |
 | `management/support/` | 70 | how-to + explanation | "Require approval for support access" repeats Auto Join from Organizations |
 | `management/jobs/` | 96 | reference | A terminate-a-job procedure in the middle |
 | `management/notifications/` | 147 | mixed | Per-target setup (flows, jobs, apps) + webhook reference + best practices; H1 in the body |
 | `management/project/` | 50 | explanation (thin) | A tour of the settings tabs, mostly one line and a link each; doesn't link Limits |
 | `management/project/users/` | 206 | mixed | Invite/change/remove steps + roles reference + access and authentication concepts |
 | `management/project/tokens/` | 197 | mixed | Declared explanation; half is steps (limited tokens, refresh, share, events) |
-| `management/project/limits/` | 195 | reference | Most of it is credit pricing; the title says "limits" |
-| `management/project/export/` | 130 | how-to | Fine |
+| `management/project/limits/` | 197 | reference | Most of it is credit pricing; the title says "limits" |
+| `management/project/export/` | 172 | how-to | Fine |
 | `management/project/migration/` | 76 | how-to | Fine |
 | `management/project/delete/` | 31 | how-to | Fine |
 | `management/project/ai-rules/` | 48 | explanation | Placement question (Q1) |
 | `management/payg-project/` | 75 | reference + how-to | Limits open the page; buying minutes and troubleshooting mid-page |
-| `management/organization/` | 168 | mixed | Admin concept + member/project/settings steps + Connect GitHub how-to + permission table |
+| `management/organization/` | 173 | mixed | Admin concept + member/project/settings steps + Connect GitHub how-to + permission table |
 | `management/global-search/` | 77 | reference | No lede; "Searching" and "Using Global Search" cover the same flow |
 | `management/telemetry/` | 44 | explanation (thin) | The second half is credit-usage email notifications, a different topic |
 | `management/telemetry/telemetry-dashboards/` | 284 | reference | Fine; the title misses the dashboard names readers search |

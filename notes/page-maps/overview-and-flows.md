@@ -4,6 +4,13 @@ Draft for owner approval, 2026-11-27. Stage: structure only. Two small sections 
 
 Evidence: the `docs-diataxis-check` script (14 pages, 5 FAIL, 22 WARN, 2 EVIDENCE), the `diataxis-checker` agent (three pages read as mixed: Our APIs, Conditional Flows, Business Data Model Guide; one concept with two homes twice; one audience split), and a read of each outline.
 
+
+**Refreshed 2026-12-09 against main `a049cb8d1`.** The script now reads 14 pages, 3 FAIL, 22 WARN, 3 EVIDENCE. What changed since 2026-11-27:
+
+- `flows/` grew from 280 to 377 lines: a Before you start box, Check tabs for running and scheduling (#1287, corrected in #1291), and a How-to type marker. This fits Q5's reading that the page is mostly a how-to. Under option (a) the box and the Check tabs move with the steps to `flows/build/`, and the marker on `flows/` changes to explanation.
+- `flows-legacy` and `continue-on-failure` got the same box and Check tabs; `continue-on-failure` also got its How-to marker. Line counts below are refreshed.
+- **Open PRs on these pages:** #1094 rewrites the integration-guide sentence on `overview/api/` (the last visible developers.keboola.com link in help) and flips links on `overview/`. It should land before the restructure.
+
 ## Current pages
 
 | Page | Lines | Reads as | Problem |
@@ -17,10 +24,10 @@ Evidence: the `docs-diataxis-check` script (14 pages, 5 FAIL, 22 WARN, 2 EVIDENC
 | `onboarding/architecture-guide/bdm-guide/` | 209 | mixed | What a business data model is + a six-step workshop + examples and templates |
 | `onboarding/cheat-sheet/` | 225 | explanation | Fine; one numbered procedure inside |
 | `onboarding/governance-guide/` | 94 | explanation | Explains telemetry again; Management has a Telemetry page |
-| `flows/` | 280 | mixed (3 of 4 smells) | How conditions evaluate (explanation) + build, run, schedule steps (how-to) + subject table and JSON operator shapes (reference); no map of its children |
-| `flows/flows-legacy/` | 163 | how-to | Fine; title lacks "orchestrator", which 10 of its redirects use |
+| `flows/` | 377 | mixed (3 of 4 smells) | How conditions evaluate (explanation) + build, run, schedule steps (how-to) + subject table and JSON operator shapes (reference); no map of its children |
+| `flows/flows-legacy/` | 203 | how-to | Fine; title lacks "orchestrator", which 10 of its redirects use |
 | `flows/flow-migration-guide/` | 78 | how-to | Fine; title "Migration Guide" means nothing out of context |
-| `flows/flow-migration-guide/continue-on-failure/` | 63 | how-to, not in nav | Re-explains Continue on Failure almost word for word from `flows/` |
+| `flows/flow-migration-guide/continue-on-failure/` | 107 | how-to, not in nav | Re-explains Continue on Failure almost word for word from `flows/` |
 | `flows/schedule-api/` | 124 | how-to | Fine |
 
 ## Proposed pages: Overview
