@@ -159,6 +159,8 @@ On the **Schema** tab of a BigQuery table, the **Policy tag** column shows the t
 the tag's name, a dash for a column without a tag, or **Unknown** when Keboola cannot state the column's protection
 (see [Column protection in the table detail](#column-protection-in-the-table-detail)).
 
+![Schema tab of a table with the Policy tag column: two columns without a tag offer Assign, and a tagged column shows its tag with the change and remove icons](/storage/byodb/bigquery-policy-tags/table-schema-policy-tag.png)
+
 - **Assign** opens the tag picker for a column without a tag. The picker lists the taxonomy's tags and has a search
   box. Choose a tag and confirm with **Assign**.
 - The pencil icon next to a tag opens the same picker to change the tag, with the current tag selected. Choose
