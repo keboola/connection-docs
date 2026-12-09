@@ -13,11 +13,11 @@ Account management allows you to configure your own account.
 In any project, open **Project settings** and go to the **Account** group. It has four pages: **Account & Security**, **Invitations**,
 **Access Tokens** and **User Sessions**. The screenshots on this page come from there.
 
-The user menu (your avatar at the top right) also has a **My Account & Organizations** item:
+The user menu (your avatar at the top right) also has an **Account Settings** item. It opens the same four pages outside any project, with a **Projects** link back to your projects:
 
 ![The user menu open, with My Account & Organizations ringed](/management/account/account-user-menu.png)
 
-{/* VERIFY(Nikita): where My Account & Organizations lands. The stills on this page were taken in Project settings, Account (settings/account/...), not after clicking this menu item. Check whether it opens the same Account pages or a separate account and organizations page, and reword the menu line to match. */}
+{/* Checked 2026-12-09 in the screenshot project: the user menu lists Account Settings, User Features, Project Settings, Project Consumption, Organization Usage, Appearance, Leave Project and Logout; there is no My Account & Organizations item. Account Settings opens /account/security with Account & Security, Invitations, Access Tokens and User Sessions. VERIFY(Nikita): account-user-menu.png still rings the old My Account & Organizations label; reshoot it with a ring on Account Settings. */}
 
 In your account settings, you can do the following:
 
@@ -145,7 +145,7 @@ To create a management token, click **New Manage token** in the **Manage API tok
 
 ![Access Tokens with New Manage token ringed in the Manage API tokens section](/management/account/account-tokens.png)
 
-{/* VERIFY(Nikita): that Manage API tokens (New Manage token) is where Management API tokens are made now. The page also has a Personal access tokens section with its own New token button; the old text sent readers to a Personal Access Tokens section. Also check the form labels: the Manage API tokens table has a Description column (screenshot of 2026-11-30), so the text now says description instead of the old token name; Create Token is still the 2019 label. The Management API spec (Authentication) calls the X-KBC-ManageApiToken token a personal access token, so check which section makes tokens that header accepts. */}
+{/* Checked 2026-12-09 in the screenshot project: Access Tokens has two sections, Personal access tokens (New token; columns Name, Access, Created, Last used, Expires) and Manage API tokens (New Manage token; columns Description, Scopes, Created, Last used, Expires); the page intro reads "Personal access tokens and Manage API tokens for the Keboola API." The New Manage token form was not opened. VERIFY(Nikita): the form labels (Create Token is the 2019 label) and which section makes tokens the X-KBC-ManageApiToken header accepts. */}
 
 Fill in a description for the token and click the **Create Token** button.
 The token will be shown to you.
@@ -160,7 +160,7 @@ Despite the fact that management tokens always expire, we advise you to delete t
 You may receive promotional codes to create a new project. They are not applied to existing
 projects but are typically used for ad-hoc projects, hackathons, and PoCs.
 
-{/* VERIFY(Nikita): where promo codes are entered now. Project settings → Account has no Promo Codes item (2026-11-30), and the 2019 screenshot of the old page was removed. Check the My Account & Organizations page; if the feature is gone, remove this section and the list item above. */}
+{/* Checked 2026-12-09 in the screenshot project: neither Project settings → Account nor Account Settings in the user menu (Account & Security, Invitations, Access Tokens, User Sessions) has a promo code page, and the user menu has no My Account & Organizations item any more. VERIFY(Nikita): whether promo codes still exist (for example only through support or the Management API); if not, remove this section and the list item above. */}
 
 ## User Sessions
 Each time you sign in to the Keboola user interface, a *user session* is created.

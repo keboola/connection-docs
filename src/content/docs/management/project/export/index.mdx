@@ -91,15 +91,16 @@ Go to **Project settings** → **Project** and click **Request takeout** in the 
 
 ![Project settings, Project page, with Request takeout ringed in the Data Takeout card](/management/project/export/export-request-takeout.png)
 
-Now fill in the *Access Key ID*, *Secret Access Key*, *S3 Region*, and the *S3 Bucket name*.
+The **Data Takeout** page opens. Keep **Backend** set to **Amazon S3**, then fill in **Region**, **Access Key ID**,
+**Secret Access Key**, **Bucket** and **Path**.
 
-{/* VERIFY(Nikita): the takeout form fields. A 2026-11-30 walk reported Backend (Amazon S3 / Azure Blob Storage), Region, Access Key ID, Secret Access Key, Bucket, Path (marked required, which contradicts "leave the path empty" below) and Export project structure only; not checked by the screenshot pass. */}
+{/* Checked 2026-12-09 in the production branch of the screenshot project: Request takeout opens a Data Takeout page (Settings → Data Takeout) with Backend (Amazon S3 preselected), Region, Access Key ID*, Secret Access Key*, Bucket*, Path*, the checkbox Export project structure only, a preview line "This project will be exported to s3://" and the button Run Export. Path is marked required. VERIFY(Nikita): whether an export to the bucket root is still possible (the next paragraph said to leave the path empty), and the Azure Blob Storage variant of the form. */}
 
-You can also configure the path inside the S3 bucket. For instance, set the path to `my-take/` and the data will be stored in `s3://keboola-data-takeout/my-take/`.
-To store the export in the bucket root, leave the path empty.
+**Path** is the folder inside the S3 bucket. For instance, set the path to `my-take/` and the data will be stored in `s3://keboola-data-takeout/my-take/`.
+The form marks **Path** as required.
 
 **Important**: The existing files will be overwritten.
-Optionally, you can select to export the project structure only, and no actual data will be exported.
+Optionally, select **Export project structure only**: only bucket and table metadata and component configurations are exported, no table data.
 When ready, **Run Export**.
 
 To monitor the progress of the data export, click the *Export started* link.

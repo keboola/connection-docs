@@ -27,7 +27,7 @@ All jobs are logged and their tracked history is virtually unlimited. Click on a
 Filter the list with the fields above it: **Status**, **User**, **Component**, **Configuration**, a time range
 (**All time** by default), **Duration**, **Job ID or Run ID** and **Row**.
 
-<!-- VERIFY(Nikita): whether the query syntax below still works anywhere. The Jobs page showed only the filter fields above and no free-text search box on 2026-11-30. If the syntax is gone from the UI, move it to the Jobs API page or remove it. -->
+<!-- Checked 2026-12-09 in the screenshot project (production branch): the Jobs page has the filters Status, User, Component, Configuration, a time range (All time), Duration, Job ID or Run ID and Row, and no free-text search box. VERIFY(Nikita): decide whether to move the query syntax below to the Jobs API page or remove it. -->
 
 The query patterns below come from the earlier jobs log, which had a free-text search box. The current Jobs page has only the filter fields above, so the patterns may no longer work in the UI.
 

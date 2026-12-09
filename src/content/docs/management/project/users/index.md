@@ -168,9 +168,9 @@ Bear in mind, however, that the Google Account email must match the email you ar
 
 ### Multi-Factor Authentication
 Enable multi-factor authentication (MFA) in your [account settings](/management/account/#multi-factor-authentication).
-You can review the state of MFA for any user in the user list.
+You can review the state of MFA for any user in the **MFA** column of the user list.
 
-<!-- VERIFY(Nikita): where the user list shows MFA state now. The Users page showed the columns User, Role and Joined at 760 px on 2026-11-30; check a wider window. -->
+<!-- Checked 2026-12-09 in the production branch of the screenshot project at 1600 px: the Users list has the columns User, Role, MFA, Joined, Expires, Invited/Approved by and Actions. -->
 
 ## Authorization
 All users listed on the **Users** page of **Project settings** are project administrators.

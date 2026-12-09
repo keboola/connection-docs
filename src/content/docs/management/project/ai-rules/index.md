@@ -36,7 +36,7 @@ To add one, select the component in **Add component for specific instructions**:
 
 ![Description generation settings with Add component for specific instructions ringed](/management/project/ai-rules/ai-rules-add-component.png)
 
-<!-- VERIFY(Nikita): do component-specific instructions add to the global ones or replace them? The UI text under Component-specific instructions says "Extend the default instructions for specific components. These custom instructions will be used instead of the default instructions when generating descriptions for the selected components." Check what the description generator sends and settle the paragraph and the example below. -->
+<!-- Checked 2026-12-09 in the screenshot project: Description generation still shows the same text under Component-specific instructions, and under Global instructions "Instructions applied to all components by default. Used to ensure consistency and shared behavior across the project." VERIFY(Nikita): do component-specific instructions add to the global ones or replace them? The UI text under Component-specific instructions says "Extend the default instructions for specific components. These custom instructions will be used instead of the default instructions when generating descriptions for the selected components." Check what the description generator sends and settle the paragraph and the example below. -->
 The UI describes component-specific instructions as extending the default instructions. This page assumes the global instruction still applies to a component that has its own instruction.
 
 For example, suppose you have:

@@ -14,7 +14,7 @@ in the **Delete this project** card. This marks your project for deletion, and, 
 
 ![Project settings, Project page, with Request removal ringed](/management/project/delete/delete-request-removal.png)
 
-<!-- VERIFY(Nikita): what Request removal does next (a confirmation dialog, or a request that someone approves). The button was not clicked on 2026-11-30; the old text said the Delete Project button marks the project for deletion at once. -->
+<!-- Checked 2026-12-09 in the production branch of the screenshot project: the Delete this project card reads "We'll keep a backup for 60 days. After 60 days, the project will be permanently deleted." The button was not clicked. VERIFY(Nikita): what Request removal does next (a confirmation dialog, or a request that someone approves). The button was not clicked on 2026-11-30; the old text said the Delete Project button marks the project for deletion at once. -->
 
 Once marked, the project enters a **60-day grace period** during which
 

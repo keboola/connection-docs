@@ -29,10 +29,9 @@ required to have a reason to enter the project. They also do not count towards t
 Some organizations may prefer to have a starker demarcation for their projects with regard to access by
 the support team. To facilitate this transparency, we have introduced the option to require approval for
 all temporary access by Keboola support accounts and maintainers.
-The setting can be found in the [organization settings](/management/organization/#organization-settings) 
-under **My Account & Organizations** in the user menu.
+The setting can be found in the [organization settings](/management/organization/#organization-settings).
 
-<!-- VERIFY(Nikita): the path to the organization settings for an organization admin today. The old text said the Account Settings page; the 2026 user menu has My Account & Organizations instead. The account used on 2026-11-30 is not an organization admin, so the organization page was not seen. -->
+<!-- Checked 2026-12-09 in the screenshot project: the user menu has no My Account & Organizations item (it lists Account Settings, User Features, Project Settings, Project Consumption, Organization Usage, Appearance, Leave Project, Logout), and Account Settings has no organizations section. VERIFY(Nikita): the path to the organization settings for an organization admin today; the account used is not an organization admin. -->
 
 With Auto Join off, a joining support account will require approval by an existing project user in
 order to gain access. When a support user requests access, each active project user will receive an

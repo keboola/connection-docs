@@ -124,11 +124,11 @@ Every token can be **refreshed**: a new token value (token string) is generated,
 immediately invalid. That means you have to update all places where the token was used.
 
 To refresh a token, click its **Refresh token** icon in the token list.
-In the screenshot, the **Refresh token** icon appears only on the row of your own master token; the other rows show a share icon:
+In the list, the **Refresh token** icon appears on the rows of master tokens. Internal tokens, such as the ones Scheduler creates, show only a **Send via email** icon, and their detail page says they can't be modified in the UI:
 
 ![The API tokens list with the Refresh token icon on the master token row ringed](/management/project/tokens/tokens-refresh.png)
 
-<!-- VERIFY(Nikita): where the Refresh token icon appears for other tokens. On 2026-11-30 the list showed it only on your own master token row. Check whether other rows show it on hover or only from the token's detail, and whether "Every token can be refreshed" still holds in the UI. -->
+<!-- Checked 2026-12-09 in the production branch of the screenshot project: every master token row (yours and other users') has a Refresh token icon; the internal Scheduler token rows have only Send via email, and an internal token's detail has only Send via email plus the note "Internal token: Note that internal tokens cannot be modified by users in the UI". VERIFY(Nikita): where a regular (non-internal) limited token is refreshed; the screenshot project has none, so whether "Every token can be refreshed" holds in the UI is still open. -->
 
 A confirmation dialog is displayed. When you click **Refresh**, the old token will become invalid.
 A new token is generated. Copy the new value now; it is shown only once.

@@ -47,7 +47,7 @@ All important information on your project status can be found in the following p
 metrics, your current limits, as well as the monthly trend. This enables you to control your usage in order to
 stay within your limits. To increase the limits, contact our sales.
 
-<!-- VERIFY(Nikita): where project limits are shown now. Project settings has no Limits item (2026-11-30); check the Project Consumption page in the user menu and fix the Limits tab item above. -->
+<!-- Checked 2026-12-09 in the screenshot project: Project settings has no Limits item, and Project Consumption (user menu) shows consumed credits, number of jobs, error jobs ratio, favourite component and the credits consumption history for the last 7 days, 30 days or 6 months, with no limits. VERIFY(Nikita): where a project's limits are shown today, then fix the Limits tab item above (Project Consumption covers usage only). -->
 
 ### Project Deletion
 It is possible to entirely [delete your project](/management/project/delete/).
