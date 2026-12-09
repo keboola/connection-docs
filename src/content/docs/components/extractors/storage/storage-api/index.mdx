@@ -27,10 +27,10 @@ cannot, e.g., when moving data between two different [organizations](/management
 The connector requires an [API Token](/management/project/tokens/) with **read-only** access to a **single bucket**. 
 This limits the potential risks of token misuse.
 
-To create such a token, go to **Users & Settings** in the *source project* and create a new token. Use a name that will
+To create such a token, in the *source project*, open the user menu (your avatar in the top right) and click **Project Settings**, then under **Developer settings** choose **API tokens** and click **New Token**. Use a name that will
 help you identify the token later, and set the **read** access to the desired bucket.
 
-{/* VERIFY(Nikita): no screenshot of the New Token form; the old one (2019 UI) was removed. The API Tokens page did not open in the screenshot project, and the shots use only that project. Also check today's path to API Tokens: "Users & Settings" is an old menu name. */}
+{/* Checked 2026-12-09: in the screenshot project (production), the user menu has Project Settings; its Developer settings group holds API tokens, with a New Token button. VERIFY(Nikita): still no screenshot of the New Token form; the token list shows user names, so a capture needs that column redacted. */}
 
 After creating the token, copy it somewhere safe as you won't be able to see it again. If you lose the token,
 you can refresh it -- the current token will be deactivated and a new token will be issued.
