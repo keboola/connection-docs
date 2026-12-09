@@ -1,6 +1,6 @@
 ---
 title: Create and manage configurations
-lastUpdated: 2026-11-20
+lastUpdated: 2026-12-03
 slug: 'components/configurations'
 sidebar:
   label: Configurations
@@ -116,7 +116,7 @@ in the history of **versions**.
 programmatically using [the API](/overview/api/). In other words, all configuration modifications are recorded.
 
 All of the operations can be [accessed via an API](https://api.keboola.com/?service=storage#post-/v2/storage/branch/-branchId-/components/-componentId-/configs).
-The [developer guide](https://developers.keboola.com/integrate/storage/api/configurations/) explains how to work with configurations.
+The [Component Configurations API](/storage/api/configurations/) page explains how to work with configurations.
 
 **Important**: Component configurations do not count towards your project quota.
 
@@ -152,6 +152,10 @@ with the contents of the selected version. A rollback is, therefore, quite a saf
 
 **Result:** when you roll back a configuration, a new version is created. This means you never lose any version of
 a configuration, and there is always an option to get back to it.
+
+The new version records when the rollback happened and who did it, not when and by whom the restored version was
+created. The same applies to rows: rolling back a configuration or a single [configuration row](/components/#configuration-rows-versions)
+creates new row versions that show the time of the rollback and the user or token that performed it.
 
 ## Copy a configuration
 
