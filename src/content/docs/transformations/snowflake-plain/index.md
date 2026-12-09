@@ -59,7 +59,7 @@ To speed it up, you can change the backend size in the configuration. Snowflake 
 - Medium
 - Large
 
-<!-- VERIFY(Nikita): in the screenshot project (2026-11-30) the side panel of a Snowflake transformation has no Backend size (dynamic backends are not on there), so neither the control nor a ringed still could be checked; the ~2020 crop was removed. Check where the size is set and shoot it in a project with dynamic backends. -->
+<!-- Checked 2026-12-09: the production branch of the screenshot project shows no Backend size on a Snowflake transformation either (side panel: Run transformation, Information & Settings, Notifications, Versions; More actions: Timeout, Copy transformation, Automate, Debug mode, Delete transformation). VERIFY(Nikita): in the screenshot project (2026-11-30) the side panel of a Snowflake transformation has no Backend size (dynamic backends are not on there), so neither the control nor a ringed still could be checked; the ~2020 crop was removed. Check where the size is set and shoot it in a project with dynamic backends. -->
 
 Scaling up the backend size allocates more resources to speed up your transformation.
 
