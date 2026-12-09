@@ -1,0 +1,91 @@
+---
+title: SFTP
+lastUpdated: 2026-11-27
+slug: 'components/writers/storage/sftp'
+description: 'Write Keboola tables and files to an SFTP server with a password or private key, set the remote path, and optionally add a timestamp to file names.'
+redirect_from:
+    - /writers/storage/sftp/
+---
+
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+import Prereqs from '../../../../../../components/Prereqs.astro';
+
+
+
+This data destination connector allows you to write tables and files to a remote SFTP server.
+
+{/* How-to-type page. Source: keboola/connection-docs history; classified 2026-10-13. */}
+
+<Prereqs id="before-you-start" needs={[]} tabs={3}>
+  <li><strong>An SFTP server and a user on it,</strong> with a password or an SSH key. For a key, you can paste a private key or let the connector generate a key pair; the user's account on the server must accept the public key.</li>
+  <li><strong>Write access to the remote destination path.</strong> Make sure the remote destination path exists on the server.</li>
+  <li><strong>The <a href="/components/ip-addresses/">Keboola IP addresses</a> of your stack allowed on the SFTP port</strong> (22 by default), if your server accepts connections only from known addresses.</li>
+  <span slot="cli"><a href="/cli/getting-started/">kbagent</a>, connected to your project. The checks only read.</span>
+</Prereqs>
+
+## Configuration
+
+[Create a new configuration](/components/configurations/#create-a-configuration) 
+of the SFTP data destination connector. 
+Then provide the target SFTP server URL, port (default is 22), and authentication, either via 
+a username and a password, or with a private key.
+
+![Screenshot - New configuration](/components/writers/storage/sftp/sampleconfig.png) 
+
+__Save__ the SFTP parameters and continue to the 
+[configuration rows](/components/#configuration-rows) by clicking the 
+**Add Row** button, which will prompt you to create a new row configuration.
+
+![Screenshot - Generating new row configuration](/components/writers/storage/sftp/newrow.png) 
+
+__Add__ the new row and fill in the [tables](/transformations/mappings/input/#table-input-mapping) 
+and [files](/transformations/mappings/input/#file-input-mapping) you want to write to the SFTP server.
+Add new tables with the **Add Table Input** button. Once added, the tables will show up in the Table Input Mapping.
+Add new files with the **New File Input** button. You can add files using 
+[file tags](/transformations/mappings/input/#file-input-mapping).
+
+Next, configure the parameters by adding the remote destination path in the SFTP server. 
+
+Then configure the append timestamp parameter. This will append the current timestamp to the filename. 
+If you are uploading the same tables and want to have historical records, this would be your solution.
+
+When these parameters are set, **save** the configuration.
+
+If you want to add [processors](/extend/component/processors/) 
+to the files or tables before the input, you can specify these in the processor configuration window.
+
+![Screenshot - New row configuration](/components/writers/storage/sftp/rowconfig.png) 
+{/* VERIFY(Nikita): reshoot this screenshot; it still shows the old New Table Input button, now Add Table Input. */}
+
+Don't forget to **Save** the configuration, then click **Run Component**.
+
+**Check:**
+
+<Tabs syncKey="howto">
+<TabItem label="Prompt">
+
+```text title="Prompt" wrap
+Did the last job of the SFTP data destination configuration my-sftp-config end with success? Give its end time.
+```
+
+Kai only reads here, so it asks for no approval, and its answer links to what it found in your project.
+
+</TabItem>
+<TabItem label="UI">
+
+The job ends with **Success**, and the files appear in the remote destination path,
+with a timestamp in their names if you turned that on.
+
+</TabItem>
+<TabItem label="CLI / API">
+
+```bash
+kbagent job list --component-id kds-team.wr-sftp --limit 1
+```
+
+If you have several configurations, add `--config-id` with yours; the job's `status` shows `success`, and then check the destination as in the UI tab.
+
+</TabItem>
+</Tabs>
+
+
