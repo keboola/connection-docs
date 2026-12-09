@@ -42,7 +42,7 @@ selected buckets, sending data directly to your Keboola project. These users hav
 ### Project Status
 All important information on your project status can be found in the following places:
 
-- **Dashboard** — check this section for basic status information about your project.
+- **Dashboard**: check this section for basic status information about your project.
 - [**Limits tab**](/management/project/limits/) in *Users & Settings* — check all your measured billable
 metrics, your current limits, as well as the monthly trend. This enables you to control your usage in order to
 stay within your limits. To increase the limits, contact our sales.

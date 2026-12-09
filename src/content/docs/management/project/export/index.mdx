@@ -52,10 +52,10 @@ If unsure, choose *US Standard (N. Virginia)*.
 You get an *Access Key ID* and *Secret Access Key* with the new user. You can always regenerate them in the IAM Management Console.
 
 - **Create and Assign a User Policy**. In Amazon IAM, select *Users* and user *data-takeout*.
-Then create a new *Inline policy* in the *Permissions* tab.
-In the next dialog, select *Custom Policy*.
+Then, on the *Permissions* tab, choose *Add permissions* and *Create inline policy*.
+In the policy editor, choose *JSON*.
 
-{/* VERIFY(Nikita): the IAM steps describe the 2016 AWS console (Inline policy in the Permissions tab, a Custom Policy dialog). Check the current IAM console (Add permissions → Create inline policy → JSON) and the AWS docs, and rewrite these two sentences. The old AWS screenshots were removed: they showed an AWS account ID and an access key ID. */}
+{/* Checked 2026-12-09: AWS IAM User Guide, "Adding and removing IAM identity permissions" (embed an inline policy: Permissions tab, Add permissions, Create inline policy, JSON editor). The old AWS screenshots were removed: they showed an AWS account ID and an access key ID. */}
 
 Name the policy and paste the following definition in JSON format as the *policy document*:
 

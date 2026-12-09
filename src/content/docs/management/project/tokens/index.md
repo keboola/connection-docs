@@ -25,7 +25,7 @@ the server backend. Therefore you need to work with tokens only when working wit
 To learn more about all the available programmatic approaches, please follow our 
 [developers documentation](/overview/api/).
 
-Tokens can be managed on the **API tokens** page: in **Project settings**, open the section menu and select **API tokens**
+You manage tokens on the **API tokens** page: in **Project settings**, open the section menu and select **API tokens**
 under **Developer settings**.
 
 ![The Project settings section menu open, with API tokens ringed](/management/project/tokens/tokens-open.png)
@@ -77,7 +77,7 @@ someone with a Keboola token, create a new one.
 
 ## Token Events
 Keboola also tracks all operations performed by each token. You can view the list of events from 
-the token detail page. Click on the token you are interested in, then open the **Events** tab to see all operations performed by that token:
+the token detail page. Click the token, then open its **Events** tab to see every operation it performed:
 
 ![A token detail page with the Events tab ringed](/management/project/tokens/tokens-events.png)
 
@@ -143,7 +143,7 @@ share a token by clicking the **Send via email** button on the token detail page
 ![A token detail page with Send via email ringed](/management/project/tokens/tokens-send.png)
 
 A message can be added to the email.
-The recipient will obtain an email with an invitation link to a page that shows the token.
+The recipient gets an email with a link to a page that shows the token.
 
 Only the buckets you made accessible will be accessible by the token. If you set the token to expire, 
 it will get deleted automatically after the specified period. In addition to sharing sections of 

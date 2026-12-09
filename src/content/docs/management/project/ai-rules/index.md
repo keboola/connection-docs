@@ -7,7 +7,7 @@ slug: 'management/project/ai-rules'
 
 
 
-The **AI Rules** settings (**Project settings** → **Kai Agent** → **Description generation**) allow users to define specific instructions for AI functionality within Keboola platform. Currently, users can customize how the **AI Generated Descriptions** feature behaves and responds in different contexts.
+In the **AI Rules** settings (**Project settings** → **Kai Agent** → **Description generation**), you write instructions for the AI features in the Keboola platform. Currently, users can customize how the **AI Generated Descriptions** feature behaves and responds in different contexts.
 
 **Customizable AI Instructions**
 
@@ -24,7 +24,7 @@ The **AI Rules** settings (**Project settings** → **Kai Agent** → **Descript
 
 ## Global Instructions
 
-**Global instructions** are the default guidelines that apply to all components. You can define the AI’s general behavior for generating descriptions here: type them in the text box under **Global instructions**.
+**Global instructions** are the default guidelines that apply to all components. Type them in the text box under **Global instructions** to set the AI’s general behavior for generating descriptions.
 
 ## Component-Specific Instructions
 
