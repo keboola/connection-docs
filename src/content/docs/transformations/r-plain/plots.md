@@ -1,6 +1,6 @@
 ---
 title: Plots & Graphs
-lastUpdated: 2026-11-18
+lastUpdated: 2026-11-30
 description: 'Save R plots to Storage by writing them to out/files, with an optional manifest for tags, in three examples including ggplot.'
 slug: 'transformations/r-plain/plots'
 redirect_from:
@@ -12,7 +12,7 @@ redirect_from:
 
 
 Generating plots in R is supported through [Storage file uploads](/storage/files/). To upload a plot to Storage,
-save the file in the output directory for files (`out/files/`). Each file in that directory will be automatically saved into Storage File Uploads.
+save the file in the output directory for files (`out/files/`). Each file in that directory will be automatically saved into **Storage → Files**.
 
 To make file handling a bit easier, it is possible to write a *manifest*, which describes the file. This can be used to set *file tags*
 and other file upload options. To write the manifest, use the `app$writeFileManifest` function with the following signature:
@@ -25,14 +25,10 @@ Remember to use the `out/files/` directory for plots. And note that the `rDocker
 
 In the following **examples**, use the sample [graph-source.csv](/transformations/r-plain/graph-source.csv) data file. Create a new bucket in Storage and upload the table to it.
 
-![Screenshot - Upload table](/transformations/r-plain/graph-source.png)
-
 ## Example 1 -- Output of a single file
 
 Create a [new R transformation](/getting-started/transform/), and add the **graph-source** table
 in the input mapping. There is no output mapping.
-
-![Screenshot - Configure transformations](/transformations/r-plain/graph-source-2.png)
 
 Then use the following R script in the transformation and run it.
 
@@ -51,9 +47,8 @@ par(oldPar)
 app$writeFileManifest("/data/out/files/graph-2x2.png", c("regression", "all-in-one"))
 ```
 
-Once the transformation finishes, a file will be added to File uploads:
-
-![Screenshot - File Uploads](/transformations/r-plain/plot-file-uploads.png)
+Once the transformation finishes, a file will be added to [**Storage → Files**](/storage/files/), with the tags
+`regression` and `all-in-one`.
 
 Because the `lm.plot` function produces multiple plots, the above example plots all four graphs to a
 single image using a 2x2 grid.
