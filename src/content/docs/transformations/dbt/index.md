@@ -117,7 +117,7 @@ All dbt components can be added to a [flow](/flows/) like any other component, w
 </tbody>
 </table>
 
-<!-- VERIFY(Nikita): the New dbt Transformation dialog has no picture. Project 264 (2026-11-30) offers only Snowflake SQL, Python, R and DuckDB under Create Transformation, so the dbt type and its Warehouse select could not be shot there; take a ringed still in a project with dbt enabled. -->
+<!-- VERIFY(Nikita): the New dbt Transformation dialog has no picture. The screenshot project (2026-11-30) offers only Snowflake SQL, Python, R and DuckDB under Create Transformation, so the dbt type and its Warehouse select could not be shot there; take a ringed still in a project with dbt enabled. -->
 
 ***Note:** Each component can have multiple configurations. They can differ by any configuration parameters. It is expected that users will have different configurations for different repositories. However, it is also possible for users to have different configurations for different branches (dev, prod, etc.), different run parameters (such as `tag: nighly`, model specification, etc.), or models to orchestrate portion of the dbt mono-repo.*
 

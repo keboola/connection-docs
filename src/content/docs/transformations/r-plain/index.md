@@ -23,7 +23,7 @@ Version** dialog, and click **Save**.
 
 ![Screenshot - An R transformation with Backend version marked in the side panel](/transformations/r-plain/backend-version.png)
 
-<!-- Checked 2026-11-30 in the UI of project 264: the side panel of a new R transformation shows Backend version: R 4.0.5 + additional packages (including imagemagick); the dialog Transformation Backend Version has the select Backend version, default "R 4.0.5 + additional packages (including imagemagick) (default)", and Save. The other versions in the list were not opened. -->
+<!-- Checked 2026-11-30 in the UI of the screenshot project: the side panel of a new R transformation shows Backend version: R 4.0.5 + additional packages (including imagemagick); the dialog Transformation Backend Version has the select Backend version, default "R 4.0.5 + additional packages (including imagemagick) (default)", and Save. The other versions in the list were not opened. -->
 
 Any updates to the R version is always announced in the Keboola [changelog](https://changelog.keboola.com/).
 
@@ -189,7 +189,7 @@ Sys.sleep(3)
 TRUE
 ```
 
-produces the following events in the transformation job (in the order they arrive; timestamps from an example run):
+produces the following events in the transformation job (shortened; in the order they arrive; timestamps from an example run):
 
 ```text
 2021-04-23 09:08:54.232 : Initializing R transformation

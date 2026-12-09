@@ -65,7 +65,7 @@ SQL `NULL` values to be successfully inserted.
 
 ![Screenshot - The Input Mapping dialog with the Data types select marked](/transformations/mappings/data-types-field.png)
 
-<!-- Checked 2026-11-30 in the UI of project 264: the input mapping dialog of a Snowflake transformation has Source, Force production table, Table name, Description, Columns, Changed in Last, Data Filter, Load type (Auto (recommended)), Data types (None) and Column descriptions, then Save Input. User defined and its three dots menu were not opened. -->
+<!-- Checked 2026-11-30 in the UI of the screenshot project: the input mapping dialog of a Snowflake transformation has Source, Force production table, Table name, Description, Columns, Changed in Last, Data Filter, Load type (Auto (recommended)), Data types (None) and Column descriptions, then Save Input. User defined and its three dots menu were not opened. -->
 
 The pre-set data types are only suggestions, you can change them to your liking. You can also use the three dots menu to bulk set
 the types. Beware, however, that if a column contains values not matching the type, the entire load (and transformation) will

@@ -12,7 +12,7 @@ is marketed by Oracle Corporation.
 
 ## Example
 After you create a configuration, configure the database credentials using the **Database Credentials** link.
-<!-- VERIFY(Nikita): the ringed still of the Database Credentials link is missing: project 264 (2026-11-30) offers no Oracle transformation, so the link and its label could not be checked. The 2019 screenshot (a person's name and photo) was removed. -->
+<!-- VERIFY(Nikita): the ringed still of the Database Credentials link is missing: the screenshot project (2026-11-30) offers no Oracle transformation, so the link and its label could not be checked. The 2019 screenshot (a person's name and photo) was removed. -->
 
 The following SQL code creates user `KEBOOLA_TRANSFORMATION`, a schema with the same name, and grants the user 
 read/write privileges only to this schema.

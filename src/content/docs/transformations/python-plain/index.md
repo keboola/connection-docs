@@ -96,7 +96,7 @@ To change it, click **Backend size** in the transformation's side panel.
 
 ![Screenshot - A Python transformation with Backend size marked in the side panel](/transformations/python-plain/backend-size-small.png)
 
-<!-- Checked 2026-11-30 in the UI of project 264: the side panel of a Python transformation shows Backend version: Python 3.10.10 (default), Timeout, and Backend size: Small. The size list was not opened. -->
+<!-- Checked 2026-11-30 in the UI of the screenshot project: the side panel of a Python transformation shows Backend version: Python 3.10.10 (default), Timeout, and Backend size: Small. The size list was not opened. -->
 
 Scaling up the backend size allocates more resources to speed up your transformation, which impacts [time credits consumption](/management/project/limits/#project-power--time-credits).
 Python transformations run on the data science backend, so they are billed at the
@@ -152,7 +152,7 @@ with open('in/tables/source.csv', mode='rt', encoding='utf-8') as in_file, open(
 To develop a transformation using a [workspace](/workspace/), configure the input (and optionally output) mapping.
 **Load Data** and **Connect** to the workspace.
 
-<!-- VERIFY(Nikita): Load Data, Connect, Unload Data and Create Transformation on a Python workspace were not checked, and their ringed still is missing: project 264 (2026-11-30) has no Python workspace to open. The 2019 screenshot (names and a photo) was removed. -->
+<!-- VERIFY(Nikita): Load Data, Connect, Unload Data and Create Transformation on a Python workspace were not checked, and their ringed still is missing: the screenshot project (2026-11-30) has no Python workspace to open. The 2019 screenshot (names and a photo) was removed. -->
 
 When you connect to the workspace, you can paste the above sample script in the prepared notebook. 
 The directory structure and input files will be already prepared in the JupyterLab environment.

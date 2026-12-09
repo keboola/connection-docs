@@ -74,16 +74,16 @@ and add the (`predictionModel`) tag to select stored files: click **New File Inp
 
 ![Screenshot - An R transformation with New File Input marked](/transformations/r-plain/new-file-input.png)
 
-<!-- Checked 2026-11-30 in the UI of project 264: New File Input opens a dialog with the choice Tags (load all files matching the given tags and filters) or Files (specific files by their Storage ID), then Tags, Created and Maximum Loaded Files, and the button Add File Input. -->
-<!-- VERIFY(Nikita): the tag rules below (one file, the latest per tag) predate the Maximum Loaded Files field. Checked 2026-12-09: keboola/input-mapping loads every file that matches the tags and caps the count only when `limit` is set; it has no latest-file-only rule. Check the default of Maximum Loaded Files in the UI, then rewrite the rules. -->
-
+<!-- Checked 2026-11-30 in the UI of the screenshot project: New File Input opens a dialog with the choice Tags (load all files matching the given tags and filters) or Files (specific files by their Storage ID), then Tags, Created and Maximum Loaded Files, and the button Add File Input. -->
 **Important:** In the transformation, you reference only the file tag, not the actual uploaded file. 
 The rules for transforming a tag to a file are as follows: 
 
-- Only a single file will always be present in the R transformation (removes ambiguity).
-- If multiple files with the same tag are present in **Storage → Files**, only the latest one will be copied to the R 
-transformation (it allows easy updates; if you need to rollback, just delete the new file, or re-upload an old one).
-- If you need multiple files in your R transformation, each one must have a different tag (it forces clarity).
+<!-- Checked 2026-12-09: keboola/input-mapping (src/File/Options/RewrittenInputFileOptions.php) loads every file that matches the tags and caps the count only when `limit` (Maximum Loaded Files) is set; it has no latest-file-only rule. The older rules (one file, the latest per tag) were replaced. VERIFY(Nikita): the default of Maximum Loaded Files in the UI, which file wins when the limit is 1 (newest first is assumed), whether a tag with no matching file still fails the job, and the in/user/ path in the sample script below (file inputs land in in/files/). -->
+- Every file in **Storage → Files** that matches the tag is loaded into the R transformation, up to the number set in
+**Maximum Loaded Files**.
+- To load only the newest file with a tag, set **Maximum Loaded Files** to 1. To roll back, delete the new file or
+re-upload an old one.
+- To keep files apart in the transformation, give each one a different tag and add a file input per tag.
 - If there is no file with a given tag in **Storage → Files**, the transformation will fail.
 
 The following sample script demonstrates the use of the pre-computed model. The `lm` variable is loaded from the `predictionModel` file.

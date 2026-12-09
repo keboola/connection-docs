@@ -57,7 +57,7 @@ SELECT `first`, CAST(`second` AS INT64) * 42 AS `larger_second`
 FROM `source`;
 ```
 
-<!-- VERIFY(Nikita): this example has no picture. Project 264 (2026-11-30) has no BigQuery backend, so the ringed still of Add Table Input in a BigQuery transformation could not be shot; the 2024 screenshot (old New Table Input label, a person's name in Versions) was removed. -->
+<!-- VERIFY(Nikita): this example has no picture. The screenshot project (2026-11-30) has no BigQuery backend, so the ringed still of Add Table Input in a BigQuery transformation could not be shot; the 2024 screenshot (old New Table Input label, a person's name in Versions) was removed. -->
 
 You can organize the script into [blocks](/transformations/#writing-scripts).
 

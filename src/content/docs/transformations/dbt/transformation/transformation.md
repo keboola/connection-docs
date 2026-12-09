@@ -25,13 +25,13 @@ An organization admin has to [connect the GitHub organization](/management/organ
 
 After saving a configuration, click **Load Branches** to select the desired branch. Don't forget to click **Save**.
 
-<!-- VERIFY(Nikita): the 2024 UI said Reload branches after the first load; check the button label. The ringed still of this button is missing: project 264 (2026-11-30) has no dbt transformation type, so it could not be shot. The old screenshot (2024 UI, a person's GitHub handle in the URL) was removed. -->
+<!-- VERIFY(Nikita): the 2024 UI said Reload branches after the first load; check the button label. The ringed still of this button is missing: the screenshot project (2026-11-30) has no dbt transformation type, so it could not be shot. The old screenshot (2024 UI, a person's GitHub handle in the URL) was removed. -->
 
 ### Execution Steps
 
 Select the desired execution steps, then edit or rearrange them as needed.
 
-<!-- VERIFY(Nikita): the ringed still of the Edit step (pencil) control on a step row is missing: no dbt transformation in project 264 (2026-11-30). The 2024 crop was removed. -->
+<!-- VERIFY(Nikita): the ringed still of the Edit step (pencil) control on a step row is missing: no dbt transformation in the screenshot project (2026-11-30). The 2024 crop was removed. -->
 
 By editing individual steps, you can append [flags](https://docs.getdbt.com/reference/global-configs/about-global-configs#available-flags) or [specify resources](https://docs.getdbt.com/reference/node-selection/syntax) to the command. Available options vary depending on the command. Please refer to the [documentation](https://docs.getdbt.com/category/list-of-commands) for details.
 
@@ -58,7 +58,7 @@ This is a specific configuration needed for the Keboola dbt component. Define wh
 
 Before running the dbt transformation, you can configure additional parameters (such as the dbt Core version, backend size, and number of threads), run debug command, or view generated project documentation.
 
-<!-- VERIFY(Nikita): the ringed still of Run debug in the transformation's side panel is missing: no dbt transformation in project 264 (2026-11-30). The 2024 sidebar crop was removed. -->
+<!-- VERIFY(Nikita): the ringed still of Run debug in the transformation's side panel is missing: no dbt transformation in the screenshot project (2026-11-30). The 2024 sidebar crop was removed. -->
 
 ### Run Debug
 
@@ -92,7 +92,7 @@ When you press **dbt Project Documentation**, the job will generate the necessar
 
 Clicking the button synchronously generates the documentation in a popup.
 
-<!-- VERIFY(Nikita): the 2024 sidebar item read "Dbt project documentation"; check the label. Its ringed still is missing: no dbt transformation in project 264 (2026-11-30). -->
+<!-- VERIFY(Nikita): the 2024 sidebar item read "Dbt project documentation"; check the label. Its ringed still is missing: no dbt transformation in the screenshot project (2026-11-30). -->
 
 ## Manually Triggering dbt Transformation
 
@@ -120,7 +120,7 @@ You can also access all configuration jobs from the configuration screen and the
 
 The **Discover** tab is designed to provide more information about the run. Keboola plans to expand this tab to offer additional insights. Currently, it provides the timeline designed to visually display the duration of each model build.
 
-<!-- VERIFY(Nikita): the 2024 UI named this tab Discovery; check the label. Its ringed still is missing: no dbt transformation in project 264 (2026-11-30). The 2024 screenshot (avatar in frame) was removed. -->
+<!-- VERIFY(Nikita): the 2024 UI named this tab Discovery; check the label. Its ringed still is missing: no dbt transformation in the screenshot project (2026-11-30). The 2024 screenshot (avatar in frame) was removed. -->
 
 ## Profiles and Target
 
