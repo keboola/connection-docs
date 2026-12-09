@@ -47,9 +47,9 @@ ALTER GROUP writer_sample ADD USER writer_sample;
 ## Configuration
 [Create a new configuration](/components/configurations/#create-a-configuration) of the **Redshift** data destination connector.
 
-The first step is to **Set Up Credentials**:
+First, click **Set up Credentials**.
 
-{/* VERIFY(Nikita): picture missing: a ringed still on **Set Up Credentials**; the connector (keboola.wr-redshift-v2) does not exist on project 264's stack (GCP europe-west3, "Component not found"), so a project on an AWS or Azure stack is needed (2026-11-30). */}
+{/* VERIFY(Nikita): picture missing: a ringed still on **Set up Credentials** (the label on the other database destination pages); the connector (keboola.wr-redshift-v2) does not exist on the screenshot project's stack (GCP europe-west3, "Component not found"), so a project on an AWS or Azure stack is needed (2026-11-30). */}
 
 There are two modes of operation of the connector:
 
@@ -70,7 +70,7 @@ Also note that the number of provisioned Redshift databases is part of [project 
 ## Table Configuration
 The next step is to configure the tables you want to write. Click **Add New Table** and select an existing table from Storage.
 
-{/* VERIFY(Nikita): picture missing: a ringed still on the button that adds a table; the connector (keboola.wr-redshift-v2) does not exist on project 264's stack (GCP europe-west3, "Component not found"), so a project on an AWS or Azure stack is needed. */}
+{/* VERIFY(Nikita): picture missing: a ringed still on the button that adds a table; the connector (keboola.wr-redshift-v2) does not exist on the screenshot project's stack (GCP europe-west3, "Component not found"), so a project on an AWS or Azure stack is needed. */}
 
 The next step is to specify table configuration. Use the **preview** icon to peek at the column contents.
 
@@ -87,7 +87,7 @@ When done configuring the columns, don't forget to **Save** the settings.
 At the top of the page, you can specify the target table name and additional load options. There are two main options how the connector
 can write data to tables — **Full Load** and **Incremental Load**.
 
-{/* VERIFY(Nikita): picture missing: a ringed still on the **Load Type** pencil in a table's detail; the connector (keboola.wr-redshift-v2) does not exist on project 264's stack (GCP europe-west3, "Component not found"), so a project on an AWS or Azure stack is needed. */}
+{/* VERIFY(Nikita): picture missing: a ringed still on the **Load Type** pencil in a table's detail; the connector (keboola.wr-redshift-v2) does not exist on the screenshot project's stack (GCP europe-west3, "Component not found"), so a project on an AWS or Azure stack is needed. */}
 
 In the **Incremental Load**, the data are bulk inserted into
 the destination table and the table structure must match (including the data types). That means the structure of the target table

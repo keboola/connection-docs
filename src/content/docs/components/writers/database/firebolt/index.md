@@ -28,7 +28,7 @@ bucket, which will be used for staging. The data destination connector will push
 ## Table Configuration
 The next step is to configure the tables you want to write. Click **Add New Table** and select an existing table from Storage.
 
-<!-- VERIFY(Nikita): picture missing: a ringed still on the button that adds a table; it appears only after the credentials are saved, and the docs-shot configuration in project 264 holds no credentials (2026-11-30). -->
+<!-- VERIFY(Nikita): picture missing: a ringed still on the button that adds a table; it appears only after the credentials are saved, and the docs-shot configuration in the screenshot project holds no credentials (2026-11-30). -->
 
 Then specify table configuration. Use the **preview** icon to peek at the column contents.
 
@@ -47,7 +47,7 @@ When you are done configuring the columns, don't forget to **save** the settings
 ### Input Table Settings
 At the top of the page, you can specify the target table name and additional load options. There are three main options for loading the data from Storage — **Full Load**, **Automatic Incremental Load**, and **Manual Incremental Load**.
 
-<!-- VERIFY(Nikita): picture missing: a ringed still on the **Input Table Settings** pencil in a table's detail; it needs a configured table, which needs saved credentials, and the docs-shot configuration in project 264 holds no credentials (2026-11-30). -->
+<!-- VERIFY(Nikita): picture missing: a ringed still on the **Input Table Settings** pencil in a table's detail; it needs a configured table, which needs saved credentials, and the docs-shot configuration in the screenshot project holds no credentials (2026-11-30). -->
 
 In the **Full Load** mode all data is fetched from Storage.
 
@@ -80,7 +80,7 @@ following index sections or on the [Firebolt documentation page](https://docs.fi
 To set the indexes, click on the pencil icon on either the primary index or join/aggregation index. Join indexes are available for 
 dimension tables and aggregation indexes are available for fact tables.
 
-<!-- VERIFY(Nikita): picture missing: a ringed still on the **Primary Index** pencil in a table's detail; it needs a configured table, which needs saved credentials, and the docs-shot configuration in project 264 holds no credentials (2026-11-30). -->
+<!-- VERIFY(Nikita): picture missing: a ringed still on the **Primary Index** pencil in a table's detail; it needs a configured table, which needs saved credentials, and the docs-shot configuration in the screenshot project holds no credentials (2026-11-30). -->
 
 ### Primary Index
 

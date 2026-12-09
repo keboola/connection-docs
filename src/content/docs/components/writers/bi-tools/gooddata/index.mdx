@@ -31,7 +31,7 @@ the configuration non-trivial.
 
 {/* Checked 2026-11-30: keboola/components wr-gooddata logs in with user.login and #password (ConfigDefinition.php, Component.php) and calls only the GoodData Platform /gdc API (App.php, ModelReader.php), so not GoodData Cloud. It updates the LDM on every run unless the mode is Load data only (App.php createDateDimension, updateProject); only the Administrator role can change the LDM (https://help.gooddata.com/doc/enterprise/en/workspace-and-user-administration/managing-users-in-workspaces/user-roles/). */}
 
-{/* Checked 2026-11-30 in project 264: the Set Up GoodData Project dialog asks only for an existing Project ID, Username, Password, Backend URL (optional) and Read LDM model; it offers no way to create a new GoodData project. */}
+{/* Checked 2026-11-30 in the screenshot project: the Set Up GoodData Project dialog asks only for an existing Project ID, Username, Password, Backend URL (optional) and Read LDM model; it offers no way to create a new GoodData project. */}
 
 ## Configuration
 
@@ -48,7 +48,7 @@ an optional **Backend URL** (when empty, the connector uses the GoodData backend
 {/* Checked 2026-12-09: Developer Portal stackParameters of keboola.gooddata-writer set gooddata_url per stack (https://keboola.eu.gooddata.com on connection.eu-central-1, https://keboola-us2.na.gooddata.com on connection.east-us-2.azure, https://secure.gooddata.com elsewhere); keboola/components wr-gooddata Component.php uses it unless backendUrl is set. */}
 Then click **Save settings**.
 
-When using an **existing** GoodData project, the project should be empty, or you should take extra care when setting
+The GoodData project should be empty, or you should take extra care when setting
 up the data destination connector. Either use **Load data only** update mode, or be sure to understand what the consequences
 of changing your LDM are.
 

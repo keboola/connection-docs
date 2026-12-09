@@ -127,7 +127,7 @@ a person's name, an e-mail, a photo avatar, a key or a token. Their byte-identic
 - `public/components/writers/bi-tools/gooddata/gooddata-7.png`: same column form, nothing hyperlink-specific
 - `public/components/writers/bi-tools/gooddata/gooddata-8.png`: text names the three load types
 - `public/components/writers/bi-tools/gooddata/gooddata-9.png`: text names the load modes; name in Versions
-- `public/components/writers/bi-tools/looker/01.png`: old UI; the screen needs what project 264 cannot give (VERIFY on the page): a new Looker configuration in project 264 (2026-11-30) shows only the Looker credentials box with **Connect your Looker account**, and no Snowflake workspace step before it. Check on a configuration with a connected Looker account whether the workspace step now comes after the account, and reorder these two paragraphs if so.
+- `public/components/writers/bi-tools/looker/01.png`: old UI; the screen needs what project 264 cannot give (VERIFY on the page). A new Looker configuration in project 264 (2026-11-30) shows only the Looker credentials box with **Connect your Looker account**, and no Snowflake workspace step before it. A configuration with a connected Looker account would show whether the workspace step now comes after the account; if it does, the page should describe the account first and the workspace second.
 - `public/components/writers/bi-tools/looker/03.png`: pre-2026 UI; replaced by the ringed still `looker-connect-account.png`
 - `public/components/writers/bi-tools/looker/04.png`: credentials dialog; the text names its fields
 - `public/components/writers/bi-tools/looker/05.png`: old UI; the screen needs what project 264 cannot give (VERIFY on the page): it appears only after the Looker account and the Snowflake workspace are set up, which needs real credentials (2026-11-30).
@@ -241,7 +241,7 @@ a person's name, an e-mail, a photo avatar, a key or a token. Their byte-identic
 - `public/components/writers/storage/sftp/newrow.png`: pre-2026 UI; replaced by the ringed still `sftp-add-row.png`
 - `public/components/writers/storage/sftp/rowconfig.png`: colleague name; the ringed still moved to Add Table Input
 - `public/components/writers/storage/sftp/sampleconfig.png`: text lists the fields; a private-key string, a host IP and a name in frame
-- `public/components/writers/storage/storage-api/storage-api-1.png`: old UI; the screen needs what project 264 cannot give (VERIFY on the page): check and rename **Users & Settings** above.
+- `public/components/writers/storage/storage-api/storage-api-1.png`: old UI; the screen needs what project 264 cannot give (VERIFY on the page). The API token settings page exists only outside a development branch, and its token list shows creator names, so a new capture needs the creator column redacted. The page text still sends readers to **Users & Settings**; on 2026-11-30 the place was **Project settings**, with a **New Token** button.
 - `public/components/writers/storage/storage-api/storage-api-2.png`: text names region and token field; photo avatar, name
 - `public/components/writers/storage/storage-api/storage-api-3.png`: text says review the target project; avatar, name
 - `public/components/writers/storage/storage-api/storage-api-4.png`: pre-2026 UI; replaced by the ringed still `storage-api-add-row.png`

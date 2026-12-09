@@ -63,14 +63,14 @@ EXEC sp_addrolemember 'writer_sample_role', 'writer_sample';
 with **setting up database credentials** and provide a *host name*, *port*, *user name*, *password*, *database
 name*, and a *schema*.
 
-{/* VERIFY(Nikita): picture missing: a ringed still on the credentials button; the connector (keboola.wr-synapse) does not exist on project 264's stack (GCP europe-west3, "Component not found"), so a project on an AWS or Azure stack is needed (2026-11-30). */}
+{/* VERIFY(Nikita): picture missing: a ringed still on the credentials button; the connector (keboola.wr-synapse) does not exist on the screenshot project's stack (GCP europe-west3, "Component not found"), so a project on an AWS or Azure stack is needed (2026-11-30). */}
 
 ## Table Configuration
 The next step is to configure the tables to write. 
 
 Click the **Add Table** button.
 
-{/* VERIFY(Nikita): picture missing: a ringed still on **Add Table**; the connector (keboola.wr-synapse) does not exist on project 264's stack (GCP europe-west3, "Component not found"), so a project on an AWS or Azure stack is needed. */}
+{/* VERIFY(Nikita): picture missing: a ringed still on **Add Table**; the connector (keboola.wr-synapse) does not exist on the screenshot project's stack (GCP europe-west3, "Component not found"), so a project on an AWS or Azure stack is needed. */}
 
 Select an existing table from Storage.
 
@@ -89,7 +89,7 @@ When done configuring the columns, don't forget to **save** the settings.
 At the top of the page, you can specify the target table name and additional load options. There are two main 
 options how the connector can write data to tables — **Full Load** and **Incremental Load**.
 
-{/* VERIFY(Nikita): picture missing: a ringed still on the **Load Type** pencil in a table's detail; the connector (keboola.wr-synapse) does not exist on project 264's stack (GCP europe-west3, "Component not found"), so a project on an AWS or Azure stack is needed. */}
+{/* VERIFY(Nikita): picture missing: a ringed still on the **Load Type** pencil in a table's detail; the connector (keboola.wr-synapse) does not exist on the screenshot project's stack (GCP europe-west3, "Component not found"), so a project on an AWS or Azure stack is needed. */}
 
 In the **Incremental Load** mode, the data are bulk inserted into the destination table and the table structure
 must match (including the data types). That means the structure of the target table will not be modified. If 

@@ -52,7 +52,7 @@ You need to provide a *host name*, *user name*, *password*, *database name*, and
 ## Table Configuration
 The next step is to configure the tables to write. Click the **Add new table** button and select an existing table from Storage.
 
-{/* VERIFY(Nikita): picture missing: a ringed still on the button that adds a table; it appears only after the credentials are saved, and the docs-shot configuration in project 264 holds no credentials (2026-11-30). */}
+{/* VERIFY(Nikita): picture missing: a ringed still on the button that adds a table; it appears only after the credentials are saved, and the docs-shot configuration in the screenshot project holds no credentials (2026-11-30). */}
 
 The credentials form has no schema field, so table names without a schema land in the user's default schema
 (`WITH DEFAULT_SCHEMA` in the SQL above). To write elsewhere, give the table name as `schema.table`.
@@ -72,7 +72,7 @@ When done configuring the columns, don't forget to **save** the settings.
 At the top of the page, you can specify the target table name and additional load options. There are two main options how the data destination connector
 can write data to tables — **Full Load** and **Incremental Load**.
 
-{/* VERIFY(Nikita): picture missing: a ringed still on the **Load Type** pencil in a table's detail; it needs a configured table, which needs saved credentials, and the docs-shot configuration in project 264 holds no credentials (2026-11-30). */}
+{/* VERIFY(Nikita): picture missing: a ringed still on the **Load Type** pencil in a table's detail; it needs a configured table, which needs saved credentials, and the docs-shot configuration in the screenshot project holds no credentials (2026-11-30). */}
 
 In the **Incremental Load** mode, the data are bulk inserted into
 the destination table and the table structure must match (including the data types). That means the structure of the target table
