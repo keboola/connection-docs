@@ -1,14 +1,14 @@
 # Components screenshots: capture plans
 
-Each JSON file here is the capture plan behind one ringed screenshot in `public/components/`: a
-blue ring on the control the step tells the reader to click, on the whole screen at 760 px. When the
-UI changes, re-render from the plan instead of reshooting by hand. If a step fails, the control it
-names has moved or been renamed: check the page text too.
+Each JSON file here is the capture plan for one ringed screenshot in `public/components/`. The shot
+shows the whole screen at 760 px with a blue ring on the control the step tells the reader to click.
+When the UI changes, re-render from the plan instead of reshooting by hand. A failing step means the
+control it names has moved or been renamed, so check the page text as well.
 
 The plans open empty configurations named `docs-shot <connector>` in the `docs-screenshots`
 development branch (434234) of project 264. They were created for these shots with
 `kbagent config new --no-files --push --branch 434234`, hold no credentials, and were never run.
-Keep them; a plan breaks if its configuration is deleted.
+Keep them: deleting a configuration breaks its plan.
 
 | Plan | Output | Page, step |
 |---|---|---|
@@ -53,7 +53,7 @@ uv run --with pillow python <plugin>/skills/docs-clip/scripts/ring-frames.py /tm
 cp /tmp/keboola-clips/gmail-authorize/ring-frames/g009.png public/components/extractors/communication/gmail/gmail-authorize.png
 ```
 
-`g009.png` is the frame where the ring is fully drawn. Open it before copying. The masks cover
+`g009.png` is the frame with the ring fully drawn; open it before copying. The masks cover
 e-mail addresses and relative times; `hideAvatars` hides avatar images. Read every frame before
 committing (PRDCT-616).
 
@@ -108,15 +108,15 @@ Project 264 cannot show these screens, so each page carries a `VERIFY(Nikita)` c
 ## Removed
 
 - `public/components/extractors/communication/email-attachments/email-attachments-1.png`: 2019 UI with a photo avatar; Email Attachments cannot run in project 264 (GCP), so no reshoot: VERIFY on the page
-- `public/components/extractors/communication/email-attachments/email-attachments-2.png`: job/table link already described in the Check tab; shows ondrej.popelka@keboola.com and an avatar
+- `public/components/extractors/communication/email-attachments/email-attachments-2.png`: job/table link already described in the Check tab; shows a person's e-mail and an avatar
 - `public/components/extractors/communication/email-imap/auth.png`: form crop with red arrows; the text lists all four fields (test@gmail.com is only a placeholder)
-- `public/components/extractors/communication/email-imap/row.png`: form crop; the text lists every field; shows a real bank sender address (vypisy@kb.cz). Also used on ms-outlook
-- `public/components/extractors/communication/email-imap/tags.png`: lone tag chips (old green style). Move the six tag keys (email_pk, email_date, componentId, configurationId, configurationRowId, runId) into text. Also used on ms-outlook
+- `public/components/extractors/communication/email-imap/row.png`: form crop; the text lists every field; shows a real bank's sender address. Also used on ms-outlook
+- `public/components/extractors/communication/email-imap/tags.png`: lone tag chips (old green style). The text now names the tags: `email_pk` and `email_date` from the connector, plus Keboola's system tags. Also used on ms-outlook
 - `public/components/extractors/communication/gmail/custom-credentials.png`: 2024-25 top nav; a person's name in Description, project "Odinuv Sandbox", names in Versions, avatar; the text names the Custom Authorization tab
 - `public/components/extractors/communication/gmail/gmail-2.png`: 2019 UI; a person's e-mail in the query and the auth line; the text lists Query and Headers
 - `public/components/extractors/communication/google-calendar/google-calendar-2.png`: template select named in text; e-mail + avatar
 - `public/components/extractors/communication/intercom/intercom-1.png`: 2019 UI, a person's e-mail, names, avatar; no Intercom component in project 264: VERIFY on the page
-- `public/components/extractors/database/azure-storage-table/config.png`: 2021-22 UI; "Michal Jurecko" in Versions and the project name; Connection String named in text
+- `public/components/extractors/database/azure-storage-table/config.png`: 2021-22 UI; a person's name in Versions and the project name; Connection String named in text
 - `public/components/extractors/database/azure-storage-table/add-row-modal.png`: dialog fields named in text
 - `public/components/extractors/database/azure-storage-table/row.png`: JSON row editor; parameters listed in text; names
 - `public/components/extractors/database/bigquery/bigquery-2.png`: shows a real service-account private key, key id and client e-mail
@@ -124,17 +124,17 @@ Project 264 cannot show these screens, so each page carries a `VERIFY(Nikita)` c
 - `public/components/extractors/database/bigquery/bigquery-4.png`: bucket/location fields named in text
 - `public/components/extractors/database/bigquery/bigquery-5.png`: **Add Query** named in text
 - `public/components/extractors/database/bigquery/bigquery-6.png`: dialog fields named
-- `public/components/extractors/database/cosmosdb/config.png`: 2021-22 UI, Michal Jurecko; fields named
+- `public/components/extractors/database/cosmosdb/config.png`: 2021-22 UI, a person's name; fields named
 - `public/components/extractors/database/cosmosdb/add-row-modal.png`: dialog fields named
 - `public/components/extractors/database/cosmosdb/row-config.png`: JSON editor; parameters listed; names
 - `public/components/extractors/database/filemaker/image_auth.png`: form crop; fields listed in text
-- `public/components/extractors/database/filemaker/image_metadata.png`: "David Esner" in Versions; Object type named
-- `public/components/extractors/database/filemaker/image_layout.png`: "David Esner"; parameters listed
+- `public/components/extractors/database/filemaker/image_metadata.png`: a person's name in Versions; Object type named
+- `public/components/extractors/database/filemaker/image_layout.png`: a person's name; parameters listed
 - `public/components/extractors/database/db-detail.png`: 2019 UI with names and an avatar; the table list needs credentials to a test database: VERIFY on database/index.md
 - `public/components/extractors/database/incremental-fetching-1.png`: old crop; text says "select the ordering column"
 - `public/components/extractors/database/incremental-fetching-2.png`: old crop; text says the last fetched value is shown and can be cleared
 - `public/components/extractors/database/mongodb/mongodb-3.png`: mapping JSON; the section has its own examples
-- `public/components/extractors/database/mysql/img_4.png`: form crop; fields listed; shows a real public IP 35.184.244.189
+- `public/components/extractors/database/mysql/img_4.png`: form crop; fields listed; shows a real public IP
 - `public/components/extractors/database/mysql/img_1.png`: fields listed
 - `public/components/extractors/database/column_masks.png`: fields described in the text (was on mysql and postgresql)
 - `public/components/extractors/database/mysql/img_2.png`: fields listed
@@ -154,7 +154,7 @@ Project 264 cannot show these screens, so each page carries a `VERIFY(Nikita)` c
 - `public/components/extractors/erp/k2/ssh_config.png`: fields listed; name
 - `public/components/extractors/erp/k2/config_row.png`: fields listed; name
 - `public/components/extractors/erp/k2/incremental_fetching.png`: fields listed; name
-- `public/components/extractors/marketing-sales/adform-dsp-reports/config_adform_all.png`: 2021-22 UI, "David Esner"; fields named
+- `public/components/extractors/marketing-sales/adform-dsp-reports/config_adform_all.png`: 2021-22 UI, a person's name; fields named
 - `public/components/extractors/marketing-sales/bigcommerce/global_config.png`: fields named
 - `public/components/extractors/marketing-sales/bigcommerce/add_row.png`: lone button crop without its place; **Add Row** named
 - `public/components/extractors/marketing-sales/bigcommerce/row_config.png`: fields named; name
@@ -187,7 +187,7 @@ Project 264 cannot show these screens, so each page carries a `VERIFY(Nikita)` c
 - `public/components/extractors/marketing-sales/google-analytics/google-analytics-6.png`: 2019 authorize dialog; the text names the Custom Authorization tab
 - `public/components/extractors/marketing-sales/linkedin-pages/linkedin-pages-1.png`: a person's e-mail, a first name and an avatar in Authorization
 - `public/components/extractors/marketing-sales/linkedin-pages/linkedin-pages-2.png`: row fields; describe them in text
-- `public/components/extractors/marketing-sales/salesforce/row_config.png`: fields listed; "Adam Bako"
+- `public/components/extractors/marketing-sales/salesforce/row_config.png`: fields listed; a person's name
 - `public/components/extractors/marketing-sales/salesforce/incremental_fetching.png`: fields named
 - `public/components/extractors/marketing-sales/shoptet/config1.png`: fields listed
 - `public/components/extractors/marketing-sales/shoptet/add1.png`: lone button crop; **Add Additional Data** named
@@ -199,16 +199,16 @@ Project 264 cannot show these screens, so each page carries a `VERIFY(Nikita)` c
 - `public/components/extractors/communication/slack/slack-1.png`: replaced by a ringed still (`slack-authorize.png`); old shot: 2019 UI, e-mail, names, avatar
 - `public/components/extractors/database/azure-storage-table/add-row.png`: replaced by a ringed still (`*-add-row.png`); old shot: same leaks
 - `public/components/extractors/database/bigquery/bigquery-1.png`: replaced by a ringed still (`bigquery-set-key.png`); old shot: 2019 UI, avatar
-- `public/components/extractors/database/cosmosdb/add-row.png`: replaced by a ringed still (`*-add-row.png`); old shot: Ringed still: **Add Row**
+- `public/components/extractors/database/cosmosdb/add-row.png`: replaced by a ringed still (`*-add-row.png`); old shot: same leaks
 - `public/components/extractors/database/mongodb/mongodb-1.png`: replaced by a ringed still (`mongodb-set-up-credentials.png`); old shot: 2019 UI, organization name, avatar
 - `public/components/extractors/database/mongodb/mongodb-2.png`: replaced by a ringed still (`mongodb-add-row.png`); old shot: 2019 UI, avatar
 - `public/components/extractors/database/sqldb/sqldb-1.png`: replaced by a ringed still (`sqldb-set-up-credentials.png`); old shot: 2019 UI, avatar
-- `public/components/extractors/erp/k2/open_auth.png`: replaced by a ringed still (`k2-open-authorization.png`); old shot: 2023-25 top nav, "Adam Bako" in Versions
+- `public/components/extractors/erp/k2/open_auth.png`: replaced by a ringed still (`k2-open-authorization.png`); old shot: 2023-25 top nav, a person's name in Versions
 - `public/components/extractors/marketing-sales/babelforce/babelforce-1.png`: replaced by a ringed still (`babelforce-template.png`); old shot: 2019 UI, name, avatar
-- `public/components/extractors/marketing-sales/bigcommerce/global_config_collapsed.png`: replaced by a ringed still (`*-open-settings.png`); old shot: 2023-25 top nav, "František Navrkal"
+- `public/components/extractors/marketing-sales/bigcommerce/global_config_collapsed.png`: replaced by a ringed still (`*-open-settings.png`); old shot: 2023-25 top nav, a person's name
 - `public/components/extractors/marketing-sales/bing-ads/global_config_collapsed.png`: replaced by a ringed still (`*-open-settings.png`); old shot: 2023-25 top nav, name
 - `public/components/extractors/marketing-sales/criteo/auth.png`: replaced by a ringed still (`criteo-add-row.png`); old shot: 2022-23 crop without nav
-- `public/components/extractors/marketing-sales/customerio/incremental.png`: replaced by a ringed still (`customerio-clear-state.png`); old shot: david@keboola.com in Last runs, "David Esner"
+- `public/components/extractors/marketing-sales/customerio/incremental.png`: replaced by a ringed still (`customerio-clear-state.png`); old shot: a person's e-mail in Last runs and a name
 - `public/components/extractors/marketing-sales/facebook-ads/facebook-ads-1.png`: replaced by a ringed still (`facebook-ads-authorize.png`); old shot: 2019 UI, e-mail, avatar
 - `public/components/extractors/marketing-sales/gooddata-reports/gooddata-reports-1.png`: replaced by a ringed still (`gooddata-reports-add-uri.png`); old shot: 2019 UI, name
 - `public/components/extractors/marketing-sales/google-ad-manager/auth_config.png`: replaced by a ringed still (`google-ad-manager-add-row.png`); old shot: 2022-23 crop

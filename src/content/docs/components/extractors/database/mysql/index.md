@@ -499,7 +499,7 @@ set @@global.binlog_row_value_options="" ;
 
 ### Connection Settings
 
-![MySQL CDC configuration with the Connection Settings form, its first field ringed](/components/extractors/database/mysql/mysql-cdc-connection.png)
+![MySQL CDC configuration with the Connection Settings form, the Connector adapter field ringed](/components/extractors/database/mysql/mysql-cdc-connection.png)
 
 - **Connector adapter**: The connector adapter to be used. The following options are available:
     - `MySQL`: The connector uses the MySQL driver to connect to the MySQL database.

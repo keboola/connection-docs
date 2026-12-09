@@ -250,9 +250,9 @@ Results are inserted incrementally to avoid duplicates.
 
 **Attachments** are stored by default in File Storage, with filenames prefixed by the generated message primary key, e.g., `bb41793268d4a8710fb5ebd94eaed6bc_some_file.pdf`.
 
-Files include tags to distinguish their source: `email_pk`, `email_date`, `componentId`, `configurationId`,
-`configurationRowId` and `runId`.
-{/* VERIFY(Nikita): the six tag keys are read off the removed tags.png screenshot (old UI), not checked against today's connector. */}
+Files carry tags that show where they came from. The connector sets `email_pk` and `email_date`, and Keboola adds
+its system tags, such as `componentId`, `configurationId`, `configurationRowId` and `runId`.
+{/* Checked 2026-12-09: keboola/components components/ex-email-content/src/imap_client.py and graph_client.py (email_pk, email_date); keboola/output-mapping src/SystemMetadata.php (system tags, which also include branchId). */}
 
 Additional tags can be specified with the [Create File Manifest processor](https://components.keboola.com/components/kds-team.processor-create-file-manifest). 
 Attachments can also be further processed and stored in Table Storage using other processors.

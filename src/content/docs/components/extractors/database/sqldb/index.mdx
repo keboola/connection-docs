@@ -82,7 +82,7 @@ Replace `123456789` with your configuration ID, and for another database use you
 </Tabs>
 
 ## Modify Configuration
-If you want to modify the table extraction setup, click on the corresponding row. You'll get to the table detail view.
+To change how a table is extracted, click its row to open the table detail view.
 {/* VERIFY(Nikita): this task has no picture. It needs a ringed still of a table row in the configuration's table list; the list appears only after the connector has working credentials to a reachable test database, which project 264 lacks. The old sqldb-4.png (2019 UI) was removed. */}
 
 You can modify the source table, limit the extraction to specific columns, or change the destination table name in
@@ -93,7 +93,7 @@ speed up the data loads and further table processing. Also, [incremental loading
 Both options require knowledge of the source table, so don't turn them on blindly.
 
 ### Advanced Mode
-The table detail also allows you to switch to the **advanced mode**.
+From the table detail, you can also switch to the **advanced mode**.
 {/* VERIFY(Nikita): name the control that switches to the advanced mode. The 2019 screenshot called it "Create your own query using an SQL editor"; not checked in today's UI (it needs a configuration with working credentials). */}
 
 In the advanced mode, you can write an arbitrary `SELECT` query. Its result will be imported into a
