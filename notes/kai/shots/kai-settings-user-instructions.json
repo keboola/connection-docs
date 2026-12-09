@@ -1,0 +1,61 @@
+{
+  "viewport": [
+    760,
+    720
+  ],
+  "top": 52,
+  "hideAvatars": true,
+  "mask": [
+    {
+      "pattern": "[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[a-z]{2,}",
+      "with": "user@example.com"
+    },
+    {
+      "pattern": "\\d+ (minutes|hours) ago",
+      "with": "2 hours ago"
+    }
+  ],
+  "out": "/tmp/keboola-clips/kai-settings-user-instructions",
+  "steps": [
+    {
+      "goto": "https://connection.europe-west3.gcp.keboola.com/admin/projects/264/branch/434234/storage"
+    },
+    {
+      "wait": 3000
+    },
+    {
+      "click": {
+        "role": "button",
+        "name": "Kai Agent"
+      },
+      "after": 2500
+    },
+    {
+      "press": "Escape"
+    },
+    {
+      "click": {
+        "role": "button",
+        "name": "Settings"
+      },
+      "after": 2500
+    },
+    {
+      "click": {
+        "role": "button",
+        "name": "Instructions"
+      },
+      "after": 2000
+    },
+    {
+      "shot": "s",
+      "ring": {
+        "role": "button",
+        "name": "Instructions"
+      }
+    },
+    {
+      "press": "Escape"
+    }
+  ]
+}

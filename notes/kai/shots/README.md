@@ -10,6 +10,7 @@ the Kai panel and its Settings, then press Escape; nothing is saved.
 | Plan | Output | Page |
 |---|---|---|
 | `kai-settings-tool-permissions.json` | `public/kai/kai-settings-tool-permissions.png` | `kai/settings.mdx`, Setting Permissions, From the Settings panel |
+| `kai-settings-user-instructions.json` | `public/kai/kai-settings-user-instructions.png` | `kai/settings.mdx`, User-Level Instructions |
 
 Re-render (keboola-docs plugin, a logged-in debug Chrome on port 9222), from the repo root:
 
@@ -21,6 +22,8 @@ cp /tmp/keboola-clips/kai-settings-tool-permissions/ring-frames/g009.png public/
 
 `g009.png` is the frame where the ring is fully drawn. Open it before copying: the Kai panel's
 suggestions name configurations, so check that none is in frame (the Settings view hides them).
+On the Instructions tab, the field shows the shooting account's own saved instructions: it was empty
+(0 / 4000) on 2026-12-09; if it is not, redact the text before copying.
 
 ## Removed
 

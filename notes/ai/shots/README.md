@@ -1,9 +1,28 @@
 # AI section screenshots
 
-No capture plans yet. The remote MCP server setup step ("find the url in Project Settings under the
-tab MCP Server", `ai/mcp-server/index.mdx`) has no picture: on 2026-11-30 project 264's Project
-Settings had no MCP Server tab, so where the URL lives needs confirming first (VERIFY comment on
-the page).
+Each JSON file here is the capture plan behind one ringed screenshot in `public/ai/`: a blue ring
+on the control the step points to. Re-render from the plan when the UI changes; a step that fails
+names the control that moved.
+
+The MCP server page exists only in the production branch of project 264 (the development branch's
+Developer settings lists only API tokens and SQL clients), so this plan opens the production
+branch, read-only: it only loads the page.
+
+| Plan | Output | Page |
+|---|---|---|
+| `mcp-server-settings.json` | `public/ai/mcp-server/mcp-server-settings.png` | `ai/mcp-server/index.mdx`, Remote Server Setup, step 1 |
+
+Re-render (keboola-docs plugin, a logged-in debug Chrome on port 9222), from the repo root:
+
+```bash
+node <plugin>/skills/docs-clip/scripts/capture-states.mjs notes/ai/shots/mcp-server-settings.json
+uv run --with pillow python <plugin>/skills/docs-clip/scripts/ring-frames.py /tmp/keboola-clips/mcp-server-settings
+cp /tmp/keboola-clips/mcp-server-settings/ring-frames/g009.png public/ai/mcp-server/mcp-server-settings.png
+```
+
+`g009.png` is the frame where the ring is fully drawn. The plan runs at 900 px wide, because below
+that the settings navigation folds into a dropdown and the MCP server entry drops out of frame. The
+page has no token on it; open the frame before copying anyway.
 
 ## Removed
 

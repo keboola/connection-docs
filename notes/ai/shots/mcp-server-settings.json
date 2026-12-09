@@ -1,0 +1,31 @@
+{
+  "viewport": [
+    900,
+    860
+  ],
+  "top": 52,
+  "hideAvatars": true,
+  "mask": [
+    {
+      "pattern": "[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[a-z]{2,}",
+      "with": "user@example.com"
+    }
+  ],
+  "out": "/tmp/keboola-clips/mcp-server-settings",
+  "steps": [
+    {
+      "goto": "https://connection.europe-west3.gcp.keboola.com/admin/projects/264/settings/developer/mcp-server"
+    },
+    {
+      "wait": 3000
+    },
+    {
+      "shot": "s",
+      "ring": {
+        "role": "link",
+        "name": "MCP server",
+        "exact": true
+      }
+    }
+  ]
+}
