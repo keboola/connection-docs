@@ -1,6 +1,6 @@
 ---
 title: Component Configurations API
-lastUpdated: 2026-11-27
+lastUpdated: 2026-12-03
 slug: 'storage/api/configurations'
 description: 'Learn how a component configuration is structured, then list, modify, roll back and copy configurations and their rows with the Storage API.'
 redirect_from:
@@ -518,7 +518,11 @@ After choosing a particular version, you can revert to that version by
 i.e., making a new version identical to the chosen one.  See an [example](https://documenter.getpostman.com/view/3086797/kbc-samples/77h845D#2050856a-66b3-4120-9552-d1278a96621e)
 of how to rollback the configuration `364479526` of the `keboola.ex-aws-s3` component to version `3`.
 
-It will create a new version of the configuration and return the ID of the version:
+It will create a new version of the configuration and return the ID of the version.
+The new configuration version and the row versions the rollback creates carry the rollback's own `created`,
+`creatorToken` and `actor`: the time of the rollback and who called it. Rolling back a single row
+creates a new row version in the same way.
+The response contains the new version:
 ```json
 {
   "version": "26"
