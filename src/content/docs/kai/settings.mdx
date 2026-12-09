@@ -12,9 +12,9 @@ import Prereqs from '../../../components/Prereqs.astro';
 
 Kai's settings let you personalize how Kai behaves in your project. Open the Kai chat panel and click the **Settings** icon (gear) to access them. Settings are **per-user and per-project**, so each team member can configure their own preferences independently.
 
-The settings panel has four tabs: **Tools** (tool permissions), **Instructions** (your system instructions), **Memory** and **Notifications**. Project-wide customization — project-level instructions, [context files](#context-files), and [skill files](#skill-files) — is managed in **Settings → Kai Agent** in the main Keboola navigation (the tab is labeled **Kai Assistant** in projects not yet upgraded to the new Kai engine).
+The settings panel has four tabs: **Tools** (tool permissions), **Instructions** (your system instructions), **Memory** (what Kai remembers about you, read at the start of every new conversation in this project and seen by no one else; choose **Save automatically** or **Ask before saving**) and **Notifications** (browser notifications and a notification sound when Kai needs a decision from you or finishes a response while the tab is in the background). Project-wide customization — project-level instructions, [context files](#context-files), and [skill files](#skill-files) — is managed in **Settings → Kai Agent** in the main Keboola navigation (the tab is labeled **Kai Assistant** in projects not yet upgraded to the new Kai engine).
 
-{/* VERIFY(Nikita): the four tabs are from kai-settings-tool-permissions.png. The older still kai-settings-user-instructions.png still shows two tabs, Tool permissions and System instructions; reshoot it on the Instructions tab. Memory and Notifications are not described on this page yet. */}
+{/* Checked 2026-12-09 in the screenshot project: the Kai panel's Settings has the tabs Tools, Instructions, Memory and Notifications; the Memory and Notifications descriptions above follow their on-screen text. VERIFY(Nikita): the older still kai-settings-user-instructions.png still shows two tabs, Tool permissions and System instructions; reshoot it on the Instructions tab. */}
 
 {/* How-to-type page. Typed 2026-11-27 with its prerequisites and check steps (T4/T5). */}
 
@@ -32,6 +32,8 @@ The settings panel has four tabs: **Tools** (tool permissions), **Instructions**
 Tool Permissions let you control which tools Kai is allowed to use. This eliminates the need to manually approve each action — you can pre-approve tools you trust and block those you don't want Kai to use.
 
 These are your own settings. They apply to your Kai in this project and change nothing for your teammates, who set their own.
+
+An organization admin can also set project-wide tool permissions in **Project settings** → **Kai Agent** → **Tool permissions**. They apply to everyone in the project, and you can't loosen them in your own settings. The **Project** button on the **Tools** tab leads to the project's Kai Agent settings.
 
 ### Tool Categories
 
@@ -61,7 +63,7 @@ Your permissions persist across all conversations within the same project.
 
 ![The Kai panel with Settings open on the Tools tab and a ring on the Settings gear](/kai/kai-settings-tool-permissions.png)
 
-{/* VERIFY(Nikita): Project Settings → Kai Agent also has a Tool permissions page (/settings/kai/tool-permissions), and the Tools tab has a Project button. The intro above says tool permissions are per user only. Check whether that page sets project defaults. */}
+{/* Checked 2026-12-09 in the screenshot project: Project settings → Kai Agent → Tool permissions reads "Which tools Kai may use for everyone in this project. Users cannot loosen these restrictions in their own Kai settings." and "Only an organization admin can change project tool permissions.", and lists the same read-only and write tools. The Project button on the panel's Tools tab links to Project settings → Kai Agent. */}
 
 ## System Instructions
 

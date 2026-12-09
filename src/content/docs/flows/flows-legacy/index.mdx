@@ -38,7 +38,7 @@ import Prereqs from '../../../../components/Prereqs.astro';
 ## Migration to Conditional Flows
 
 Keboola migrates Legacy Flows to [Conditional Flows](/flows/) automatically, in batches of projects. The migration keeps the logic, schedules, and component configurations of each flow, and the new flow supports conditional branching, retries, and other advanced features. In most cases, a migrated flow looks and behaves the same. A migrated Legacy Flow shows **This Flow has been migrated to a Conditional Flow** with an **Open Conditional Flow** link. After the migration, the Legacy Flow is disabled: the **Legacy Flows** list marks it **Disabled**. Run and schedule the Conditional Flow instead.
-{/* VERIFY(Nikita): that the migration itself disables the Legacy Flow and that it can't be re-enabled. Seen 2026-11-30: both migrated flows in the screenshot project show Disabled in the Legacy Flows list, and Create Schedule is disabled on a migrated flow. */} To migrate a flow yourself, follow the [Migration Guide](/flows/flow-migration-guide/).
+{/* Checked 2026-12-09 in the production branch of the screenshot project: the Legacy Flows list has a Migration column (both flows Migrated, both Disabled) and filters All, Not scheduled, Failed and Not migrated; a row's More actions menu offers Run flow, Disabled / Click to Enable, Copy flow, Add description, Move flow and Delete flow (nothing was clicked). The flow detail has no enable switch. VERIFY(Nikita): that the migration itself disables the Legacy Flow, and what Click to Enable does on a migrated flow. Seen 2026-11-30: both migrated flows in the screenshot project show Disabled in the Legacy Flows list, and Create Schedule is disabled on a migrated flow. */} To migrate a flow yourself, follow the [Migration Guide](/flows/flow-migration-guide/).
 
 News and more information about the migration will be posted to our [changelog](https://changelog.keboola.com/).
 
@@ -81,7 +81,7 @@ To open an existing flow, open the **Legacy Flows** list and click the name of a
 
 ![The Legacy Flows list with a ring on a flow's name](/flows/legacy-flows-list.png)
 
-{/* VERIFY(Nikita): how a reader gets to the Legacy Flows list, and whether a new legacy flow can still be created. This section used to say: "Select from the top menu Conditional Flows > Legacy Flows and click the Create Flow button. Name your new flow and add an easy to understand description. Then click Create Flow again." On 2026-11-30 the screenshot project had no Legacy Flows entry in the left rail and no Create Flow button on the Legacy Flows list. */}
+{/* Checked 2026-12-09 in the production branch of the screenshot project: the list opens at /flows, the left rail and the Conditional Flows page have no Legacy Flows link, and the list has no Create Flow button. VERIFY(Nikita): how a reader gets to the Legacy Flows list, and whether a new legacy flow can still be created. This section used to say: "Select from the top menu Conditional Flows > Legacy Flows and click the Create Flow button. Name your new flow and add an easy to understand description. Then click Create Flow again." On 2026-11-30 the screenshot project had no Legacy Flows entry in the left rail and no Create Flow button on the Legacy Flows list. */}
 
 ## Build the Flow
 In a new, empty flow, click **Select first step** and start selecting the components that will bring in data from your selected data sources. Use the drop-down menu to select a particular configuration of the component.
