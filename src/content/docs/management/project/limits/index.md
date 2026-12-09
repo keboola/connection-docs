@@ -66,6 +66,7 @@ Types:
 | App                                                                       | Apps                                |
 | Data source component                                                     | Data source job                     |
 | Data destination component                                                | Data destination job                |
+| [Application component](/components/applications/) (e.g., Custom Python, Generative AI, trigger applications) | AppStore Apps |
 
 The other job types in the table below are named for the feature that produces them. Apps have their own rates, under [Apps pricing](#apps-pricing).
 
@@ -98,6 +99,8 @@ If you need more information, please contact your CSM.
 | Large                                 | 1 hour                  | **32**                |
 | **Data Gateway job**                  | 1 GB out                | **0.2**               |
 | **AppStore Apps**                     | 1 hour                  | **1**                 |
+
+**AppStore Apps** covers [application components](/components/applications/) (excluding [Data Gateway](/components/applications/data-gateway/), which is listed separately above) — for example, [Custom Python](/components/applications/custom-python/), [Generative AI](/components/applications/ai/generative-ai/), and [trigger applications](/components/applications/triggers/) such as [dbt Cloud Job Trigger](/components/applications/triggers/dbt-cloud-job-trigger/), [Power BI Refresh](/components/applications/triggers/powerbi-refresh/), and [Tableau Extract Refresh](/components/applications/triggers/tableau-extract-refresh/). See the full list in the [Keboola Developer Portal](https://components.keboola.com/components?type=application). Hosted Python/JS and Streamlit apps are billed separately under [Apps pricing](#apps-pricing).
 
 **Types of backend sizes used for jobs**
 
