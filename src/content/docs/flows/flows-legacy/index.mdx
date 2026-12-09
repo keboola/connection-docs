@@ -23,7 +23,7 @@ import Prereqs from '../../../../components/Prereqs.astro';
 **Important:** This is the Legacy Flow Builder. It is being replaced by [Conditional Flows](/flows/), which offer conditional logic, branching, retries, and more robust error handling. We recommend using [Conditional Flows](/flows/) for all new workflows. Keboola is migrating Legacy Flows to Conditional Flows automatically, in batches of projects, so your flows may already be migrated.
 :::
 
-{/* Checked 2026-12-09: keboola/cli-utils docs/flow-migration-runbook.md migrates legacy flows stack by stack in batches of projects; its status table of 2026-11-19 lists stacks done and stacks not started. On 2026-11-30 both legacy flows in project 264 were migrated. VERIFY(Nikita): once every stack is done, say so here and in the Migration section. */}
+{/* Checked 2026-12-09: keboola/cli-utils docs/flow-migration-runbook.md migrates legacy flows stack by stack in batches of projects; its status table of 2026-11-19 lists stacks done and stacks not started. On 2026-11-30 both legacy flows in the screenshot project were migrated. VERIFY(Nikita): once every stack is done, say so here and in the Migration section. */}
 
 {/* How-to-type page. Source: keboola/connection-docs history; classified 2026-10-13. */}
 
@@ -37,7 +37,8 @@ import Prereqs from '../../../../components/Prereqs.astro';
 
 ## Migration to Conditional Flows
 
-Keboola migrates Legacy Flows to [Conditional Flows](/flows/) automatically, in batches of projects. The migration keeps the logic, schedules, and component configurations of each flow, and the new flow supports conditional branching, retries, and other advanced features. In most cases, a migrated flow looks and behaves the same. A migrated Legacy Flow shows **This Flow has been migrated to a Conditional Flow** with an **Open Conditional Flow** link. To migrate a flow yourself, follow the [Migration Guide](/flows/flow-migration-guide/).
+Keboola migrates Legacy Flows to [Conditional Flows](/flows/) automatically, in batches of projects. The migration keeps the logic, schedules, and component configurations of each flow, and the new flow supports conditional branching, retries, and other advanced features. In most cases, a migrated flow looks and behaves the same. A migrated Legacy Flow shows **This Flow has been migrated to a Conditional Flow** with an **Open Conditional Flow** link. After the migration, the Legacy Flow is disabled: the **Legacy Flows** list marks it **Disabled**. Run and schedule the Conditional Flow instead.
+{/* VERIFY(Nikita): that the migration itself disables the Legacy Flow and that it can't be re-enabled. Seen 2026-11-30: both migrated flows in the screenshot project show Disabled in the Legacy Flows list, and Create Schedule is disabled on a migrated flow. */} To migrate a flow yourself, follow the [Migration Guide](/flows/flow-migration-guide/).
 
 News and more information about the migration will be posted to our [changelog](https://changelog.keboola.com/).
 
@@ -73,16 +74,19 @@ Let us show you how to organize individual tasks into steps, set up notification
 - [Check how your flow is running](#check-run-history)
 
 ## Access the Legacy Flow Builder
-Open the **Legacy Flows** list and click the name of a flow. The flow opens in the **Legacy Flow Builder**, with the **Builder**, **All Runs**, **Schedules**, **Notifications** and **Versions** tabs.
+To create a flow, select **Conditional Flows** > **Legacy Flows** from the top menu and click **Create Flow**. Name the
+flow, add a short description, and click **Create Flow** again. The new, empty flow opens in the **Legacy Flow Builder**.
+
+To open an existing flow, open the **Legacy Flows** list and click the name of a flow. The flow opens in the **Legacy Flow Builder**, with the **Builder**, **All Runs**, **Schedules**, **Notifications** and **Versions** tabs.
 
 ![The Legacy Flows list with a ring on a flow's name](/flows/legacy-flows-list.png)
 
-{/* VERIFY(Nikita): how a reader gets to the Legacy Flows list, and whether a new legacy flow can still be created. This section used to say: "Select from the top menu Conditional Flows > Legacy Flows and click the Create Flow button. Name your new flow and add an easy to understand description. Then click Create Flow again." On 2026-11-30 project 264 had no Legacy Flows entry in the left rail and no Create Flow button on the Legacy Flows list. */}
+{/* VERIFY(Nikita): how a reader gets to the Legacy Flows list, and whether a new legacy flow can still be created. This section used to say: "Select from the top menu Conditional Flows > Legacy Flows and click the Create Flow button. Name your new flow and add an easy to understand description. Then click Create Flow again." On 2026-11-30 the screenshot project had no Legacy Flows entry in the left rail and no Create Flow button on the Legacy Flows list. */}
 
 ## Build the Flow
-Click **Select first step** and start selecting the components that will bring in data from your selected data sources. Use the drop-down menu to select a particular configuration of the component.
+In a new, empty flow, click **Select first step** and start selecting the components that will bring in data from your selected data sources. Use the drop-down menu to select a particular configuration of the component.
 
-{/* VERIFY(Nikita): no picture for this step. The old one showed an empty new flow with Select first step; project 264 has no way to create a legacy flow, so the screen could not be shot again. Also check the drop-down: the panel of an existing task now offers Replace configuration instead of a configuration drop-down. */}
+{/* VERIFY(Nikita): no picture for this step. The old one showed an empty new flow with Select first step; the screenshot project has no way to create a legacy flow, so the screen could not be shot again. Also check the drop-down: the panel of an existing task now offers Replace configuration instead of a configuration drop-down. */}
 
 Use the **plus icon** to add other steps. 
 
@@ -152,6 +156,8 @@ Click **Run flow** to start the data pipeline.
 In the flow, open the **Schedules** tab and click **Create Schedule**. Then select when you want the flow to run.
 You can select predefined intervals or set your own. Another option is to use triggers to initiate the run. 
 
+On a migrated flow, **Create Schedule** is disabled. Set the schedule on the Conditional Flow instead.
+
 ![The Schedules tab of a Legacy Flow with a ring on the tab](/flows/set-schedule.png)
 
 **Scheduling:** Commonly, flows are set to run at specific times. To avoid busy periods in a shared environment, consider scheduling slightly off-peak for smoother execution.
@@ -193,7 +199,7 @@ kbagent --json config list --component-id keboola.orchestrator
 kbagent --json job list --component-id keboola.orchestrator --config-id 12345 --limit 20
 ```
 
-Replace `12345` with your flow's `config_id`, under `data` in the first command's output. Jobs are listed newest first, and each run has one job with `type` `orchestrationContainer` (the run itself) and one `phaseContainer` job per phase. The first `orchestrationContainer` job in the list is the latest run, and its `status` is `success`. For a flow with more than 19 phases, raise `--limit`. {/* The job types are from the Job Queue (see /extend/jobs/#job-type) and were checked live on keboola.flow runs on 2026-11-30. VERIFY(Nikita): run it once on a Legacy Flow; projects 264 and 6015 have no keboola.orchestrator jobs. */}
+Replace `12345` with your flow's `config_id`, under `data` in the first command's output. Jobs are listed newest first, and each run has one job with `type` `orchestrationContainer` (the run itself) and one `phaseContainer` job per phase. The first `orchestrationContainer` job in the list is the latest run, and its `status` is `success`. For a flow with more than 19 phases, raise `--limit`. {/* The job types are from the Job Queue (see /extend/jobs/#job-type) and were checked live on keboola.flow runs on 2026-11-30. VERIFY(Nikita): run it once on a Legacy Flow; the screenshot project and a second test project have no keboola.orchestrator jobs. */}
 
 </TabItem>
 </Tabs>

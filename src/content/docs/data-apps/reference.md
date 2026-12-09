@@ -228,7 +228,7 @@ ERROR: Could not build wheels for fbprophet, which is required to install pyproj
 ./run.sh: line 39: streamlit: command not found
 ```
 
-<!-- VERIFY(Nikita): no picture of where the deployment job's event log is. The old screenshot was a 2023 job page from another stack. Project 264's docs-screenshots branch has no Data Apps page, and causing a failed deployment is not allowed. Shoot a ringed still of a failed deploy job's events in a project that has one. -->
+<!-- VERIFY(Nikita): no picture of where the deployment job's event log is. The old screenshot was a 2023 job page from another stack. The screenshot project's development branch has no Data Apps page, and causing a failed deployment is not allowed. Shoot a ringed still of a failed deploy job's events in a project that has one. -->
 
 ## Limits
 

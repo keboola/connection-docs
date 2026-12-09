@@ -44,12 +44,12 @@ The Keboola node uses **API Key authentication**.
 1. In the n8n Editor UI, click the **Add** button (+) in the sidebar and select **Create Credential**.
 2. Search for **Keboola Storage API** and click **Continue**.
    {/* Checked 2026-12-09: keboola/n8n-nodes-keboola, credentials/KeboolaStorageApi.credentials.ts, sets displayName 'Keboola Storage API'; the screenshot below shows the same name. */}
-3. Select your stack region from the dropdown:
+3. In **Stack Region**, select your stack from the dropdown:
    - [https://connection.keboola.com](https://connection.keboola.com) (Stack: AWS, Region: us-east-1)
    - [https://connection.eu-central-1.keboola.com](https://connection.eu-central-1.keboola.com) (Stack: AWS, Region: eu-central-1)
    - [https://connection.north-europe.azure.keboola.com](https://connection.north-europe.azure.keboola.com) (Stack: Azure, Region: north-europe)
    - [https://connection.us-east4.gcp.keboola.com](https://connection.us-east4.gcp.keboola.com) (Stack: US East, Region: us-east4)
-4. Enter your **Keboola Storage API Token** associated with the selected region.
+4. In **API Token**, enter a Keboola Storage API token from a project on the selected stack.
    - You can find or create tokens in Keboola under **Project Settings → API Tokens**.
 5. Click **Save**. You should see a confirmation message once the connection is established.
 
