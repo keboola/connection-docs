@@ -15,9 +15,9 @@ This page has the steps for the life of a [development branch](/components/branc
 
 **Goal:** give every new branch in the project its own isolated storage.
 
-1. Branched Storage is enabled per project in [Project Settings](/management/project/). Open **Project settings** and choose **Features**.
+1. Branched Storage is enabled per project in [Project Settings](/management/project/). Open the user menu (your avatar in the top right), click **Project Settings**, and choose **Features**.
 
-   <!-- VERIFY(Nikita): the screenshot below was taken by opening the project's /settings/features URL directly, not through a menu. On 2026-11-30 the screenshot project's UI had no avatar menu in the left sidebar. Check which menu item opens Project settings today and name it in this step. -->
+   <!-- Checked 2026-12-09: in the screenshot project, the user menu (avatar, top right) lists Project Settings; the settings page has Features in its Project group. -->
 
 2. Under **Features**, turn on the **Branched storage** toggle. The toggle may already be on and locked, as in the screenshot; then branched storage is already enabled and there is nothing to change.
 

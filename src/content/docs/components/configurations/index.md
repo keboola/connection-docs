@@ -24,11 +24,11 @@ To use a [component](/components/), you create a configuration of it and run it.
 
    ![Screenshot - Add Component on the Components page](/components/configurations-add-component.png)
 
-3. The **Add New Component** page lists the components as cards. Find the component you want to use (the Google Sheets data source connector, for example) and click **Create Configuration** on its card. A component with no configuration in the project shows **Add Component** there instead.
+3. The **Add New Component** page lists the components as cards. Find the component you want to use (the Google Sheets data source connector, for example; type its name into **Search Component** at the top of the filter panel) and click **Create Configuration** on its card. A component with no configuration in the project shows **Add Component** there instead; it opens a dialog with the component's description and a **Connect to my data** button.
 
    ![Screenshot - Create Configuration on a component card](/components/configurations-create-configuration.png)
 
-   <!-- VERIFY(Nikita): on 2026-11-30 (in the screenshot project) the card of a component that already has a configuration showed Create Configuration, and the card of one without showed Add Component. Still open: what Add Component opens (getting-started/load and getting-started/write describe a Connect To My Data step and a search box), and how to search the page (only Filters and a sort were visible at 760 px). -->
+   <!-- Checked 2026-12-09: in the screenshot project, Add New Component has a Search Component box above the Types filter and a Most Popular sort; Add Component on a card opens a dialog (type, author, description, license note) with Connect to my data; Create Configuration opens a dialog with Name, Description (optional), Folder (optional) and a Create Configuration button. -->
 
 4. In the dialog, enter a name for the configuration. The name is unimportant if a component has a single configuration in your project. However, the names should meaningfully distinguish one configuration from another for components with multiple configurations (e.g., configured with different credentials). Then click **Create Configuration**.
 
@@ -165,11 +165,11 @@ either of them without affecting the other one.
 
 **Goal:** move a configuration to Trash, and bring it back or remove it for good.
 
-1. To delete a configuration (move it to Trash), open it and click **Delete configuration** in its right-hand panel.
+1. To delete a configuration (move it to Trash), open it and click **Delete configuration** in its right-hand panel. In the configuration list, the row's **More actions** (⋮) menu has the same **Delete configuration** item.
 
    ![Screenshot - Delete configuration in the right-hand panel](/components/configurations-delete.png)
 
-   <!-- VERIFY(Nikita): the page also said the configuration list has a bin icon; on 2026-11-30 the list rows in the screenshot project had More actions (⋮) instead. Check whether that menu offers a delete item. -->
+   <!-- Checked 2026-12-09: in the screenshot project, the More actions menu of a configuration row lists Run component, Copy configuration, Add description, Move configuration and Delete configuration. -->
 
    Each configuration moved to Trash acts as deleted: it is removed from flows, cannot be run, and is not displayed.
 
