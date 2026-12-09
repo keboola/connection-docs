@@ -25,8 +25,8 @@ Click **Add row** to add one or more [configuration rows](/components/#configura
 
 ![Azure Storage Table configuration with the Add row button ringed](/components/extractors/database/azure-storage-table/azure-storage-table-add-row.png)
 
-Fill in the **Name**, and, optionally, the **Description**. Then click **Add Row**.
-<!-- VERIFY(Nikita): the still shows the button that opens the dialog as **Add row**. Check the label of the dialog's confirm button, written here as **Add Row**. -->
+Fill in the **Name** and click **Create**.
+<!-- Checked 2026-12-09: in the screenshot project, Add row opens a dialog titled Add row with one required Name field and a Create button. -->
 
 In the [Configuration Row](/components/#configuration-rows), fill in 
 the [**Configuration Parameters**](#configuration-parameters). Then click **Save**. 
