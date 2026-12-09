@@ -1653,13 +1653,22 @@ a[target='_blank'] > .sr-only[data-pagefind-ignore] {
 .sl-markdown-content ul.beacon-glossary > li > p:first-child {
   display: contents;
 }
-.sl-markdown-content ul.beacon-glossary > li strong:first-child {
+.sl-markdown-content ul.beacon-glossary > li > :is(ul, ol, p:not(:first-child), pre, blockquote) {
+  grid-column: 2;
+  margin-top: 0;
+  margin-bottom: 0;
+}
+.sl-markdown-content ul.beacon-glossary > li > strong:first-child,
+.sl-markdown-content ul.beacon-glossary > li > p:first-child > strong:first-child {
   color: var(--fg-1);
   font-weight: 600;
   font-size: 13.5px;
 }
 @media (max-width: 720px) {
   .sl-markdown-content ul.beacon-glossary > li { grid-template-columns: 1fr; gap: 2px; }
+  .sl-markdown-content ul.beacon-glossary > li > :is(ul, ol, p:not(:first-child), pre, blockquote) {
+    grid-column: 1;
+  }
 }
 
 /* 3. Label-value spec tables */
