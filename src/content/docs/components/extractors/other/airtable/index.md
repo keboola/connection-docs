@@ -1,10 +1,9 @@
 ---
 title: Airtable
-lastUpdated: 2026-11-19
+lastUpdated: 2026-11-30
 slug: 'components/extractors/other/airtable'
 description: 'Fetch tables from an Airtable base with a read-only personal access token, filter records with a formula, and choose full or incremental load.'
 ---
-
 
 
 Airtable is an easy-to-use yet powerful database service that allows you to quickly create, organize, and collaborate on any project.
@@ -26,7 +25,10 @@ Create an Airtable PAT token:
 
 1. [Create a new configuration](/components/configurations/#create-a-configuration) of the Airtable data source.
 2. In the authorization section, enter the obtained PAT token. See the [Prerequisites](#prerequisites) section.
-3. Create a new configuration row.
+3. In the **Rows** section, click **Add row** to create a new configuration row.
+
+   ![Screenshot - An Airtable configuration with Add row marked](/components/extractors/other/airtable/airtable-add-row.png)
+
 4. Select a base ID. To reload available bases, click the **Reload Available Base IDs** button.
 5. Select the table you wish to sync. To reload available tables for the selected base, click the **Reload Available Tables** button.
 6. Optionally, insert a custom filter formula. For syntax, please refer [here](https://support.airtable.com/docs/formula-field-reference), e.g., `DATETIME_DIFF(NOW(), CREATED_TIME(), 'minutes') < 130`
@@ -34,8 +36,6 @@ Create an Airtable PAT token:
 8. Configure the Destination section:
     1. Optionally, set the resulting Storage Table Name. If left empty, the name of the source table will be automatically used.
     2. Select Load Type. If full load is used, the destination table will be overwritten with every run. If incremental load is used, data will be “upserted“ into the destination table.
-
-![Screenshot - Row](/components/extractors/other/airtable/config_row.png)
 
 ## Output
 

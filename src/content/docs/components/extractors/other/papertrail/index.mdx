@@ -1,6 +1,6 @@
 ---
 title: Papertrail
-lastUpdated: 2026-11-27
+lastUpdated: 2026-11-30
 slug: 'components/extractors/other/papertrail'
 description: 'Import Papertrail log events that match a search query, over a retention period of 1 day to 1 month, with a Papertrail API token; loads are incremental.'
 redirect_from:
@@ -10,7 +10,6 @@ redirect_from:
 
 import { Tabs, TabItem } from '@astrojs/starlight/components';
 import Prereqs from '../../../../../../components/Prereqs.astro';
-
 
 
 This data source connector uses the Papertrail [Search API](https://help.papertrailapp.com/kb/how-it-works/search-api)
@@ -38,7 +37,7 @@ And finally, select a desired **retention period** from the dropdown menu (from 
 To configure what data you want to extract, select the configuration template. The only template available at the moment is **Basic**. 
 This option downloads all records matching the query within the retention period. It incrementally adds new records each run.
 
-![Screenshot - Papertrail configuration](/components/extractors/other/papertrail/papertrail-1.png)
+![Screenshot - A Papertrail configuration with the template select marked](/components/extractors/other/papertrail/papertrail-template.png)
 
 When done, **Save** the configuration.
 You can also [switch to the JSON editor](/components/extractors/generic-extractor/#template-mode).
