@@ -629,7 +629,7 @@ nav.sidebar {
 
 /* ───────── Page actions (PageActions.astro) ─────────
    A row of text actions under the title and lede, with thin dividers:
-   Ask about this page · Copy for LLM · View as Markdown · Set up agent. */
+   Ask about this page · Copy for LLM ▾ · View as Markdown. */
 .pa-bar {
   display: flex;
   flex-wrap: wrap;
@@ -669,7 +669,8 @@ nav.sidebar {
 .pa-btn[hidden] { display: none; }
 /* Divider before every visible action that follows another visible one,
    so hiding Ask (Kai off) doesn't leave a stray line at the start. */
-.pa-bar > .pa-btn:not([hidden]) ~ .pa-btn:not([hidden])::before {
+.pa-item { position: relative; }
+.pa-bar > .pa-item:not([hidden]) ~ .pa-item:not([hidden])::before {
   content: '';
   position: absolute;
   left: -14px;
@@ -691,159 +692,40 @@ nav.sidebar {
   white-space: nowrap;
 }
 
-/* Set up agent dialog */
-.pa-dialog {
-  /* Starlight's reset zeroes margins, which pins a modal <dialog> to the
-     top-left corner; auto margins centre it again. */
-  margin: auto;
-  width: min(500px, calc(100vw - 32px));
-  max-height: calc(100vh - 64px);
-  /* Padding sits on .pa-dialog-body, which fills the dialog, so a click whose
-     target is the <dialog> itself is always on the backdrop. */
-  padding: 0;
-  border: 1px solid var(--border-1);
-  border-radius: 12px;
-  background: var(--bg-1);
-  color: var(--fg-2);
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.18);
-  font-family: var(--font-sans);
-}
-.pa-dialog-body { padding: 20px 22px 18px; }
-/* Same backdrop as the Ask Kai drawer. */
-.pa-dialog::backdrop { background: rgba(0, 0, 0, 0.32); backdrop-filter: blur(2px); }
-.pa-dialog-head {
+/* Copy for LLM ▾: the chevron opens Open in ChatGPT / Claude. */
+.pa-split { display: inline-flex; align-items: center; gap: 4px; }
+.pa-more-toggle { padding: 2px 3px; border-radius: 4px; }
+.pa-more-toggle[aria-expanded='true'] { color: var(--fg-1); background: var(--bg-2); }
+.pa-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 20;
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-}
-.pa-dialog h2 {
-  margin: 0;
-  font-size: 16px;
-  line-height: 24px;
-  font-weight: 600;
-  color: var(--fg-1);
-}
-.pa-dialog-close {
-  display: inline-flex;
+  flex-direction: column;
+  min-width: 180px;
   padding: 4px;
-  border: 0;
-  border-radius: 6px;
-  background: none;
-  color: var(--fg-3);
-  cursor: pointer;
-}
-.pa-dialog-close:hover { background: var(--bg-2); color: var(--fg-1); }
-.pa-dialog-lede {
-  margin: 8px 0 14px;
-  font-size: 13.5px;
-  line-height: 21px;
-  color: var(--fg-3);
-}
-.pa-dialog a { color: var(--kbc-blue-600); text-decoration: none; }
-.pa-dialog a:hover { text-decoration: underline; }
-.pa-tabs {
-  display: flex;
-  gap: 18px;
-  overflow-x: auto;
-  border-bottom: 1px solid var(--border-1);
-  scrollbar-width: none;
-}
-.pa-tabs [role='tab'] {
-  margin-bottom: -1px;
-  padding: 6px 0 8px;
-  border: 0;
-  border-bottom: 2px solid transparent;
-  background: none;
-  font: inherit;
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--fg-3);
-  white-space: nowrap;
-  cursor: pointer;
-}
-.pa-tabs [role='tab']:hover { color: var(--fg-1); }
-.pa-tabs [role='tab'][aria-selected='true'] {
-  color: var(--kbc-blue-600);
-  border-bottom-color: var(--kbc-blue-600);
-}
-.pa-tabs [role='tab']:focus-visible { outline: 2px solid var(--kbc-blue-500); outline-offset: 2px; border-radius: 3px; }
-.pa-panel { padding-top: 12px; }
-.pa-panel p {
-  margin: 0 0 10px;
-  font-size: 13.5px;
-  line-height: 21px;
-  color: var(--fg-2);
-}
-.pa-panel code {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  padding: 1px 4px;
-  border-radius: 4px;
-  background: var(--bg-2);
-}
-.pa-code {
-  position: relative;
   border: 1px solid var(--border-1);
   border-radius: 8px;
-  background: var(--bg-2);
+  background: var(--bg-1);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
 }
-.pa-code pre {
-  margin: 0;
-  padding: 10px 44px 10px 12px;
-  overflow-x: auto;
-  font-family: var(--font-mono);
-  font-size: 12px;
-  line-height: 20px;
-  color: var(--fg-1);
-  background: none;
-  border: 0;
-  white-space: pre;
-}
-.pa-code-copy {
-  position: absolute;
-  top: 6px;
-  right: 6px;
-  display: inline-flex;
-  padding: 6px;
-  border: 0;
-  border-radius: 6px;
-  background: none;
-  color: var(--fg-3);
-  cursor: pointer;
-}
-.pa-code-copy:hover { background: var(--bg-3); color: var(--fg-1); }
-.pa-code-copy.pa-done { color: #16a34a; }
-.pa-code-copy.pa-failed { color: #dc2626; }
-.pa-panel .pa-step { margin-top: 12px; }
-.pa-stack {
+.pa-menu[hidden] { display: none; }
+.pa-menu a {
   display: flex;
   align-items: center;
   gap: 8px;
-  margin: 0 0 8px;
-  font-size: 12.5px;
-  color: var(--fg-3);
-}
-.pa-stack select {
-  padding: 4px 8px;
-  border: 1px solid var(--border-2);
-  border-radius: 6px;
-  background: var(--bg-1);
-  color: var(--fg-1);
-  font: inherit;
-}
-:root[data-theme='dark'] .pa-dialog a,
-:root[data-theme='dark'] .pa-tabs [role='tab'][aria-selected='true'] {
-  /* blue-600 is about 3.4:1 on the dark background; blue-450 clears 4.5:1. */
-  color: var(--kbc-blue-450);
-  border-bottom-color: var(--kbc-blue-450);
-}
-.pa-more {
-  display: inline-block;
-  margin-top: 12px;
-  font-size: 12.5px;
+  padding: 7px 10px;
+  border-radius: 5px;
+  font-size: 13px;
   font-weight: 500;
+  color: var(--fg-2);
+  text-decoration: none;
+  white-space: nowrap;
 }
+.pa-menu a svg { color: var(--fg-4); }
+.pa-menu a:hover,
+.pa-menu a:focus-visible { background: var(--bg-2); color: var(--fg-1); outline: none; }
 
 /* ───────── Markdown content ───────── */
 .sl-markdown-content {
