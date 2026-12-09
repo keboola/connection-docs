@@ -9,6 +9,8 @@ The plans run in project 264's development branch `docs-screenshots` (434234), a
 configurations created there for these shots (below). Nothing in them holds credentials, and none was
 ever run. Opening them read-only is all a plan does, with one exception: `writers-aws-s3-external-id.json`
 switches **Login Type** to `Role` on the form without saving, so that **External Id** shows.
+`writers-storage-api-new-token.json` opens the New Token page in the production branch (`branch/default`),
+the only place it exists; it clicks New Token to open the form and never Create, and the form shows no names.
 
 | Plan | Output | Page, step |
 |---|---|---|
@@ -42,6 +44,7 @@ switches **Login Type** to `Role` on the form without saving, so that **External
 | `writers-onedrive-add-row.json` | `public/components/writers/storage/onedrive/onedrive-add-row.png` | `components/writers/storage/onedrive/index.mdx`, Configuration, Add row |
 | `writers-sftp-add-row.json` | `public/components/writers/storage/sftp/sftp-add-row.png` | `components/writers/storage/sftp/index.mdx`, Configuration, Add row |
 | `writers-sftp-add-table-input.json` | `public/components/writers/storage/sftp/sftp-add-table-input.png` | `components/writers/storage/sftp/index.mdx`, Configuration, Add Table Input (in the row) |
+| `writers-storage-api-new-token.json` | `public/components/writers/storage/storage-api/storage-api-new-token.png` | `components/writers/storage/storage-api/index.mdx`, Prepare API Token, Buckets with write access (production branch) |
 | `writers-storage-api-add-row.json` | `public/components/writers/storage/storage-api/storage-api-add-row.png` | `components/writers/storage/storage-api/index.mdx`, Add Tables, first step |
 
 
@@ -241,7 +244,7 @@ a person's name, an e-mail, a photo avatar, a key or a token. Their byte-identic
 - `public/components/writers/storage/sftp/newrow.png`: pre-2026 UI; replaced by the ringed still `sftp-add-row.png`
 - `public/components/writers/storage/sftp/rowconfig.png`: colleague name; the ringed still moved to Add Table Input
 - `public/components/writers/storage/sftp/sampleconfig.png`: text lists the fields; a private-key string, a host IP and a name in frame
-- `public/components/writers/storage/storage-api/storage-api-1.png`: old UI; the screen needs what project 264 cannot give (VERIFY on the page). The API token settings page exists only outside a development branch, and its token list shows creator names, so a new capture needs the creator column redacted. The page text still sends readers to **Users & Settings**; on 2026-11-30 the place was **Project settings**, with a **New Token** button.
+- `public/components/writers/storage/storage-api/storage-api-1.png`: old UI; the screen needs what project 264 cannot give (VERIFY on the page). The API token settings page exists only outside a development branch, and its token list shows creator names, so a new capture needs the creator column redacted. The page text still sends readers to **Users & Settings**; on 2026-11-30 the place was **Project settings**, with a **New Token** button. Replaced on 2026-12-09 by `storage-api-new-token.png`, a still of the New Token form only.
 - `public/components/writers/storage/storage-api/storage-api-2.png`: text names region and token field; photo avatar, name
 - `public/components/writers/storage/storage-api/storage-api-3.png`: text says review the target project; avatar, name
 - `public/components/writers/storage/storage-api/storage-api-4.png`: pre-2026 UI; replaced by the ringed still `storage-api-add-row.png`

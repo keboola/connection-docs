@@ -28,9 +28,11 @@ cannot, e.g., moving data between two different [organizations](/management/orga
 An [API token](/management/project/tokens/) scoped to a single bucket limits the potential risks of token misuse.
 
 To create such a token, in the *target project*, open the user menu (your avatar in the top right) and click **Project Settings**, then under **Developer settings** choose **API tokens** and click **New Token**. Use a name that will
-help you identify the token later, and set the **write** access to the desired bucket.
+help you identify the token later, and set the **write** access to the desired bucket: under **Components & Buckets**, pick it in **Buckets with write access**.
 
-{/* Checked 2026-12-09: in the screenshot project (production), the user menu has Project Settings; its Developer settings group holds API tokens, with a New Token button. VERIFY(Nikita): picture missing: a ringed still on New Token; the page exists only outside a development branch and its token list shows creator names, so it needs a capture with that column redacted. */}
+![The New Token page, with Buckets with write access ringed under Components & Buckets](/components/writers/storage/storage-api/storage-api-new-token.png)
+
+{/* Checked 2026-12-09: in the screenshot project (production), the user menu has Project Settings; its Developer settings group holds API tokens, with a New Token button. New Token opens a New Token page with General (Description, Expires In), Files, Components & Buckets (Custom Access preselected, with Components, Buckets with read access and Buckets with write access) and Trash. The screenshot shows only that form, no token list. */}
 
 After creating the token, copy it somewhere safe as you won't be able to see it again. If you lose the token,
 you can refresh it -- the current token will be deactivated and a new token will be issued.
