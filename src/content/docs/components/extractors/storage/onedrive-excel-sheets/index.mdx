@@ -1,6 +1,6 @@
 ---
 title: OneDrive Excel Sheets
-lastUpdated: 2026-11-27
+lastUpdated: 2026-11-30
 slug: 'components/extractors/storage/onedrive-excel-sheets'
 description: 'Import Excel worksheets from OneDrive, Office 365 or SharePoint into Keboola tables by picking the workbook and worksheet with the file picker.'
 redirect_from:
@@ -9,7 +9,6 @@ redirect_from:
 
 import { Tabs, TabItem } from '@astrojs/starlight/components';
 import Prereqs from '../../../../../../components/Prereqs.astro';
-
 
 
 This data source connector loads Excel sheets from 
@@ -35,18 +34,16 @@ so with this connector, you have access to all your Excel sheets in your persona
 [Create a new configuration](/components/configurations/#create-a-configuration) of the **OneDrive Excel Sheets** connector.  
 Then click **Authorize Account** to [authorize the configuration](/components/authorization/). 
 
-Click **Add Table** to configure extraction.
+Click **Add row** in the **Rows** section to configure extraction.
 
-![Screenshot - Empty configuration](/components/extractors/storage/onedrive-excel-sheets/onedrive-01.png)
+![Screenshot - A OneDrive Excel Sheets configuration with Add row marked](/components/extractors/storage/onedrive-excel-sheets/onedrive-add-row.png)
 
-Fill in the **name** and, optionally, the **description**. Then click **Add Table**.  
+Fill in the **Name** and click **Create**.  
 These values will help you easily identify the extraction later.
-
-![Screenshot - Add table popup](/components/extractors/storage/onedrive-excel-sheets/onedrive-02.png)
 
 **Use the file picker** to list accessible Excel files -- workbooks.
 
-![Screenshot - Use file picker](/components/extractors/storage/onedrive-excel-sheets/onedrive-03.png)
+{/* Checked 2026-12-09: in the screenshot project, Add row opens a dialog with one required Name field and a Create button. VERIFY(Nikita): no screenshot of the row page with the file picker button, and the row-page labels named below are not checked; the row page needs an authorized configuration with a row, which the screenshot project lacks. */}
 
 Go through the list and select a file. Click **Open** to confirm the file you want to import.
 
@@ -55,29 +52,17 @@ Go through the list and select a file. Click **Open** to confirm the file you wa
 The file is specified by a **Drive ID** and by a **File ID**. They are automatically filled in.   
 The **file name** is for your information only and changing it doesn't affect functionality.
 
-![Screenshot - Workbook config](/components/extractors/storage/onedrive-excel-sheets/onedrive-05.png)
-
 Click **Load Worksheets** to select a worksheet from the workbook you configured in the previous step.
 
-![Screenshot - Empty worksheet config](/components/extractors/storage/onedrive-excel-sheets/onedrive-06.png)
-
 In the list that appeared, **click on the name** of the worksheet you want to import.
-
-![Screenshot - Select worksheet](/components/extractors/storage/onedrive-excel-sheets/onedrive-07.png)
 
 The worksheet is specified by a **Worksheet ID**. It is automatically filled in.   
 The **worksheet name** is for your information only and changing it doesn't affect functionality.
 
-![Screenshot - Save](/components/extractors/storage/onedrive-excel-sheets/onedrive-08.png)
-
 The output **table name** is automatically filled in with the worksheet name.  
 You can manually change it to suit your needs. If the table doesn't exist, it will be created. 
 
-![Screenshot - Select worksheet](/components/extractors/storage/onedrive-excel-sheets/onedrive-09.png)
-
 Click **Save** when you're done.
-
-![Screenshot - Select worksheet](/components/extractors/storage/onedrive-excel-sheets/onedrive-10.png)
 
 Click **Run Component**.
 
@@ -116,7 +101,7 @@ When a table is added to the connector, it is displayed in the list of tables.
 
 Configured tables are stored as [configuration rows](/components/#configuration-rows).
 
-![Screenshot - Select worksheet](/components/extractors/storage/onedrive-excel-sheets/onedrive-11.png)
+{/* VERIFY(Nikita): no screenshot of the rows list. The old 2019 shot (a person's name, an e-mail) was removed; the screenshot project has no OneDrive configuration with rows. */}
 
 Each table has a different setting, but all tables share the same authorization to your OneDrive account.
 

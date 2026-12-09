@@ -1,6 +1,6 @@
 ---
 title: Array Splitting
-lastUpdated: 2026-11-18
+lastUpdated: 2026-11-30
 description: 'Split a delimited list held in one cell into separate rows with a ready-to-use R script, and prepare your data for it.'
 slug: 'transformations/r-plain/array-splitter'
 redirect_from:
@@ -32,9 +32,8 @@ and produce a table like
 
 ## Prepare 
 Use the [sample table](/transformations/r-plain/array-source.csv) shown above and import it into your *Storage*. 
-Then set the input and output mapping for your transformation.
-
-![Screenshot - Input/Output mapping](/transformations/r-plain/array-split-io.png)
+Then set the input and output mapping for your transformation: map the table to `in/tables/array-source.csv` in the
+input mapping, and `out/tables/split-values.csv` to a new table (for example `split-values`) in the output mapping.
 
 ## Use the Script
 The following script will take each row of the source table, and split the column whose name is specified in the
