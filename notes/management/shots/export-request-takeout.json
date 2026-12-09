@@ -1,7 +1,7 @@
 {
   "viewport": [
     760,
-    720
+    900
   ],
   "top": 52,
   "hideAvatars": true,
@@ -28,10 +28,18 @@
       "wait": 3000
     },
     {
-      "shot": "s",
-      "ring": {
+      "click": {
         "role": "link",
         "name": "Request takeout"
+      }
+    },
+    {
+      "wait": 2000
+    },
+    {
+      "shot": "s",
+      "ring": {
+        "css": "input[placeholder=\"my-backup-folder\"]"
       }
     }
   ]

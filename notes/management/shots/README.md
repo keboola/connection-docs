@@ -24,7 +24,7 @@ branch** (a development branch redirects them to the dashboard), so those plans 
 | `organization-project.json` | `public/management/organization/organization-project.png` | `management/organization/index.mdx` | See a project's organization |
 | `ai-rules-add-component.json` | `public/management/project/ai-rules/ai-rules-add-component.png` | `management/project/ai-rules/index.md` | Component-Specific Instructions |
 | `delete-request-removal.json` | `public/management/project/delete/delete-request-removal.png` | `management/project/delete/index.md` | Delete the project |
-| `export-request-takeout.json` | `public/management/project/export/export-request-takeout.png` | `management/project/export/index.mdx` | Export Project, step 1 |
+| `export-request-takeout.json` | `public/management/project/export/export-request-takeout.png` | `management/project/export/index.mdx` | Export Project: the Data Takeout page, Path ringed |
 | `tokens-open.json` | `public/management/project/tokens/tokens-open.png` | `management/project/tokens/index.md` | Open the API tokens page |
 | `tokens-events.json` | `public/management/project/tokens/tokens-events.png` | `management/project/tokens/index.md` | Token Events |
 | `tokens-new.json` | `public/management/project/tokens/tokens-new.png` | `management/project/tokens/index.md` | Limited Tokens: New Token |

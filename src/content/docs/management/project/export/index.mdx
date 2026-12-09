@@ -87,12 +87,12 @@ Make sure to replace *keboola-data-takeout* in the above document with the true 
 Having your S3 bucket named and its region set, along with the *Access Key ID* and *Secret Access Key* of the IAM user, you are ready to export the project.
 
 ## Export Project
-Go to **Project settings** → **Project** and click **Request takeout** in the **Data Takeout** card:
-
-![Project settings, Project page, with Request takeout ringed in the Data Takeout card](/management/project/export/export-request-takeout.png)
+Go to **Project settings** → **Project** and click **Request takeout** in the **Data Takeout** card.
 
 The **Data Takeout** page opens. Keep **Backend** set to **Amazon S3**, then fill in **Region**, **Access Key ID**,
 **Secret Access Key**, **Bucket** and **Path**.
+
+![The Data Takeout page, with the Path field ringed above Export project structure only and Run Export](/management/project/export/export-request-takeout.png)
 
 {/* Checked 2026-12-09 in the production branch of the screenshot project: Request takeout opens a Data Takeout page (Settings → Data Takeout) with Backend (Amazon S3 preselected), Region, Access Key ID*, Secret Access Key*, Bucket*, Path*, the checkbox Export project structure only, a preview line "This project will be exported to s3://" and the button Run Export. Path is marked required. VERIFY(Nikita): whether an export to the bucket root is still possible (the next paragraph said to leave the path empty), and the Azure Blob Storage variant of the form. */}
 
