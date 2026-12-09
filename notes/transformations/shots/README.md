@@ -5,7 +5,9 @@ ring on the control the step tells the reader to click, on the whole screen at 7
 Transformations UI changes, re-render from the plan instead of reshooting by hand. If a step fails, the
 control it names has moved or been renamed: check the page text too.
 
-All plans run in project 264, development branch 434234 (never the production branch). Two plans open
+All plans but one run in project 264, development branch 434234. `code-patterns-predefined-pattern`
+opens the production branch read-only (the create dialog, closed with Escape), because the select it
+rings does not show in a development branch. Two plans open
 configurations created there for these shots, empty and never run:
 
 - `keboola.r-transformation-v2` / `01m8q6p7q9ym9z8v9kwacrmdmg` ("docs-shot r")
@@ -23,6 +25,7 @@ configurations created there for these shots, empty and never run:
 | `r-new-file-input.json` | `public/transformations/r-plain/new-file-input.png` | `transformations/r-plain/binary.md`, Step 3, file input mapping by tag |
 | `dbt-cloud-create-configuration.json` | `public/transformations/dbt/cloud/dbt-cloud-create-configuration.png` | `transformations/dbt/cloud/cloud.md`, opening the component |
 | `code-patterns-create-transformation.json` | `public/transformations/code-patterns/create-transformation.png` | `transformations/code-patterns/index.mdx`, New Transformation with Code Pattern, "click Create Transformation" |
+| `code-patterns-predefined-pattern.json` | `public/transformations/code-patterns/predefined-code-pattern.png` | `transformations/code-patterns/index.mdx`, New Transformation with Code Pattern, "select a code pattern" (production branch) |
 
 Re-render (keboola-docs plugin, a logged-in debug Chrome on port 9222), from the repo root:
 
@@ -37,7 +40,9 @@ cp /tmp/keboola-clips/python-packages/ring-frames/g009.png public/transformation
 Privacy: the Transformations list and a component's configuration list show people's names under
 **Last Change**. The two plans that frame a list (`code-patterns-create-transformation`,
 `dbt-cloud-create-configuration`) type a search that matches nothing, so the list is empty and no name
-reaches the frame (a CSS `redact` of the column did not match the table on 2026-11-30). The masks cover
+reaches the frame (a CSS `redact` of the column did not match the table on 2026-11-30). `code-patterns-predefined-pattern` opens
+only the create dialog over the list, so it redacts the names instead, with
+`span[class~='tw:max-w-44'][class~='tw:truncate']` (matched on 2026-12-09). The masks cover
 e-mail addresses and relative times. Read every frame before committing (PRDCT-616).
 
 ## Click tasks still without a picture
@@ -48,7 +53,6 @@ Project 264 cannot show these screens; each place has a `VERIFY(Nikita)` comment
 - Snowflake Dynamic Backends: 264's Snowflake side panel has no Backend size.
 - Python workspace Load Data / Connect (no Python workspace in 264).
 - Oracle Database Credentials (no Oracle transformation in 264).
-- Code Patterns: **Use predefined code pattern** did not show in the create form in the development branch.
 - dbt transformation: New dbt Transformation dialog (`dbt/index.md`), Load Branches, Edit step, Run debug,
   dbt Project Documentation, Discovery (no dbt transformation type in 264).
 
@@ -66,7 +70,7 @@ blocks with placeholder values.
 - `public/transformations/code-patterns/overview-0-dev-portal.png` (and its twin under `src/content/docs`) from `transformations/code-patterns/index.mdx`: delete; Developer Portal filter; say "set the type filter to **Code Pattern**" in text
 - `public/transformations/code-patterns/overview-1-intro.png` (and its twin under `src/content/docs`) from `transformations/code-patterns/index.mdx`: delete; 2019, avatar; step names the button
 - `public/transformations/code-patterns/overview-2-modal.png` (and its twin under `src/content/docs`) from `transformations/code-patterns/index.mdx`: delete; 2019 type chooser, avatar; step names the type
-- `public/transformations/code-patterns/overview-3-new.png` (and its twin under `src/content/docs`) from `transformations/code-patterns/index.mdx`: reshoot; 2019, avatar; the hard part: ring **Use predefined code pattern** in the New Snowflake SQL Transformation form (blocked: the control did not show in the development branch; see the VERIFY in `code-patterns/index.mdx`); shipped instead: `code-patterns/create-transformation.png`, Create Transformation ringed
+- `public/transformations/code-patterns/overview-3-new.png` (and its twin under `src/content/docs`) from `transformations/code-patterns/index.mdx`: reshoot; 2019, avatar; the hard part: ring **Use predefined code pattern** in the New Snowflake SQL Transformation form (the control does not show in the development branch); shipped: `code-patterns/create-transformation.png`, Create Transformation ringed, and on 2026-12-09 `code-patterns/predefined-code-pattern.png` from the production branch
 - `public/transformations/code-patterns/overview-4-ui.png` (and its twin under `src/content/docs`) from `transformations/code-patterns/index.mdx`: delete; 2019, name + avatar, numbered arrows; the six-item list describes it
 - `public/transformations/code-patterns/overview-7-mapping.png` (and its twin under `src/content/docs`) from `transformations/code-patterns/index.mdx`: delete; 2019, names; example mapping, can be written as text
 - `public/transformations/code-patterns/overview-5-parameters.png` (and its twin under `src/content/docs`) from `transformations/code-patterns/index.mdx`: delete; generated form; text says it depends on the pattern
