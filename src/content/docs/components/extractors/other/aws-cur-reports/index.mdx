@@ -1,13 +1,12 @@
 ---
 title: AWS Cost Usage Reports
-lastUpdated: 2026-11-27
+lastUpdated: 2026-11-30
 slug: 'components/extractors/other/aws-cu-reports'
 description: 'Download AWS Cost Usage Reports (CUR) that AWS exports to an S3 bucket as CSV, choosing the report prefix, a date range and whether to load only new files.'
 ---
 
 import { Tabs, TabItem } from '@astrojs/starlight/components';
 import Prereqs from '../../../../../../components/Prereqs.astro';
-
 
 
 AWS describes how it produces these exports in [What are AWS Cost and Usage Reports?](https://docs.aws.amazon.com/cur/latest/userguide/what-is-cur.html)
@@ -46,7 +45,7 @@ Export setup:
 
 Fill in the **AWS config** containing your S3 bucket details and credentials as set up in the AWS console.
 
-![AWS configuration](/components/extractors/other/aws-cur-reports/aws_setup.png)
+{/* VERIFY(Nikita): this task has no screenshot. The old crop (2021 UI, red arrows, aws_setup.png) was removed; the component kds-team.ex-aws-cost-and-usage-reports is not available on the stack of the screenshot project, so a ringed still of the AWS config section needs a project on another stack. */}
 
 You have the following **loading options**:
 
@@ -61,14 +60,12 @@ Now fill in the extraction configuration parameters:
 **Note** that when checked, the `Maximum date` parameter is ignored.
 - **Minimum date** -- lowest report date to download. When `New files only` is checked, this applies only on the first run, reset the state to backfill. 
 Date in `YYYY-MM-DD` format or a string, i.e., `5 days ago`, `1 month ago`, `yesterday`, etc. If left empty, all records will be downloaded. 
-- **Maximum date** -- lowest report date to download. When `New files only` is checked, this applies only on the first run, reset the state to backfill. 
+- **Maximum date**: highest report date to download. When `New files only` is checked, this parameter is ignored. {/* Checked 2026-12-09: Developer Portal configurationSchema of kds-team.ex-aws-cost-and-usage-reports (max_date: "Max report date to download"; since_last: "The Maximum date parameter is ignored"). */}
 Date in `YYYY-MM-DD` format or a string, i.e., `5 days ago`, `1 month ago`, `yesterday`, etc. If left empty, all records will be downloaded. 
 - **Report prefix** -- the prefix as you set up in the AWS CUR config. 
 In the S3 bucket, this is path to your report. E.g., `my-report` or `some/long/prefix/my_report`. 
 In most cases, this would be the prefix you've chosen. If unsure, refer to the S3 bucket containing the report
 and copy the path of the report folder.
-
-![AWS configuration](/components/extractors/other/aws-cur-reports/report_config.png)
 
 If the [**Incremental Load**](/storage/tables/incremental-loading/#incremental-loading) is set to true, the new data will be appended to the old ones. 
 This way you can import new data, e.g., from today, without deleting the data imported before.

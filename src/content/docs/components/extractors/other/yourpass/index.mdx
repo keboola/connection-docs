@@ -1,6 +1,6 @@
 ---
 title: YourPass
-lastUpdated: 2026-11-27
+lastUpdated: 2026-11-30
 slug: 'components/extractors/other/yourpass'
 description: 'Import mobile wallet pass data from YourPass with your username, password and client ID, filtered by project or template ID, in sandbox or production mode.'
 redirect_from:
@@ -9,7 +9,6 @@ redirect_from:
 
 import { Tabs, TabItem } from '@astrojs/starlight/components';
 import Prereqs from '../../../../../../components/Prereqs.astro';
-
 
 
 YourPass enables users to create passes for mobile wallets; e.g., for boarding passes, loyalty points, or tickets.
@@ -27,7 +26,7 @@ to Keboola.
 {/* Checked 2026-11-30: doc.yourpass.eu, section OAuth2 - Resource Owner Password Credentials: a published client ID, an empty secret, no federated identities, no listing of passes in projects that require MFA. */}
 
 ## Configuration
-[Create a new configuration](/components/configurations/#create-a-configuration) of the **YourPasss** connector.
+[Create a new configuration](/components/configurations/#create-a-configuration) of the **YourPass** connector.
 
 ### Authorization Configuration
 
@@ -39,9 +38,9 @@ Fill in the required authorization parameters:
 
 Then you can toggle between sandbox mode and production mode using the checkbox. When the checkbox is checked, the sandbox mode is set.
 
-![Screenshot - YourPass authorization configuration](/components/extractors/other/yourpass/yourpass_auth.png)
+**Save** the configuration and then click **Add row** in the **Rows** section to create a new row configuration.
 
-**Save** the configuration and then click **Add Row** to create a new row configuration.
+![Screenshot - A YourPass configuration with Add row marked](/components/extractors/other/yourpass/yourpass-add-row.png)
 
 ### Row Configuration
 
@@ -50,8 +49,6 @@ Then specify the output table name in the parameter **Output name**; this will b
 Specify the project ID to only fetch passes from a specific project. You can also specify the template ID, to only fetch
 passes created with a specific template. You can specify both template ID and project ID, as well as keep both blank. If you keep both 
 parameters blank, the connector will fetch all passes from all projects.
-
-![Screenshot - YourPass row configuration](/components/extractors/other/yourpass/yourpass_row.png)
 
 ### Load Settings
 
