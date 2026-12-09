@@ -72,7 +72,7 @@ If you want to learn more about working in a branch, follow our [tutorial](/gett
    - **Deleting**: if you do not wish to use the changes you've made and want to simply discard them. The data associated with the branch is discarded when the branch is deleted.
    - [**Merging into production**](/getting-started/branches/merge-to-production/): bring the configuration changes back to production, directly or, in projects with Branches 2.0, through a [merge request](/components/branches/merge-requests/). What a merge changes, and whether the branch survives it, is in [After a merge](/components/branches/#after-a-merge).
 
-3. To delete a branch: inside the branch, open the branch switcher, hover over the branch under **Current** and click **Delete branch** (the trash icon). In the **Delete Development Branch** dialog, click **YES, delete**. The **Branch diff** page has no delete action; it offers only **Merge to production**.
+3. To delete a branch: inside the branch, open the branch switcher, hover over the branch under **Current** and click **Delete branch** (the trash icon). In the **Delete Development Branch** dialog, click **YES, delete**. The page that **Changes** opens has no delete action; it offers only **Merge to production**.
 
    <!-- Checked 2026-11-20 in the UI of the screenshot project: the Delete Development Branch dialog warns that the changes are deleted permanently and has Cancel and YES, delete. -->
 
