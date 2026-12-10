@@ -106,7 +106,9 @@ In schema version 1.3.0 of `rls-policy`, the range operators `gt`, `gte`, `lt` a
 
 `text` is the only type that accepts `{"$identity": "email"}` as the value of a range condition.
 
-On a typed table the `type` works the same way: a NUMBER column compares as a number, and a DATE column is read as `YYYY-MM-DD`, so leave `format` out.
+On a typed table the `type` works the same way: a NUMBER column compares as a number, and a DATE column is read as `YYYY-MM-DD`, so leave `format` out. For a TIMESTAMP column, use `"format": "ISO8601"`: read with the default `YYYY-MM-DD`, its values carry a time, do not match, and every row is hidden.
+
+<!-- VERIFY(Miroslav): TIMESTAMP column with type date and no format hides every row, and ISO8601 matches it, on Snowflake and BigQuery. -->
 
 #### Date formats
 
@@ -119,7 +121,9 @@ On a typed table the `type` works the same way: a NUMBER column compares as a nu
 | `DD.MM.YYYY` | `05.01.2024` | `"05.01.2024"` |
 | `ISO8601` | `2024-01-05T14:30:00+02:00` | `"2024-07-01T00:00:00Z"` |
 
-With `ISO8601`, the cells and the value compare as timestamps (points in time). A cell or a value without a time zone offset is read as UTC.
+With `ISO8601`, the cells and the value compare as timestamps (points in time). A value without a time zone offset is read as UTC. A cell without an offset is read as UTC on BigQuery, and on Snowflake in the session time zone, which is UTC in Keboola workspaces.
+
+<!-- VERIFY(Miroslav): Snowflake reads an ISO8601 cell without offset in the session TIMEZONE; confirm Keboola workspaces run in UTC. -->
 
 Write the `value` in the same format as the cells. With `MM/DD/YYYY`, `"01/05/2024"` is 5 January 2024:
 
@@ -138,7 +142,9 @@ Write the `value` in the same format as the cells. With `MM/DD/YYYY`, `"01/05/20
 #### Values that cannot be read as the type
 
 - A **cell** that cannot be read as the condition's type, such as an empty string `''`, `n/a` or a date in another format, does not match. The row is hidden for that condition, and the query does not fail.
-- A policy **`value`** that cannot be read as its type makes reads of the table refused, like any invalid policy. Examples: `"type": "number"` with `"value": "abc"`, or a date that does not exist or does not fit the `format`.
+- A policy **`value`** that the schema can check is rejected when the policy is saved, for example text where a number is expected, or a `format` that is not in the list. A value the schema cannot check is saved, and reads of the table are then refused, like any invalid policy. Examples: a date that does not exist (`"02/30/2024"` with `MM/DD/YYYY`), a date that does not fit the `format`, or a number with more than 9 digits after the decimal point.
+
+<!-- VERIFY(Miroslav): which values the metastore rls-policy schema rejects on save; match this list to the schema once it is merged. -->
 
 A range condition with a `type` therefore never shows a row whose cell cannot be read as that type. If readers should see rows with empty values, give those rows their own condition, for example `is_null`, combined with `or`.
 
@@ -148,7 +154,7 @@ If a user reports that rows with empty or malformed cells disappeared after addi
 
 #### Older schema versions
 
-In schema versions 1.0.0, 1.1.0 and 1.2.0, range operators have no `type` and compare the column as it is stored. On an untyped table, where every column is stored as text (the Keboola default), that is a text comparison: `"10" >= "2"` is false, and dates not in `YYYY-MM-DD` compare wrong. Existing policies are not migrated to 1.3.0 and keep this behavior. Changing an existing policy keeps its version. For numeric ranges, use a policy in 1.3.0 with `"type": "number"`.
+In schema versions 1.0.0, 1.1.0 and 1.2.0, range operators have no `type` and compare the column as it is stored. On an untyped table, where every column is stored as text (the Keboola default), that is a text comparison: `"10" >= "2"` is false, and dates not in `YYYY-MM-DD` compare wrong. Existing policies are not migrated to 1.3.0 and keep this behavior. Changing an existing policy keeps its version. To move a policy to 1.3.0, delete it and create it again with a `type`, because new policies are created in 1.3.0. A policy that an App lists in `rlsPolicies` cannot be deleted until you remove it from the App (see `rls delete` in [Set up](/storage/row-level-security/set-up/)), and the new policy gets a new ID, so add the new ID to the App's `rlsPolicies` and redeploy. Until the new policy exists, the table is read under its remaining policies: with none, it is refused for an administrator and empty for an App user, and with only a column policy, the readers it names see all rows.
 
 ### Values that come from the reader
 
