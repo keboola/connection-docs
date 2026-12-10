@@ -76,7 +76,7 @@ You can write policies in four ways. They all create the same `rls-policy` and `
 To create a row policy, click **New policy** and go through three steps:
 
 1. **Table:** pick the table to protect.
-2. **Who sees which rows:** add rules. The conditions of a rule are joined by AND; presets fill in common rules.
+2. **Who sees which rows:** add rules. The conditions of a rule are joined by AND; presets fill in common rules. A range condition has a type picker (**Number**, **Date**, **Text**), and a date range also a format picker.
 3. **Apps:** pick the Data Apps the policy applies to. Saving updates the policy lists of the apps you picked; each app uses the change from its next deployment, so redeploy it.
 
 The UI creates row policies (`rls-policy`) only. Write column policies with the Keboola CLI, an AI assistant or the API. A rule with OR or nested conditions opens as raw JSON in the editor.

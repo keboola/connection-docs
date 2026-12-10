@@ -2,7 +2,7 @@
 title: Policy Reference
 lastUpdated: 2026-11-24
 slug: 'storage/row-level-security/policy-reference'
-description: 'The format of row-level and column-level security policies: rule selectors, the condition language, how rules and policies combine, scope, and examples.'
+description: 'The format of row-level and column-level security policies: rule selectors, the condition language with typed range conditions, how rules and policies combine, scope, and examples.'
 ---
 
 This page describes the policies behind [row-level and column-level security](/storage/row-level-security/): what a policy contains and how a rule selects its readers. To create one in the Keboola UI, with the Keboola CLI or the API, follow [Set up row-level and column-level security](/storage/row-level-security/set-up/#3-write-the-policies).
@@ -59,7 +59,7 @@ A condition is a filter on the rows of the table. It is built from the following
 {"column": "status", "op": "eq", "value": "active"}
 ```
 
-Comparison operators are `eq`, `ne`, `gt`, `gte`, `lt` and `lte`, with a string, number or boolean `value`. On a column stored as text, which is the default for Keboola tables, `gt`, `gte`, `lt` and `lte` compare the values as text, so a numeric range, or a range on dates that are not in ISO format (`YYYY-MM-DD`), can return the wrong rows: see [Limitations](/storage/row-level-security/#limitations).
+Comparison operators are `eq`, `ne`, `gt`, `gte`, `lt` and `lte`, with a string, number or boolean `value`. The range operators `gt`, `gte`, `lt` and `lte` also take a `type` that says how to compare the values: see [Range conditions and types](#range-conditions-and-types).
 
 ```json
 {"column": "region", "op": "in", "values": ["EU", "US"]}
@@ -89,6 +89,66 @@ Membership operators are `in` and `not_in`.
 `{"true": true}` applies no filter and `{"false": true}` matches no row. Use `{"true": true}` sparingly: it is how you give a reader every row.
 
 Column names are matched exactly, including case.
+
+### Range conditions and types
+
+In schema version 1.3.0 of `rls-policy`, the range operators `gt`, `gte`, `lt` and `lte` require a `type`: `number`, `date` or `text`. New policies are created in 1.3.0. The version of an existing policy is in its `meta.schemaVersion`. `eq`, `ne`, `in` and `not_in` do not take a `type` and compare as before.
+
+```json
+{"column": "injured", "op": "gte", "type": "number", "value": 2}
+```
+
+| `type` | Compares as | `value` |
+|---|---|---|
+| `number` | Decimals with up to 38 digits, 9 of them after the decimal point. `2.5` stays 2.5; it is not rounded. | A JSON number or a string with a number, for example `2` or `"2.5"` |
+| `date` | Dates, or points in time with `ISO8601`. The cell and the `value` are both read with the condition's `format`. | A string in the same format as the cells |
+| `text` | Strings, character by character, so `"10"` is less than `"2"`. Use it for codes or names where alphabetical order is what you want. | A string, or `{"$identity": "email"}` |
+
+`text` is the only type that accepts `{"$identity": "email"}` as the value of a range condition.
+
+On a typed table the `type` works the same way: a NUMBER column compares as a number, and a DATE column is read as `YYYY-MM-DD`, so leave `format` out.
+
+#### Date formats
+
+`format` is allowed only with `"type": "date"`. Without `format`, dates are read as `YYYY-MM-DD`.
+
+| `format` | Example cell | Example `value` |
+|---|---|---|
+| `YYYY-MM-DD` (default) | `2024-01-05` | `"2024-01-05"` |
+| `MM/DD/YYYY` | `01/05/2024` | `"01/05/2024"` |
+| `DD.MM.YYYY` | `05.01.2024` | `"05.01.2024"` |
+| `ISO8601` | `2024-01-05T14:30:00+02:00` | `"2024-07-01T00:00:00Z"` |
+
+With `ISO8601`, the cells and the value compare as timestamps (points in time). A cell or a value without a time zone offset is read as UTC.
+
+Write the `value` in the same format as the cells. With `MM/DD/YYYY`, `"01/05/2024"` is 5 January 2024:
+
+```json
+{"column": "order_date", "op": "gte", "type": "date", "format": "MM/DD/YYYY", "value": "01/05/2024"}
+```
+
+```json
+{"column": "created_at", "op": "lt", "type": "date", "format": "ISO8601", "value": "2024-07-01T00:00:00Z"}
+```
+
+```json
+{"column": "customer_code", "op": "lt", "type": "text", "value": "M"}
+```
+
+#### Values that cannot be read as the type
+
+- A **cell** that cannot be read as the condition's type, such as an empty string `''`, `n/a` or a date in another format, does not match. The row is hidden for that condition, and the query does not fail.
+- A policy **`value`** that cannot be read as its type makes reads of the table refused, like any invalid policy. Examples: `"type": "number"` with `"value": "abc"`, or a date that does not exist or does not fit the `format`.
+
+A range condition with a `type` therefore never shows a row whose cell cannot be read as that type. If readers should see rows with empty values, give those rows their own condition, for example `is_null`, combined with `or`.
+
+:::agent
+If a user reports that rows with empty or malformed cells disappeared after adding a typed range condition (`gt`, `gte`, `lt`, `lte` with `type`), this is expected: cells that cannot be read as the type never match. Suggest a separate condition for those rows, for example `is_null`, combined with `or`. If every read of the table is refused instead, check that the condition's `value` parses as its `type` and `format`.
+:::
+
+#### Older schema versions
+
+In schema versions 1.0.0, 1.1.0 and 1.2.0, range operators have no `type` and compare the column as it is stored. On an untyped table, where every column is stored as text (the Keboola default), that is a text comparison: `"10" >= "2"` is false, and dates not in `YYYY-MM-DD` compare wrong. Existing policies are not migrated to 1.3.0 and keep this behavior. Changing an existing policy keeps its version. For numeric ranges, use a policy in 1.3.0 with `"type": "number"`.
 
 ### Values that come from the reader
 
@@ -140,6 +200,22 @@ The group `eu-analysts` sees the rows of the region `EU`. A representative in th
     {
       "groups": ["sales-reps"],
       "condition": {"column": "owner_email", "op": "eq", "value": {"$identity": "email"}}
+    }
+  ],
+  "default": {"false": true}
+}
+```
+
+### A numeric range for a group
+
+The group `finance` sees the rows whose `amount` is at least 1000. The `type` makes the comparison numeric, so `950` is left out and `1200.50` is included. Everyone else gets no rows.
+
+```json
+{
+  "rules": [
+    {
+      "groups": ["finance"],
+      "condition": {"column": "amount", "op": "gte", "type": "number", "value": 1000}
     }
   ],
   "default": {"false": true}
