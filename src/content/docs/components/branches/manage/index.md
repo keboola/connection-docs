@@ -1,6 +1,6 @@
 ---
 title: Manage development branches
-lastUpdated: 2026-11-20
+lastUpdated: 2026-11-30
 slug: 'components/branches/manage'
 sidebar:
   label: Manage Branches
@@ -15,11 +15,13 @@ This page has the steps for the life of a [development branch](/components/branc
 
 **Goal:** give every new branch in the project its own isolated storage.
 
-1. Branched Storage is enabled per project in [Project Settings](/management/project/): click your avatar icon at the upper right corner and select **Project Settings**.
+1. Branched Storage is enabled per project in [Project Settings](/management/project/). Open the user menu (your avatar in the top right), click **Project Settings**, and choose **Features**.
 
-2. Look for the **Branched storage** toggle under the Features section and turn it on.
+   <!-- Checked 2026-12-09: in the screenshot project, the user menu (avatar, top right) lists Project Settings; the settings page has Features in its Project group. -->
 
-   ![Screenshot - Branched Storage Toggle](/components/branches/feature-branched-storage.png)
+2. Under **Features**, turn on the **Branched storage** toggle. The toggle may already be on and locked, as in the screenshot; then branched storage is already enabled and there is nothing to change.
+
+   ![Screenshot - Branched storage on the Features list of Project settings](/components/branches/branched-storage-feature.png)
 
 **Result:** once enabled, all new branches in that project will automatically use the isolated storage model. What that model does is explained in [Branched storage](/components/branches/#branched-storage).
 
@@ -43,7 +45,7 @@ Now you can start modifying your configurations, run them, and analyze the resul
 
 If you want to learn more about working in a branch, follow our [tutorial](/getting-started/branches/).
 
-<!-- Checked 2026-11-20 in the UI of project 264: with no branches the top bar has a plain New Development Branch button; with a branch it reads Production with a menu that has + New Development Branch. The dialog Create Development Branch has the fields Name and Notes and the button Create development branch; after creation the UI switches into the branch. TODO(human-review, Nikita): the three screenshots above show the older top-menu UI and need replacing. -->
+<!-- Checked 2026-11-20 in the UI of the screenshot project: with no branches the top bar has a plain New Development Branch button; with a branch it reads Production with a menu that has + New Development Branch. The dialog Create Development Branch has the fields Name and Notes and the button Create development branch; after creation the UI switches into the branch. TODO(human-review, Nikita): the three screenshots above show the older top-menu UI and need replacing. -->
 
 ## Switch between a branch and production
 
@@ -52,9 +54,13 @@ If you want to learn more about working in a branch, follow our [tutorial](/gett
 1. Open the branch switcher: in the top bar, click the control to the right of the project name. In production it reads **Production** ⌄; inside a branch it shows the branch name ⌄. If the project has no branches yet, the control is a plain **New Development Branch** button and there is nothing to switch to.
 2. Under **Switch To**, select **Production** or the branch you want.
 
+![The branch switcher open inside a branch, with Production ringed under Switch To](/components/branches/branches-switch.png)
+
+<!-- Checked 2026-12-09 in the screenshot project: inside a branch the switcher shows the branch under Current with Changes and Pull from Prod buttons, then Switch To with Production, then New Development Branch, Branch Protection and Merge Requests. The screenshot replaces the organization and project names in the top bar with My Organization and My Project. -->
+
 **Result:** the project opens in what you selected, and the switcher lists it under **Current**.
 
-<!-- Checked 2026-11-20 in the UI of project 264: in production with at least one branch the control reads Production, and its menu has Current: Production, Switch To: <branch> and + New Development Branch; with no branches it is a plain New Development Branch button. -->
+<!-- Checked 2026-11-20 in the UI of the screenshot project: in production with at least one branch the control reads Production, and its menu has Current: Production, Switch To: <branch> and + New Development Branch; with no branches it is a plain New Development Branch button. -->
 
 ## Close a branch
 
@@ -66,9 +72,13 @@ If you want to learn more about working in a branch, follow our [tutorial](/gett
    - **Deleting**: if you do not wish to use the changes you've made and want to simply discard them. The data associated with the branch is discarded when the branch is deleted.
    - [**Merging into production**](/getting-started/branches/merge-to-production/): bring the configuration changes back to production, directly or, in projects with Branches 2.0, through a [merge request](/components/branches/merge-requests/). What a merge changes, and whether the branch survives it, is in [After a merge](/components/branches/#after-a-merge).
 
-3. To delete a branch: inside the branch, open the branch switcher, hover over the branch under **Current** and click **Delete branch** (the trash icon). In the **Delete Development Branch** dialog, click **YES, delete**. The **Branch diff** page has no delete action; it offers only **Merge to production**.
+3. To delete a branch: inside the branch, open the branch switcher, hover over the branch under **Current** and click **Delete branch** (the trash icon). In the **Delete Development Branch** dialog, click **YES, delete**. The page that **Changes** opens has no delete action; it offers only **Merge to production**.
 
-   <!-- Checked 2026-11-20 in the UI of project 264: hovering the Current row in the switcher shows Edit branch, Delete branch, Branch Diff and Pull from Prod; the Delete Development Branch dialog warns that the changes are deleted permanently and has Cancel and YES, delete. -->
+   <!-- Checked 2026-11-20 in the UI of the screenshot project: the Delete Development Branch dialog warns that the changes are deleted permanently and has Cancel and YES, delete. -->
+
+   ![The branch switcher with the pointer on the Current row, Delete branch ringed](/components/branches/branches-delete.png)
+
+   <!-- Checked 2026-12-09 in the screenshot project: hovering the Current row shows two icons, Edit branch (pencil) and Delete branch (trash); Changes and Pull from Prod are buttons below the row, shown without hovering. The screenshot replaces the organization and project names with My Organization and My Project. -->
 
 **Result:** a deleted branch takes its data with it. A merged branch leaves new versions of the changed configurations in production; what else a merge leaves behind is described in [After a merge](/components/branches/#after-a-merge).
 

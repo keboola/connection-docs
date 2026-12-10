@@ -1,6 +1,6 @@
 ---
 title: Tableau Extract Refresh Trigger
-lastUpdated: 2026-11-19
+lastUpdated: 2026-11-30
 description: 'Refresh Tableau extracts from a flow with a personal access token: full or incremental refresh, poll mode, continue on error, and a sample configuration.'
 slug: 'components/applications/triggers/tableau-extract-refresh'
 ---
@@ -27,10 +27,13 @@ Tableau allows only one active session per token, so configurations that share t
 
 [Create a new configuration](/components/configurations/#create-a-configuration) of the **Tableau Extract Refresh Trigger** application and fill in the parameters below.
 
-![Tableau Extract Refresh Trigger - Configuration](/components/applications/triggers/tableau-extract-refresh/tableau-config.png)
+![Screenshot - PAT Token Name field of a Tableau extract refresh trigger configuration](/components/applications/triggers/tableau-extract-refresh/tableau-pat-token.png)
+
+<!-- Checked 2026-12-09: Developer Portal (apps-api.keboola.com/apps/kds-team.app-tableau-extract-refresh-trigger): authentication_type, titled Authentication Type, has the single value Personal Access Token, also its default. -->
 
 ### Authentication
 
+- **Authentication Type**: preset to **Personal Access Token**, the only option.
 - **PAT Token Name** — Tableau user's Personal Access Token name.
 - **PAT Token Secret** — Tableau user's Personal Access Token secret.
 - **Tableau server API endpoint URL** — The domain of your Tableau server, e.g., `https://dub01.online.tableau.com`.

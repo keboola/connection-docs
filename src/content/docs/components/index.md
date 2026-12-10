@@ -1,6 +1,6 @@
 ---
 title: Components
-lastUpdated: 2026-12-03
+lastUpdated: 2026-12-09
 slug: 'components'
 description: 'What Keboola components are, how configurations, rows, versions and jobs fit together, what the release stages mean, and where each task is documented.'
 redirect_from:
@@ -47,10 +47,10 @@ example is database data source connectors, where multiple tables are extracted 
 In such components, the configuration contains only the credentials and tables stored in **configuration rows**.
 The *configuration* acts as an envelope for the *configuration rows*.
 
-The following example shows a configuration of the [AWS S3 data source connector](/components/extractors/storage/aws-s3/)
-with three configuration rows:
+In the following example, a configuration of the [Google Drive Sheets data source connector](/components/extractors/storage/google-drive/)
+has one configuration row per sheet it extracts; **New Sheet** adds another row:
 
-![Screenshot - Configuration Rows](/components/configuration-14.png)
+![Screenshot - Configuration rows of a Google Sheets configuration](/components/configuration-rows.png)
 
 Each row can individually be modified or deleted. You can also disable a row, which means that if the entire 
 configuration is run, the row will be skipped. You can also run a single row explicitly. Jobs that run only
@@ -65,10 +65,8 @@ order of rows does not affect your project because a Job is only finished after 
 Components that support configuration rows also let you set job parallelism at the configuration level, so you can control the speed of an extraction or writing process. For a full explanation of how parallelism interacts with system limits, billing, and when it actually helps, see [Running Jobs in Parallel](/components/running-jobs-in-parallel/).
 
 ### Configuration rows versions
-Changes to configuration rows are part of the [configuration versioning](#configuration-versions). The following image shows that
-the versions in the configuration page list changes to the configuration rows – both that a table was added and that it was modified.
-
-![Screenshot - Configuration Rows All Versions](/components/configuration-15.png)
+Changes to configuration rows are part of the [configuration versioning](#configuration-versions). The versions on the configuration page
+also list changes to the configuration rows, such as a table that was added or modified.
 
 That means that each configuration version contains a complete set of its rows. This is important when copying or rolling back a 
 version – you can do these operations safely without worrying about rows.
@@ -76,8 +74,6 @@ version – you can do these operations safely without worrying about rows.
 When you edit a configuration row, a list of **row versions** appears. Row versions show changes only to the single
 row. You can roll back a row to a previous version without interacting with the other rows. The rollback creates a new
 row version, which shows when the rollback happened and who did it, as described in [Roll back to an earlier version](/components/configurations/#roll-back-to-an-earlier-version).
-
-![Screenshot - Rows Versions](/components/configuration-16.png)
 
 ***Note:** You cannot copy a configuration row to a new configuration. You always have to copy the entire
 configuration.*
