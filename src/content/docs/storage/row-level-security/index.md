@@ -86,7 +86,7 @@ For the end users of a [Data App](/data-apps/) who sign in through single sign-o
 - On BigQuery, create the governed workspace with the MCP Server, the API, or the `--governed` flag of `kbagent workspace create` (Keboola CLI 1.2.0 or later).
 <!-- Checked 2026-11-20: keboola/cli supports --governed on Snowflake and BigQuery since 1.2.0 (changelog #892, #922; GOVERNED_WORKSPACE_BACKENDS in constants.py). -->
 - Column policies are an allowlist of visible columns. Masking a column's values is not supported.
-- Range conditions (`gt`, `gte`, `lt`, `lte`) compare the values as text on columns stored as text, which is the default for Keboola tables (untyped tables). For example `"10" >= "2"` is false, so a numeric range, or a range on dates that are not in ISO format (`YYYY-MM-DD`), on such a column can hide or show the wrong rows without an error. Use a typed table for columns you filter by range, or use `eq` or `in` conditions.
+- In policies of schema version 1.2.0 and older, range conditions (`gt`, `gte`, `lt`, `lte`) compare the values as text on columns stored as text, which is the default for Keboola tables. For example `"10" >= "2"` is false, so a numeric range, or a range on dates that are not in `YYYY-MM-DD`, can hide or show the wrong rows without an error. Policies in 1.3.0, the default for new policies, set a `type` on each range condition: see [Range conditions and types](/storage/row-level-security/policy-reference/#range-conditions-and-types).
 - The project feature `row-level-security` is checked by the MCP Server and by the Keboola UI (**Data access** in Project settings and the **Row-level security** box of a Data App) only. A workspace you create with the login type `governed` is enforced regardless of the feature.
 
 ## This section
