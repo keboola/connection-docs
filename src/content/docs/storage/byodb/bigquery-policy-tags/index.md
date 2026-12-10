@@ -329,14 +329,15 @@ Policy-tag support keeps protection on the copies Keboola makes within your BigQ
 - **Fine-grained access switched on later.** Keboola records whether your taxonomy enforces fine-grained access
   when it verifies the backend. If you switch enforcement on afterwards, tell Keboola support, so that the backend is
   verified again. Until then, Keboola may accept a tag that the project cannot read.
-- **Keboola does not see BigQuery data masking.** A Fine-Grained Reader granted on a parent tag also covers its child
-  tags, in BigQuery and in Keboola. Data masking is the exception: BigQuery uses the first role it finds going up from a
-  column's tag, so a Masked Reader on a child tag wins over a Fine-Grained Reader on its parent, and the project reads
-  masked values. Keboola cannot see
-  [data policies](https://cloud.google.com/bigquery/docs/column-data-masking-intro). Where a data policy masks a child
-  tag for the project and the reader is granted on a parent tag, Keboola reports the tag as readable and sets it, and
-  BigQuery returns masked values. Keboola reads the table as the project, so a data preview, an export, a snapshot or a
-  load to a workspace can then contain the masked values, with no error.
+- **Keboola does not see BigQuery data masking.** When Keboola checks whether a project can read a tag, it looks for
+  the Fine-Grained Reader role on the tag and its parent tags. It does not read your
+  [data policies](https://cloud.google.com/bigquery/docs/column-data-masking-intro). BigQuery evaluates roles starting
+  at a column's tag and uses the first role it finds going up the tag hierarchy, so a Masked Reader role on a tag takes
+  precedence over a Fine-Grained Reader role on its parent (see
+  [authorization inheritance](https://cloud.google.com/bigquery/docs/column-data-masking-intro#auth-inheritance) in the
+  BigQuery documentation). Where a data policy masks a tag for the project and the Fine-Grained Reader role is granted
+  on a parent tag, Keboola reports the tag as readable and lets you set it, but BigQuery may return masked values when
+  the project reads the column.
 
 ---
 
