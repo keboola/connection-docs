@@ -1,6 +1,6 @@
 ---
 title: Transformations
-lastUpdated: 2026-11-19
+lastUpdated: 2026-11-30
 slug: 'transformations'
 description: 'Learn how Keboola transformations work, how input and output mapping keep them isolated from Storage, which backends run them, and how to develop them.'
 redirect_from:
@@ -48,8 +48,6 @@ the transformation processes -- the transformation always operates in an isolate
 Mapping creates a secure staging area with data copied from the [Storage tables](/storage/tables/) specified in the 
 input mappings. Database table names and CSV file names in transformations are completely unrelated to names of tables 
 in Storage. This means, for example, that you can rename tables in Storage without breaking any of your transformations.
-
-![Simple input and output mapping](/transformations/mappings.png)
 
 There are a number of staging options that influence the transformation script code, too. 
 Typically, you will create an SQL transformation that works with data in a Snowflake database or a Python script 
@@ -235,17 +233,26 @@ The transformation script can be organized into pieces that we call **code**, an
 further organized into **blocks**. This allows you to somehow structure lengthy scripts.
 The structure provides **no executional isolation** — all code pieces execute sequentially
 in the same context in a top-down left-to-right direction. You can assign custom names to 
-individual blocks and code pieces. You can reorder both the code elements and blocks by dragging them:
+individual blocks and code pieces. You can reorder both the code elements and blocks by dragging them. For example,
+a transformation with three blocks:
 
-![Code](/transformations/code.png)
+```text
+Block 1
+├── Company
+├── Contact
+└── Employee
+Block 2
+└── Opportunity & Auxiliary
+Block 3
+├── Activities
+└── Opportunity & Contact
+```
 
-The above setup, therefore, executes Company, Contact, Employee, Opportunity & Auxiliary, Activities, 
+This setup, therefore, executes Company, Contact, Employee, Opportunity & Auxiliary, Activities, 
 Opportunity & Contact as if it were a single script (SQL in this case). Splitting the code into
 scripts is in no way required. You can put your whole script in a single block and code. 
 
 #### Autocompletion
-
-![Autocompletion](/transformations/autocompletion.png)
 
 To improve code editing, we support autocompletion in the editor.
 
@@ -264,7 +271,7 @@ When triggered
 
 - after typing `"`, it will suggest available tables.
 - after typing `{{`, it will suggest available variables.
-- in other cases, it will suggest everything (see the screenshot above).
+- in other cases, it will suggest everything: reserved words, tables and variables.
 
 ## Read-Only Input Mapping
 

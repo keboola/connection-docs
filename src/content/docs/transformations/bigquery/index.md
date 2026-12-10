@@ -1,6 +1,6 @@
 ---
 title: Google BigQuery Transformation
-lastUpdated: 2026-11-12
+lastUpdated: 2026-11-30
 description: 'Run SQL transformations in BigQuery: limits, aborting a run, best practices for data types and UDFs, and read-only input mapping.'
 slug: 'transformations/bigquery'
 ---
@@ -42,8 +42,6 @@ contains one or more records with the `RESULT` column equal to the value `'faile
 The transformation engine checks `ABORT_TRANSFORMATION` after each successfully executed query and returns the variable's value
 as a user error, `Transformation aborted: Integrity check failed.` in this case.
 
-![Screenshot - Transformation aborted](/transformations/bigquery/abort.png)
-
 ## Example
 To create a simple BigQuery transformation, follow these steps:
 
@@ -59,7 +57,7 @@ SELECT `first`, CAST(`second` AS INT64) * 42 AS `larger_second`
 FROM `source`;
 ```
 
-![Screenshot - Sample Transformation](/transformations/bigquery/sample-transformation.png)
+<!-- VERIFY(Nikita): this example has no picture. The screenshot project (2026-11-30) has no BigQuery backend, so the ringed still of Add Table Input in a BigQuery transformation could not be shot; the 2024 screenshot (old New Table Input label, a person's name in Versions) was removed. -->
 
 You can organize the script into [blocks](/transformations/#writing-scripts).
 

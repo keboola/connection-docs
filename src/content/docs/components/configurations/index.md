@@ -1,6 +1,6 @@
 ---
 title: Create and manage configurations
-lastUpdated: 2026-12-03
+lastUpdated: 2026-12-09
 slug: 'components/configurations'
 sidebar:
   label: Configurations
@@ -15,36 +15,30 @@ To use a [component](/components/), you create a configuration of it and run it.
 
 **Goal:** add a component to your project and set its parameters.
 
-1. Select **Components** from the top navigation.
+1. In the sidebar, click **Components**.
 
-   ![Screenshot - Create Configuration](/components/configuration-1.png)
+   ![Screenshot - Components in the sidebar](/components/configurations-components.png)
 
-2. The following page lists the project's current configurations (e.g., data source connectors). To create a new configuration of a new component,
+2. The **Components** page lists the project's current configurations (e.g., data source connectors). To create a configuration of a new component,
    click **Add Component**.
 
-   ![Screenshot - Extractors List](/components/configuration-2.png)
+   ![Screenshot - Add Component on the Components page](/components/configurations-add-component.png)
 
-3. Use the search field to find the component you want to use (the Currency Rates data source connector in this case) and then click the component tile to add it:
+3. The **Add New Component** page lists the components as cards. Find the component you want to use (the Google Sheets data source connector, for example; type its name into **Search Component** at the top of the filter panel) and click **Create Configuration** on its card. A component with no configuration in the project shows **Add Component** there instead; it opens a dialog with the component's description and a **Connect to my data** button.
 
-   ![Screenshot - Search Component](/components/configuration-3.png)
+   ![Screenshot - Create Configuration on a component card](/components/configurations-create-configuration.png)
 
-4. The following page describes what the component does in detail and allows you to create a new configuration using the **New Configuration** button.
+   <!-- Checked 2026-12-09: in the screenshot project, Add New Component has a Search Component box above the Types filter and a Most Popular sort; Add Component on a card opens a dialog (type, author, description, license note) with Connect to my data; Create Configuration opens a dialog with Name, Description (optional), Folder (optional) and a Create Configuration button. -->
 
-   ![Screenshot - Component Detail](/components/configuration-4.png)
+4. In the dialog, enter a name for the configuration. The name is unimportant if a component has a single configuration in your project. However, the names should meaningfully distinguish one configuration from another for components with multiple configurations (e.g., configured with different credentials). Then click **Create Configuration**.
 
-5. In the dialog, enter a name for the configuration. The name is unimportant if a component has a single configuration in your project. However, the names should meaningfully distinguish one configuration from another for components with multiple configurations (e.g., configured with different credentials). Then click **Create Configuration**.
-
-   ![Screenshot - Create Configuration](/components/configuration-5.png)
-
-6. The next page shows a form for configuring the component, this varies heavily between different components.
+5. The next page shows a form for configuring the component, this varies heavily between different components.
    Component configuration can range from trivial (as in the [Currency Rates data source connector](/components/extractors/other/currency-rates/)) to very complex ones
-   (e.g., [Google Ads data source connector](/components/extractors/marketing-sales/google-ads/)). The configuration complexity badge shown in the component list gives you a rough idea of what to expect.
+   (e.g., [Google Ads data source connector](/components/extractors/marketing-sales/google-ads/)).
 
-   ![Screenshot - Set Parameters](/components/configuration-6.png)
+6. Set the parameters and **Save** them.
 
-7. Set the parameters and **Save** them.
-
-<!-- Checked 2026-11-20 in the UI of project 264: clicking the configuration name in the header opens the inline field Configuration name with Save and Cancel. TODO(human-review, Nikita): screenshots configuration-1.png and configuration-2.png show the older UI and need replacing. -->
+<!-- Checked 2026-11-20 in the UI of the screenshot project: clicking the configuration name in the header opens the inline field Configuration name with Save and Cancel. Checked 2026-11-30 in the UI of the screenshot project: Components is in the left sidebar, and the Components page has Add Component at the top right. -->
 
 **Result:** the configuration is saved, and you can run the component.
 
@@ -52,9 +46,9 @@ To use a [component](/components/), you create a configuration of it and run it.
 
 **Goal:** run the component with the parameters you saved.
 
-1. Open the saved configuration and click the **Run Component** button:
+1. Open the saved configuration and click **Run Component** in its right-hand panel.
 
-   ![Screenshot - Run Configuration](/components/configuration-7.png)
+   ![Screenshot - Run Component in the right-hand panel](/components/configurations-run.png)
 
    <!-- Checked 2026-11-20: the configuration page's run button is Run Component (getting-started/load/05-run.png); debug mode's label is tracked on the Debug mode page. -->
 
@@ -75,18 +69,13 @@ To use a [component](/components/), you create a configuration of it and run it.
 
 After configuring the component, it is a good practice to describe what it does.
 
-1. Open the configuration. While it has no description, the **Description** box offers two links:
-
-   ![Screenshot - Add Description button](/components/description-button.png)
-
+1. Open the configuration. While it has no description, the **Description** box offers two links.
 2. Click the **Add description** link to write the description manually. You can also click the **Generate description** link to have our AI service write a suggestion for you that you can modify.
 
-   ![Screenshot - AI generated description](/components/description-generated.png)
+   ![Screenshot - Add description in the Description box](/components/configurations-description.png)
 
 3. You can also change the configuration's name and description at any time. To rename it, click the configuration name in the header, edit it in the **Configuration name** field and click **Save**.
    The configuration description supports rich text formatting using [Markdown](https://www.markdownguide.org/cheat-sheet/).
-
-   ![Screenshot - Configuration Name and Description](/components/configuration-13.png)
 
 :::caution
 Note that the configuration will be sent to the Microsoft Azure OpenAI service when using the [AI service](/overview/#ai-assistance). Even though the contents are not used to train the model, as a best practice,
@@ -112,6 +101,8 @@ in the history of **versions**.
    - compare any two successive versions.
    - roll back to an older version.
 
+   ![Screenshot - Versions tab of a configuration](/components/configurations-versions-tab.png)
+
 **Result:** you see every recorded change. The version list is unlimited. Configuration versions are also created when the configurations are manipulated
 programmatically using [the API](/overview/api/). In other words, all configuration modifications are recorded.
 
@@ -124,13 +115,11 @@ The [Component Configurations API](/storage/api/configurations/) page explains h
 
 **Goal:** see what changed between two versions of a configuration.
 
-1. You can compare adjacent versions by clicking the *compare* icon:
+1. On the **Versions** tab, click **Compare with previous** (the arrows icon) in a version's row to compare it with the version before it.
 
-   ![Screenshot - Version List](/components/configuration-8.png)
+   ![Screenshot - Compare with previous in a version row](/components/configurations-compare.png)
 
-2. Read the differences in the dialog:
-
-   ![Screenshot - Version Differences](/components/configuration-9.png)
+2. Read the differences in the dialog.
 
 **Result:** the differences between the raw JSON configurations are displayed when you compare the two versions.
 
@@ -142,13 +131,11 @@ If you need to return to an older version of the configuration, you can also rol
 Rolling back a configuration version means that a new configuration version is created (and marked as active)
 with the contents of the selected version. A rollback is, therefore, quite a safe operation.
 
-1. Click the *rollback* icon next to the version you want to return to:
+1. On the **Versions** tab, click **Restore this version** in the row of the version you want to return to.
 
-   ![Screenshot - Version List](/components/configuration-18.png)
+   ![Screenshot - Restore this version in a version row](/components/configurations-restore-version.png)
 
-2. Confirm the rollback and see the result:
-
-   ![Screenshot - Configuration Rollback](/components/configuration-10.png)
+2. Confirm the rollback.
 
 **Result:** when you roll back a configuration, a new version is created. This means you never lose any version of
 a configuration, and there is always an option to get back to it.
@@ -163,13 +150,11 @@ creates new row versions that show the time of the rollback and the user or toke
 
 1. On the **Versions** tab, click the **Copy to new configuration** icon at the end of a version's row to create a **copy of the configuration** from that version. To copy the current version, you can also click **Copy configuration** in the right-hand panel of the configuration.
 
-   ![Screenshot - Configuration Copy](/components/configuration-11.png)
+   ![Screenshot - Copy to new configuration in a version row](/components/configurations-copy-version.png)
 
-2. In the **Version Copy** dialog, set **New configuration name** and optionally a **Folder**, then click **Copy configuration**:
+2. In the **Version Copy** dialog, set **New configuration name** and optionally a **Folder**, then click **Copy configuration**.
 
-   ![Screenshot - Configuration Create Copy](/components/configuration-12.png)
-
-   <!-- Checked 2026-11-20 in the UI of project 264: the Versions row icon Copy to new configuration opens the dialog Version Copy with New configuration name and Folder (optional), confirmed by Copy configuration. The row also has Show raw configuration, Compare with previous and Restore this version. -->
+   <!-- Checked 2026-11-20 in the UI of the screenshot project: the Versions row icon Copy to new configuration opens the dialog Version Copy with New configuration name and Folder (optional), confirmed by Copy configuration. The row also has Show raw configuration, Compare with previous and Restore this version. -->
 
 **Result:** the copy of the configuration is created as a new isolated configuration—i.e., there is no link
 between the original configuration and the copy, and changes to one have no effect on the other.
@@ -180,34 +165,29 @@ either of them without affecting the other one.
 
 **Goal:** move a configuration to Trash, and bring it back or remove it for good.
 
-1. To delete and move a configuration to Trash, click the *bin* icon in the configuration list
-   or the **Move to Trash** button in the configuration detail.
+1. To delete a configuration (move it to Trash), open it and click **Delete configuration** in its right-hand panel. In the configuration list, the row's **More actions** (⋮) menu has the same **Delete configuration** item.
 
-   ![Screenshot - Delete](/components/configuration-19.png)
+   ![Screenshot - Delete configuration in the right-hand panel](/components/configurations-delete.png)
+
+   <!-- Checked 2026-12-09: in the screenshot project, the More actions menu of a configuration row lists Run component, Copy configuration, Add description, Move configuration and Delete configuration. -->
 
    Each configuration moved to Trash acts as deleted: it is removed from flows, cannot be run, and is not displayed.
 
 2. You can undo the delete operation immediately, or you can restore the configuration from Trash: in the sidebar, click **Trash**. The **Recently Deleted** page opens, with the filters **All** and **Created by me**.
 
-   ![Screenshot - Configuration Trash](/components/configuration-20.png)
+   ![Screenshot - Trash in the sidebar](/components/configurations-trash.png)
 
 3. In a configuration's row, click **Restore Configuration** to restore it, or **Delete Forever** to remove it permanently (confirm with **Delete**). To act on several at once, select them and use **Restore** or **Delete Forever** in the bulk bar; **Empty Trash** (top right) removes everything. Once deleted from Trash, no configuration can be recovered.
    If your Trash is filled with many configurations and you want to quickly find the one you need to restore or permanently remove,
    use the filter and search options in the upper part of the page.
 
-   ![Screenshot - Configuration Restore](/components/configuration-21.png)
+   <!-- Checked 2026-11-20 in the UI of the screenshot project: the sidebar item Trash opens Recently Deleted (filters All and Created by me, button Empty Trash); rows have Restore Configuration and Delete Forever, the bulk bar has Restore and Delete Forever, and the Delete Forever dialog has Cancel and Delete. -->
 
-   <!-- Checked 2026-11-20 in the UI of project 264: the sidebar item Trash opens Recently Deleted (filters All and Created by me, button Empty Trash); rows have Restore Configuration and Delete Forever, the bulk bar has Restore and Delete Forever, and the Delete Forever dialog has Cancel and Delete. -->
+**Result:** restoring a configuration creates a new version of it, so its versions keep the complete history.
 
-**Result:** when you restore a configuration, its new version is created. Therefore, you can see the complete history in the configuration versions:
+Deleted conditional flows can be restored from Trash like any other configuration. Legacy flows are listed in Trash in their own **Flow** section, but they cannot be restored: **Restore Configuration** is disabled there, because legacy flows can no longer be created in the project, and the section's bulk bar offers only **Delete Forever**.
 
-![Screenshot - Configuration History](/components/configuration-22.png)
-
-Deleted conditional flows can be restored from Trash like any other configuration. Legacy flows are listed in Trash in their own **Flow** section, but they cannot be restored: **Restore Configuration** is disabled there, because legacy flows can no longer be created in the project, and the section's bulk bar offers only **Delete Forever**. The screenshot below, from 2019, shows the older Trash:
-
-![Screenshot - Orchestration in Trash](/components/configuration-23.png)
-
-<!-- Checked 2026-11-20: live in project 264, a keboola.flow configuration deleted with the API was listed in Trash and restored with the API. In the UI of project 264, the legacy Flow section of Trash has Restore Configuration disabled, with the tooltip "Legacy Flows can no longer be created in this project, so a deleted one cannot be restored.", and its bulk bar has only Delete Forever. TODO(human-review, Nikita): the screenshot is from 2019 and needs replacing. -->
+<!-- Checked 2026-11-20: live in the screenshot project, a keboola.flow configuration deleted with the API was listed in Trash and restored with the API. In the UI of the screenshot project, the legacy Flow section of Trash has Restore Configuration disabled, with the tooltip "Legacy Flows can no longer be created in this project, so a deleted one cannot be restored.", and its bulk bar has only Delete Forever. -->
 
 ---
 

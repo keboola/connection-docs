@@ -1,13 +1,12 @@
 ---
 title: ČEPS
-lastUpdated: 2026-11-27
+lastUpdated: 2026-11-30
 slug: 'components/extractors/other/ceps'
 description: 'Extract public Czech electricity transmission data from the ČEPS API for a date range, picking endpoints and granularity; each endpoint loads its own table.'
 ---
 
 import { Tabs, TabItem } from '@astrojs/starlight/components';
 import Prereqs from '../../../../../../components/Prereqs.astro';
-
 
 
 ČEPS, a.s. is a company providing operation of the electricity transmission system in the Czech Republic
@@ -26,7 +25,9 @@ itself can be found on the [Ceps Data Website](https://www.ceps.cz/cs/data).
 [Create a new configuration](/components/configurations/#create-a-configuration) of the **ČEPS** data source connector.
 Specify the date from and date to which you want to extract data. You can use either an exact date in YYYY-MM-DD format,
 or you can set a relative date e.g. 1 month ago, 5 days ago, yesterday, now. Then set the endpoints and granularity 
-of those endpoints that you want to fetch. 
+of those endpoints that you want to fetch. To add an endpoint, click **Add Endpoint**.
+
+![Screenshot - A ČEPS configuration with Add Endpoint marked](/components/extractors/other/ceps/ceps-add-endpoint.png)
 
 By default, all endpoints and their highest granularity are set. For more information on 
 granularity look into the [Ceps Data Website](https://www.ceps.cz/cs/data) where all is explained and visualized.
@@ -63,6 +64,4 @@ Replace `123456789` with your configuration ID: `status` shows whether the job s
 </TabItem>
 </Tabs>
 
-
-![Screenshot - Incremental fetching](/components/extractors/other/ceps/ceps_config.png)
 
