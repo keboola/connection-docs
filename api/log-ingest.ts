@@ -12,7 +12,7 @@
  * anything but a redirect, for
  *   - pages (a path ending in `/`, without an extension, or `.html`),
  *   - the Markdown twins (`/<slug>/index.md`, see src/integrations/page-markdown.mjs),
- *   - `/llms.txt` and `/llms-full.txt`,
+ *   - `/llms.txt`, `/llms-full.txt` and the per-section `/<section>/llms-full.txt`,
  *   - `/robots.txt` (kind `robots`): browsers never fetch it on their own, so a
  *     visitor that does is a crawler or a script, whatever its user agent says,
  * plus one record of kind `assets` per visitor (hashed IP and user agent) per
@@ -121,10 +121,12 @@ export interface TrafficRecord {
 
 /** Is this a request we count, and as what? Expects a path without the query. */
 export function classifyPath(path: string): RequestKind | null {
-  if (path === '/llms.txt' || path === '/llms-full.txt') return 'llms';
   if (path === '/robots.txt') return 'robots';
   if (/^\/_astro\/[^/]+\.(?:js|css)$/.test(path)) return 'assets';
   if (/^\/(?:api|_astro|_vercel|pagefind)(?:\/|$)/.test(path)) return null;
+  // the site-wide llms.txt and llms-full.txt, and one llms-full.txt per top-level section
+  // (page-markdown.mjs); a section has no llms.txt of its own, so /<section>/llms.txt is a 404
+  if (/^\/(?:llms(?:-full)?|[^/]+\/llms-full)\.txt$/.test(path)) return 'llms';
   if (path.endsWith('.md')) return 'markdown';
   const last = path.slice(path.lastIndexOf('/') + 1);
   if (last === '' || !last.includes('.') || last.endsWith('.html')) return 'page';
