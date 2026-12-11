@@ -94,7 +94,7 @@ Column names are matched exactly, including case.
 
 In schema version 1.3.0 of `rls-policy`, the range operators `gt`, `gte`, `lt` and `lte` require a `type`: `number`, `date` or `text`. New policies are created in 1.3.0. The version of an existing policy is in its `meta.schemaVersion`. `eq`, `ne`, `in` and `not_in` do not take a `type` and compare as before.
 
-[kbagent](/cli/getting-started/) writes range conditions with `type` and `format` from version 1.5.0. Older versions refuse a condition with a `type` (`unexpected keys ['type']`). Because new policies are created in 1.3.0, an older kbagent cannot create a policy with a range condition. Update kbagent, or use the policy editor, Kai or the API.
+[kbagent](/cli/getting-started/) writes range conditions with `type` and `format` from version 1.5.0. Older versions refuse a condition with a `type` (`unexpected keys ['type']`). Because new policies are created in 1.3.0, an older kbagent cannot create a policy with a range condition. It also cannot change a policy that has a typed range condition, not even only its `default`, because it checks the stored rules again on every update. Update kbagent, or use the policy editor, Kai or the API.
 <!-- VERIFY(Miroslav): 1.5.0 is a placeholder; set it to the first keboola/cli release that accepts type and format on range conditions. -->
 
 ```json
@@ -103,9 +103,11 @@ In schema version 1.3.0 of `rls-policy`, the range operators `gt`, `gte`, `lt` a
 
 | `type` | Compares as | `value` |
 |---|---|---|
-| `number` | Decimals with up to 38 digits, 9 of them after the decimal point. `2.5` stays 2.5; it is not rounded. | A JSON number or a string with a number, for example `2` or `"2.5"` |
+| `number` | Decimals with up to 38 digits, 9 of them after the decimal point. `2.5` stays 2.5; it is not rounded. | A JSON number, or a string of plain digits with an optional minus sign and decimal point, for example `2` or `"2.5"` |
 | `date` | Dates, or points in time with `ISO8601`. The cell and the `value` are both read with the condition's `format`. | A string in the same format as the cells |
 | `text` | Strings, character by character, so `"10"` is less than `"2"`. Use it for codes or names where alphabetical order is what you want. | A string, or `{"$identity": "email"}` |
+
+A number string such as `"1e3"`, `"+2"`, `".5"` or `"2,5"` is refused when the policy is saved.
 
 `text` is the only type that accepts `{"$identity": "email"}` as the value of a range condition.
 
@@ -145,7 +147,7 @@ Write the `value` in the same format as the cells. With `MM/DD/YYYY`, `"01/05/20
 #### Values that cannot be read as the type
 
 - A **cell** that cannot be read as the condition's type, such as an empty string `''`, `n/a` or a date in another format, does not match. The row is hidden for that condition, and the query does not fail.
-- A policy **`value`** that the schema can check is rejected when the policy is saved, for example text where a number is expected, or a `format` that is not in the list. A value the schema cannot check is saved, and reads of the table are then refused, like any invalid policy. Examples: a date that does not exist (`"02/30/2024"` with `MM/DD/YYYY`), a date that does not fit the `format`, or a number with more than 9 digits after the decimal point.
+- A policy **`value`** that the schema can check is rejected when the policy is saved, for example text where a number is expected, or a `format` that is not in the list. A value the schema cannot check is saved, and reads of the table are then refused, like any invalid policy. Examples: a date that does not exist (`"02/30/2024"` with `MM/DD/YYYY`), a date that does not fit the `format`, a date without zero padding (`"1/5/2024"` with `MM/DD/YYYY`; write `"01/05/2024"`), or a number with more than 9 digits after the decimal point.
 
 <!-- VERIFY(Miroslav): which values the metastore rls-policy schema rejects on save; match this list to the schema once it is merged. -->
 
@@ -157,7 +159,16 @@ If a user reports that rows with empty or malformed cells disappeared after addi
 
 #### Older schema versions
 
-In schema versions 1.0.0, 1.1.0 and 1.2.0, range operators have no `type` and compare the column as it is stored. On an untyped table, where every column is stored as text (the Keboola default), that is a text comparison: `"10" >= "2"` is false, and dates not in `YYYY-MM-DD` compare wrong. Existing policies are not migrated to 1.3.0 and keep this behavior. Changing an existing policy keeps its version. To move a policy to 1.3.0, delete it and create it again with a `type`, because new policies are created in 1.3.0. A policy that an App lists in `rlsPolicies` cannot be deleted until you remove it from the App (see `rls delete` in [Set up](/storage/row-level-security/set-up/)), and the new policy gets a new ID, so add the new ID to the App's `rlsPolicies` and redeploy. Until the new policy exists, the table is read under its remaining policies: with none, it is refused for an administrator and empty for an App user, and with only a column policy, the readers it names see all rows.
+In schema versions 1.0.0, 1.1.0 and 1.2.0, range operators have no `type` and compare the column as it is stored. On an untyped table, where every column is stored as text (the Keboola default), that is a text comparison: `"10" >= "2"` is false, and dates not in `YYYY-MM-DD` compare wrong. Existing policies are not migrated to 1.3.0 and keep this behavior. Changing an existing policy keeps its version.
+
+To move a policy to 1.3.0, create a new policy with a `type` next to the old one, and remove the old one only after that. New policies are created in 1.3.0. Several policies on one table combine with AND, so while both exist, readers see only the rows that both allow, never more than before.
+
+1. Create the new policy with the [Metastore API](/storage/row-level-security/set-up/#create-a-policy-with-the-api), with the same `table` and a `name` other than the table ID, for example `in.c-crm.orders-v2`. The policy editor and kbagent name a policy after its table, and a project can have only one object with a given name, so they cannot create a second policy for the table.
+2. If an App lists the old policy in `rlsPolicies`, add the ID of the new policy to the list and redeploy the App.
+3. Remove the old ID from `rlsPolicies`, redeploy the App and archive its older deployments, because each deployment keeps its own binding.
+4. Delete the old policy (see `rls delete` in [Set up](/storage/row-level-security/set-up/)).
+
+Do not delete the old policy first. Until the new policy exists, the table is read under its remaining policies: with none, it is refused for an administrator and empty for an App user, and with only a column policy, the readers it names see all rows.
 
 ### Values that come from the reader
 

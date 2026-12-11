@@ -128,7 +128,7 @@ Ask the assistant to run the dry run and show it to you before it writes. Comman
 
 Policies are objects of the Keboola Metastore, so you can create them with `curl` and an administrator's Storage token. The Metastore address is the address of your stack with `connection.` replaced by `metastore.`, for example `https://metastore.<stack>.keboola.com`. Authenticate with the project administrator's Storage token in the `X-StorageApi-Token` header.
 
-The `name` of the object is the table ID, and a project can have one policy of each kind per table. The `rules` and `default` in `data` are the ones from the [examples in the policy reference](/storage/row-level-security/policy-reference/#examples).
+The `name` of the object is the table ID. The policy editor and kbagent name every policy this way, so with them a project has one policy of each kind per table. The `rules` and `default` in `data` are the ones from the [examples in the policy reference](/storage/row-level-security/policy-reference/#examples).
 
 ```bash
 curl -sS -X POST "https://metastore.<stack>.keboola.com/api/v1/repository/rls-policy" \
@@ -158,7 +158,7 @@ curl -sS "https://metastore.<stack>.keboola.com/api/v1/repository/rls-policy" \
   -H "X-StorageApi-Token: $KBC_STORAGE_TOKEN"
 ```
 
-A rule that selects by email is rejected by the schema validation (HTTP `422`), and a second policy of the same kind for the same table is rejected as a duplicate (HTTP `409`).
+A rule that selects by email is rejected by the schema validation (HTTP `422`), and a second object with the same `name` is rejected (HTTP `409`). To have two policies on one table, for example while [moving a policy to 1.3.0](/storage/row-level-security/policy-reference/#older-schema-versions), give the second one another `name`.
 
 `"branch": "main"` is a fixed value: kbagent sends it with every policy it creates, and it is not a branch ID. `$KBC_STORAGE_TOKEN` is the token named in [Before you start](#before-you-start). A created policy returns HTTP `201` with `{"data": {"type": "rls-policy", "id": "<policy-id>", "attributes": {…}, "meta": {…}}}`. `data.id` is the ID a Data App lists in `rlsPolicies` or `clsPolicies`.
 
