@@ -83,7 +83,7 @@ Before you start:
 After the move:
 
 - The Keboola-managed repository is deleted, and its tokens stop working at once. Update everything that points to it (local clones, CI, scripts) to use your repository.
-- **Kai.** The Kai builder, live preview and drafts work only with a Keboola-managed repository, or with a GitHub repository that uses [organization authentication](/management/organization/#connect-github). An app on any other repository loses them.
+- **Kai.** The Kai builder, live preview and drafts work only with a Keboola-managed repository, or with a repository on `github.com` that uses [organization authentication](/management/organization/#connect-github) and is deployed from `main`. An app on any other repository loses them.
 - **Changes.** Push to the branch you set, then **Redeploy**, as in [Ship a code change](#ship-a-code-change).
 - **Don't edit the configuration by hand.** See [Change the repository, branch or sign-in](#change-the-repository-branch-or-sign-in).
 
