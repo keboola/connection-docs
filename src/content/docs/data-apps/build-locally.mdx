@@ -47,7 +47,7 @@ To build inside Keboola instead, [Kai](/data-apps/getting-started/) does the sam
   </li>
   <li slot="group">
     <strong>By hand:</strong> your local development tools. From a terminal, you also need
-    kbagent, connected as above, and admin rights in the project for the push token; for your own
+    kbagent, connected as above, and admin rights in the project for the push token and `git-change`; for your own
     repository, a Git account where you host it.
   </li>
 </Prereqs>
@@ -214,7 +214,7 @@ To add the skill to an agent by hand, download it below. The download is a copy 
 
 <a class="skill-download-btn" href="/data-apps/keboola-dataapp-development-skill.zip" download="keboola-dataapp-development-skill.zip">⬇ Download the app-building skill (with templates)</a>
 
-{/* The zip is a snapshot of keboola/ai-kit commit e2f666a, folder plugins/dataapp-developer/skills/dataapp-development (built 2026-12-03). VERIFY(Michal Ševčík): whether the UI's Download Skill serves the whole folder or only SKILL.md. */}
+{/* The zip is a snapshot of keboola/ai-kit commit be96ae1 (keboola/ai-kit#194, merged), folder plugins/dataapp-developer/skills/dataapp-development (built 2026-12-11). VERIFY(Michal Ševčík): whether the UI's Download Skill serves the whole folder or only SKILL.md. */}
 
 ![The Create Python / JS App dialog, with a "Build Apps faster with AI" panel offering Download Skill and View on GitHub](/data-apps/python-js-ai-skill.png)
 
@@ -272,16 +272,16 @@ kbagent creates the app with a Keboola-managed repository, and you push your cod
    kbagent data-app git-credentials-create --project <alias> --app-id <id> --type http_token --permissions readWrite --yes
    ```
 
-4. Commit your code and push it to `main`. Clearing Git's credential helper for this push makes Git ask for the token instead of sending a stored login, which fails with `Repository not found`. When it asks, use any username and the token as the password.
+4. Commit your code and push it to `main`. Clearing Git's credential helper for this push makes Git ask for the token instead of sending a stored login, which fails with `Repository not found`. When it asks, use the name of the managed repository as the username (the last part of the repository URL, without `.git`) and the token as the password.
 
    ```bash
    git -c credential.helper= push <https-url> HEAD:main
    ```
 
-5. Until [keboola/cli#765](https://github.com/keboola/cli/pull/765) ships, add the repository block to the app's configuration, or the app gets no Storage access ([why](#if-the-app-cant-read-storage)):
+5. Until [keboola/cli#765](https://github.com/keboola/cli/pull/765) ships, the app's configuration lacks its repository block, and the app gets no Storage access ([why](#if-the-app-cant-read-storage)). Put the managed repository back with the repository change, not by editing the configuration:
 
    ```bash
-   kbagent config update --project <alias> --component-id keboola.data-apps --config-id <config-id> --merge --configuration '{"parameters":{"dataApp":{"git":{"repository":"<https-url>","branch":"main","private":true}}}}'
+   kbagent data-app git-change --project <alias> --app-id <id> --managed --git-branch main
    ```
 
 6. Deploy, then print the app's URL:
@@ -324,7 +324,7 @@ Apps read Keboola data through Input Mapping, the Storage API, or Storage Access
 
 Until [keboola/cli#765](https://github.com/keboola/cli/pull/765) ships (still the case in kbagent 0.95.0), an app created with `--use-managed-git-repo` gets no workspace, however often you redeploy it with kbagent. It runs, but its code finds no `WORKSPACE_ID`. An app built from the plugin's Node.js template logs `Missing env vars: WORKSPACE_ID (or KBC_WORKSPACE_MANIFEST_PATH)`. Checking `runtime.workspace.enabled` in the configuration doesn't catch it, because that flag is already on.
 
-The app's configuration is missing its repository block. The prompt above asks the agent to check that the app loads its data, so it should notice and add the block; kbagent's rules make it ask you to confirm that change first. If it doesn't notice, ask it to. By hand, it's step 5 of [From a terminal](#from-a-terminal), followed by another `kbagent data-app deploy`. If you no longer have the config ID from `create`, `kbagent --json data-app detail --project <alias> --app-id <id>` shows it as `config_id`. After the fix ships, `deploy` adds the block itself.
+The app's configuration is missing its repository block. The prompt above asks the agent to check that the app loads its data, so it should notice and add the block; kbagent's rules make it ask you to confirm that change first. If it doesn't notice, ask it to. By hand, it's step 5 of [From a terminal](#from-a-terminal), followed by another `kbagent data-app deploy`. Don't add the block by editing the configuration. After the fix ships, `deploy` adds the block itself.
 
 If the app still reads no data, or you didn't create it with kbagent, Storage Access may be off for the app or the project. [Troubleshooting](/data-apps/troubleshooting/) has the fix.
 
@@ -334,7 +334,7 @@ If the app still reads no data, or you didn't create it with kbagent, Storage Ac
 
 ## Change the app later
 
-If an agent built the app, ask it for the change. It pushes to the same repository and deploys again, and the app restarts on each deploy. To edit the code in a Keboola-managed repository yourself, clone it from `kbagent data-app git-repo` with a fresh token from `git-credentials-create`, clearing Git's credential helper as in steps 3 and 4 of [From a terminal](#from-a-terminal): `git -c credential.helper= clone <https-url>`. With your own repository, push to the connected branch and **Redeploy**, as in [Sync to your project](#sync-to-your-project).
+If an agent built the app, ask it for the change. It pushes to the same repository and deploys again, and the app restarts on each deploy. To edit the code in a Keboola-managed repository yourself, clone it from `kbagent data-app git-repo` with a fresh token from `git-credentials-create`, clearing Git's credential helper as in steps 3 and 4 of [From a terminal](#from-a-terminal): `git -c credential.helper= clone <https-url>`. With your own repository, push to the connected branch and **Redeploy**, as in [Sync to your project](#sync-to-your-project). To move an app from the managed repository to your own, see [Move the app to your own repository](/data-apps/operate/#move-the-app-to-your-own-repository).
 
 Stopping and waking the app, secrets, settings and deleting are in [Operate and update an app](/data-apps/operate/). kbagent's `data-app` commands don't cover drafts or copying an app, and `kbagent data-app deploy --config-version` runs an older configuration for one deploy without restoring it. Drafts, copying and a real [rollback](/data-apps/operate/#see-what-changed-and-go-back) happen in the Keboola UI.
 
