@@ -60,16 +60,16 @@ Before you start:
    kbagent data-app git-credentials-create --project <alias> --app-id <id> --type http_token --permissions readOnly --yes
    ```
 
-2. Clone the managed repository with all its branches and tags, then push them to your repository. Use the name of the managed repository as the username, for example `app-7329024-6b16995fe2bb2`. It is the last part of the repository URL, without `.git`. When Git asks for a password, enter the token. Don't put the token in the URL or the command. Don't use `--mirror` to push: it deletes branches in your repository, and it pushes hidden refs that GitHub refuses.
+2. Clone the managed repository with all its branches and tags, then push them to your repository. Use the name of the managed repository as the username, for example `app-7329024-6b16995fe2bb2`. It is the last part of the repository URL, without `.git`. When Git asks for a password, enter the token. Don't put the token in the URL or the command. Clear Git's credential helper for the clone, so that Git asks for the token instead of sending a stored login. Don't use `--mirror` to push: it deletes branches in your repository, and it pushes hidden refs that GitHub refuses.
 
    ```bash
-   git clone --mirror https://<repository-name>@<managed-host>/<path>.git app-mirror && \
+   git -c credential.helper= clone --mirror https://<repository-name>@<managed-host>/<path>.git app-mirror && \
    cd app-mirror && \
    git push <your-repository-url> --all && \
    git push <your-repository-url> --tags
    ```
 
-   If Git doesn't ask for the password, it uses an old saved one. Run the push again and type the new password.
+   If Git doesn't ask for the token, it uses an old saved one. Run the clone again with the helper cleared. The pushes to your repository use your own sign-in.
 
 3. Change the app's repository with `kbagent data-app git-change`. Keboola checks that it can read the repository and the branch before it saves anything.
 
@@ -99,16 +99,16 @@ kbagent data-app git-change --project <alias> --app-id <id> --git-repo <reposito
 
 For a token, pass `--git-username` and one of `--git-pat-env`, `--git-pat-file` or `--git-pat-stdin` instead of `--git-auth`; for an SSH key, `--git-ssh-key-file` or `--git-ssh-key-stdin`. `--dry-run` shows the change without saving it. A change takes effect at the next deploy.
 
-To move an app from your own repository back to a Keboola-managed one, run `kbagent data-app git-change --managed` instead of `--git-repo`. Keboola creates a new, empty managed repository. It doesn't copy your code, and the app keeps its branch name. The running app keeps running until you deploy. After the switch, get the clone URL with `kbagent data-app git-repo` and a read and write token with `kbagent data-app git-credentials-create --type http_token --permissions readWrite --yes`. The token is shown once. Use the name of the managed repository as the username. Copy the code into the new repository. When Git asks for a password, enter the token. Don't put the token in the URL or the command, and don't use `--mirror` to push:
+To move an app from your own repository back to a Keboola-managed one, run `kbagent data-app git-change --managed` instead of `--git-repo`. Keboola creates a new, empty managed repository. It doesn't copy your code, and the app keeps its branch name. The running app keeps running until you deploy. After the switch, get the clone URL with `kbagent data-app git-repo` and a read and write token with `kbagent data-app git-credentials-create --type http_token --permissions readWrite --yes`. The token is shown once. Use the name of the managed repository as the username. Copy the code into the new repository. When Git asks for a password, enter the token. Don't put the token in the URL or the command. Clear Git's credential helper for the push, so that Git asks for the token instead of sending a stored login. Don't use `--mirror` to push:
 
 ```bash
 git clone --mirror <your-repository-url> app-mirror && \
 cd app-mirror && \
-git push https://<repository-name>@<managed-host>/<path>.git --all && \
-git push https://<repository-name>@<managed-host>/<path>.git --tags
+git -c credential.helper= push https://<repository-name>@<managed-host>/<path>.git --all && \
+git -c credential.helper= push https://<repository-name>@<managed-host>/<path>.git --tags
 ```
 
-If Git doesn't ask for the password, it uses an old saved one. Run the push again and type the new password.
+If Git doesn't ask for the token, it uses an old saved one. Run the push again with the helper cleared.
 
 You can deploy once the app's branch is in the managed repository.
 
