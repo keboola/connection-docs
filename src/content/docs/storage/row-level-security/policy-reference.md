@@ -94,6 +94,9 @@ Column names are matched exactly, including case.
 
 In schema version 1.3.0 of `rls-policy`, the range operators `gt`, `gte`, `lt` and `lte` require a `type`: `number`, `date` or `text`. New policies are created in 1.3.0. The version of an existing policy is in its `meta.schemaVersion`. `eq`, `ne`, `in` and `not_in` do not take a `type` and compare as before.
 
+[kbagent](/cli/getting-started/) writes range conditions with `type` and `format` from version 1.5.0. Older versions refuse a condition with a `type` (`unexpected keys ['type']`). Because new policies are created in 1.3.0, an older kbagent cannot create a policy with a range condition. Update kbagent, or use the policy editor, Kai or the API.
+<!-- VERIFY(Miroslav): 1.5.0 is a placeholder; set it to the first keboola/cli release that accepts type and format on range conditions. -->
+
 ```json
 {"column": "injured", "op": "gte", "type": "number", "value": 2}
 ```
