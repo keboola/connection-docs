@@ -2,7 +2,7 @@
 title: Policy Reference
 lastUpdated: 2026-11-24
 slug: 'storage/row-level-security/policy-reference'
-description: 'The format of row-level and column-level security policies: rule selectors, the condition language, how rules and policies combine, scope, and examples.'
+description: 'The format of row-level and column-level security policies: rule selectors, the condition language with typed range conditions, how rules and policies combine, scope, and examples.'
 ---
 
 This page describes the policies behind [row-level and column-level security](/storage/row-level-security/): what a policy contains and how a rule selects its readers. To create one in the Keboola UI, with the Keboola CLI or the API, follow [Set up row-level and column-level security](/storage/row-level-security/set-up/#3-write-the-policies).
@@ -59,7 +59,7 @@ A condition is a filter on the rows of the table. It is built from the following
 {"column": "status", "op": "eq", "value": "active"}
 ```
 
-Comparison operators are `eq`, `ne`, `gt`, `gte`, `lt` and `lte`, with a string, number or boolean `value`. On a column stored as text, which is the default for Keboola tables, `gt`, `gte`, `lt` and `lte` compare the values as text, so a numeric range, or a range on dates that are not in ISO format (`YYYY-MM-DD`), can return the wrong rows: see [Limitations](/storage/row-level-security/#limitations).
+Comparison operators are `eq`, `ne`, `gt`, `gte`, `lt` and `lte`, with a string, number or boolean `value`. The range operators `gt`, `gte`, `lt` and `lte` also take a `type` that says how to compare the values: see [Range conditions and types](#range-conditions-and-types).
 
 ```json
 {"column": "region", "op": "in", "values": ["EU", "US"]}
@@ -71,7 +71,7 @@ Membership operators are `in` and `not_in`.
 {"column": "deleted_at", "op": "is_null"}
 ```
 
-`is_null` and `is_not_null` are the only way to match an empty value. A `null` value in a comparison is rejected.
+`is_null` and `is_not_null` match NULL, which only a column of a typed table can hold. On an untyped table (the Keboola default) every column is text that cannot be NULL, and an empty cell holds an empty string: match it with `{"column": "deleted_at", "op": "eq", "value": ""}`, or `ne` for the opposite. A `null` value in a comparison is rejected.
 
 ```json
 {"and": [
@@ -89,6 +89,98 @@ Membership operators are `in` and `not_in`.
 `{"true": true}` applies no filter and `{"false": true}` matches no row. Use `{"true": true}` sparingly: it is how you give a reader every row.
 
 Column names are matched exactly, including case.
+
+### Range conditions and types
+
+In schema version 1.3.0 of `rls-policy`, the range operators `gt`, `gte`, `lt` and `lte` require a `type`: `number`, `date` or `text`. New policies are created in 1.3.0. The version of an existing policy is in its `meta.schemaVersion`. `eq`, `ne`, `in` and `not_in` do not take a `type` and compare as before.
+
+[kbagent](/cli/getting-started/) writes range conditions with `type` and `format` from version 1.5.0. Older versions refuse a condition with a `type` (`unexpected keys ['type']`). Because new policies are created in 1.3.0, an older kbagent cannot create a policy with a range condition. It also cannot change a policy that has a typed range condition, not even only its `default`, because it checks the stored rules again on every update. Update kbagent, or use the policy editor, Kai or the API.
+<!-- VERIFY(Miroslav): 1.5.0 is a placeholder; set it to the first keboola/cli release that accepts type and format on range conditions. -->
+
+```json
+{"column": "injured", "op": "gte", "type": "number", "value": 2}
+```
+
+| `type` | Compares as | `value` |
+|---|---|---|
+| `number` | Decimals with up to 38 digits, 9 of them after the decimal point. `2.5` stays 2.5; it is not rounded. | A JSON number, or a string of plain digits with an optional minus sign and decimal point, for example `2` or `"2.5"` |
+| `date` | Dates, or points in time with `ISO8601`. The cell and the `value` are both read with the condition's `format`. | A string in the same format as the cells |
+| `text` | Strings, character by character, so `"10"` is less than `"2"`. Use it for codes or names where alphabetical order is what you want. | A string, or `{"$identity": "email"}` |
+
+A number string such as `"1e3"`, `"+2"`, `".5"` or `"2,5"` is refused when the policy is saved.
+
+`text` is the only type that accepts `{"$identity": "email"}` as the value of a range condition.
+
+On a typed table the `type` works the same way: a NUMBER column compares as a number, and a DATE column is read as `YYYY-MM-DD`, so leave `format` out. For a TIMESTAMP column, use `"format": "ISO8601"`: read with the default `YYYY-MM-DD`, its values carry a time, do not match, and every row is hidden.
+
+<!-- VERIFY(Miroslav): TIMESTAMP column with type date and no format hides every row, and ISO8601 matches it, on Snowflake and BigQuery. -->
+
+#### Date formats
+
+`format` is allowed only with `"type": "date"`. Without `format`, dates are read as `YYYY-MM-DD`.
+
+| `format` | Example cell | Example `value` |
+|---|---|---|
+| `YYYY-MM-DD` (default) | `2024-01-05` | `"2024-01-05"` |
+| `MM/DD/YYYY` | `01/05/2024` | `"01/05/2024"` |
+| `DD.MM.YYYY` | `05.01.2024` | `"05.01.2024"` |
+| `ISO8601` | `2024-01-05T14:30:00+02:00` | `"2024-07-01T00:00:00Z"` |
+
+With `ISO8601`, the cells and the value compare as timestamps (points in time). A value without a time zone offset is read as UTC. A cell without an offset is read as UTC on BigQuery, and on Snowflake in the session time zone, which is UTC in Keboola workspaces.
+
+<!-- VERIFY(Miroslav): Snowflake reads an ISO8601 cell without offset in the session TIMEZONE; confirm Keboola workspaces run in UTC. -->
+
+Write the `value` in the same format as the cells. With `MM/DD/YYYY`, `"01/05/2024"` is 5 January 2024:
+
+```json
+{"column": "order_date", "op": "gte", "type": "date", "format": "MM/DD/YYYY", "value": "01/05/2024"}
+```
+
+```json
+{"column": "created_at", "op": "lt", "type": "date", "format": "ISO8601", "value": "2024-07-01T00:00:00Z"}
+```
+
+```json
+{"column": "customer_code", "op": "lt", "type": "text", "value": "M"}
+```
+
+#### Values that cannot be read as the type
+
+- With `number` and `date`, a **cell** that cannot be read as the type, such as an empty string `''`, `n/a` or a date in another format, does not match. The row is hidden for that condition, and the query does not fail.
+- With `text`, every cell can be read. An empty string sorts before any other value, so `lt` and `lte` match empty cells. To leave them out, combine the range with `ne ""` using `and`:
+
+  ```json
+  {"and": [
+    {"column": "customer_code", "op": "lt", "type": "text", "value": "M"},
+    {"column": "customer_code", "op": "ne", "value": ""}
+  ]}
+  ```
+
+- A NULL cell, which only a typed table can hold, matches no range condition of any type.
+- A policy **`value`** that the schema can check is rejected when the policy is saved, for example text where a number is expected, or a `format` that is not in the list. A value the schema cannot check is saved, and reads of the table are then refused, like any invalid policy. Examples: a date that does not exist (`"02/30/2024"` with `MM/DD/YYYY`), a date that does not fit the `format`, a date without zero padding (`"1/5/2024"` with `MM/DD/YYYY`; write `"01/05/2024"`), or a number with more than 9 digits after the decimal point.
+
+<!-- VERIFY(Miroslav): which values the metastore rls-policy schema rejects on save; match this list to the schema once it is merged. -->
+
+A range condition with `"type": "number"` or `"type": "date"` therefore never shows a row whose cell cannot be read as that type. If readers should see rows with empty cells, give those rows their own condition combined with `or`: `{"column": "...", "op": "eq", "value": ""}` on an untyped table, `is_null` on a typed table.
+
+:::agent
+If a user reports that rows with empty or malformed cells disappeared after adding a range condition (`gt`, `gte`, `lt`, `lte`) with `"type": "number"` or `"type": "date"`, this is expected: cells that cannot be read as the type never match. Suggest a separate condition for those rows combined with `or`: `eq` with `""` on an untyped table, `is_null` on a typed table. With `"type": "text"` it is the other way round: empty cells match `lt` and `lte`. If a user is surprised that rows with empty cells show up, suggest combining the range with `ne ""` using `and`. If every read of the table is refused instead, check that the condition's `value` parses as its `type` and `format`.
+:::
+
+#### Older schema versions
+
+In schema versions 1.0.0, 1.1.0 and 1.2.0, range operators have no `type` and compare the column as it is stored. On an untyped table, where every column is stored as text (the Keboola default), that is a text comparison: `"10" >= "2"` is false, and dates not in `YYYY-MM-DD` compare wrong. Existing policies are not migrated to 1.3.0 and keep this behavior. Changing an existing policy keeps its version.
+
+To move a policy to 1.3.0, create a new policy with a `type` next to the old one, and remove the old one only after that. New policies are created in 1.3.0. Several policies on one table combine with AND, so while both exist, readers see only the rows that both allow, never more than before.
+
+1. Create the new policy with the [Metastore API](/storage/row-level-security/set-up/#create-a-policy-with-the-api), with the same `table` and a `name` other than the table ID, for example `in.c-crm.orders-v2`. The policy editor and kbagent name a policy after its table, and a project can have only one object with a given name, so they cannot create a second policy for the table.
+2. If an App lists the old policy in `rlsPolicies`, or a workspace binding lists it, add the ID of the new policy next to the old one and redeploy the App or update the binding.
+3. If you did step 2, remove the old ID: from `rlsPolicies` of the App, then redeploy the App and archive its older deployments, because each deployment keeps its own binding; or from the workspace binding.
+4. Delete the old policy (see `rls delete` in [Set up](/storage/row-level-security/set-up/)). A policy that a workspace binding still lists cannot be deleted (HTTP 409).
+
+While both policies exist, `kbagent rls update` on the new policy fails with HTTP 409, because kbagent names a policy after its table and the old policy still has that name. After step 4 it works, and it renames the new policy to the table ID.
+
+Do not delete the old policy first. Until the new policy exists, the table is read under its remaining policies: with none, it is refused for an administrator and empty for an App user, and with only a column policy, the readers it names see all rows.
 
 ### Values that come from the reader
 
@@ -140,6 +232,22 @@ The group `eu-analysts` sees the rows of the region `EU`. A representative in th
     {
       "groups": ["sales-reps"],
       "condition": {"column": "owner_email", "op": "eq", "value": {"$identity": "email"}}
+    }
+  ],
+  "default": {"false": true}
+}
+```
+
+### A numeric range for a group
+
+The group `finance` sees the rows whose `amount` is at least 1000. The `type` makes the comparison numeric, so `950` is left out and `1200.50` is included. Everyone else gets no rows.
+
+```json
+{
+  "rules": [
+    {
+      "groups": ["finance"],
+      "condition": {"column": "amount", "op": "gte", "type": "number", "value": 1000}
     }
   ],
   "default": {"false": true}

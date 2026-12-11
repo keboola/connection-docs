@@ -76,7 +76,7 @@ You can write policies in four ways. They all create the same `rls-policy` and `
 To create a row policy, click **New policy** and go through three steps:
 
 1. **Table:** pick the table to protect.
-2. **Who sees which rows:** add rules. The conditions of a rule are joined by AND; presets fill in common rules.
+2. **Who sees which rows:** add rules. The conditions of a rule are joined by AND; presets fill in common rules. A range condition has a type picker (**Number**, **Date**, **Text**), and a date range also a format picker.
 3. **Apps:** pick the Data Apps the policy applies to. Saving updates the policy lists of the apps you picked; each app uses the change from its next deployment, so redeploy it.
 
 The UI creates row policies (`rls-policy`) only. Write column policies with the Keboola CLI, an AI assistant or the API. A rule with OR or nested conditions opens as raw JSON in the editor.
@@ -108,7 +108,8 @@ kbagent rls create --project my-project --table-id in.c-crm.orders \
 kbagent cls create --project my-project --table-id in.c-crm.orders --rules "$(cat cls-rules.json)" --yes
 ```
 
-The rule files are described in the [policy reference](/storage/row-level-security/policy-reference/).
+The rule files are described in the [policy reference](/storage/row-level-security/policy-reference/). A range condition (`gt`, `gte`, `lt`, `lte`) needs a [`type`](/storage/row-level-security/policy-reference/#range-conditions-and-types), which kbagent accepts from version 1.5.0.
+{/* VERIFY(Miroslav): 1.5.0 is a placeholder; set it to the first keboola/cli release that accepts type and format on range conditions. */}
 
 Each file holds only the `rules` array, for example `[{"groups": ["eu-analysts"], "condition": {"column": "region", "op": "eq", "value": "EU"}}]`. In `cls-rules.json` each rule has `visible_columns` instead of `condition`. Pass a row policy's `default` with `--default`, not in the file. From a policy reference example, copy only the value of `rules`.
 {/* Checked 2026-11-20 with kbagent 1.4.1 in project 264 (rls create --dry-run): an array is accepted and compiled; an object with `rules` is refused ("--rules must be a JSON array"); `--rules @file` and `--rules -` are refused ("--rules takes JSON text"), so the commands pass the file's text. The rule schema fetched live from the metastore (kbagent rls schema) requires `table` and `rules`, each rule `condition` plus `groups` or `subjects`; `default` is a separate field. */}
@@ -127,7 +128,7 @@ Ask the assistant to run the dry run and show it to you before it writes. Comman
 
 Policies are objects of the Keboola Metastore, so you can create them with `curl` and an administrator's Storage token. The Metastore address is the address of your stack with `connection.` replaced by `metastore.`, for example `https://metastore.<stack>.keboola.com`. Authenticate with the project administrator's Storage token in the `X-StorageApi-Token` header.
 
-The `name` of the object is the table ID, and a project can have one policy of each kind per table. The `rules` and `default` in `data` are the ones from the [examples in the policy reference](/storage/row-level-security/policy-reference/#examples).
+The `name` of the object is the table ID. The policy editor and kbagent name every policy this way, so with them a project has one policy of each kind per table. The `rules` and `default` in `data` are the ones from the [examples in the policy reference](/storage/row-level-security/policy-reference/#examples).
 
 ```bash
 curl -sS -X POST "https://metastore.<stack>.keboola.com/api/v1/repository/rls-policy" \
@@ -157,7 +158,7 @@ curl -sS "https://metastore.<stack>.keboola.com/api/v1/repository/rls-policy" \
   -H "X-StorageApi-Token: $KBC_STORAGE_TOKEN"
 ```
 
-A rule that selects by email is rejected by the schema validation (HTTP `422`), and a second policy of the same kind for the same table is rejected as a duplicate (HTTP `409`).
+A rule that selects by email is rejected by the schema validation (HTTP `422`), and a second object with the same `name` is rejected (HTTP `409`). To have two policies on one table, for example while [moving a policy to 1.3.0](/storage/row-level-security/policy-reference/#older-schema-versions), give the second one another `name`.
 
 `"branch": "main"` is a fixed value: kbagent sends it with every policy it creates, and it is not a branch ID. `$KBC_STORAGE_TOKEN` is the token named in [Before you start](#before-you-start). A created policy returns HTTP `201` with `{"data": {"type": "rls-policy", "id": "<policy-id>", "attributes": {…}, "meta": {…}}}`. `data.id` is the ID a Data App lists in `rlsPolicies` or `clsPolicies`.
 
