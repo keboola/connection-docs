@@ -1,0 +1,33 @@
+{
+  "viewport": [
+    760,
+    720
+  ],
+  "top": 52,
+  "hideAvatars": true,
+  "mask": [
+    {
+      "pattern": "[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[a-z]{2,}",
+      "with": "user@example.com"
+    },
+    {
+      "pattern": "\\d+ (minutes|hours) ago",
+      "with": "2 hours ago"
+    }
+  ],
+  "out": "/tmp/keboola-clips/pipedrive-api-token",
+  "steps": [
+    {
+      "goto": "https://connection.europe-west3.gcp.keboola.com/admin/projects/264/branch/434234/components/keboola.ex-pipedrive/01m8q6v3z6e5f1das2t0r11rea"
+    },
+    {
+      "wait": 4000
+    },
+    {
+      "shot": "a1",
+      "ring": {
+        "css": "input[type=password]"
+      }
+    }
+  ]
+}

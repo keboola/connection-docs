@@ -1,6 +1,6 @@
 ---
 title: FileMaker
-lastUpdated: 2026-11-27
+lastUpdated: 2026-11-30
 slug: 'components/extractors/database/filemaker'
 description: 'Extract layout data and layout metadata from FileMaker databases through the FileMaker Data API with a host URL, username and password.'
 ---
@@ -32,7 +32,7 @@ This component extracts layout data from [FileMaker](https://www.claris.com/file
 
 ### Authorization Setup
 
-Fill in the required authorization parameters:
+Open **FileMaker Credentials** and fill in the authorization parameters:
 
  - **Host URL** of the FileMaker server (`base_url`, required) – The FileMaker server host URL.
  - **User Name** (`username`, required) – The username for authentication. 
@@ -40,9 +40,9 @@ Fill in the required authorization parameters:
  - **Verify SSL certificate** (`ssl_verify`, optional) – Set to `false` to disable SSL (https) certificate verification. Use with caution.
 
 
-![Screenshot - Authorization](/components/extractors/database/filemaker/image_auth.png)
+**Save** the configuration and click **Add row** to create a new row configuration.
 
-**Save** the configuration and click **Add Row** to create a new row configuration.
+![FileMaker configuration with the Add row button ringed](/components/extractors/database/filemaker/filemaker-add-row.png)
 
 
 ### Row Configuration
@@ -53,15 +53,11 @@ Define the object type to extract and configure storage syncing options.
 
 ##### Metadata
 
-![Screenshot - Metadata](/components/extractors/database/filemaker/image_metadata.png)
-
 Download schemas of selected layouts. Provide a list of Database and Layout names to retrieve metadata. 
 
 ***Note:** The connector downloads field schemas only for the layouts you list. With an empty list, you get only the list of layouts in the `layouts` table.*
 
 ##### Layout
-
-![Screenshot - Metadata](/components/extractors/database/filemaker/image_layout.png)
 
 Download data from a specific layout with a specified query.
 
@@ -83,7 +79,7 @@ Download data from a specific layout with a specified query.
 - **Incremental fields** (`incremental_fields`) – List of columns used for incremental fetching. If multiple specified, an **AND** relation is applied.
 - **Page size** (`page_size`, optional) – The number of records retrieved per API call. ***Note:** A large page size may impact performance on the destination database.*
 
-Save the row and click **Run Component**.
+Save the row and click **Run component**.
 
 **Check:**
 

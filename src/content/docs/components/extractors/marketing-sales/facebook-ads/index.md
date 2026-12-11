@@ -1,6 +1,6 @@
 ---
 title: Facebook Ads
-lastUpdated: 2026-11-19
+lastUpdated: 2026-11-30
 slug: 'components/extractors/marketing-sales/facebook-ads'
 description: 'Extract ads, ad sets, campaigns and ads insights from Facebook Ad Accounts through the Marketing API, with queries that set the endpoint, fields and dates.'
 redirect_from:
@@ -14,10 +14,12 @@ Ads, ad sets and campaigns come from the [ads](https://developers.facebook.com/d
 [ads insights](https://developers.facebook.com/docs/marketing-api/reference/adgroup/insights).
 
 ## Configuration
-[Create a new configuration](/components/configurations/#create-a-configuration) of the **Facebook Ads** connector.
+[Create a new configuration](/components/configurations/#create-a-configuration) of the **Meta Ads V2 (formerly Facebook Ads)** connector.
 Then click **Authorize Account** to [authorize the configuration](/components/authorization/) with access to the Ad Account you want to extract.
 You will be asked for the `public_profile,ads_management` [permissions](https://developers.facebook.com/docs/facebook-login/permissions). 
 Optionally, you can use `Direct token insert` to specify a manually generated access token.
+
+![Meta Ads configuration with the Authorize Account button ringed](/components/extractors/marketing-sales/facebook-ads/facebook-ads-authorize.png)
 
 You can always revoke the authorization by going to the
 [Facebook apps tab](https://www.facebook.com/settings?tab=applications) (under settings) and removing
@@ -25,18 +27,14 @@ You can always revoke the authorization by going to the
 
 Click on **Select Ad accounts** to load a list of Ad accounts associated with the authorization.
 
-![Screenshot - Facebook Accounts](/components/extractors/marketing-sales/facebook-ads/facebook-ads-1.png)
+<!-- VERIFY(Nikita): the Select Ad accounts and Create new query steps have no picture. Both screens appear only after an authorized Meta account, which the screenshot project lacks. The old shots (2019 UI, a person's e-mail, name and ad-account ID) were removed. -->
 
 From the list of fetched Ad Accounts associated with the authorized account, select the Ad Accounts
 you wish to extract.
 
-![Screenshot - Select Facebook Pages](/components/extractors/marketing-sales/facebook-ads/facebook-ads-2.png)
-
 ## Create New Query
 Click on the **Create new query** button and specify what data to extract. If you choose a preconfigured template,
 all necessary fields will fill in automatically.
-
-![Screenshot - New Query](/components/extractors/marketing-sales/facebook-ads/facebook-ads-3.png)
 
 The query describes the connector request to be sent to the Facebook Marketing API. Knowing the API will
 make creating a query easy because all options except `name` represent the [Facebook Marketing API
@@ -147,5 +145,3 @@ All tables containing ads/campaigns insights data have a specific structure. Con
 ## Facebook API Version
 You can set the version of the Facebook Marketing API that will be applied for all requests made to the
 API by the Facebook Ads connector. Read more about the Marketing API versions [here](https://developers.facebook.com/docs/graph-api/changelog/versions).
-
-![Screenshot - Api Version](/components/extractors/marketing-sales/facebook-ads/facebook-ads-4.png)

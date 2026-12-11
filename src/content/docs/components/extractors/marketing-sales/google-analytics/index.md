@@ -1,6 +1,6 @@
 ---
 title: Google Analytics 4 (GA4)
-lastUpdated: 2026-11-19
+lastUpdated: 2026-11-30
 slug: 'components/extractors/marketing-sales/google-analytics'
 description: 'Extract Google Analytics 4 data through the Data API with queries built from metrics, dimensions and date ranges, plus filters, anti-sampling and custom OAuth.'
 redirect_from:
@@ -39,11 +39,10 @@ There are two distinct "incremental" concepts in this connector:
 Then click **Authorize Account** to [authorize the configuration](/components/authorization/).
 Select the desired Google Analytics account and GA4 properties from which you would like to extract data.
 
-![Screenshot - Intro Page](/components/extractors/marketing-sales/google-analytics/google-analytics-1.png)
-
-![Screenshot - Select Properties](/components/extractors/marketing-sales/google-analytics/google-analytics-2.png)
+![Google Analytics configuration with the Authorize Account button ringed](/components/extractors/marketing-sales/google-analytics/google-analytics-authorize.png)
 
 ## Create a New Query
+<!-- VERIFY(Nikita): this task has no picture. The screen for a new query appears only after an authorized Google account, which the screenshot project lacks; the old UA-era shots were removed. Name the button that creates a query. -->
 Each query consists of metrics, dimensions, and a date range. Optionally, it can be filtered.
 
 1. Name your output table in Storage, for example, `sessions_overview`.
@@ -82,8 +81,6 @@ anti-sampling algorithm. It divides the date range into daily chunks, making sep
 
 You can configure anti-sampling in the query detail.
 
-![Screenshot - Anti Sampling](/components/extractors/marketing-sales/google-analytics/google-analytics-5.png)
-
 ## Dimension and Metric Filters
 Filters allow you to limit the data included in a report. For example, you can filter by a specific
 country, traffic source, or device category.
@@ -96,15 +93,11 @@ To avoid hitting quota limits, you can use your own OAuth Client ID and Secret:
 1. Visit the [Google API Console](https://console.developers.google.com/).
 2. Select an existing project or create a new one.
 
-![Screenshot - Google API Console - Project](/components/extractors/marketing-sales/google-analytics/google_console_project.png)
-
 3. Enable the [Google Analytics Data API](https://console.cloud.google.com/apis/library/analyticsdata.googleapis.com) and [Google Analytics Admin API](https://console.cloud.google.com/apis/library/analyticsadmin.googleapis.com).
-
-![Screenshot - Google API Console - Enable API](/components/extractors/marketing-sales/google-analytics/google_console_enable.png)
 
 4. Select the **Credentials** section from the menu on the left, click the **Create credentials** button and select **OAuth client ID**.
 
-![Screenshot - Google API Console - Create Credentials](/components/extractors/marketing-sales/google-analytics/google_console_credentials.png)
+![Screenshot - Google API Console - Create Credentials](/components/extractors/communication/gmail/google_console_credentials.png)
 
 5. Choose **Web Application**. Into **Authorized redirect URIs** insert:
     - `https://oauth.keboola.com/authorize/keboola.ex-google-analytics-v4/callback`
@@ -112,10 +105,6 @@ To avoid hitting quota limits, you can use your own OAuth Client ID and Secret:
     - or `https://oauth.north-europe.azure.keboola.com/authorize/keboola.ex-google-analytics-v4/callback`
 
 6. Click **Create** and a popup window will display your new Client ID and Client Secret credentials.
-7. Find your credentials in the list of available credentials. You should see something like this:
-
-![Screenshot - Google API Console - Credentials Detail](/components/extractors/marketing-sales/google-analytics/google_console_detail.png)
+7. Find your credentials in the list of available credentials.
 
 8. You can now use these credentials in the **Custom Authorization** tab when authorizing the Google Analytics data source connector.
-
-![Screenshot - KBC - Custom Authorization](/components/extractors/marketing-sales/google-analytics/google-analytics-6.png)
