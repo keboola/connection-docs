@@ -1,6 +1,6 @@
 ---
 title: Account Management
-lastUpdated: 2026-11-27
+lastUpdated: 2026-11-30
 description: 'Manage your own Keboola account: password, multi-factor authentication, project invitations, Management API tokens, promo codes, and user sessions.'
 slug: 'management/account'
 ---
@@ -10,20 +10,16 @@ import Prereqs from '../../../../components/Prereqs.astro';
 
 
 Account management allows you to configure your own account.
-You can reach your account settings from two places:
+In any project, open **Project settings** and go to the **Account** group. It has four pages: **Account & Security**, **Invitations**,
+**Access Tokens** and **User Sessions**. The screenshots on this page come from there.
 
-1. Keboola home page
-2. Projects
+The user menu (your avatar at the top right) also has an **Account Settings** item. It opens the same four pages outside any project, with a **Projects** link back to your projects:
 
-Go to the Keboola home page and select **Account Settings** in the little drop down box at the top:
+![The user menu open, with Account Settings ringed](/management/account/account-user-menu.png)
 
-![Screenshot -- Account Settings](/management/account/account-setting-1.png)
+{/* Checked 2026-12-09 in the screenshot project: the user menu lists Account Settings, User Features, Project Settings, Project Consumption, Organization Usage, Appearance, Leave Project and Logout; there is no My Account & Organizations item. Account Settings opens /account/security with Account & Security, Invitations, Access Tokens and User Sessions. The screenshot rings Account Settings (reshot 2026-12-09). */}
 
-Or, find the **Account Settings** page from any of your projects:
-
-![Screenshot -- Account Settings](/management/account/account-setting-2.png)
-
-On the **Account Settings** page, you can do the following:
+In your account settings, you can do the following:
 
 - [Change your password](#changing-password)
 - Enable or disable [multi-factor authentication](#multi-factor-authentication)
@@ -45,11 +41,12 @@ On the **Account Settings** page, you can do the following:
 {/* VERIFY(Nikita): whether creating or revoking personal access tokens, changing MFA and revoking sessions need a recent sign-in. keboola/cli docs/auth.md describes a 3-hour sudo window for these. If the UI just asks you to sign in again, no item is needed; check with a session older than 3 hours. */}
 
 ## Changing Password
-To change your password, go to your account settings — the **Account & Security** section.
+To change your password, go to **Account & Security** and fill in **Current password**, **New password** and
+**Confirm new password**. Leave **Sign out other devices** checked to end your sessions elsewhere. Then click **Change password**:
 
-![Screenshot -- Account Settings](/management/account/change-password.png)
+![Account & Security with the Change password button ringed](/management/account/account-change-password.png)
 
-Enter your current password, then the new one. Remember you cannot change your email address
+Remember you cannot change your email address
 because it is considered an identifier; you have to create a new account.
 
 ## Multi-Factor Authentication
@@ -70,31 +67,23 @@ Follow the [instructions](#u2f).
 ### TOTP 
 [TOTP](https://en.wikipedia.org/wiki/Time-based_One-time_Password_algorithm)
 is **software-based authentication**. 
-You need an authenticator app (see [Before you start](#before-you-start)). To enable MFA, go to **Account & Security** and 
-click the **Enable MFA** button:
+You need an authenticator app (see [Before you start](#before-you-start)). To enable MFA, go to **Account & Security** and
+click **Enable two-factor authentication** in the **Two-factor authentication** section:
 
-![Screenshot -- Enable MFA -- Step 1](/management/account/enable-mfa-1.png)
+![Account & Security scrolled to the Two-factor authentication section, with Enable two-factor authentication ringed](/management/account/account-two-factor.png)
 
-Then click on **Enable TOTP**:
-
-![Screenshot -- Enable MFA -- Step 2](/management/account/enable-totp-1.png)
+{/* VERIFY(Nikita): what Enable two-factor authentication opens. The 2019 flow had an Enable TOTP choice, a QR code dialog and an Activate button; the dialog was not opened on 2026-11-30 because it may start enrollment. Fix the next two paragraphs to the labels it shows. */}
 
 Set up the [Google Authenticator app](https://support.google.com/accounts/answer/1066447?hl=en), scan the
-QR code with your camera, and enter the obtained code:
-
-![Screenshot -- Enable MFA -- Step 3](/management/account/enable-mfa-2.png)
+QR code with your camera, and enter the obtained code.
 
 Once you click the **Activate** button, the MFA will be enabled. You can then download the MFA
-**Recovery Codes** or reconfigure the MFA to another device:
+**Recovery Codes** or reconfigure the MFA to another device.
 
-![Screenshot -- MFA Enabled](/management/account/enable-mfa-3.png)
-
-**Check:** the **Multi-Factor Authentication** section of **Account & Security** says the multi-factor authentication is **enabled**.
+**Check:** the **Two-factor authentication** section of **Account & Security** no longer says *Two-factor authentication is off*.
 
 Every time you log in with your email and password,
-you will be prompted to enter the MFA code obtained from your device:
-
-![Screenshot -- Login Page MFA](/management/account/login-3.png)
+you will be prompted to enter the MFA code obtained from your device.
 
 ### U2F 
 [U2F](https://en.wikipedia.org/wiki/Universal_2nd_Factor) is **a hardware device** that can be used as your second factor 
@@ -123,66 +112,47 @@ of authentication. It currently works on most modern browsers:
 When signing in, press the button on the device rather than typing in a verification code.
 Security keys use the [FIDO U2F](https://fidoalliance.org/) standard.
 
-To enable U2F, go to **Account & Security** and click the **Enable MFA** button:
+To add a security key, go to **Account & Security** and click **New security key** in the **Passkeys** section.
+**New passkey**, next to it, registers a passkey on your device instead.
 
-![Screenshot -- Enable MFA -- Step 1](/management/account/enable-mfa-1.png)
+![Account & Security scrolled to the Passkeys section, with New security key ringed](/management/account/account-security-key.png)
 
-Then click the **Enable U2F** button:
+{/* VERIFY(Nikita): the steps after New security key. The 2019 U2F flow asked for a device name and Add, then a key press, and showed "The new u2f device ... was added" and a View or change settings link to manage devices. The dialog was not opened on 2026-11-30 because it starts enrollment. */}
 
-![Screenshot -- Enable U2F -- Step 2](/management/account/enable-u2f-1.png)
+Then activate your security key as recommended in its documentation (e.g., press the button).
 
-Enter a **name** for your U2F device and click **Add**: 
-
-![Screenshot -- Enable U2F -- Step 3](/management/account/enable-u2f-2.png)
-
-Then activate your security key as recommended in its documentation (e.g., press the button):
-
-![Screenshot -- Enable U2F -- Step 4](/management/account/enable-u2f-3.png)
-
-**Check:** once you are redirected, you will get the following notification: `The new u2f device "my-u2f-device" was added.` 
-You will also see that `Multi-factor authentication is enabled` and that `You have configured 1 device`:
-
-![Screenshot -- Enable U2F -- Step 5](/management/account/enable-u2f-4.png)
-
-You can manage your **U2F devices** when clicking on **View or change settings**:
-
-![Screenshot -- Enable U2F -- Step 6](/management/account/enable-u2f-5.png)
+**Check:** the key is listed in the **Passkeys** table of **Account & Security**, which says *No passkeys yet* before you add one.
 
 Every time you log in with your email and password, you will be asked to activate your security key.
-To do that, follow the key's documentation (e.g., press the button):
-
-![Screenshot -- Enable U2F -- Step 7](/management/account/enable-u2f-6.png)
+To do that, follow the key's documentation (e.g., press the button).
 
 ## Invitations
-The **Invitations** page shows a project or a list of projects you have been [invited](/management/project/users/#inviting-user) to.
+The **Invitations** page (**Account** → **Invitations**) shows a project or a list of projects you have been [invited](/management/project/users/#inviting-user) to.
 When you accept an invitation, you'll become a user of the project and will be redirected there. 
 When you decline the invitation, you'll lose the opportunity to enter the project.
 
-![Screenshot -- Promo codes](/management/account/invitations.png)
+![Account settings with Invitations ringed in the Account group](/management/account/account-invitations.png)
 
 ## Tokens
-On the **Personal Access Tokens** page, you can create tokens for the [Management API](https://api.keboola.com/?service=manage).
+On the **Access Tokens** page (**Account** → **Access Tokens**), you can create tokens for the [Management API](https://api.keboola.com/?service=manage).
 Do not confuse them with [Storage API tokens](/management/project/tokens/), which are used for operations
 within a project. Management tokens are used for project-independent operations such as creating and moving projects,
 creating organizations and projects monitoring. This means that the Management API offers some features which are
 not available from the UI yet. Unless you need the features or have other reasons to work with
 the Management API, there is no need to create a management token.
 
-To create a management token, click the **New Token** button in the **Personal Access Tokens** section:
+To create a management token, click **New Manage token** in the **Manage API tokens** section:
 
-![Screenshot -- Manage Tokens](/management/account/manage-tokens.png)
+![Access Tokens with New Manage token ringed in the Manage API tokens section](/management/account/account-tokens.png)
 
-Fill in an arbitrary token name and click the **Create Token** button:
+{/* Checked 2026-12-09 in the screenshot project: Access Tokens has two sections, Personal access tokens (New token; columns Name, Access, Created, Last used, Expires) and Manage API tokens (New Manage token; columns Description, Scopes, Created, Last used, Expires); the page intro reads "Personal access tokens and Manage API tokens for the Keboola API." The New Manage token form was not opened. VERIFY(Nikita): the form labels (Create Token is the 2019 label) and which section makes tokens the X-KBC-ManageApiToken header accepts. */}
 
-![Screenshot -- Create Manage Token](/management/account/manage-token-create.png)
-
+Fill in a description for the token and click the **Create Token** button.
 The token will be shown to you.
 
 **Important:** Be sure to note it — it cannot be retrieved!
 
-![Screenshot -- Manage Token Created](/management/account/manage-token-created.png)
-
-**Check:** the token is listed under **Personal Access Tokens**, with its creation and expiry dates.
+**Check:** the token is listed under **Manage API tokens**, with its expiry date.
 
 Despite the fact that management tokens always expire, we advise you to delete the ones you are not using.
 
@@ -190,18 +160,20 @@ Despite the fact that management tokens always expire, we advise you to delete t
 You may receive promotional codes to create a new project. They are not applied to existing
 projects but are typically used for ad-hoc projects, hackathons, and PoCs.
 
-![Screenshot -- Promo codes](/management/account/promo-codes.png)
+{/* Checked 2026-12-09 in the screenshot project: neither Project settings → Account nor Account Settings in the user menu (Account & Security, Invitations, Access Tokens, User Sessions) has a promo code page, and the user menu has no My Account & Organizations item any more. VERIFY(Nikita): whether promo codes still exist (for example only through support or the Management API); if not, remove this section and the list item above. */}
 
 ## User Sessions
 Each time you sign in to the Keboola user interface, a *user session* is created.
 The session is closed after an explicit logout, after **48 hours** of inactivity or when the browser is closed.
 
 You can sign in to your account multiple times from different devices (or browser windows).
-All devices that you have used to log into your account are listed on the **User Sessions** page. 
+All devices that you have used to log into your account are listed on the **User Sessions** page (**Account** → **User Sessions**).
 
-![Screenshot -- User Sessions](/management/account/user-sessions-1.png)
+To revoke a session, click the trash icon (**Revoke**) in its row, or click **Revoke all other sessions** at the top:
 
-You can revoke any of these sessions. Revoking a session is the equivalent of logging out from the UI.
+![User Sessions with the Revoke icon of a session row ringed](/management/account/account-sessions.png)
+
+Revoking a session is the equivalent of logging out from the UI.
 Revoke your sessions if you forgot to log out on a computer you don't have access to, 
 if you loose your computer or detect any suspicious activity.
 

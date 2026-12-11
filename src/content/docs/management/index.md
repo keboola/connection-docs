@@ -1,6 +1,6 @@
 ---
 title: Management
-lastUpdated: 2026-11-20
+lastUpdated: 2026-11-30
 description: 'Overview of managing a Keboola project: data governance and jobs, user types, project status and deletion, support, and the maintenance window.'
 slug: 'management'
 redirect_from:
@@ -42,12 +42,12 @@ selected buckets, sending data directly to your Keboola project. These users hav
 ### Project Status
 All important information on your project status can be found in the following places:
 
-- **Overview** — check this section for basic status information about your project.
+- **Dashboard**: check this section for basic status information about your project.
 - [**Limits tab**](/management/project/limits/) in *Users & Settings* — check all your measured billable
 metrics, your current limits, as well as the monthly trend. This enables you to control your usage in order to
 stay within your limits. To increase the limits, contact our sales.
 
-![Screenshot - Project Overview](/management/project-overview.png)
+<!-- Checked 2026-12-09 in the screenshot project: Project settings has no Limits item, and Project Consumption (user menu) shows consumed credits, number of jobs, error jobs ratio, favourite component and the credits consumption history for the last 7 days, 30 days or 6 months, with no limits. VERIFY(Nikita): where a project's limits are shown today, then fix the Limits tab item above (Project Consumption covers usage only). -->
 
 ### Project Deletion
 It is possible to entirely [delete your project](/management/project/delete/).

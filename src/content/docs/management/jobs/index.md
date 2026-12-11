@@ -1,6 +1,6 @@
 ---
 title: Jobs
-lastUpdated: 2026-10-13
+lastUpdated: 2026-11-30
 slug: 'management/jobs'
 description: Track component jobs in Keboola — the jobs log and search syntax, the job lifecycle and states, waiting and parallelism limits, and how to terminate a running job.
 ---
@@ -8,9 +8,9 @@ description: Track component jobs in Keboola — the jobs log and search syntax,
 
 
 Most of the things done in Keboola run as background, asynchronous jobs.
-For an overview of all jobs, running and finished, go to the **Jobs** section:
+For an overview of all jobs, running and finished, click **Jobs** in the left navigation:
 
-![Screenshot - Jobs](/management/jobs/jobs.png)
+![The Jobs page, with Jobs ringed in the left navigation](/management/jobs/jobs-open.png)
 
 All jobs are logged and their tracked history is virtually unlimited. Click on a job to see details on 
 
@@ -20,13 +20,16 @@ All jobs are logged and their tracked history is virtually unlimited. Click on a
 - what events occurred during the job execution.
 - what exact parameters were used for the job (this might be useful when working with the [API](/extend/jobs/#working-with-the-jobs-api)).
 
-![Screenshot - Jobs Detail](/management/jobs/jobs-detail.png)
-
 <!-- Reference-type page. Source: keboola/connection-docs history; classified 2026-10-13. -->
 
 ## Searching the jobs log
 
-Using the search box and advanced patterns you can easily find job based on various parameters. 
+Filter the list with the fields above it: **Status**, **User**, **Component**, **Configuration**, a time range
+(**All time** by default), **Duration**, **Job ID or Run ID** and **Row**.
+
+<!-- Checked 2026-12-09 in the screenshot project (production branch): the Jobs page has the filters Status, User, Component, Configuration, a time range (All time), Duration, Job ID or Run ID and Row, and no free-text search box. VERIFY(Nikita): decide whether to move the query syntax below to the Jobs API page or remove it. -->
+
+The query patterns below come from the earlier jobs log, which had a free-text search box. The current Jobs page has only the filter fields above, so the patterns may no longer work in the UI.
 
 ### Search attributes
 
@@ -66,9 +69,9 @@ For the API side of jobs (create, poll, debug, the job object), see [Jobs API](/
 Jobs are either run [manually from any configuration](/getting-started/) or automatically by the 
 [flow](/flows/) at a scheduled time. In either case, a job moves from `created` or `waiting` through `processing` to a final state; the full list of states and what each one means is on the [Jobs API](/extend/jobs/#job-status) page.
 
-Until a job is finished (i.e., it is waiting or processing), it can be terminated:
+Until a job is finished (i.e., it is waiting or processing), it can be terminated with the **Terminate** button.
 
-![Screenshot - Terminate Job](/management/jobs/terminate-job.png)
+<!-- VERIFY(Nikita): picture missing. Add a ringed still of the Terminate button on a running job's detail; the screenshot project had no running job on 2026-11-30 (running one is not allowed for screenshots), and the 2019 shot showed an old UI with a person's name. -->
 
 *Note that a job is not terminated immediately upon clicking the **Terminate** button. Its termination usually takes 
 a few seconds.*
