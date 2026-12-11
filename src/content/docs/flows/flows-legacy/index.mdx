@@ -1,6 +1,6 @@
 ---
 title: Legacy Flows
-lastUpdated: 2026-11-27
+lastUpdated: 2026-11-30
 slug: 'flows/flows-legacy'
 description: 'Build, schedule and monitor a flow in the Legacy Flow Builder, which Conditional Flows are replacing.'
 redirect_from:
@@ -20,8 +20,10 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
 import Prereqs from '../../../../components/Prereqs.astro';
 
 :::caution
-**Important:** This is the Legacy Flow Builder. It is being replaced by [Conditional Flows](/flows/), which offer conditional logic, branching, retries, and more robust error handling. We recommend using [Conditional Flows](/flows/) for all new workflows. An automatic migration from Legacy Flows to Conditional Flows is planned.
+**Important:** This is the Legacy Flow Builder. It is being replaced by [Conditional Flows](/flows/), which offer conditional logic, branching, retries, and more robust error handling. We recommend using [Conditional Flows](/flows/) for all new workflows. Keboola is migrating Legacy Flows to Conditional Flows automatically, in batches of projects, so your flows may already be migrated.
 :::
+
+{/* Checked 2026-12-09: keboola/cli-utils docs/flow-migration-runbook.md migrates legacy flows stack by stack in batches of projects; its status table of 2026-11-19 lists stacks done and stacks not started. On 2026-11-30 both legacy flows in the screenshot project were migrated. VERIFY(Nikita): once every stack is done, say so here and in the Migration section. */}
 
 {/* How-to-type page. Source: keboola/connection-docs history; classified 2026-10-13. */}
 
@@ -35,7 +37,8 @@ import Prereqs from '../../../../components/Prereqs.astro';
 
 ## Migration to Conditional Flows
 
-We're planning an automatic migration from Legacy Flows to [Conditional Flows](/flows/) to ensure a smooth transition without requiring manual intervention from users. This migration will preserve the logic, scheduling, and component configurations of existing flows while upgrading them to support conditional branching, retries, and other advanced features. In most cases, the migrated flows will look and behave the same — but with added flexibility under the hood.
+Keboola migrates Legacy Flows to [Conditional Flows](/flows/) automatically, in batches of projects. The migration keeps the logic, schedules, and component configurations of each flow, and the new flow supports conditional branching, retries, and other advanced features. In most cases, a migrated flow looks and behaves the same. A migrated Legacy Flow shows **This Flow has been migrated to a Conditional Flow** with an **Open Conditional Flow** link. After the migration, the Legacy Flow is disabled: the **Legacy Flows** list marks it **Disabled**. Run and schedule the Conditional Flow instead.
+{/* Checked 2026-12-09 in the production branch of the screenshot project: the Legacy Flows list has a Migration column (both flows Migrated, both Disabled) and filters All, Not scheduled, Failed and Not migrated; a row's More actions menu offers Run flow, Disabled / Click to Enable, Copy flow, Add description, Move flow and Delete flow (nothing was clicked). The flow detail has no enable switch. VERIFY(Nikita): that the migration itself disables the Legacy Flow, and what Click to Enable does on a migrated flow. Seen 2026-11-30: both migrated flows in the screenshot project show Disabled in the Legacy Flows list, and Create Schedule is disabled on a migrated flow. */} To migrate a flow yourself, follow the [Migration Guide](/flows/flow-migration-guide/).
 
 News and more information about the migration will be posted to our [changelog](https://changelog.keboola.com/).
 
@@ -71,18 +74,19 @@ Let us show you how to organize individual tasks into steps, set up notification
 - [Check how your flow is running](#check-run-history)
 
 ## Access the Legacy Flow Builder
-Select from the top menu **Conditional Flows > Legacy Flows** and click the **Create Flow** button.
-   
-![Go to Flows](/getting-started/automate/automate1.png)
+To create a flow, select **Conditional Flows** > **Legacy Flows** from the top menu and click **Create Flow**. Name the
+flow, add a short description, and click **Create Flow** again. The new, empty flow opens in the **Legacy Flow Builder**.
 
-Name your new flow and add an easy to understand description. Then click **Create Flow** again. 
+To open an existing flow, open the **Legacy Flows** list and click the name of a flow. The flow opens in the **Legacy Flow Builder**, with the **Builder**, **All Runs**, **Schedules**, **Notifications** and **Versions** tabs.
 
-This will open up the **Legacy Flow Builder** view, where you can create your data flow.
+![The Legacy Flows list with a ring on a flow's name](/flows/legacy-flows-list.png)
+
+{/* Checked 2026-12-09 in the production branch of the screenshot project: the list opens at /flows, the left rail and the Conditional Flows page have no Legacy Flows link, and the list has no Create Flow button. VERIFY(Nikita): how a reader gets to the Legacy Flows list, and whether a new legacy flow can still be created. This section used to say: "Select from the top menu Conditional Flows > Legacy Flows and click the Create Flow button. Name your new flow and add an easy to understand description. Then click Create Flow again." On 2026-11-30 the screenshot project had no Legacy Flows entry in the left rail and no Create Flow button on the Legacy Flows list. */}
 
 ## Build the Flow
-Click **Select first step** and start selecting the components that will bring in data from your selected data sources. Use the drop-down menu to select a particular configuration of the component.
+In a new, empty flow, click **Select first step** and start selecting the components that will bring in data from your selected data sources. Use the drop-down menu to select a particular configuration of the component.
 
-![Select First Step](/flows/build-flow.png)
+{/* VERIFY(Nikita): no picture for this step. The old one showed an empty new flow with Select first step; the screenshot project has no way to create a legacy flow, so the screen could not be shot again. Also check the drop-down: the panel of an existing task now offers Replace configuration instead of a configuration drop-down. */}
 
 Use the **plus icon** to add other steps. 
 
@@ -113,14 +117,16 @@ execute more jobs in parallel. Keboola will then concurrently execute the jobs t
 
 ### Control Task Execution
 
-![Task Parameters](/flows/task-parameters.png)
+Click a task in the **Builder** tab to open its panel.
 
-- If you need to temporarily skip something, activate the **Component Enabled** flag. The task will then be excluded from the flow.
+- To skip a task for a while, turn off its **Component Enabled** switch. The flow then runs without it.
 
 - If you are working with APIs that are inconsistent or prone to frequent errors, consider enabling the **Continue on Failure** flag. Each phase (or step) of the flow will only run successfully if all jobs within that phase complete successfully. If a phase fails, no subsequent phases will continue. However, enabling this flag for each task (off by default) allows the flow to continue to subsequent phases, ending with a warning status if errors are encountered.
 
 - Finally, to modify the parameters sent to the underlying [API call](/extend/jobs/#run-a-job), you can set **Task Parameters**. 
 Select the task and click **Set advanced parameters**. When finished, click **Set**.
+
+![The task panel of a Legacy Flow with a ring on Set advanced parameters](/flows/task-parameters.png)
 
 ***Example of the advanced parameter:** changing a variable in transformation:*
 
@@ -144,26 +150,26 @@ Select the task and click **Set advanced parameters**. When finished, click **Se
 
 **Save** the changes.
 
-Once you’ve built your flow end-to-end, it may look something like this:
-
-![Add Snowflake Transformation](/flows/add-transformation.png)
-   
-Click **Run Flow** to start the data pipeline.
+Click **Run flow** to start the data pipeline.
 
 ## Schedule and Automate
-Within the Legacy Flow Builder, click on **Set Schedule** and select when you want the flow to run.
+In the flow, open the **Schedules** tab and click **Create Schedule**. Then select when you want the flow to run.
 You can select predefined intervals or set your own. Another option is to use triggers to initiate the run. 
+
+On a migrated flow, **Create Schedule** is disabled. Set the schedule on the Conditional Flow instead.
+
+![The Schedules tab of a Legacy Flow with a ring on the tab](/flows/set-schedule.png)
 
 **Scheduling:** Commonly, flows are set to run at specific times. To avoid busy periods in a shared environment, consider scheduling slightly off-peak for smoother execution.
 
 **Triggers:** Set flows to automatically start when certain Storage tables are updated (ideal for managing dependencies across projects). Your projects will stay synchronized and run efficiently.
 
-![Set Schedule](/flows/set-schedule.png)
-
 ***Note on Triggers:** If table updates happen during the cool-down period, the trigger is suppressed, but the tables are marked as ready. Therefore, if all configured tables are updated during the cool-down period, the Flow is not scheduled at that time — but once the cool-down expires and any table is updated (causing the trigger to be evaluated), the system recognizes that all tables are already up to date and runs the Flow immediately.*
 
 ## Check Run History
 In the tab **All Runs**, you can check how your flow is running with a detailed breakdown of each task. 
+
+![The All Runs tab of a Legacy Flow with a ring on the tab](/flows/legacy-all-runs.png)
 
 In **Jobs** you’ll see how the flow runs and triggers each individual component sequentially. The status updates in real-time. 
 Once the last of your data source connectors finishes, the transformations will be triggered. After they complete, the data destination connector(s) will run, and the flow will be finalized. 
@@ -193,7 +199,7 @@ kbagent --json config list --component-id keboola.orchestrator
 kbagent --json job list --component-id keboola.orchestrator --config-id 12345 --limit 20
 ```
 
-Replace `12345` with your flow's `config_id`, under `data` in the first command's output. Jobs are listed newest first, and each run has one job with `type` `orchestrationContainer` (the run itself) and one `phaseContainer` job per phase. The first `orchestrationContainer` job in the list is the latest run, and its `status` is `success`. For a flow with more than 19 phases, raise `--limit`. {/* The job types are from the Job Queue (see /extend/jobs/#job-type) and were checked live on keboola.flow runs on 2026-11-30. VERIFY(Nikita): run it once on a Legacy Flow; projects 264 and 6015 have no keboola.orchestrator jobs. */}
+Replace `12345` with your flow's `config_id`, under `data` in the first command's output. Jobs are listed newest first, and each run has one job with `type` `orchestrationContainer` (the run itself) and one `phaseContainer` job per phase. The first `orchestrationContainer` job in the list is the latest run, and its `status` is `success`. For a flow with more than 19 phases, raise `--limit`. {/* The job types are from the Job Queue (see /extend/jobs/#job-type) and were checked live on keboola.flow runs on 2026-11-30. VERIFY(Nikita): run it once on a Legacy Flow; the screenshot project and a second test project have no keboola.orchestrator jobs. */}
 
 </TabItem>
 </Tabs>
