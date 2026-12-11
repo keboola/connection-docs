@@ -71,7 +71,7 @@ Membership operators are `in` and `not_in`.
 {"column": "deleted_at", "op": "is_null"}
 ```
 
-`is_null` and `is_not_null` are the only way to match an empty value. A `null` value in a comparison is rejected.
+`is_null` and `is_not_null` match NULL, which only a column of a typed table can hold. On an untyped table (the Keboola default) every column is text that cannot be NULL, and an empty cell holds an empty string: match it with `{"column": "deleted_at", "op": "eq", "value": ""}`, or `ne` for the opposite. A `null` value in a comparison is rejected.
 
 ```json
 {"and": [
@@ -146,15 +146,25 @@ Write the `value` in the same format as the cells. With `MM/DD/YYYY`, `"01/05/20
 
 #### Values that cannot be read as the type
 
-- A **cell** that cannot be read as the condition's type, such as an empty string `''`, `n/a` or a date in another format, does not match. The row is hidden for that condition, and the query does not fail.
+- With `number` and `date`, a **cell** that cannot be read as the type, such as an empty string `''`, `n/a` or a date in another format, does not match. The row is hidden for that condition, and the query does not fail.
+- With `text`, every cell can be read. An empty string sorts before any other value, so `lt` and `lte` match empty cells. To leave them out, combine the range with `ne ""` using `and`:
+
+  ```json
+  {"and": [
+    {"column": "customer_code", "op": "lt", "type": "text", "value": "M"},
+    {"column": "customer_code", "op": "ne", "value": ""}
+  ]}
+  ```
+
+- A NULL cell, which only a typed table can hold, matches no range condition of any type.
 - A policy **`value`** that the schema can check is rejected when the policy is saved, for example text where a number is expected, or a `format` that is not in the list. A value the schema cannot check is saved, and reads of the table are then refused, like any invalid policy. Examples: a date that does not exist (`"02/30/2024"` with `MM/DD/YYYY`), a date that does not fit the `format`, a date without zero padding (`"1/5/2024"` with `MM/DD/YYYY`; write `"01/05/2024"`), or a number with more than 9 digits after the decimal point.
 
 <!-- VERIFY(Miroslav): which values the metastore rls-policy schema rejects on save; match this list to the schema once it is merged. -->
 
-A range condition with a `type` therefore never shows a row whose cell cannot be read as that type. If readers should see rows with empty values, give those rows their own condition, for example `is_null`, combined with `or`.
+A range condition with `"type": "number"` or `"type": "date"` therefore never shows a row whose cell cannot be read as that type. If readers should see rows with empty cells, give those rows their own condition combined with `or`: `{"column": "...", "op": "eq", "value": ""}` on an untyped table, `is_null` on a typed table.
 
 :::agent
-If a user reports that rows with empty or malformed cells disappeared after adding a typed range condition (`gt`, `gte`, `lt`, `lte` with `type`), this is expected: cells that cannot be read as the type never match. Suggest a separate condition for those rows, for example `is_null`, combined with `or`. If every read of the table is refused instead, check that the condition's `value` parses as its `type` and `format`.
+If a user reports that rows with empty or malformed cells disappeared after adding a range condition (`gt`, `gte`, `lt`, `lte`) with `"type": "number"` or `"type": "date"`, this is expected: cells that cannot be read as the type never match. Suggest a separate condition for those rows combined with `or`: `eq` with `""` on an untyped table, `is_null` on a typed table. With `"type": "text"` it is the other way round: empty cells match `lt` and `lte`. If a user is surprised that rows with empty cells show up, suggest combining the range with `ne ""` using `and`. If every read of the table is refused instead, check that the condition's `value` parses as its `type` and `format`.
 :::
 
 #### Older schema versions
@@ -164,9 +174,11 @@ In schema versions 1.0.0, 1.1.0 and 1.2.0, range operators have no `type` and co
 To move a policy to 1.3.0, create a new policy with a `type` next to the old one, and remove the old one only after that. New policies are created in 1.3.0. Several policies on one table combine with AND, so while both exist, readers see only the rows that both allow, never more than before.
 
 1. Create the new policy with the [Metastore API](/storage/row-level-security/set-up/#create-a-policy-with-the-api), with the same `table` and a `name` other than the table ID, for example `in.c-crm.orders-v2`. The policy editor and kbagent name a policy after its table, and a project can have only one object with a given name, so they cannot create a second policy for the table.
-2. If an App lists the old policy in `rlsPolicies`, add the ID of the new policy to the list and redeploy the App.
-3. Remove the old ID from `rlsPolicies`, redeploy the App and archive its older deployments, because each deployment keeps its own binding.
-4. Delete the old policy (see `rls delete` in [Set up](/storage/row-level-security/set-up/)).
+2. If an App lists the old policy in `rlsPolicies`, or a workspace binding lists it, add the ID of the new policy next to the old one and redeploy the App or update the binding.
+3. If you did step 2, remove the old ID: from `rlsPolicies` of the App, then redeploy the App and archive its older deployments, because each deployment keeps its own binding; or from the workspace binding.
+4. Delete the old policy (see `rls delete` in [Set up](/storage/row-level-security/set-up/)). A policy that a workspace binding still lists cannot be deleted (HTTP 409).
+
+While both policies exist, `kbagent rls update` on the new policy fails with HTTP 409, because kbagent names a policy after its table and the old policy still has that name. After step 4 it works, and it renames the new policy to the table ID.
 
 Do not delete the old policy first. Until the new policy exists, the table is read under its remaining policies: with none, it is refused for an administrator and empty for an App user, and with only a column policy, the readers it names see all rows.
 
