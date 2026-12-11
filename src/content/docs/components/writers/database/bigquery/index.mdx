@@ -1,6 +1,6 @@
 ---
 title: Google BigQuery
-lastUpdated: 2026-11-27
+lastUpdated: 2026-11-30
 slug: 'components/writers/database/bigquery'
 description: 'Write Keboola tables to a Google BigQuery dataset with a service account JSON key, then set table names, column data types and full or incremental load.'
 redirect_from:
@@ -23,8 +23,6 @@ This data destination connector sends data to a [Google BigQuery](https://cloud.
   <li><strong>The name of the dataset to write to.</strong> It doesn't have to exist: the connector creates it, in the configured location or, without one, in BigQuery's default (US).</li>
   <span slot="cli"><a href="/cli/getting-started/">kbagent</a>, connected to your project. The checks only read.</span>
 </Prereqs>
-
-{/* VERIFY(Nikita): the configSchema of keboola.wr-google-bigquery-v2 has a `location` enum (US, EU, regions) and app.py passes it to the client (None when unset); check whether the UI shows the field, and if so, tell the reader to pick it here. */}
 
 ### Create service account
 To access and write to your BigQuery dataset, you need to set up a Google Service Account. 
@@ -51,29 +49,27 @@ You can now close the Google Cloud Platform Console and go back to configuring t
 Click on the **Set Service Account Key** button. 
 Open the [downloaded key](#create-service-account) in a text editor, copy & paste it in the input field, click **Submit** and then **Save**. 
 
-![Screenshot - Copy & Paste Service Account Key](/components/writers/database/bigquery/bigquery-1.png)
+![Screenshot - Set Service Account Key](/components/writers/database/bigquery/bigquery-set-service-account-key.png)
 
 **Important:** The private key is stored in an **encrypted** form and only the non-sensitive parts are visible in the UI for your verification. 
 The key can be deleted or replaced by a new one at any time. Don't forget to *Save* the credentials.
 
-There is one more thing left to do before you can start adding tables. Specify the Google BigQuery Dataset and **Save** it.
-
-![Screenshot - BigQuery Dataset](/components/writers/database/bigquery/bigquery-2.png)
+Before you add tables, fill in the **Dataset** in **Google BigQuery Dataset**, pick its **Location** if the dataset should live in a specific region (the default is **Auto**), and **Save** it.
+{/* Checked 2026-12-09: the ringed still bigquery-set-service-account-key.png (2026-11-30) shows Dataset and Location (Auto); the configSchema of keboola.wr-google-bigquery-v2 has the location enum. */}
 
 All tables in this configuration will be written to this dataset. 
 
 ## Add Tables
-To add a new table to the connector, click **Add Table** and select the table. 
+To add a new table to the connector, click **Add row**, select a table (or a bucket, to add one row for each of its tables), and click **Create**. 
 The table name will be used to create the destination table name in BigQuery and can be modified.
 
-![Screenshot - Add Table](/components/writers/database/bigquery/bigquery-3.png)
+![Screenshot - Add row](/components/writers/database/bigquery/bigquery-add-row.png)
+{/* Checked 2026-12-09: in the screenshot project, Add row opens a dialog titled Add row with one required field, Select a table or a bucket (a bucket adds a row for each of its tables), and a Create button. */}
 
 Configured tables are stored as [configuration rows](/components/#configuration-rows).
 
 ### Destination
 You can specify the table name in BigQuery and set the load type to `Full Load` or `Incremental`. 
-
-![Screenshot - Table Detail](/components/writers/database/bigquery/bigquery-4.png)
 
 *Note: `Incremental` load type does not use a primary key to modify existing records, new records will be always appended to the table.*
 

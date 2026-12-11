@@ -1,6 +1,6 @@
 ---
 title: Keboola Storage
-lastUpdated: 2026-11-27
+lastUpdated: 2026-11-30
 slug: 'components/writers/storage/storage-api'
 description: 'Copy tables into one bucket of another Keboola project, even in another organization or region, with a write token and update, replace or recreate mode.'
 redirect_from:
@@ -27,10 +27,12 @@ cannot, e.g., moving data between two different [organizations](/management/orga
 ### Prepare API Token
 An [API token](/management/project/tokens/) scoped to a single bucket limits the potential risks of token misuse.
 
-To create such a token, go to **Users & Settings** in the *target project* and create a new token. Use a name that will
-help you identify the token later, and set the **write** access to the desired bucket.
+To create such a token, in the *target project*, open the user menu (your avatar in the top right) and click **Project Settings**, then under **Developer settings** choose **API tokens** and click **New Token**. Use a name that will
+help you identify the token later, and set the **write** access to the desired bucket: under **Components & Buckets**, pick it in **Buckets with write access**.
 
-![Screenshot - Create API Token](/components/writers/storage/storage-api/storage-api-1.png)
+![The New Token page, with Buckets with write access ringed under Components & Buckets](/components/writers/storage/storage-api/storage-api-new-token.png)
+
+{/* Checked 2026-12-09: in the screenshot project (production), the user menu has Project Settings; its Developer settings group holds API tokens, with a New Token button. New Token opens a New Token page with General (Description, Expires In), Files, Components & Buckets (Custom Access preselected, with Components, Buckets with read access and Buckets with write access) and Trash. The screenshot shows only that form, no token list. */}
 
 After creating the token, copy it somewhere safe as you won't be able to see it again. If you lose the token,
 you can refresh it -- the current token will be deactivated and a new token will be issued.
@@ -44,16 +46,13 @@ and multiple configurations.
 ## Specify Target Project
 Select the region of the *target project* and paste the token [you generated](#prepare-api-token) in the *target project*.
 
-![Screenshot - Target Project](/components/writers/storage/storage-api/storage-api-2.png)
-
 You can review the name of the target project and bucket in the *Target project* configuration section.
 
-![Screenshot - Target Project](/components/writers/storage/storage-api/storage-api-3.png)
-
 ## Add Tables
-To create a new table, click the **New Table** button and select the table you want to write to the *target project*.
+To create a new table, click the **Add row** button, select the table you want to write to the *target project* (or a bucket, to add one row for each of its tables), and click **Create**.
 
-![Screenshot - Create table](/components/writers/storage/storage-api/storage-api-4.png)
+![Screenshot - Add row](/components/writers/storage/storage-api/storage-api-add-row.png)
+{/* Checked 2026-12-09: in the screenshot project, Add row opens a dialog titled Add row with one required field, Select a table or a bucket (a bucket adds a row for each of its tables), and a Create button. */}
 
 Configured tables are stored as [configuration rows](/components/#configuration-rows).
 Each table has different settings but they are all written to the **same project and bucket**.
@@ -70,8 +69,6 @@ in the *target project*. The **primary key** setting will be used from the table
 in the target table, but keeps the table structure. The Recreate mode drops and creates the target table. Note that the
 Recreate mode creates a brief moments where the target table does not exist. This can create problems for example when an orchestration
 reading the table runs very often -- it may fail occasionally.
-
-![Screenshot - Table detail](/components/writers/storage/storage-api/storage-api-5.png)
 
 Don't forget to **Save** the configuration, then click **Run Component**.
 

@@ -1,6 +1,6 @@
 ---
 title: MySQL
-lastUpdated: 2026-11-27
+lastUpdated: 2026-11-30
 slug: 'components/writers/database/mysql'
 description: 'Write Keboola tables to a MySQL or MariaDB database with dedicated credentials or an SSH tunnel, then set column types and full or incremental load.'
 redirect_from:
@@ -39,19 +39,17 @@ GRANT CREATE TEMPORARY TABLES, CREATE, DROP, SELECT, INSERT, UPDATE ON writer_sa
 ## Configuration
 [Create a new configuration](/components/configurations/#create-a-configuration) of the **MySQL** data destination connector.
 
-The first step is to **Set Up Database Credentials**.
+First, click **Set up Credentials**.
 You need to provide a *host name*, *user name*, *password*, and a *database name* (MySQL [*schema*](https://dev.mysql.com/doc/refman/8.0/en/glossary.html#glos_schema)).
 
-![Screenshot - Credentials](/components/writers/database/mysql/mysql-2.png)
+![Screenshot - Set up Credentials](/components/writers/database/mysql/mysql-set-up-credentials.png)
 
 ## Table Configuration
-The next step is to configure the tables you want to write. Click **Add New Table** and select an existing table from Storage:
+The next step is to configure the tables you want to write. Click **Add New Table** and select an existing table from Storage.
 
-![Screenshot - Select Table](/components/writers/database/mysql/mysql-3.png)
+{/* VERIFY(Nikita): picture missing: a ringed still on the button that adds a table; it appears only after the credentials are saved, and the docs-shot configuration in the screenshot project holds no credentials (2026-11-30). */}
 
 Then specify table configuration. Use the **preview** icon to peek at the column contents.
-
-![Screenshot - Table Columns](/components/writers/database/mysql/mysql-5.png)
 
 For each column you can specify its
 
@@ -66,7 +64,7 @@ When done configuring the columns, don't forget to **save** the settings.
 At the top of the page, you can specify the target table name and additional load options. There are two main options how the connector
 can write data to tables — **Full Load** and **Incremental Load**.
 
-![Screenshot - Table Options](/components/writers/database/mysql/mysql-6.png)
+{/* VERIFY(Nikita): picture missing: a ringed still on the **Load Type** pencil in a table's detail; it needs a configured table, which needs saved credentials, and the docs-shot configuration in the screenshot project holds no credentials (2026-11-30). */}
 
 In the **Incremental Load** mode, the data are bulk inserted into
 the destination table and the table structure must match (including the data types). That means the structure of the target table

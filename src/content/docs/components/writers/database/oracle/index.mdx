@@ -1,6 +1,6 @@
 ---
 title: Oracle
-lastUpdated: 2026-11-27
+lastUpdated: 2026-11-30
 slug: 'components/writers/database/oracle'
 description: 'Write Keboola tables to an Oracle database with a host, user and service name, then set column types and full or incremental load.'
 redirect_from:
@@ -37,19 +37,17 @@ GRANT UNLIMITED TABLESPACE TO writer_sample;
 ## Configuration
 [Create a new configuration](/components/configurations/#create-a-configuration) of the **Oracle** data destination connector.
 
-The first step is to **Set Up Database Credentials**.
+First, click **Set up Credentials**.
 You need to provide a *host name*, *user name*, *password*, and a *service name*.
 
-![Screenshot - Credentials](/components/writers/database/oracle/oracle-2.png)
+![Screenshot - Set up Credentials](/components/writers/database/oracle/oracle-set-up-credentials.png)
 
 ## Table Configuration
-The next step is to configure the tables you want to write. Click **Add New Table** and select an existing table from Storage:
+The next step is to configure the tables you want to write. Click **Add New Table** and select an existing table from Storage.
 
-![Screenshot - Select Table](/components/writers/database/oracle/oracle-3.png)
+{/* VERIFY(Nikita): picture missing: a ringed still on the button that adds a table; it appears only after the credentials are saved, and the docs-shot configuration in the screenshot project holds no credentials (2026-11-30). */}
 
 The next step is to specify table configuration. Use the **preview** icon to peek at the column contents.
-
-![Screenshot - Table Columns](/components/writers/database/oracle/oracle-5.png)
 
 For each column you can specify its
 
@@ -64,7 +62,7 @@ When done configuring the columns, don't forget to **save** the settings.
 At the top of the page, you can specify the target table name and additional load options. There are two main options how the connector
 can write data to tables — **Full Load** and **Incremental Load**.
 
-![Screenshot - Table Options](/components/writers/database/oracle/oracle-6.png)
+{/* VERIFY(Nikita): picture missing: a ringed still on the **Load Type** pencil in a table's detail; it needs a configured table, which needs saved credentials, and the docs-shot configuration in the screenshot project holds no credentials (2026-11-30). */}
 
 In the **Incremental Load** mode, the data are bulk inserted into
 the destination table and the table structure must match (including the data types). That means the structure of the target table

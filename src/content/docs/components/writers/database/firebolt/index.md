@@ -1,6 +1,6 @@
 ---
 title: Firebolt
-lastUpdated: 2026-11-19
+lastUpdated: 2026-11-30
 slug: 'components/writers/database/firebolt'
 description: 'Write Keboola tables to a Firebolt database through an S3 staging bucket, and set column types, fact or dimension tables, load mode and Firebolt indexes.'
 redirect_from:
@@ -14,9 +14,9 @@ This data destination connector sends data to a [Firebolt](https://www.firebolt.
 ## Configuration
 [Create a new configuration](/components/configurations/#create-a-configuration) of the **Firebolt** data destination connector.
 
-The first step is to **set up credentials**:
+First, click **Set up Credentials**:
 
-![Screenshot - Credentials page](/components/writers/database/firebolt/firebolt-1.png)
+![Screenshot - Set up Credentials](/components/writers/database/firebolt/firebolt-set-up-credentials.png)
 
 Fill in your Firebolt **Username**, **Password**, and **Database Name**. To use the connector, you must fill in credentials for an S3 
 bucket, which will be used for staging. The data destination connector will push data to the bucket and Firebolt will download the data from it.
@@ -25,16 +25,12 @@ bucket, which will be used for staging. The data destination connector will push
 > **_NOTE:_**  The S3 bucket must be in the same region as your Firebolt database.
 
 
-![Screenshot - Main page](/components/writers/database/firebolt/firebolt-creds.png)
-
 ## Table Configuration
-The next step is to configure the tables you want to write. Click **Add New Table** and select an existing table from Storage:
+The next step is to configure the tables you want to write. Click **Add New Table** and select an existing table from Storage.
 
-![Screenshot - New table page](/components/writers/database/firebolt/firebolt-new-table.png)
+<!-- VERIFY(Nikita): picture missing: a ringed still on the button that adds a table; it appears only after the credentials are saved, and the docs-shot configuration in the screenshot project holds no credentials (2026-11-30). -->
 
 Then specify table configuration. Use the **preview** icon to peek at the column contents.
-
-![Screenshot - Main page](/components/writers/database/firebolt/firebolt-cols.png)
 
 For each column you can specify its
 
@@ -51,7 +47,7 @@ When you are done configuring the columns, don't forget to **save** the settings
 ### Input Table Settings
 At the top of the page, you can specify the target table name and additional load options. There are three main options for loading the data from Storage — **Full Load**, **Automatic Incremental Load**, and **Manual Incremental Load**.
 
-![Screenshot - Main page](/components/writers/database/firebolt/firebolt-load.png)
+<!-- VERIFY(Nikita): picture missing: a ringed still on the **Input Table Settings** pencil in a table's detail; it needs a configured table, which needs saved credentials, and the docs-shot configuration in the screenshot project holds no credentials (2026-11-30). -->
 
 In the **Full Load** mode all data is fetched from Storage.
 
@@ -63,8 +59,6 @@ a specific date range of when data was changed to upload.
 ## Firebolt Table Types
 
 In the **Database Table Type** section of the config you can select either a **fact** or **dimension** table.
-
-![Screenshot - selecting table type](/components/writers/database/firebolt/firebolt-table-type.png)
 
 **Fact** tables should be used for your traditional fact tables - usually your larger and most granular (transaction) tables. 
 **Dimension** tables should be used for the smaller tables that are typically more descriptive in nature and are joined with 
@@ -79,8 +73,6 @@ You can set the type of load for the output to Firebolt using **Full Load** or *
 
 **Append** mode appends data to an existing table. If the table does not exist, it creates it.
 
-![Screenshot - setting load settings on the Firebolt side](/components/writers/database/firebolt/firebolt-load-type.png)
-
 ## Firebolt Indexes
 
 Using this data destination connector you can also set up Firebolt Indexes for your specific table. More information about each index can be found in the
@@ -88,7 +80,7 @@ following index sections or on the [Firebolt documentation page](https://docs.fi
 To set the indexes, click on the pencil icon on either the primary index or join/aggregation index. Join indexes are available for 
 dimension tables and aggregation indexes are available for fact tables.
 
-![Screenshot - Index settings](/components/writers/database/firebolt/firebolt-index-settings.png)
+<!-- VERIFY(Nikita): picture missing: a ringed still on the **Primary Index** pencil in a table's detail; it needs a configured table, which needs saved credentials, and the docs-shot configuration in the screenshot project holds no credentials (2026-11-30). -->
 
 ### Primary Index
 

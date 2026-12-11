@@ -1,6 +1,6 @@
 ---
 title: Snowflake
-lastUpdated: 2026-11-27
+lastUpdated: 2026-11-30
 slug: 'components/writers/database/snowflake'
 description: 'Write Keboola tables to your own Snowflake database or, on projects with their own Snowflake backend, a Keboola-provisioned schema to share with services.'
 redirect_from:
@@ -55,9 +55,9 @@ GRANT ROLE WRITER_SAMPLE TO USER WRITER_SAMPLE;
 ## Configuration
 [Create a new configuration](/components/configurations/#create-a-configuration) of the **Snowflake** data destination connector.
 
-The first step is to **set up credentials**:
+First, click **Set up Credentials**:
 
-![Screenshot - Main page](/components/writers/database/snowflake/snowflake-1.png)
+![Screenshot - Set up Credentials](/components/writers/database/snowflake/snowflake-set-up-credentials.png)
 
 There are two modes of operation of the connector:
 
@@ -68,26 +68,20 @@ There are two modes of operation of the connector:
 You need to provide a *host name* (account name), *user name*, *private key*, *database name*, *schema*, and *[warehouse](https://docs.snowflake.com/en/user-guide/warehouses)*.
 {/* VERIFY(Nikita): check whether the credentials form still offers a password next to the private key. The connector code accepts both (#password, #privateKey), but Snowflake blocks password sign-in for service users, so the page names only the key. */}
 
-![Screenshot - Own Credentials](/components/writers/database/snowflake/snowflake-2.png)
-
 Keep in mind that Snowflake is case sensitive and if identifiers are not quoted, they are converted to upper case. So if you run, for example, a
 query `CREATE SCHEMA john.doe;`, you need to enter the schema name as `DOE` in the connector configuration.
 
 ### Keboola Snowflake Database
-A Keboola Snowflake schema is created in project's database by the component and the credentials are provisioned for you:
-
-![Screenshot - Provisioned Credentials](/components/writers/database/snowflake/snowflake-3.png)
+The component creates a Keboola Snowflake schema in the project's database and provisions the credentials for you.
 
 You can share the credentials with whatever service that needs to access your data.
 
 ## Table Configuration
-The next step is to configure the tables you want to write. Click **Add Table** and select an existing table from Storage:
+The next step is to configure the tables you want to write. Click **Add Table** and select an existing table from Storage.
 
-![Screenshot - Select Table](/components/writers/database/snowflake/snowflake-4.png)
+{/* VERIFY(Nikita): picture missing: a ringed still on **Add Table**; it appears only after the credentials are saved, and the docs-shot configuration in the screenshot project holds no credentials (2026-11-30). */}
 
 The next step is to specify table configuration. Use the **preview** icon to peek at the column contents.
-
-![Screenshot - Table Columns](/components/writers/database/snowflake/snowflake-5.png)
 
 For each column you can specify its
 
@@ -106,7 +100,7 @@ When done configuring the columns, don't forget to **save** the settings.
 At the top of the page, you can specify the target table name and additional load settings. There are two main options how the connector
 can write data to tables — **Full Load** and **Incremental Load**.
 
-![Screenshot - Table Options](/components/writers/database/snowflake/snowflake-6.png)
+{/* VERIFY(Nikita): picture missing: a ringed still on the **Load Settings** pencil in a table's detail; it needs a configured table, which needs saved credentials, and the docs-shot configuration in the screenshot project holds no credentials (2026-11-30). */}
 
 In the **Incremental load** mode, the data are bulk inserted into
 the destination table and the table structure must match (including the data types). That means the structure of the target table

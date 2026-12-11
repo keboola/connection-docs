@@ -1,6 +1,6 @@
 ---
 title: ThoughtSpot
-lastUpdated: 2026-11-27
+lastUpdated: 2026-11-30
 slug: 'components/writers/bi-tools/thoughtspot'
 description: 'Load Keboola tables into ThoughtSpot with database and SSH credentials, then set column types, the table type, and full or incremental load.'
 redirect_from:
@@ -26,24 +26,22 @@ This data destination connector sends data to the [ThoughtSpot](https://www.thou
 
 ## Configuration
 [Create a new configuration](/components/configurations/#create-a-configuration) of the **ThoughtSpot** data destination connector.
-Then **Set Up Credentials**. You need to provide a [*host name*](https://docs.thoughtspot.com/software/latest/dataflow-jdbc-reference), 
+Then click **Set up Credentials**. You need to provide a [*host name*](https://docs.thoughtspot.com/software/latest/dataflow-jdbc-reference), 
 *user name*, *password*, *database name*, *schema*, *SSH user*, and *SSH password*.
 The connector uses the [TSLOAD CLI tool](https://docs.thoughtspot.com/software/latest/tsload-connector) 
 and TQL commands to load that data. These commands are executed on the server through an SSH connection. 
 Therefore the [SSH credentials](https://docs.thoughtspot.com/software/latest/login-console) are 
 needed to connect to the server instance.
 
-![Screenshot - Credentials](/components/writers/bi-tools/thoughtspot/thoughtspot-1.png)
+![Screenshot - Set up Credentials](/components/writers/bi-tools/thoughtspot/thoughtspot-set-up-credentials.png)
 
 ## Table Configuration
 The next step is to configure the tables you want to write. Click the **Add New Table** button and select 
-an existing table from Storage:
+an existing table from Storage.
 
-![Screenshot - Select Table](/components/writers/bi-tools/thoughtspot/thoughtspot-2.png)
+{/* VERIFY(Nikita): picture missing: a ringed still on the button that adds a table; it appears only after the credentials are saved, and the docs-shot configuration in the screenshot project holds no credentials (2026-11-30). */}
 
 Then specify the table configuration. Use the **preview** icon to peek at the column contents.
-
-![Screenshot - Table Columns](/components/writers/bi-tools/thoughtspot/thoughtspot-4.png)
 
 For each column you can specify its
 
@@ -58,11 +56,9 @@ one of `STANDARD`, `FACT`, and `DIMENSION`. See an [explanatory article](https:/
 about schema design or the [official guide](https://docs.thoughtspot.com/cloud/latest/data-modeling-settings) for
 more details on designing the data schema.
 
-![Screenshot - Table Type](/components/writers/bi-tools/thoughtspot/thoughtspot-5.png)
+{/* VERIFY(Nikita): picture missing: a ringed still on the **Table Type** pencil in a table's detail; it needs a configured table, which needs saved credentials, and the docs-shot configuration in the screenshot project holds no credentials (2026-11-30). */}
 
 There are two main options how the data destination connector can write data to tables — **Full Load** mode and **Incremental Load** mode.
-
-![Screenshot - Table Options](/components/writers/bi-tools/thoughtspot/thoughtspot-6.png)
 
 In the **Incremental Load** mode, the data are bulk inserted into
 the destination table and the table structure must match (including the data types). That means the structure of the target table

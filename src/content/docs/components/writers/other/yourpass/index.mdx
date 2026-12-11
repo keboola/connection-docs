@@ -1,6 +1,6 @@
 ---
 title: YourPass
-lastUpdated: 2026-11-27
+lastUpdated: 2026-11-30
 slug: 'components/writers/other/yourpass'
 description: 'Create, update or delete YourPass mobile wallet passes from a Keboola table through the YourPass API, using your account credentials and the required columns.'
 redirect_from:
@@ -32,7 +32,7 @@ create/delete/update [YourPass](https://www.yourpass.eu/) passes.
 
 ### Authorization Configuration
 
-Fill in the required authorization parameters:
+Open **YourPass Authentication** settings and fill in the required authorization parameters:
 
 - `Username`: your YourPass username/email
 - `Password`: your YourPass password
@@ -42,9 +42,9 @@ Fill in the required authorization parameters:
 Then you can toggle between sandbox mode and production mode using the checkbox. When the checkbox is checked, the
 sandbox mode is set.
 
-![Screenshot - YourPass authorization configuration](/components/writers/other/yourpass/yourpass_auth.png)
+**Save** the configuration and then click **Add row** to create a new row configuration.
 
-**Save** the configuration and then click **Add Row** to create a new row configuration.
+![Screenshot - Add row](/components/writers/other/yourpass/yourpass-add-row.png)
 
 ## Row Configuration
 
@@ -61,15 +61,13 @@ For each action there are specific requirements for the input tables, these are 
 
 Once all configurations are set, click **save** to save the configuration.
 
-![Screenshot - Input mapping](/components/writers/other/yourpass/row.png)
-{/* VERIFY(Nikita): reshoot this screenshot; it still shows the old New Table Input button, now Add Table Input. */}
 
 
 ### Input table mapping
 
 Click **Add Table Input** to add one table to the [Input Mapping](/transformations/mappings/).
 
-![Screenshot - Input mapping](/components/writers/other/yourpass/inputmapping.png)
+![Screenshot - Add Table Input](/components/writers/other/yourpass/yourpass-add-table-input.png)
 
 ### Input file properties
 
