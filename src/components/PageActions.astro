@@ -1,0 +1,280 @@
+---
+/**
+ * Page actions: a row of text buttons under the page title, for readers who
+ * work with an AI assistant. Every action works on the page being read.
+ *
+ *   Ask about this page  opens Kai (AskKaiDrawer) with the page named in the
+ *                        question. Hidden when Kai's backend is off, through the
+ *                        same `kbc-kai-enabled` session flag the drawer sets.
+ *   Copy for LLM         copies the page's markdown twin (<page>/index.md, from
+ *                        src/integrations/page-markdown.mjs). The twin only
+ *                        exists in a build, so in `npm run dev`, or if the fetch
+ *                        fails, the rendered page is converted instead.
+ *     ▾ menu             Open in ChatGPT / Open in Claude: a new chat that is
+ *                        asked to read the twin.
+ *   View as Markdown     opens that twin.
+ *
+ * Connecting an agent to Keboola is not about one page, so it lives once in
+ * the header (SocialIcons.astro → /cli/for-agents/). Styles live in
+ * src/styles/custom.css (.pa-*).
+ */
+---
+<div class="pa-bar" role="group" aria-label="Page actions" data-pagefind-ignore>
+  <button type="button" class="pa-btn pa-item" data-pa="ask" data-kai-entry title="Ask Kai a question about this page">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">
+      <path d="M11 3.5l1.9 4.9 4.9 1.9-4.9 1.9L11 17.1l-1.9-4.9L4.2 10.3l4.9-1.9z"></path>
+      <path d="M18.5 14.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"></path>
+    </svg>
+    <span>Ask about this page</span>
+  </button>
+  <span class="pa-item pa-split">
+    <button type="button" class="pa-btn" data-pa="copy" title="Copy this page as Markdown, ready to paste into an AI chat">
+      <svg class="pa-icon-idle" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="8" y="2" width="8" height="4" rx="1"></rect>
+        <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path>
+        <path d="M9 12h6M9 16h4"></path>
+      </svg>
+      <svg class="pa-icon-done" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="20 6 9 17 4 12"></polyline>
+      </svg>
+      <span class="pa-copy-label">Copy for LLM</span>
+    </button>
+    <button type="button" class="pa-btn pa-more-toggle" data-pa="more" aria-haspopup="true" aria-expanded="false" aria-controls="pa-open-menu" aria-label="Open this page in an AI chat" title="Open this page in an AI chat">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+    </button>
+    <span class="pa-menu" id="pa-open-menu" hidden>
+      <a data-pa-open="chatgpt" href="https://chatgpt.com/" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3h7v7"></path><path d="M10 14 21 3"></path><path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"></path></svg><span>Open in ChatGPT</span></a>
+      <a data-pa-open="claude" href="https://claude.ai/new" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3h7v7"></path><path d="M10 14 21 3"></path><path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"></path></svg><span>Open in Claude</span></a>
+    </span>
+  </span>
+  <a class="pa-btn pa-item" data-pa="view" href="index.md" target="_blank" rel="noopener" title="Open this page as plain Markdown">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <rect x="2" y="5" width="20" height="14" rx="2.5"></rect>
+      <path d="M6 15V9l2.5 3L11 9v6"></path>
+      <path d="M16.5 9v6M14.5 13l2 2 2-2"></path>
+    </svg>
+    <span>View as Markdown</span>
+  </a>
+  <span class="pa-status" role="status" aria-live="polite"></span>
+</div>
+
+<script is:inline>
+  (function () {
+    /* Rendered page → Markdown. Fallback for Copy for LLM when the twin
+       can't be fetched (dev server, offline, static fallback deploy). */
+    function htmlToMd(node) {
+      if (node.nodeType === 3) return node.textContent || '';
+      if (node.nodeType !== 1) return '';
+      var el = node;
+      var tag = el.tagName.toLowerCase();
+      var kids = function () { return Array.from(el.childNodes).map(htmlToMd).join(''); };
+      switch (tag) {
+        case 'h1': return '# ' + kids() + '\n\n';
+        case 'h2': return '## ' + kids() + '\n\n';
+        case 'h3': return '### ' + kids() + '\n\n';
+        case 'h4': return '#### ' + kids() + '\n\n';
+        case 'h5': return '##### ' + kids() + '\n\n';
+        case 'h6': return '###### ' + kids() + '\n\n';
+        case 'p': return kids() + '\n\n';
+        case 'br': return '\n';
+        case 'strong': case 'b': return '**' + kids() + '**';
+        case 'em': case 'i': return '*' + kids() + '*';
+        case 'code':
+          if (el.parentElement && el.parentElement.tagName.toLowerCase() === 'pre') return kids();
+          return '`' + kids() + '`';
+        case 'pre':
+          var codeEl = el.querySelector('code');
+          var lang = codeEl && codeEl.className ? (codeEl.className.match(/language-(\w+)/) || [])[1] || '' : '';
+          var text = codeEl ? codeEl.textContent : el.textContent;
+          return '```' + lang + '\n' + (text || '').trim() + '\n```\n\n';
+        case 'a': return '[' + kids() + '](' + (el.getAttribute('href') || '') + ')';
+        case 'img': return '![' + (el.getAttribute('alt') || '') + '](' + (el.getAttribute('src') || '') + ')';
+        case 'ul': case 'ol': return kids() + '\n';
+        case 'li':
+          var parentTag = el.parentElement ? el.parentElement.tagName.toLowerCase() : '';
+          var prefix = parentTag === 'ol' ? (Array.from(el.parentElement.children).indexOf(el) + 1) + '. ' : '- ';
+          return prefix + kids().trim() + '\n';
+        case 'blockquote':
+          return kids().trim().split('\n').map(function (l) { return '> ' + l; }).join('\n') + '\n\n';
+        case 'table':
+          var rows = Array.from(el.querySelectorAll('tr'));
+          if (!rows.length) return '';
+          var lines = [];
+          rows.forEach(function (row, i) {
+            var cells = Array.from(row.querySelectorAll('th, td')).map(function (c) { return c.textContent.trim(); });
+            lines.push('| ' + cells.join(' | ') + ' |');
+            if (i === 0) lines.push('| ' + cells.map(function () { return '---'; }).join(' | ') + ' |');
+          });
+          return lines.join('\n') + '\n\n';
+        case 'hr': return '---\n\n';
+        case 'aside':
+          return ':::' + (el.getAttribute('aria-label') || 'note').toLowerCase() + '\n' + kids().trim() + '\n:::\n\n';
+        case 'script': case 'style': case 'nav': case 'template': case 'svg':
+          return '';
+        default: return kids();
+      }
+    }
+
+    function pageTitle() {
+      // The title's last span, so the decorative page icon stays out.
+      var h1 = document.querySelector('h1.b-title > span:last-child') || document.querySelector('h1');
+      return h1 ? h1.textContent.trim() : document.title.split(' | ')[0];
+    }
+    // /page/ and /page/index.html are the same page; the twin is /page/index.md.
+    function pagePath() { return location.pathname.replace(/index\.html$/, '').replace(/\/?$/, '/'); }
+    function pageUrl() { return location.origin + pagePath(); }
+    function twinPath() { return pagePath() + 'index.md'; }
+
+    function renderedMd() {
+      var content = document.querySelector('.sl-markdown-content');
+      var body = content ? htmlToMd(content).replace(/\n{3,}/g, '\n\n').trim() : '';
+      return '# ' + pageTitle() + '\n\n' + body;
+    }
+
+    /* One fetch per page, started on hover/focus so the click can copy
+       synchronously (Safari drops clipboard access after an await). */
+    var cache = { path: null, text: null, promise: null };
+    function loadMd() {
+      var path = twinPath();
+      if (cache.path === path && cache.promise) return cache.promise;
+      cache = { path: path, text: null, promise: null };
+      cache.promise = fetch(path, { headers: { Accept: 'text/markdown, text/plain' } })
+        .then(function (r) {
+          var type = r.headers.get('content-type') || '';
+          if (!r.ok || type.indexOf('text/html') !== -1) throw new Error('no twin');
+          return r.text();
+        })
+        .then(function (t) { if (/^\s*</.test(t)) throw new Error('no twin'); return t.trim(); })
+        .catch(renderedMd)
+        .then(function (t) {
+          var text = t + '\n\nSource: ' + pageUrl() + '\n';
+          if (cache.path === path) cache.text = text;
+          return text;
+        });
+      return cache.promise;
+    }
+
+    function legacyCopy(text) {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      return ok ? Promise.resolve() : Promise.reject(new Error('copy failed'));
+    }
+    function copyText(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        return navigator.clipboard.writeText(text).catch(function () { return legacyCopy(text); });
+      }
+      return legacyCopy(text);
+    }
+    function copyPage() {
+      if (cache.path === twinPath() && cache.text) return copyText(cache.text);
+      // Not fetched yet: hand the clipboard a promise, which keeps the click's
+      // user activation in Safari and Chrome.
+      if (window.ClipboardItem && navigator.clipboard && navigator.clipboard.write) {
+        var blob = loadMd().then(function (t) { return new Blob([t], { type: 'text/plain' }); });
+        return navigator.clipboard.write([new ClipboardItem({ 'text/plain': blob })])
+          .catch(function () { return loadMd().then(copyText); });
+      }
+      return loadMd().then(copyText);
+    }
+
+    function flash(btn, labelEl, done, failed) {
+      var bar = btn.closest('.pa-bar');
+      var status = bar && bar.querySelector('.pa-status');
+      if (labelEl && !labelEl.dataset.idle) labelEl.dataset.idle = labelEl.textContent;
+      btn.classList.toggle('pa-done', !failed);
+      btn.classList.toggle('pa-failed', !!failed);
+      if (labelEl) labelEl.textContent = failed ? 'Copy failed' : done;
+      if (status) status.textContent = failed ? 'Copy failed' : done;
+      clearTimeout(btn._paTimer);
+      btn._paTimer = setTimeout(function () {
+        btn.classList.remove('pa-done', 'pa-failed');
+        if (labelEl) labelEl.textContent = labelEl.dataset.idle;
+        if (status) status.textContent = '';
+      }, 2000);
+    }
+
+    /* ── Toolbar ─────────────────────────────────────────────────────── */
+    function initBar() {
+      var bar = document.querySelector('.pa-bar');
+      if (!bar) return;
+
+      // View as Markdown: the relative "index.md" works without JS; make it
+      // absolute so a copied link points at the twin too.
+      var view = bar.querySelector('[data-pa="view"]');
+      if (view) view.setAttribute('href', twinPath());
+
+      // Open in ChatGPT / Claude: a new chat asked to read this page's twin.
+      var prompt = encodeURIComponent('Read ' + location.origin + twinPath() + ' so I can ask questions about it');
+      var gpt = bar.querySelector('[data-pa-open="chatgpt"]');
+      var claude = bar.querySelector('[data-pa-open="claude"]');
+      if (gpt) gpt.setAttribute('href', 'https://chatgpt.com/?hints=search&q=' + prompt);
+      if (claude) claude.setAttribute('href', 'https://claude.ai/new?q=' + prompt);
+
+      // Same gate as AskKaiDrawer: hide Ask once the session knows Kai is off.
+      var ask = bar.querySelector('[data-pa="ask"]');
+      var kaiOff = false;
+      try { kaiOff = sessionStorage.getItem('kbc-kai-enabled') === 'false'; } catch (e) {}
+      if (ask && kaiOff) ask.hidden = true;
+
+      if (bar.dataset.bound) return;
+      bar.dataset.bound = '1';
+
+      var copyBtn = bar.querySelector('[data-pa="copy"]');
+      if (copyBtn) {
+        copyBtn.addEventListener('pointerenter', loadMd);
+        copyBtn.addEventListener('focus', loadMd);
+        copyBtn.addEventListener('click', function () {
+          var label = copyBtn.querySelector('.pa-copy-label');
+          copyPage().then(
+            function () { flash(copyBtn, label, 'Copied'); },
+            function () { flash(copyBtn, label, '', true); }
+          );
+        });
+      }
+
+      if (ask) {
+        ask.addEventListener('click', function () {
+          var prefill = 'I’m reading “' + pageTitle() + '” (' + pageUrl() + '). ';
+          document.dispatchEvent(new CustomEvent('kbc:ask-kai', { detail: { prefill: prefill } }));
+        });
+      }
+
+      var more = bar.querySelector('[data-pa="more"]');
+      var menu = bar.querySelector('.pa-menu');
+      if (more && menu) {
+        var setOpen = function (open, focusToggle) {
+          menu.hidden = !open;
+          more.setAttribute('aria-expanded', String(open));
+          if (open) { var first = menu.querySelector('a'); if (first) first.focus(); }
+          else if (focusToggle) more.focus();
+        };
+        more.addEventListener('click', function () { setOpen(menu.hidden); });
+        document.addEventListener('click', function (e) {
+          if (!menu.hidden && !e.target.closest('.pa-split')) setOpen(false);
+        });
+        bar.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && !menu.hidden) setOpen(false, true);
+        });
+        // Tabbing out closes it. Only when focus lands somewhere: Safari doesn't
+        // focus a clicked link, so a click on the second item would blur the
+        // first with no relatedTarget, and closing then would eat the click.
+        menu.addEventListener('focusout', function (e) {
+          if (!menu.hidden && e.relatedTarget && !e.relatedTarget.closest('.pa-split')) setOpen(false);
+        });
+        // Close after choosing, so the menu isn't open on return to the tab.
+        menu.addEventListener('click', function () { setOpen(false); });
+      }
+    }
+
+    initBar();
+    document.addEventListener('astro:page-load', initBar);
+  })();
+</script>

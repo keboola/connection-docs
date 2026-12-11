@@ -1,5 +1,5 @@
 ---
-import CopyMarkdown from './CopyMarkdown.astro';
+import PageActions from './PageActions.astro';
 
 /* Starlight 0.30+ exposes the page entry via Astro.locals.starlightRoute.
    The legacy `Astro.props.entry` is empty, so any code that reads from
@@ -188,8 +188,9 @@ void ask;
       {pageIcon && <span class="b-title-icon" aria-hidden="true">{pageIcon}</span>}
       <span>{title}<slot /></span>
     </h1>
-    {!hideMeta && <CopyMarkdown />}
   </div>
 
   {lede && <p class="b-lede">{lede}</p>}
+
+  {!hideMeta && <PageActions />}
 </div>

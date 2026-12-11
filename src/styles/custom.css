@@ -627,75 +627,105 @@ nav.sidebar {
   border-color: rgba(0,0,0,0.15);
 }
 
-/* CopyMarkdown button placement */
-.page-title-row > :last-child button {
-  font-size: 12.5px;
-  color: var(--fg-2);
-  background: var(--bg-1);
-  border: 1px solid var(--border-1);
-  border-radius: 6px;
-  padding: 6px 12px;
-  font-weight: 500;
+/* ───────── Page actions (PageActions.astro) ─────────
+   A row of text actions under the title and lede, with thin dividers:
+   Ask about this page · Copy for LLM ▾ · View as Markdown. */
+.pa-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 28px;
+  /* 4px of side padding (cancelled by the margin) leaves room for the focus
+     outline, while overflow-x: clip hides the divider of whichever action
+     starts a row, including a wrapped second row. */
+  margin: -6px -4px 4px;
+  padding: 0 4px 14px;
+  overflow-x: clip;
+  border-bottom: 1px solid var(--border-1);
 }
-.page-title-row > :last-child button:hover {
-  border-color: var(--border-2);
-}
-
-/* Page actions split-button: [Copy as Markdown][▾] + dropdown menu */
-.copy-md-group {
+.pa-btn {
   position: relative;
   display: inline-flex;
-  align-items: stretch;
-}
-/* Specificity note: these must beat `.page-title-row > :last-child button`
-   above (0-2-1), hence the class-based 0-3-0 selectors. */
-.page-title-row .copy-md-group .copy-md-btn {
-  border-top-right-radius: 0;
-  border-bottom-right-radius: 0;
-}
-.page-title-row .copy-md-group .copy-md-toggle {
-  display: inline-flex;
   align-items: center;
-  border-top-left-radius: 0;
-  border-bottom-left-radius: 0;
-  border-left: 0;
-  padding: 6px 7px;
+  gap: 6px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 18px;
+  color: var(--fg-3);
+  text-decoration: none;
+  white-space: nowrap;
   cursor: pointer;
+  transition: color 0.15s;
 }
-.copy-md-group .copy-md-toggle[aria-expanded='true'] {
-  color: var(--fg-1);
-  background: var(--bg-2);
+.pa-btn svg { flex-shrink: 0; opacity: 0.85; }
+.pa-btn:hover,
+.pa-btn:focus-visible { color: var(--fg-1); }
+.pa-btn:hover svg { opacity: 1; }
+.pa-btn:focus-visible { outline: 2px solid var(--kbc-blue-500); outline-offset: 3px; border-radius: 3px; }
+.pa-btn[hidden] { display: none; }
+/* Divider before every visible action that follows another visible one,
+   so hiding Ask (Kai off) doesn't leave a stray line at the start. */
+.pa-item { position: relative; }
+.pa-bar > .pa-item:not([hidden]) ~ .pa-item:not([hidden])::before {
+  content: '';
+  position: absolute;
+  left: -14px;
+  top: 2px;
+  bottom: 2px;
+  border-left: 1px solid var(--border-2);
 }
-.copy-md-menu {
+.pa-btn .pa-icon-done { display: none; }
+.pa-btn.pa-done { color: #16a34a; }
+.pa-btn.pa-done .pa-icon-idle { display: none; }
+.pa-btn.pa-done .pa-icon-done { display: inline; }
+.pa-btn.pa-failed { color: #dc2626; }
+.pa-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Copy for LLM ▾: the chevron opens Open in ChatGPT / Claude. */
+.pa-split { display: inline-flex; align-items: center; gap: 4px; }
+.pa-more-toggle { padding: 2px 3px; border-radius: 4px; }
+.pa-more-toggle[aria-expanded='true'] { color: var(--fg-1); background: var(--bg-2); }
+.pa-menu {
   position: absolute;
   top: calc(100% + 6px);
-  right: 0;
+  left: 0;
   z-index: 20;
-  min-width: 190px;
+  display: flex;
+  flex-direction: column;
+  min-width: 180px;
   padding: 4px;
-  background: var(--bg-1);
   border: 1px solid var(--border-1);
   border-radius: 8px;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+  background: var(--bg-1);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
 }
-.copy-md-menu a {
+.pa-menu[hidden] { display: none; }
+.pa-menu a {
   display: flex;
   align-items: center;
   gap: 8px;
   padding: 7px 10px;
-  border-radius: 6px;
-  font-size: 12.5px;
+  border-radius: 5px;
+  font-size: 13px;
   font-weight: 500;
   color: var(--fg-2);
   text-decoration: none;
   white-space: nowrap;
 }
-.copy-md-menu a:hover {
-  background: var(--bg-2);
-  color: var(--fg-1);
-}
-.copy-md-menu a svg { flex-shrink: 0; opacity: 0.7; }
-.copy-md-menu a:hover svg { opacity: 1; }
+.pa-menu a svg { color: var(--fg-4); }
+.pa-menu a:hover,
+.pa-menu a:focus-visible { background: var(--bg-2); color: var(--fg-1); outline: none; }
 
 /* ───────── Markdown content ───────── */
 .sl-markdown-content {
