@@ -281,7 +281,7 @@ kbagent creates the app with a Keboola-managed repository, and you push your cod
 5. Until [keboola/cli#765](https://github.com/keboola/cli/pull/765) ships, the app's configuration lacks its repository block, and the app gets no Storage access ([why](#if-the-app-cant-read-storage)). Put the managed repository back with the repository change, not by editing the configuration:
 
    ```bash
-   kbagent data-app git-change --project <alias> --app-id <id> --managed
+   kbagent data-app git-change --project <alias> --app-id <id> --managed --git-branch main
    ```
 
 6. Deploy, then print the app's URL:
