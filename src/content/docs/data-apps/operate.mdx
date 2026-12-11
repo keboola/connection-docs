@@ -43,9 +43,78 @@ How depends on where the code lives; see [Two ways to run an app](/data-apps/wha
 
 From a terminal, a redeploy is `kbagent data-app deploy --project <alias> --app-id <id> --wait`.
 
+## Move the app to your own repository
+
+An app with a Keboola-managed repository can move to a repository you host. The change only points the app at the new repository. It doesn't copy your code and it doesn't deploy. So you copy the code first, then switch, then deploy.
+
+Before you start:
+
+- Close the app's drafts, either way: publish a draft or delete it. The switch is refused while a draft is open.
+- Create an empty repository on GitHub, GitLab or your own Git server, and have a way for Keboola to read it. For GitHub, [organization authentication](/management/organization/#connect-github) needs no token.
+- Know that the managed repository's tokens stop working at once after the switch. Anything that pushes to it, such as an agent or a script, needs the new repository.
+
+1. Get a read-only token for the managed repository. Use a `readOnly` credential, and don't print it in a shared terminal:
+
+   ```bash
+   kbagent data-app git-repo --project <alias> --app-id <id>
+   kbagent data-app git-credentials-create --project <alias> --app-id <id> --type http_token --permissions readOnly --yes
+   ```
+
+2. Clone the managed repository with all its branches and tags, then push them to your repository. Use the name of the managed repository as the username, for example `app-7329024-6b16995fe2bb2`. It is the last part of the repository URL, without `.git`. When Git asks for a password, enter the token. Don't put the token in the URL or the command. Clear Git's credential helper for the clone, so that Git asks for the token instead of sending a stored login. Don't use `--mirror` to push: it deletes branches in your repository, and it pushes hidden refs that GitHub refuses.
+
+   ```bash
+   git -c credential.helper= clone --mirror https://<repository-name>@<managed-host>/<path>.git app-mirror && \
+   cd app-mirror && \
+   git push <your-repository-url> --all && \
+   git push <your-repository-url> --tags
+   ```
+
+   If Git doesn't ask for the token, it uses an old saved one. Run the clone again with the helper cleared. The pushes to your repository use your own sign-in.
+
+3. Change the app's repository with `kbagent data-app git-change`. Keboola checks that it can read the repository and the branch before it saves anything.
+
+   ```bash
+   kbagent data-app git-change --project <alias> --app-id <id> --git-repo <your-repository-url> --git-branch main --git-auth organization --dry-run
+   ```
+
+   `--dry-run` only shows the change, and warns that the managed repository will be deleted. Run the command again without it to save. `--git-auth organization` is for GitHub with organization authentication; `--git-auth none` is for a public repository. For a token, pass `--git-username` and one of `--git-pat-env`, `--git-pat-file` or `--git-pat-stdin`. For an SSH key, pass `--git-ssh-key-file` or `--git-ssh-key-stdin` alone. These replace `--git-auth`. `--yes` skips the confirmation.
+4. Deploy the app with `kbagent data-app deploy --project <alias> --app-id <id> --wait`. Adding `--deploy` to the `git-change` command always deploys, so use it only after the code is in your repository. The app now runs the code from your repository.
+
+After the move:
+
+- The Keboola-managed repository is deleted, and its tokens stop working at once. Update everything that points to it (local clones, CI, scripts) to use your repository.
+- **Kai.** The Kai builder, live preview and drafts work only with a Keboola-managed repository, or with a repository on `github.com` that uses [organization authentication](/management/organization/#connect-github) and is deployed from `main`. An app on any other repository loses them.
+- **Changes.** Push to the branch you set, then **Redeploy**, as in [Ship a code change](#ship-a-code-change).
+- **Don't edit the configuration by hand.** See [Change the repository, branch or sign-in](#change-the-repository-branch-or-sign-in).
+
+If the switch is refused, the message says why. An open draft, a repository or branch Keboola can't read, and another change running at the same time (wait a moment and try again) are the usual causes.
+
+## Change the repository, branch or sign-in
+
+Make every Git change to an app through the repository change: the repository URL, switching between a Keboola-managed and your own repository, the branch, the entrypoint, and the sign-in (organization authentication, token or SSH key). From a terminal, use `kbagent data-app git-change`. An agent, Kai included, uses the `change_data_app_git_repository` tool of the Keboola MCP server. Both call `POST /v2/apps/{id}/git-repo/change` of the Data Science API. The read-only `check_data_app_git_repository` tool tells an agent in advance whether the change would be accepted, and lists what blocks it and how to fix it. Don't edit the Git section of the app's configuration, in the JSON editor, with `kbagent config update` or with `kbagent sync push`. `kbagent data-app git-auth-set` and the `modify_python_js_data_app` tool go through the same repository change, so they are fine. `git-change` and `git-auth-set` need an admin Storage token that isn't read-only. The action checks that Keboola can read the repository, keeps the managed repository's credentials consistent and locks the app while it changes, and a hand edit can leave the repository, its sign-in and the managed-repository flag out of step so that the deploy fails.
+
+```bash
+kbagent data-app git-change --project <alias> --app-id <id> --git-repo <repository-url> --git-branch <branch> --git-auth organization
+```
+
+For a token, pass `--git-username` and one of `--git-pat-env`, `--git-pat-file` or `--git-pat-stdin` instead of `--git-auth`; for an SSH key, `--git-ssh-key-file` or `--git-ssh-key-stdin`. `--dry-run` shows the change without saving it. A change takes effect at the next deploy.
+
+To move an app from your own repository back to a Keboola-managed one, run `kbagent data-app git-change --managed` instead of `--git-repo`. Keboola creates a new, empty managed repository. It doesn't copy your code, and the app keeps its branch name. The running app keeps running until you deploy. After the switch, get the clone URL with `kbagent data-app git-repo` and a read and write token with `kbagent data-app git-credentials-create --type http_token --permissions readWrite --yes`. The token is shown once. Use the name of the managed repository as the username. Copy the code into the new repository. When Git asks for a password, enter the token. Don't put the token in the URL or the command. Clear Git's credential helper for the push, so that Git asks for the token instead of sending a stored login. Don't use `--mirror` to push:
+
+```bash
+git clone --mirror <your-repository-url> app-mirror && \
+cd app-mirror && \
+git -c credential.helper= push https://<repository-name>@<managed-host>/<path>.git --all && \
+git -c credential.helper= push https://<repository-name>@<managed-host>/<path>.git --tags
+```
+
+If Git doesn't ask for the token, it uses an old saved one. Run the push again with the helper cleared.
+
+You can deploy once the app's branch is in the managed repository.
+
 ## Change settings
 
-Authentication, secrets, environment variables and the Git branch are edited on the app's page; the backend size and the inactivity timeout are set in the deploy wizard ([pay-as-you-go](/management/payg-project/) projects have no backend size field). Nothing you edit on the page takes effect until the app runs again, so after saving click **Redeploy** on a running app or **Start** on a stopped or sleeping one. **Redeploy** opens the wizard with the current backend version, backend size and inactivity timeout in a collapsed **Deploy settings** section; keep them unless you mean to change them. **Start** skips the wizard and uses the saved values, unless Kai has undeployed drafts of the app. To change the size or timeout of a stopped or sleeping app, start it, then redeploy.
+Authentication, secrets, environment variables and the Git branch are edited on the app's page. In a project with the Git repository change enabled, the **Git** form saves through the [repository change](#change-the-repository-branch-or-sign-in); in other projects it writes the configuration. The backend size and the inactivity timeout are set in the deploy wizard ([pay-as-you-go](/management/payg-project/) projects have no backend size field). Nothing you edit on the page takes effect until the app runs again, so after saving click **Redeploy** on a running app or **Start** on a stopped or sleeping one. **Redeploy** opens the wizard with the current backend version, backend size and inactivity timeout in a collapsed **Deploy settings** section; keep them unless you mean to change them. **Start** skips the wizard and uses the saved values, unless Kai has undeployed drafts of the app. To change the size or timeout of a stopped or sleeping app, start it, then redeploy.
 
 Secrets deserve one note: after you save one, the field is masked, and revealing it shows an encrypted value starting with `KBC::ProjectSecure`. That's the secret stored [encrypted](/extend/encryption/), not a replacement, and the rest of the prefix depends on which cloud your stack runs on. To rotate it, paste the new value over the encrypted one and redeploy. How secret names become environment variables: [Secrets](/data-apps/reference/#secrets).
 
