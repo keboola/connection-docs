@@ -196,8 +196,8 @@ Visitors can ask anything about the data Kai can read: totals, trends, compariso
 
 Kai reads the same data the app reads. It depends on the app's input mapping:
 
-- **Read-only access to the whole Storage** (the default). Kai reads every bucket that exists in the app's branch when the app is deployed. Its queries run in the app's workspace.
-- **Direct Grant input mapping.** Kai sees only the buckets of the tables the app maps, and its queries reach only the mapped tables. The access is granted per bucket, not per table: Kai lists every table in such a bucket with its columns and row count, also the tables the app doesn't map. Keep a table that visitors must not learn about in a bucket the app doesn't map.
+- **Read-only access to the whole Storage** (the default). Kai reads every bucket that exists in the app's branch when the app is deployed. Its queries run in the app's workspace. Kai also answers with the notes an admin approved in **Settings → Kai → Knowledge base**, so visitors can learn what those notes say.
+- **Direct Grant input mapping.** Kai sees only the buckets of the tables the app maps, and its queries reach only the mapped tables. The access is granted per bucket, not per table: Kai lists every table in such a bucket with its columns and row count, also the tables the app doesn't map. Keep a table that visitors must not learn about in a bucket the app doesn't map. Kai leaves the knowledge base out, so use this mapping when its notes aren't meant for visitors.
 
 Both depend on the buckets that exist at deploy time. Deploy the app again after you add a bucket or change the mapping.
 
