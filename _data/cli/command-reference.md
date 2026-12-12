@@ -1,6 +1,6 @@
 # kbagent command reference
 
-Generated from kbagent v1.4.5 by `scripts/gen_command_reference.py`.
+Generated from kbagent v1.4.6 by `scripts/gen_command_reference.py`.
 Derived from the CLI's own command tree -- do not edit by hand.
 
 ## Global options
