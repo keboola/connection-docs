@@ -1,6 +1,6 @@
 ---
 title: Snowflake Transformation
-lastUpdated: 2026-11-30
+lastUpdated: 2026-12-09
 slug: 'transformations/snowflake-plain'
 description: 'Write Snowflake SQL transformations in Keboola, with their query limits, abort variable, backend sizes, case sensitivity, data types and timestamp handling.'
 redirect_from:

@@ -1,6 +1,6 @@
 ---
 title: Troubleshooting kbagent
-lastUpdated: 2026-11-23
+lastUpdated: 2026-11-30
 slug: 'cli/troubleshooting'
 sidebar:
   label: Troubleshooting
