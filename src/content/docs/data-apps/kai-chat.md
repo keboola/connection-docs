@@ -68,7 +68,7 @@ What the relay does for you:
 
 - **Picks the token.** It uses `KAI_STORAGE_API_TOKEN` when `KAI_ENABLED` is on, and never `KBC_TOKEN`. It sends the app's workspace with every request.
 - **Keeps the token on the server.** The browser talks only to your app. The token never reaches it.
-- **Rebuilds every chat request.** It passes on one text message (up to 8,000 characters) and a flag that hides a message from the chat, such as the "continue" sent on reconnect. It drops everything else the browser sends, such as a model, project or branch. Kai always runs with read-only tools.
+- **Rebuilds every chat request.** It passes on three things: one text message (up to 8,000 characters), a flag that hides a message from the chat, such as the "continue" sent on reconnect, and a short description of the visitor's page, with a title cut to 200 characters and a text cut to 2,000. Kai doesn't read the page description yet. The relay drops everything else the browser sends, such as a model, project or branch, and asks Kai for read-only tools in every request.
 - **Binds chats to the browser.** The relay issues chat IDs and keeps them in a signed cookie (`HttpOnly; Secure; SameSite=None; Partitioned`). A chat opens only in the browser that started it. The cookie keeps the last 5 chats.
 - **Refuses approvals.** A visitor can decline an action Kai proposes, never approve it.
 - **Refuses requests from other sites.** A request from another origin gets 403; a request body over 64 KB gets 413.
@@ -217,7 +217,7 @@ All visitors of one app are one Kai user. Kai doesn't know who is asking, and ev
 
 If your app doesn't use React, or you want full control, your backend can call Kai's HTTP API itself. The app-building skill's [Kai integration reference](https://github.com/keboola/ai-kit/blob/main/plugins/dataapp-developer/skills/dataapp-development/references/kai-integration.md) describes the token, the headers, the stream and a relay for an Express backend.
 
-If you write your own relay, keep the same rules: the token stays on the server, and the relay passes on only "no" to an approval. Every visitor is the same Kai user, so an approval from one visitor would run Kai's action for all of them.
+If you write your own relay, keep the same rules: the token stays on the server, and the relay passes on only "no" to an approval. Every visitor is the same Kai user, so an approval from one visitor would run Kai's action for all of them. Your relay also sends `toolRestrictions: { readOnlyMode: true }` in the JSON body of the chat request, at least with the first message of each chat: Kai doesn't switch to read-only tools by itself, and it keeps the first message's setting for the whole chat.
 
 ## Troubleshooting
 
