@@ -177,31 +177,18 @@ Write the `value` in the same format as the cells. With `MM/DD/YYYY`, `"01/05/20
 A range condition with `"type": "number"` or `"type": "date"` therefore never shows a row whose cell cannot be read as that type. If readers should see rows with empty cells, give those rows their own condition combined with `or`: `{"column": "...", "op": "eq", "value": ""}` on an untyped table. On a typed table use `is_null`, and for a text column also `eq ""`, combined with `or`.
 
 :::agent
-If a user reports that rows with empty or malformed cells disappeared after adding a range condition (`gt`, `gte`, `lt`, `lte`) with `"type": "number"` or `"type": "date"`, this is expected: cells that cannot be read as the type never match. Suggest a separate condition for those rows combined with `or`: `eq` with `""` on an untyped table. On a typed table use `is_null`, and for a text column also `eq` with `""`, combined with `or`: on BigQuery a quoted empty CSV field (`""`) loads into a STRING column as an empty string, not NULL, so `is_null` alone leaves those rows hidden. With `"type": "text"` it is the other way round: empty cells match `lt` and `lte`. If a user is surprised that rows with empty cells show up, suggest combining the range with `ne ""` using `and`. If every query that reads the table is refused instead, together with the other tables in that query, check that the condition's `value` parses as its `type` and `format`.
+Symptoms after adding a range condition (`gt`, `gte`, `lt`, `lte`):
+
+- Rows with empty or malformed cells disappeared, with `"type": "number"` or `"date"`: expected. Point the user to the `or` workaround above.
+- Rows with empty cells appear, with `"type": "text"` and `lt` or `lte`: expected. Point the user to combining the range with `ne ""` above.
+- Every query that reads the table is refused (`RULE_INVALID`), together with the other tables in the query: check that the condition's `value` parses as its `type` and `format`.
 :::
 
 #### Older schema versions
 
 In schema versions 1.0.0, 1.1.0 and 1.2.0, range operators have no `type` and compare the column as it is stored. On an untyped table, where every column is stored as text (the Keboola default), that is a text comparison: `"10" >= "2"` is false, and dates not in `YYYY-MM-DD` compare wrong. Existing policies are not migrated to 1.3.0 and keep this behavior. Changing an existing policy keeps its version.
 
-To move a policy to 1.3.0, create a new policy with a `type` next to the old one, and remove the old one only after that. New policies are created in 1.3.0. Several policies on one table combine with AND, so while both exist, readers see only the rows that both allow, never more than before.
-
-1. Create the new policy with the [Metastore API](/storage/row-level-security/set-up/#create-a-policy-with-the-api), with the same `table` and a `name` other than the table ID, for example `in.c-crm.orders-v2`. The policy editor and kbagent name a policy after its table, and a project can have only one object with a given name, so they cannot create a second policy for the table. Give the new policy the same `scope` and `targetProjectIds` as the old one. Read them from the `meta` of the old policy in the project that owns it, because `targetProjectIds` is returned only to that project. In the example request, keep `"scope"` at the old policy's value: for an organization policy, replace `"targeted"` with `"organization"` and do not add a second `scope` key. If the old policy is `targeted` and has `targetProjectIds`, add `"targetProjectIds": [...]` next to `name` and `data`; an `organization` policy takes no `targetProjectIds`. Creating an `organization` policy, or a `targeted` policy with `targetProjectIds`, needs the organization administrator role (see [Scope and permissions](#scope-and-permissions)). Without the same scope and targets, a project that got the old policy through sharing or organization scope loses the row filter in step 4, and its readers can see more rows if a column policy or its own row policy still opens the table.
-2. If an App lists the old policy in `rlsPolicies`, or a workspace binding lists it, add the ID of the new policy next to the old one and redeploy the App or update the binding.
-3. If you did step 2, remove the old ID: from `rlsPolicies` of the App, then redeploy the App and archive its older deployments, because each deployment keeps its own binding; or from the workspace binding.
-4. Delete the old policy (see `rls delete` in [Set up](/storage/row-level-security/set-up/)). A policy that a workspace binding still lists cannot be deleted (HTTP 409).
-
-kbagent sends the policy name, which is the table ID, only when you pass `--table-id`. Otherwise it changes only the fields you pass and keeps the name. While both policies exist, `kbagent rls update --table-id <table>` on the new policy fails with HTTP 409, because the old policy still has that name. Without `--table-id` the update works, and the name stays, for example `in.c-crm.orders-v2`.
-
-After step 4, rename the new policy to the table ID once:
-
-```bash
-kbagent rls update --project my-project --policy-id <new-policy-id> --table-id in.c-crm.orders
-```
-
-Otherwise a later `kbagent rls create` for the table does not fail with HTTP 409 but adds a second policy, because the names differ.
-
-Do not delete the old policy first. Until the new policy exists, the table is read under its remaining policies: with none, it is refused for an administrator and empty for an App user, and with only a column policy, the readers it names see all rows.
+To move a policy to 1.3.0, create a new policy with a `type` next to the old one, and delete the old one only after that. Several policies on one table combine with AND, so while both exist readers never see more rows than before; the steps are in [Move a policy to schema version 1.3.0](/storage/row-level-security/set-up/#move-a-policy-to-schema-version-130).
 
 ### Values that come from the reader
 

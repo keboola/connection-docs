@@ -168,7 +168,7 @@ curl -sS "https://metastore.<stack>.keboola.com/api/v1/repository/rls-policy" \
   -H "X-StorageApi-Token: $KBC_STORAGE_TOKEN"
 ```
 
-A rule that selects by email is rejected by the schema validation (HTTP `422`), and a second object with the same `name` is rejected (HTTP `409`). To have two policies on one table, for example while [moving a policy to 1.3.0](/storage/row-level-security/policy-reference/#older-schema-versions), give the second one another `name`.
+A rule that selects by email is rejected by the schema validation (HTTP `422`), and a second object with the same `name` is rejected (HTTP `409`). To have two policies on one table, for example while [moving a policy to 1.3.0](#move-a-policy-to-schema-version-130), give the second one another `name`.
 
 `"branch": "main"` is a fixed value: kbagent sends it with every policy it creates, and it is not a branch ID. `$KBC_STORAGE_TOKEN` is the token named in [Before you start](#before-you-start). A created policy returns HTTP `201` with `{"data": {"type": "rls-policy", "id": "<policy-id>", "attributes": {…}, "meta": {…}}}`. `data.id` is the ID a Data App lists in `rlsPolicies` or `clsPolicies`.
 
@@ -271,6 +271,29 @@ orders = load_orders(get_app_user_key())
 A query that carries only the app's Storage token, without the user token, is refused (HTTP 403, `Row-level security does not allow this query`). So is a background job without a signed-in user.
 
 **Check:** sign in to the app as a user whom a rule selects. It shows only the rows and columns the listed policies allow for that user.
+
+## Move a policy to schema version 1.3.0
+
+Policies in schema versions 1.0.0 to 1.2.0 keep comparing range operators as the column is stored, and changing them keeps their version; see [Older schema versions](/storage/row-level-security/policy-reference/#older-schema-versions).
+
+To move a policy to 1.3.0, create a new policy with a `type` next to the old one, and remove the old one only after that. New policies are created in 1.3.0. Several policies on one table combine with AND, so while both exist, readers see only the rows that both allow, never more than before.
+
+1. Create the new policy with the [Metastore API](#create-a-policy-with-the-api), with the same `table` and a `name` other than the table ID, for example `in.c-crm.orders-v2`. The policy editor and kbagent name a policy after its table, and a project can have only one object with a given name, so they cannot create a second policy for the table. Give the new policy the same `scope` and `targetProjectIds` as the old one. Read them from the `meta` of the old policy in the project that owns it, because `targetProjectIds` is returned only to that project. In the example request, keep `"scope"` at the old policy's value: for an organization policy, replace `"targeted"` with `"organization"` and do not add a second `scope` key. If the old policy is `targeted` and has `targetProjectIds`, add `"targetProjectIds": [...]` next to `name` and `data`; an `organization` policy takes no `targetProjectIds`. Creating an `organization` policy, or a `targeted` policy with `targetProjectIds`, needs the organization administrator role (see [Scope and permissions](/storage/row-level-security/policy-reference/#scope-and-permissions)). Without the same scope and targets, a project that got the old policy through sharing or organization scope loses the row filter in step 4, and its readers can see more rows if a column policy or its own row policy still opens the table.
+2. If an App lists the old policy in `rlsPolicies`, or a workspace binding lists it, add the ID of the new policy next to the old one and redeploy the App or update the binding.
+3. If you did step 2, remove the old ID: from `rlsPolicies` of the App, then redeploy the App and archive its older deployments, because each deployment keeps its own binding; or from the workspace binding.
+4. Delete the old policy (see `rls delete` in [Create a policy with the Keboola CLI](#create-a-policy-with-the-keboola-cli)). A policy that a workspace binding still lists cannot be deleted (HTTP 409).
+
+kbagent sends the policy name, which is the table ID, only when you pass `--table-id`. Otherwise it changes only the fields you pass and keeps the name. While both policies exist, `kbagent rls update --table-id <table>` on the new policy fails with HTTP 409, because the old policy still has that name. Without `--table-id` the update works, and the name stays, for example `in.c-crm.orders-v2`.
+
+After step 4, rename the new policy to the table ID once:
+
+```bash
+kbagent rls update --project my-project --policy-id <new-policy-id> --table-id in.c-crm.orders
+```
+
+Otherwise a later `kbagent rls create` for the table does not fail with HTTP 409 but adds a second policy, because the names differ.
+
+Do not delete the old policy first. Until the new policy exists, the table is read under its remaining policies: with none, it is refused for an administrator and empty for an App user, and with only a column policy, the readers it names see all rows.
 
 ---
 
