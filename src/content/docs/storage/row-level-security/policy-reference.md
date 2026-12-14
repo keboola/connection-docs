@@ -75,6 +75,17 @@ Membership operators are `in` and `not_in`.
 
 `is_null` and `is_not_null` match NULL, which only a column of a typed table can hold. On an untyped table (the Keboola default) every column is text that cannot be NULL, and an empty cell holds an empty string: match it with `{"column": "deleted_at", "op": "eq", "value": ""}`, or `ne` for the opposite. Do not compare with `null`; use `is_null` or `is_not_null`. kbagent refuses a comparison with `null`, but the API saves it, and the rule then matches no row.
 
+A text column of a typed table can hold an empty string as well as NULL, and `is_null` does not match an empty string. On BigQuery, for example, a quoted empty CSV field (`""`) loads into a STRING column as an empty string (see [unquoted vs quoted empty values](/storage/tables/data-types/reference/#csv-format-unquoted-vs-quoted-empty-values)). To match every empty cell of a text column on a typed table, combine both conditions with `or`:
+
+```json
+{"or": [
+  {"column": "note", "op": "is_null"},
+  {"column": "note", "op": "eq", "value": ""}
+]}
+```
+
+A number or date column of a typed table cannot hold an empty string, so `is_null` alone is enough there.
+
 ```json
 {"and": [
   {"column": "region", "op": "eq", "value": "EU"},
@@ -163,10 +174,10 @@ Write the `value` in the same format as the cells. With `MM/DD/YYYY`, `"01/05/20
 
 <!-- VERIFY(Miroslav): which values the metastore rls-policy schema rejects on save; match this list to the schema once it is merged. -->
 
-A range condition with `"type": "number"` or `"type": "date"` therefore never shows a row whose cell cannot be read as that type. If readers should see rows with empty cells, give those rows their own condition combined with `or`: `{"column": "...", "op": "eq", "value": ""}` on an untyped table, `is_null` on a typed table.
+A range condition with `"type": "number"` or `"type": "date"` therefore never shows a row whose cell cannot be read as that type. If readers should see rows with empty cells, give those rows their own condition combined with `or`: `{"column": "...", "op": "eq", "value": ""}` on an untyped table. On a typed table use `is_null`, and for a text column also `eq ""`, combined with `or`.
 
 :::agent
-If a user reports that rows with empty or malformed cells disappeared after adding a range condition (`gt`, `gte`, `lt`, `lte`) with `"type": "number"` or `"type": "date"`, this is expected: cells that cannot be read as the type never match. Suggest a separate condition for those rows combined with `or`: `eq` with `""` on an untyped table, `is_null` on a typed table. With `"type": "text"` it is the other way round: empty cells match `lt` and `lte`. If a user is surprised that rows with empty cells show up, suggest combining the range with `ne ""` using `and`. If every query that reads the table is refused instead, together with the other tables in that query, check that the condition's `value` parses as its `type` and `format`.
+If a user reports that rows with empty or malformed cells disappeared after adding a range condition (`gt`, `gte`, `lt`, `lte`) with `"type": "number"` or `"type": "date"`, this is expected: cells that cannot be read as the type never match. Suggest a separate condition for those rows combined with `or`: `eq` with `""` on an untyped table. On a typed table use `is_null`, and for a text column also `eq` with `""`, combined with `or`: on BigQuery a quoted empty CSV field (`""`) loads into a STRING column as an empty string, not NULL, so `is_null` alone leaves those rows hidden. With `"type": "text"` it is the other way round: empty cells match `lt` and `lte`. If a user is surprised that rows with empty cells show up, suggest combining the range with `ne ""` using `and`. If every query that reads the table is refused instead, together with the other tables in that query, check that the condition's `value` parses as its `type` and `format`.
 :::
 
 #### Older schema versions
