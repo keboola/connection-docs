@@ -29,7 +29,8 @@ Filter the list with the fields above it: **Status**, **User**, **Component**, *
 
 <!-- Checked 2026-12-09 in the screenshot project (production branch): the Jobs page has the filters Status, User, Component, Configuration, a time range (All time), Duration, Job ID or Run ID and Row, and no free-text search box. VERIFY(Nikita): decide whether to move the query syntax below to the Jobs API page or remove it. -->
 
-The query patterns below come from the earlier jobs log, which had a free-text search box. The current Jobs page has only the filter fields above, so the patterns may no longer work in the UI.
+The query patterns below come from the earlier jobs log, which had a free-text search box.
+<!-- VERIFY(Nikita): the Jobs page checked on 2026-12-09 has only the filter fields above and no free-text search box. Confirm whether these patterns still work anywhere (the Jobs API?) before keeping this section. -->
 
 ### Search attributes
 
