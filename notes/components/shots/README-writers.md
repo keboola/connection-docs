@@ -1,14 +1,14 @@
 # Writers screenshots: capture plans
 
-Each `writers-*.json` file here is the capture plan behind one ringed screenshot in
+Each of the 16 plans in the table below is the capture plan behind one ringed screenshot in
 `public/components/writers/`: a blue ring on the control the step tells the reader to click, on the
 whole screen, 760 px wide. When the UI changes, re-render from the plan instead of reshooting by hand. If a
 step fails, the control it names has moved or been renamed: check the page text too.
 
 The plans run in project 264's development branch `docs-screenshots` (434234), against empty
-configurations created there for these shots (below). Nothing in them holds credentials. Each plan only
-opens a page and rings a control; it clicks and saves nothing. The storage and other data destination pages, with their plans,
-are in `README-writers-2.md` (a separate PR).
+configurations created there for these shots (below). Nothing in them holds credentials. Each of these 16
+plans only opens a page and rings a control; it clicks and saves nothing. The storage and other data destination pages, with their plans,
+are in `README-writers-2.md`; two of those plans click, and one opens the `default` branch.
 
 | Plan | Output | Page, step |
 |---|---|---|
@@ -40,9 +40,11 @@ Then copy the frame in `ring-frames/` where the ring is fully drawn to the plan'
 above). Open it before copying.
 
 The masks cover e-mail addresses and relative times. The configuration pages show a **Versions** box
-with the name of whoever created the configuration; in the 720 px-high frame it stays out of view in every plan here (checked by eye and
-OCR on 2026-11-30). If a re-render brings it into view, `redact` that line by CSS: never put the name in
-a mask, the repo is public.
+with the name of whoever created the configuration. In the 720 px-high frame it stays out of view in every plan here except
+`writers-tableau-set-up-upload.json`, where the **Versions** heading sits at the bottom edge and the list starts just
+below it. That plan now carries `"redact": [{ "text": "ago by" }]`, which empties the "N hours ago by <name>" lines
+of the Versions box (see `README-components-other.md`); `tableau-set-up-upload.png` was not re-rendered with it. If a
+re-render brings the box into view in another plan, add the same `redact`: never put the name in a mask, the repo is public.
 
 ## Configurations created for these shots
 
