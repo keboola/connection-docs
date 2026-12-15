@@ -33,7 +33,9 @@ If you’re running a self-hosted n8n instance, you can install the Keboola node
 4. Enter the npm package name: `@keboola/n8n-nodes-keboola`.
 5. Accept the community node disclaimer and confirm installation.
 
-<img src="./01-self-hosted-installation.png" alt="Install Keboola Node for Self-hosted n8n" />
+![Install Keboola Node for Self-hosted n8n](/external-integrations/n8n/01-self-hosted-installation.png)
+
+{/* VERIFY(Nikita): the five n8n stills have no ring because no n8n instance with the Keboola node was available to reshoot them. A reshoot needs a self-hosted n8n with the Keboola node and a Storage token. */}
 
 You can now use the Keboola node in your workflows.
 
@@ -45,15 +47,16 @@ The Keboola node uses **API Key authentication**.
 2. Search for **Keboola Storage API** and click **Continue**.
    {/* Checked 2026-12-09: keboola/n8n-nodes-keboola, credentials/KeboolaStorageApi.credentials.ts, sets displayName 'Keboola Storage API'; the screenshot below shows the same name. */}
 3. In **Stack Region**, select your stack from the dropdown:
-   - [https://connection.keboola.com](https://connection.keboola.com) (Stack: AWS, Region: us-east-1)
-   - [https://connection.eu-central-1.keboola.com](https://connection.eu-central-1.keboola.com) (Stack: AWS, Region: eu-central-1)
-   - [https://connection.north-europe.azure.keboola.com](https://connection.north-europe.azure.keboola.com) (Stack: Azure, Region: north-europe)
-   - [https://connection.us-east4.gcp.keboola.com](https://connection.us-east4.gcp.keboola.com) (Stack: US East, Region: us-east4)
+   - **connection.keboola.com (Stack: AWS, Region: us-east-1)**
+   - **connection.eu-central-1.keboola.com (Stack: AWS, Region: eu-central-1)**
+   - **connection.north-europe.azure.keboola.com (Stack: Azure, Region: north-europe)**
+   - **connection.us-east4.gcp.keboola.com (Stack: GCP, Region: us-east4)**
+   {/* Checked 2026-12-15: the option names above are copied from the Stack Region options in keboola/n8n-nodes-keboola, credentials/KeboolaStorageApi.credentials.ts. */}
 4. In **API Token**, enter a Keboola Storage API token from a project on the selected stack.
    - You can find or create tokens in Keboola under **Project Settings → API Tokens**.
 5. Click **Save**. You should see a confirmation message once the connection is established.
 
-<img src="./02-auth-configuration.png" alt="Auth Configuration for Keboola Storage API in n8n" />
+![Auth Configuration for Keboola Storage API in n8n](/external-integrations/n8n/02-auth-configuration.png)
 
 Once configured, the credential can be reused across all Keboola nodes in your workflows.
 
@@ -71,7 +74,7 @@ Once your credential is configured, you can start building workflows with the Ke
 6. Connect the Keboola node with other n8n nodes (e.g., Google Sheets, MCP, Slack, HTTP Request) to design your automation.
 7. Execute the workflow to test and validate your integration.
 
-<img src="./03-workflow-overview.png" alt="Workflow example using Keboola Node in n8n" />
+![Workflow example using Keboola Node in n8n](/external-integrations/n8n/03-workflow-overview.png)
 
 **Check:** the Keboola node's output in n8n shows one item per table row for **Data Export**, or a single item with the message `Uploaded <n> rows to <table ID>` for **Data Import**.
 
@@ -88,7 +91,7 @@ Extracts data from a Keboola table.
   - Operation (Extract)
   - Table ID
 
-<img src="./04-kbc-download.png" alt="An example of data download with Keboola Node in n8n" />
+![An example of data download with Keboola Node in n8n](/external-integrations/n8n/04-kbc-download.png)
 
 This lets you pull data from a specific table and pass it to downstream nodes in your workflow.
 
@@ -105,7 +108,7 @@ Uploads data from your workflow into Keboola.
   - Primary Key(s)
   - Import Mode (Full Load or Incremental)
 
-<img src="./05-kbc-upload.png" alt="An example of data upload with Keboola Node in n8n" />
+![An example of data upload with Keboola Node in n8n](/external-integrations/n8n/05-kbc-upload.png)
 
 This allows you to insert or update tables inside Keboola directly from your n8n workflows.
 

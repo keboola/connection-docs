@@ -4,8 +4,9 @@
 
 The five shots are n8n's own UI, kept because no n8n instance with the Keboola node was available
 for a reshoot. On 2026-11-30 four of them had personal details painted over with the surrounding
-background colour (sampled from the row's border), in both copies (`src/content/docs/...` which the
-page uses, and the unreferenced `public/external-integrations/n8n/` copies):
+background colour (sampled from the row's border), in both copies (`src/content/docs/...` and
+`public/external-integrations/n8n/`). On 2026-12-15 the page switched to the identical
+`public/external-integrations/n8n/` copies and the `src/content/docs/...` copies were deleted:
 
 | File | Painted over |
 |---|---|
