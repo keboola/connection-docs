@@ -61,8 +61,8 @@ Most app problems fall into a handful of patterns. Find where the evidence is fi
 
 ## Sleeping and waking
 
-An idle app suspends after its inactivity timeout. The next visit wakes it and shows a **waking up** page for a moment; if waking fails, a **wakeup error** page appears. Open **Technical details** on it to see the reason. Details and the timeout setting: [Sleep and resume](/data-apps/reference/#sleep-and-resume).
-<!-- VERIFY(Nikita): the label matches the Reference page (the appsproxy error template in keboola/keboola-as-code has a Technical details disclosure, no Show More link). Confirm a failed wakeup shows that page on the stacks. -->
+An idle app suspends after its inactivity timeout. The next visit wakes it and shows a page headed **Starting** and the app's name (or **Starting your application**) for a moment. If waking fails, an error page appears instead, with an exception ID. If it has a **Technical details** section, open it to see the reason. Details and the timeout setting: [Sleep and resume](/data-apps/reference/#sleep-and-resume).
+<!-- VERIFY(Nikita): the text matches the Reference page (the appsproxy templates in keboola/keboola-as-code: spinner.gohtml for the starting page; error.gohtml always shows the exception ID and has a Technical details disclosure only when there are details). Confirm a failed wakeup shows that page on the stacks. -->
 
 If visitors get a page headed **This app is not running** instead (the browser tab says Application Disabled), a deploy or start of a stopped or sleeping app has failed. Keboola stops trying, and visits no longer wake the app. One failed start is enough, even though the app's page warns that it "was disabled because it failed to start automatically multiple times." A failed **Redeploy** of a running app doesn't do this: the previous version keeps running and still wakes on visits.
 

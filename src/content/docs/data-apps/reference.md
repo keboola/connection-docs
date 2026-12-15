@@ -206,11 +206,11 @@ The Suspend/Resume feature saves resources by putting your app to sleep after a 
 - **Automatic resumption** — the next request wakes the app, except after a failed start (see below). The first request after waking may take slightly longer.
 - **Cost efficiency** — you're billed only for the time the app was active or waiting to suspend.
 
-If you open the URL of a sleeping app, it triggers wakeup and shows a **waking up** page.
+If you open the URL of a sleeping app, the visit wakes it and shows a page headed **Starting** and the app's name (or **Starting your application**).
 
-If something goes wrong, an error page names the problem and shows the app, project and exception IDs. When it has more details, open **Technical details** to see them.
+If waking fails, an error page appears instead, with an exception ID. If it has a **Technical details** section, open it to see the reason.
 
-<!-- Checked 2026-12-09: keboola/keboola-as-code main, internal/pkg/service/appsproxy/proxy/pagewriter/template/error.gohtml (redesigned in August 2026) has a "Technical details" disclosure and no Show More link. VERIFY(Nikita): confirm the redesigned page is what a failed wakeup shows on the stacks, then shoot it with a ring on Technical details. -->
+<!-- Checked 2026-12-15: the same template folder's spinner.gohtml heads the starting page "Starting" and the app's name, or "Starting your application" when the name is missing. Checked 2026-12-09: keboola/keboola-as-code main, internal/pkg/service/appsproxy/proxy/pagewriter/template/error.gohtml (redesigned in August 2026) has a "Technical details" disclosure and no Show More link. VERIFY(Nikita): confirm the redesigned page is what a failed wakeup shows on the stacks, then shoot it with a ring on Technical details. -->
 
 If a deploy or start of a stopped or sleeping app fails, Keboola stops trying, and visits no longer wake the app. Its URL shows a page headed **This app is not running** instead, which tells visitors to contact the app's maintainer. The app's page in Keboola warns that it "was disabled because it failed to start automatically multiple times", though one failed start is enough. It stays off until someone fixes the cause and starts it by hand with **Start**, which turns waking on visits back on (`kbagent data-app deploy` starts it from a terminal); [Troubleshooting](/data-apps/troubleshooting/#sleeping-and-waking) explains how to find the cause. A failed **Redeploy** of a running app doesn't disable it: the previous version keeps running.
 
