@@ -6,9 +6,9 @@ whole screen, 760 px wide. When the UI changes, re-render from the plan instead 
 step fails, the control it names has moved or been renamed: check the page text too.
 
 The plans run in project 264's development branch `docs-screenshots` (434234), against empty
-configurations created there for these shots (below). Nothing in them holds credentials, and none was
-switches **Login Type** to `Role` on the form without saving, so that **External Id** shows.
-the only place it exists; it clicks New Token to open the form and never Create, and the form shows no names.
+configurations created there for these shots (below). Nothing in them holds credentials. Each plan only
+opens a page and rings a control; it clicks and saves nothing. The storage and other data destination pages, with their plans,
+are in `README-writers-2.md` (a separate PR).
 
 | Plan | Output | Page, step |
 |---|---|---|
@@ -32,12 +32,15 @@ the only place it exists; it clicks New Token to open the form and never Create,
 Re-render (keboola-docs plugin, a logged-in debug Chrome on port 9222), from the repo root:
 
 ```bash
-uv run --with pillow python <plugin>/skills/docs-clip/scripts/ring-frames.py /tmp/keboola-clips/writers-dropbox-add-table-input
+node <plugin>/skills/docs-clip/scripts/capture-states.mjs notes/components/shots/writers-snowflake-set-up-connection.json
+uv run --with pillow python <plugin>/skills/docs-clip/scripts/ring-frames.py /tmp/keboola-clips/writers-snowflake-set-up-connection
 ```
 
-`g009.png` is the frame where the ring is fully drawn. Open it before copying. The masks cover e-mail
-addresses and relative times. The configuration pages show a **Versions** box with the name of whoever
-created the configuration; in the 720 px-high frame it stays out of view in every plan here (checked by eye and
+Then copy the frame in `ring-frames/` where the ring is fully drawn to the plan's output path (the table
+above). Open it before copying.
+
+The masks cover e-mail addresses and relative times. The configuration pages show a **Versions** box
+with the name of whoever created the configuration; in the 720 px-high frame it stays out of view in every plan here (checked by eye and
 OCR on 2026-11-30). If a re-render brings it into view, `redact` that line by CSS: never put the name in
 a mask, the repo is public.
 
@@ -60,24 +63,6 @@ All in project 264, branch 434234, empty (`{}`), created on 2026-11-30 with
 | `keboola.wr-db-oracle` | `01m8q6aa2qkr3v03431kh94ard` | docs-shot oracle |
 | `keboola.wr-db-pgsql` | `01m8q6abp34y5tt1rdyf9xef49` | docs-shot pgsql |
 | `keboola.wr-db-snowflake-gcs` | `01m8q6adtjan61p0sfc7k4t2wm` | docs-shot snowflake |
-| `keboola.wr-azure-event-hub` | `01m8q6afv9adbz1bmg1t94kq85` | docs-shot eventhub |
-| `kds-team.wr-yourpass` | `01m8q6ahf7mjsgedqpajycgc7d` | docs-shot yourpass |
-| `keboola.wr-aws-s3` | `01m8q6ak40yr1r968gf8e2s134` | docs-shot s3 |
-| `keboola.wr-dropbox-v2` | `01m8q6amw0tp7e9agqex0g7szw` | docs-shot dropbox |
-| `kds-team.wr-google-cloud-storage` | `01m8q6apfytfckvw4ytj5zc1d9` | docs-shot gcs |
-| `keboola.wr-google-drive` | `01m8q6ar8hjahtymmgc7kf0qs0` | docs-shot gdrive |
-| `keboola.wr-google-sheets` | `01m8q6at2b9wx8rnrmx42shbds` | docs-shot gsheets |
-| `keboola.wr-onedrive` | `01m8q6avzers03dt146q3zkth1` | docs-shot onedrive |
-| `kds-team.wr-sftp` | `01m8q6axjpb9mcdtpv7dhwes6w` | docs-shot sftp |
-| `keboola.wr-storage` | `01m8q6az9q1epp40jxw6rbes99` | docs-shot storage |
-
-Empty rows, so the row page with **Add Table Input** can be shown:
-
-| Component | Configuration ID | Row ID | Name |
-|---|---|---|---|
-| `keboola.wr-azure-event-hub` | `01m8q6afv9adbz1bmg1t94kq85` | `01m8q7tkcgh5mbe64s1bm4ewj6` | docs-shot row |
-| `kds-team.wr-yourpass` | `01m8q6ahf7mjsgedqpajycgc7d` | `01m8q7tn6jj2mbksgvp3d7fsfn` | docs-shot row |
-| `kds-team.wr-sftp` | `01m8q6axjpb9mcdtpv7dhwes6w` | `01m8q7tpwezg7hvds74787ra9c` | docs-shot row |
 
 ## Tasks still without a picture
 
@@ -85,20 +70,17 @@ Each has a `VERIFY(Nikita)` comment on its page saying which picture is missing 
 
 - Screens behind saved credentials or OAuth: the table list and table detail (Add Table, the Load Type
   pencils) of ThoughtSpot, Exasol, Firebolt, SQL Server, MySQL, Oracle, PostgreSQL and Snowflake; Looker's
-  table and foreign-key steps; the add-table button of Google Drive and Google Sheets; OneDrive's
-  Use File Picker, row list, Create Workbook and Create Worksheet.
+  table and foreign-key steps.
 - Tableau's TDE download link appears only after a successful run.
 - Redshift (`keboola.wr-redshift-v2`) and Synapse (`keboola.wr-synapse`) do not exist on project 264's
   stack (GCP europe-west3): they need a project on an AWS or Azure stack.
-- Storage API's **New Token**: the token settings exist only outside a development branch, and the token
-  list shows creator names.
 
 ## Removed
 
 Every file below was a pre-2026 screen (the 2019 to 2021 top bar or the 2024 and 2025 top navigation), and most showed
 a person's name, an e-mail, a photo avatar, a key or a token. Their byte-identical copies under
 `src/content/docs/components/writers/` were removed too. Kept: `gooddata-model.png`, `looker/10.png`,
-`bigquery/google-1.png` to `google-3.png` and `aws-s3/aws-ui-2.png` (third-party screens, not checked).
+`bigquery/google-1.png` to `google-3.png` (third-party screens, not checked).
 
 - `public/components/writers/bi-tools/gooddata/gooddata-1.png`: pre-2026 UI; replaced by the ringed still `gooddata-set-up-project.png`
 - `public/components/writers/bi-tools/gooddata/gooddata-2.png`: Setup dialog; the text names its fields; 2019 UI, avatar, name
