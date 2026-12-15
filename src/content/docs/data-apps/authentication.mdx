@@ -1,6 +1,6 @@
 ---
 title: Authentication
-lastUpdated: 2026-12-03
+lastUpdated: 2026-12-07
 slug: 'data-apps/authentication'
 description: "Control who can open your Keboola app: a shared password, single sign-on with Google, Microsoft Entra ID, Okta or Auth0, or GitHub, GitLab and JumpCloud accounts."
 redirect_from:
@@ -241,7 +241,7 @@ Pick your provider:
 
 ### Limit sign-in to groups (Allowed Roles)
 
-By default, anyone your provider signs in can open the app. To let in only members of some groups, fill in **Allowed Roles**. The **Azure OIDC**, **Okta** and **Generic OIDC** options have it, below their other fields. **Google SSO** and **Auth0** have no such field. Type a group value and press **Enter**; repeat for each group.
+By default, anyone your provider signs in can open the app. To let in only members of some groups, fill in **Allowed Roles**. The **Azure OIDC**, **Okta** and **Generic OIDC** options have it, below their other fields, and so does the [JumpCloud](#jumpcloud-authentication) authentication type, which works the same way. **Google SSO** and **Auth0** have no such field. Type a group value and press **Enter**; repeat for each group.
 
 How Keboola checks it:
 
@@ -298,6 +298,17 @@ Set up the claim and pick the values for your provider:
 
     - Enable only the connections that should reach the app, on the application's **Connections** tab.
     - For a finer rule, add a Post Login Action that calls `api.access.deny()` for users who shouldn't get in, for example users without a given role. Auth0 then stops them before they reach the app.
+  </TabItem>
+  <TabItem label="JumpCloud">
+    JumpCloud sends the groups that connect the user to the application.
+
+    1. In the JumpCloud Admin Console, go to **Access → SSO Applications** and open your OIDC application.
+    2. On the **SSO** tab, under **Attribute Mapping (optional)**, select **include group attribute** and enter `groups` as the group attribute name, in lower case.
+    3. Save the application.
+
+    Sign in once and look at the `groups` claim in the decoded ID token. Enter those values in **Allowed Roles** of the **JumpCloud** authentication type, exactly as they appear.
+
+    {/* VERIFY(Pepa): JumpCloud's docs (jumpcloud.com/support/sso-with-oidc, /support/oidc-attributes-claims) name the "include group attribute" option and a "Groups Attribute Name" field, but don't say that the value becomes the claim name, whether the claim lists group names, or whether only groups bound to the application are sent. Check with a test JumpCloud application. */}
   </TabItem>
   <TabItem label="Another provider">
     1. In the provider, set up a claim named `groups` in the ID token, as a list of strings. Most providers call this a groups claim or a group mapper on the client.
@@ -419,8 +430,24 @@ Restrict access to your app using JumpCloud OIDC. Users authenticate via their J
 4. Copy the **Client ID** and **Client Secret** from the SSO tab.
 5. In your Keboola app configuration, select **JumpCloud** as the authentication method.
 6. Paste the **Client ID**, **Client Secret**, **Issuer URL**, and **Logout URL**.
-7. Optionally configure allowed roles to restrict access.
+7. Optionally configure allowed roles to restrict access. JumpCloud must send a `groups` claim; see the **JumpCloud** tab in [Limit sign-in to groups](#limit-sign-in-to-groups-allowed-roles).
 8. Save and redeploy your app.
+
+## Read the user's groups in your app
+
+When a user signs in through OIDC, GitHub, GitLab or JumpCloud, Keboola passes the user's groups to the app in the `X-Kbc-User-Roles` request header, on every request. The app can use them, for example, to show each group only its own data.
+
+| Authentication | What `X-Kbc-User-Roles` holds |
+|---|---|
+| **Azure OIDC**, **Okta**, **Generic OIDC**, **JumpCloud** | The values of the `groups` claim, as the provider sends them. See [Limit sign-in to groups](#limit-sign-in-to-groups-allowed-roles) for how to set up the claim. |
+| **Google SSO**, **Auth0** | Nothing. These providers send no `groups` claim. |
+| **GitHub** | The user's organizations, for example `my-company`, and teams, as organization and team slug joined with a colon, for example `my-company:data-engineers`. |
+| **GitLab** | The full paths of the user's GitLab groups, for example `my-org/data-team`. For each project in **Projects** that the user can access, also `project:` and the project path, for example `project:my-org/analytics-app`. |
+| **Basic (Password)**, **None** | Nothing. Keboola doesn't know who the user is. |
+
+- The values are joined with commas, for example `my-company,my-company:data-engineers`. A group name that contains a comma reads as two groups.
+- The header lists every group the provider sends, not only those in **Allowed Roles**.
+- Keboola replaces any `X-Kbc-User-Roles` header the browser sends, so an app behind single sign-on can trust it. Don't rely on it in an app with **Basic (Password)** or **None**.
 
 ## Callback URL format
 
