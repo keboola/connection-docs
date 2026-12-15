@@ -1,6 +1,6 @@
 ---
 title: MySQL
-lastUpdated: 2026-11-19
+lastUpdated: 2026-11-30
 slug: 'components/extractors/database/mysql'
 description: 'Sync MySQL, MariaDB or Aurora data into Keboola with the query-based connector or log-based CDC, and set up the user, binlog and GTIDs that CDC needs.'
 ---
@@ -499,7 +499,7 @@ set @@global.binlog_row_value_options="" ;
 
 ### Connection Settings
 
-![img_4.png](/components/extractors/database/mysql/img_4.png)
+![MySQL CDC configuration with the Connection Settings form, the Connector adapter field ringed](/components/extractors/database/mysql/mysql-cdc-connection.png)
 
 - **Connector adapter**: The connector adapter to be used. The following options are available:
     - `MySQL`: The connector uses the MySQL driver to connect to the MySQL database.
@@ -518,8 +518,6 @@ option for connecting to your database server.
 
 ### Data Source
 
-
-![img_1.png](/components/extractors/database/mysql/img_1.png)
 
 - **Schemas**: The schemas to be included in the CDC. The schemas are the databases in the MySQL instance.
 - **Tables**: The tables to be included in the CDC. If left empty, all tables in the selected schemas will be included.
@@ -551,8 +549,6 @@ To match the name of a column, the connector applies the regular expression that
 expression_. That is, the expression is used to match the entire name string of the column; it does not match any substrings
 that might be present in the column name.
 
-![img_5.png](/components/extractors/database/column_masks.png)
-
 There are two types of masks available:
 
 #### Length Mask
@@ -576,8 +572,6 @@ See the original [Debezium docs](https://debezium.io/documentation/reference/sta
 
 ### Sync Options
 
-![img_2.png](/components/extractors/database/mysql/img_2.png)
-
 - **Replication Mode**: The replication mode used. The following options are available:
     - `Standard`: The connector performs an initial *consistent snapshot* of each database. The connector reads
       the binlog from the point at which the snapshot was made.
@@ -598,8 +592,6 @@ how long the connector holds the MySQL global read lock during a snapshot:
 
 The destination is a mandatory configuration option. It is used to specify how the data is loaded into the destination
 tables.
-
-![img_3.png](/components/extractors/database/mysql/img_3.png)
 
 #### Load type
 

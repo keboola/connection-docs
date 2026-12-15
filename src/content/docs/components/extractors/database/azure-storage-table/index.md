@@ -1,6 +1,6 @@
 ---
 title: Azure Storage Table
-lastUpdated: 2026-11-19
+lastUpdated: 2026-11-30
 slug: 'components/extractors/database/azure-storage-table'
 description: 'Fetch rows from Azure Table storage or the Cosmos DB Table API with a connection string, in raw or mapping mode, with optional incremental fetching.'
 ---
@@ -21,20 +21,15 @@ If you want to use
 
 Fill in the **Connection String**. Then click **Save**.
 
-![Screenshot - Extractor configuration](/components/extractors/database/azure-storage-table/config.png)
+Click **Add row** to add one or more [configuration rows](/components/#configuration-rows).
 
-Click **Add Row** to add one or more [configuration rows](/components/#configuration-rows).
+![Azure Storage Table configuration with the Add row button ringed](/components/extractors/database/azure-storage-table/azure-storage-table-add-row.png)
 
-![Screenshot - Extractor configuration](/components/extractors/database/azure-storage-table/add-row.png)
-
-Fill in the **Name**, and, optionally, the **Description**. Then click **Add Row**.
-
-![Screenshot - Extractor configuration](/components/extractors/database/azure-storage-table/add-row-modal.png)
+Fill in the **Name** and click **Create**.
+<!-- Checked 2026-12-09: in the screenshot project, Add row opens a dialog titled Add row with one required Name field and a Create button. -->
 
 In the [Configuration Row](/components/#configuration-rows), fill in 
 the [**Configuration Parameters**](#configuration-parameters). Then click **Save**. 
-
-![Screenshot - Extractor configuration](/components/extractors/database/azure-storage-table/row.png)
 
 ### Configuration Parameters
 
