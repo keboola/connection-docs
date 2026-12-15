@@ -122,7 +122,7 @@ From a terminal: `kbagent data-app secrets-set --project <alias> --app-id <id> -
 
 ## Stop, start, sleep
 
-- **Sleeping** is automatic. After the inactivity timeout (five minutes to 30 days, set in the deploy wizard) the app suspends; the next visit wakes it and shows a short **waking up** page. You pay only for time the app is awake or waiting to suspend.
+- **Sleeping** is automatic. After the inactivity timeout (five minutes to 30 days, set in the deploy wizard) the app suspends; the next visit wakes it and shows a page headed **Starting** and the app's name (or **Starting your application**) for a moment. You pay only for time the app is awake or waiting to suspend.
 - **A failed start** is the exception. If a deploy or start of a stopped or sleeping app fails, Keboola stops trying, and visits no longer wake the app. Fix the cause, then click **Start**, which turns waking on visits back on (`kbagent data-app deploy` starts the app from a terminal). [Troubleshooting](/data-apps/troubleshooting/#sleeping-and-waking) has the steps.
 - **Pausing** is deliberate: **⋮ → Pause app**, confirmed with **Pause now**, puts a running app to sleep right away, before its inactivity timeout runs out. The app's page shows **Pausing**, then **Sleeping**, with **Start** in the header, and the Apps list shows **Sleeping** too. It keeps the configuration and, like any sleeping app, wakes on the next visit or when you click **Start**. Use it when nobody needs the app for a while, so you don't pay for the rest of the timeout.
 - **Redeploy** restarts a running app with the current configuration and, for apps on your own repository, the current branch head.
@@ -131,7 +131,7 @@ From a terminal: `kbagent data-app secrets-set --project <alias> --app-id <id> -
 
 From a terminal: `kbagent data-app stop`, which does what **Pause app** does, and `kbagent data-app start`, both with `--project` and `--app-id`. `start` keeps the configuration version the app was last deployed with, so after a fix use `kbagent data-app deploy` instead.
 
-Sleep and wake behaviour in detail, including the wakeup error page: [Sleep and resume](/data-apps/reference/#sleep-and-resume).
+Sleep and wake behaviour in detail, including the error page when waking fails: [Sleep and resume](/data-apps/reference/#sleep-and-resume).
 
 ## See what changed, and go back
 

@@ -4,6 +4,9 @@
 // header's right-group, so this is the natural, view-transition-safe slot for
 // a persistent header link (no JS injection needed). The Default is kept so any
 // future `social` config still renders.
+// The AI agents link sits here too: connecting a coding agent to Keboola
+// (kbagent, MCP) isn't about one page, so it is in the header once rather than
+// in every page's actions row (PageActions.astro).
 import Default from '@astrojs/starlight/components/SocialIcons.astro';
 ---
 
@@ -19,6 +22,18 @@ import Default from '@astrojs/starlight/components/SocialIcons.astro';
     <polyline points="16 6 22 12 16 18" />
   </svg>
   <span class="header-api-link__label">API</span>
+</a>
+
+<a
+  class="header-api-link"
+  href="/cli/for-agents/"
+  title="Connect your AI coding agent to Keboola"
+>
+  <svg class="header-api-link__icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <rect x="2" y="3" width="20" height="18" rx="2.5" />
+    <path d="M6.5 9.5l3 2.5-3 2.5M12 15h5" />
+  </svg>
+  <span class="header-api-link__label">AI agents</span>
 </a>
 
 <Default {...Astro.props}><slot /></Default>

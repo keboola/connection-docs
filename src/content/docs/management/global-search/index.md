@@ -1,6 +1,6 @@
 ---
 title: Global Search
-lastUpdated: 2026-11-18
+lastUpdated: 2026-11-30
 description: 'Search entity names, and table column names, across every project in your organization: entity types, filters, matching, sharing results, and limits.'
 slug: 'management/global-search'
 ---
@@ -18,14 +18,13 @@ The search runs over entity **names** only — and, for tables, also their **col
 If a user searches for an entity within a project they don't have access to, they will be notified that access must be requested.
 
 ## Searching
-You can perform a search across the entire organization using the global search interface:
+To search across the entire organization, click **Search** in the top bar and turn on the **Search in** toggle
+that names your organization. The **Regex** toggle sits next to it (see [Matching](#matching)).
 
-![Screenshot - Interface](/management/global-search/global-search-1.png)
+![The search bar open from the top bar, with the Search in organization toggle ringed](/management/global-search/global-search-organization.png)
 
 The functionality supports filtering by entity type and environment. The search results will display both the total number of matches and
 aggregated results by entity type.
-
-![Screenshot - Search Results](/management/global-search/global-search-2.png)
 
 ## Supported Entity Types
 You can search various entities across your organization. Results are sorted by relevance and creation date,
@@ -64,8 +63,6 @@ By default, Global Search performs a relevance-based name search:
 ## Sharing and Accessing Results
 If a user attempts to search for an entity within a project they don’t have access to, they will be notified that they need to request access to that project.
 This ensures that no sensitive or restricted information is exposed.
-
-![Screenshot - No Access](/management/global-search/global-search-3.png)
 
 ## Limitations
 The Global Search feature has the following limitations:
