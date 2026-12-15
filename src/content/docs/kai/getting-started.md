@@ -140,7 +140,7 @@ message box.
 |--------|---------|--------------|
 | ![New chat](/kai/kai-new-chat.png) | **New chat** | Start a fresh conversation. Kai keeps no context from the previous one. |
 | ![Report a bug](/kai/kai-report-bug.png) | **Report a bug** | **Send support ticket** opens the support form with the details Keboola support needs — conversation ID, trace link, project, stack — pre-filled in its description. You still write the summary, pick a severity, and send it. **Copy debug info** puts the same details on your clipboard instead. On stacks without support tickets, **Report a bug** only copies. |
-| ![Settings](/kai/kai-settings-gear.png) | **Settings** | Open your [settings](/kai/settings/), with the **Tools** and **Instructions** tabs. These are personal to you and apply to this project only. Project-wide settings live in **Project settings** → **Kai Agent**. |
+| ![Settings](/kai/kai-settings-gear.png) | **Settings** | Open your [settings](/kai/settings/), with the **Tools**, **Instructions**, **Memory** and **Notifications** tabs. These are personal to you and apply to this project only. Project-wide settings live in **Project settings** → **Kai Agent**. |
 | ![Expand](/kai/kai-expand-chat.png) | **Expand** | Widen the panel. The expanded view also lists your chat history, so you can reopen a previous conversation. Useful when Kai returns a long table or diagram. |
 | ![Close](/kai/kai-close-chat.png) | **Close** | Close the panel. Your conversation is kept. |
 

@@ -10,7 +10,9 @@ comment on the page says so.
 From `data-apps/reference.md`:
 
 - `public/data-apps/proxy-wakeup.png`: a static "Starting your application..." page with nothing
-  to click, showing another project's app and project IDs. The page text now names it by its heading, **Starting** and the app's name (or **Starting your application**), from the appsproxy spinner.gohtml in keboola/keboola-as-code.
+  to click, showing another project's app and project IDs. The reference page now names it by its
+  heading, "Starting" and the app's name (or "Starting your application"), taken from `spinner.gohtml`
+  in the appsproxy templates of keboola/keboola-as-code.
 - `public/data-apps/proxy-error-wakeing-up.png`: showed a 404 "not found in the stack" page, not
   the wakeup error the text describes, with an exception ID. The text now names the **Technical
   details** disclosure of the current apps proxy error page (keboola/keboola-as-code); a VERIFY
