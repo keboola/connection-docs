@@ -22,4 +22,5 @@ byte-identical, and the `src/content/docs/...` copies were deleted.
 
 ## Removed
 
-Nothing.
+The five `src/content/docs/external-integrations/n8n/0X.png` copies (2026-12-15): the page now uses the
+byte-identical files in `public/external-integrations/n8n/`.
