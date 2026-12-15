@@ -129,6 +129,26 @@ AWS key in the frame.
 - `support/approve-user-list-2.png`: result state; names
 - `telemetry/telemetry-menu.png`: menu header with a name and e-mail; replaced by `telemetry-user-menu.png`
 
-Kept: the 21 telemetry dashboard figures in `public/management/telemetry/telemetry-dashboards/`
-(no Keboola chrome, e-mails and token names pixelated) and the hierarchy diagram
-`organization/organizations-maintainers.png`.
+Removed on 2026-12-15 (PR #1315 review), with their byte-identical copies under
+`src/content/docs/management/`. No page, `_data/`, `vercel.json` or plan here referenced them, yet
+`public/` served them to anyone with the URL.
+
+- `organization/new-project.png`: old New Project dialog; unreferenced
+- `project/settings.png`: old Project settings page with a user menu open, a name, e-mail and photo; unreferenced
+- `support/auto-join-change.png`: old organization page with names and e-mails; unreferenced
+- `support/organization-allow-auto-join-off.png`: old organization settings with a name; unreferenced
+- `telemetry/telemetry-dashboards/`: 15 figures no page shows: `ac-info-button.png`,
+  `ac-org-usage-config-health.png`, `ac-org-usage-consumption.png`, `ac-org-usage-contract.png`,
+  `ac-org-usage-kpis.png`, `ac-org-usage-projects1.png`, `ac-org-usage-projects2.png`,
+  `ac-project-health-components.png`, `ac-project-overview-ppu.png`, `ac-project-overview-top10.png`,
+  `ac-project-users-activities.png`, `ac-project-users-overview.png`, `activity-centre-kbc.png`,
+  `ou-project1.png`, `ou-project2.png`. Unreferenced; `ac-project-users-activities.png` showed
+  e-mails and `activity-centre-kbc.png` a user menu with a name and e-mail, the others internal
+  project and configuration names.
+
+Kept, besides the ringed stills in the table above: the 21 telemetry dashboard figures the
+telemetry dashboards page shows, in `public/management/telemetry/telemetry-dashboards/` (no Keboola
+chrome, e-mails and token names pixelated); the hierarchy diagram
+`organization/organizations-maintainers.png`; `global-search/global-search-matched-column.png` and
+`global-search/global-search-regex.png`; and `notifications/flow-notifications.png` and
+`notifications/webhook-notification.png`.
