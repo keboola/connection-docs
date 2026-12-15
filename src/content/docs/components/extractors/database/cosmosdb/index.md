@@ -1,6 +1,8 @@
 ---
 title: Azure Cosmos DB
+lastUpdated: 2026-11-30
 slug: 'components/extractors/database/cosmosdb'
+description: 'Fetch items from Azure Cosmos DB over the SQL API with an endpoint, database ID and key, in raw or mapping mode, with a generated or custom query.'
 ---
 
 
@@ -10,30 +12,25 @@ using the [SQL API](https://docs.microsoft.com/en-us/azure/cosmos-db/tutorial-qu
 If your CosmosDB instance uses the [MongoDB API](https://docs.microsoft.com/en-us/azure/cosmos-db/mongodb-introduction), you should use the [MongoDB data source connector](/components/extractors/database/mongodb/) instead.
 
 ## Configuration
-[Create a new configuration](/components/#creating-component-configuration) of the **CosmosDB** data source connector.  
+[Create a new configuration](/components/configurations/#create-a-configuration) of the **CosmosDB** data source connector.  
 
 Fill in the **Endpoint**, **Database ID** and **Key**. Then click **Save**.
 
-![Screenshot - Extractor configuration](/components/extractors/database/cosmosdb/config.png)
+Click **Add row** to add one or more [Configuration Rows](/components/#configuration-rows).
 
-Click **Add Row** to add one or more [Configuration Rows](/components/#configuration-rows).
+![Cosmos DB configuration with the Add row button ringed](/components/extractors/database/cosmosdb/cosmosdb-add-row.png)
 
-![Screenshot - Extractor configuration](/components/extractors/database/cosmosdb/add-row.png)
-
-Fill in the **name**, and optionally the **description**. Then click **Add Row**.
-
-![Screenshot - Extractor configuration](/components/extractors/database/cosmosdb/add-row-modal.png)
+Fill in the **Name** and click **Create**.
+<!-- Checked 2026-12-09: in the screenshot project, Add row opens a dialog titled Add row with one required Name field and a Create button. -->
 
 In the [Configuration Row](/components/#configuration-rows), fill in 
 the [**Configuration Parameters**](#configuration-parameters). Then click **Save**. 
-
-![Screenshot - Extractor configuration](/components/extractors/database/cosmosdb/row-config.png)
 
 ### Configuration Parameters
 
 - **`containerId`**: string (required); the ID of the Cosmos DB container
 - **`output`**: string (required); the name of the output table in your bucket
-- **`incremental`**: boolean (optional); enables [incremental loading](/storage/tables/#incremental-loading); the default is `false`
+- **`incremental`**: boolean (optional); enables [incremental loading](/storage/tables/incremental-loading/#incremental-loading); the default is `false`
 - **`incrementalFetchingKey`**: string (optional); the name of the key for [incremental fetching](/components/extractors/database/#incremental-fetching), e.g., `c.id`
 - **`mode`**: enum (optional)
     - `mapping` (default) -- items are exported using specified `mapping`

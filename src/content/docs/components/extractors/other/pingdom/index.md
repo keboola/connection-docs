@@ -1,15 +1,14 @@
 ---
 title: Pingdom
+lastUpdated: 2026-11-30
 slug: 'components/extractors/other/pingdom'
+description: 'Import Pingdom checks, contacts, probes, results, credits and alerts, choosing the last 24 hours or 30 days, with your account login and application API key.'
 redirect_from:
     - /extractors/other/pingdom/
 ---
 
 
-
-This data source connector helps you import data from [Pingdom](https://www.pingdom.com/).
-
-Pingdom is a service for monitoring the uptime and performance of your servers, websites, and web applications.
+[Pingdom](https://www.pingdom.com/) is a service for monitoring the uptime and performance of your servers, websites, and web applications.
 
 ## Create a New Application API Key
 Before you can start configuring your Pingdom connector, you must obtain an application key. To do that, log in to your account on the [Pingdom](https://www.pingdom.com/) site.
@@ -25,29 +24,28 @@ Fill in the required fields of the registration form.
 - **Application type** -- Select the `Public` option.
 - **Platform** -- Select the `Server` option.
 
-![Pingdom API registration](/components/extractors/other/pingdom/04-pingdom-api-form.png)
-
 When registration is finished, copy the Application Key and save it. You will need it when creating your connector configuration 
 in Keboola.
 
 ![Pingdom API key](/components/extractors/other/pingdom/05-pingdom-api-key.png)
 
 ## Configuration
-[Create a new configuration](/components/#creating-component-configuration) of the **Pingdom** data source.
+[Create a new configuration](/components/configurations/#create-a-configuration) of the **Pingdom** data source.
 Provide credentials of your Pingdom account and the Application Key.
 
-- **Email address** -- your account login name
+- **User e-mail**: your account login name
 - **Password**
-- **Application API key**
+- **App Key**: the application key
 
-![Screenshot - Pingdom Configuration](/components/extractors/other/pingdom/pingdom-1.png)
-
-Choose the **period** you want to fetch data for.
+In **Data period**, choose the period you want to fetch data for.
 
 - `Last 24 hours`
-- `Last 3O days` -- *Pingdom API provides history only for up to 30 days before the current day*
+- `Last 30 days`: *Pingdom API provides history only for up to 30 days before the current day*
 
 And finally, select the data **Basic** template and click on **Save**.
+
+![Screenshot - A Pingdom configuration with the template select marked](/components/extractors/other/pingdom/pingdom-template.png)
+
 You can also [switch to the JSON editor](/components/extractors/generic-extractor/#template-mode).
 
 ## Extraction Output Tables

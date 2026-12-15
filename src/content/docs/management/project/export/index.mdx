@@ -1,0 +1,186 @@
+---
+title: Data Takeout
+lastUpdated: 2026-11-30
+description: 'Export your whole project with Data Takeout: prepare the project, run the export, see what data you get, and the security considerations.'
+slug: 'management/project/export'
+redirect_from:
+  - /management/project-export/
+---
+
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+import Prereqs from '../../../../../components/Prereqs.astro';
+
+
+
+Using the **Data Takeout** feature in **Project settings**, it is possible to export the entire contents of your project.
+This can come in handy when
+
+- making a snapshot of your entire project for any purpose.
+- [terminating a project](/management/project/delete/) without loosing any data.
+- doing project POCs and keeping them for reference after they have ended.
+- leaving us.
+
+{/* How-to-type page. Typed 2026-11-27 with its prerequisites and check step (T4/T5). */}
+
+**Important**: Do not confuse this feature with the project backup.
+Takeout data **cannot** be automatically imported into Keboola (recovering a project must be done by Keboola Support).
+
+<Prereqs id="before-you-start" needs={[]} tabs={3}>
+  <li><strong>A project role that can run components.</strong> ReadOnly users can't (see <a href="/management/project/users/#user-roles">User roles</a>).</li>
+  <li><strong>Amazon S3 bucket</strong> in any region.</li>
+  <li><strong>An IAM user's access key ID and secret access key</strong>, with <code>s3:ListBucket</code>, <code>s3:GetObject</code>, <code>s3:PutObject</code> and <code>s3:DeleteObject</code> on that bucket. <a href="#prepare-project">Prepare project</a> shows how to create the bucket, the user and its policy.</li>
+  <span slot="cli"><a href="/cli/getting-started/">kbagent</a>, connected to your project. The checks only read.</span>
+</Prereqs>
+
+{/* VERIFY(Nikita): whether Guest users can use Data Takeout in Users & Settings → Settings. It runs the component keboola.project-backup, so running components is the known gate (ReadOnly can't), and nothing shows that Guest is blocked. Check keboola/ui or try with a Guest user. */}
+
+{/* VERIFY(Nikita): whether the Data Takeout button shows in a development branch. keboola.project-backup has the features dev-branch-job-blocked and dev-branch-configuration-unsafe (Storage API index), so the export job can't run in a branch. If the button shows there, add the item "Run it from the production branch". */}
+
+## Prepare Project
+We strongly recommend that you create a dedicated user with a dedicated bucket to
+prevent an accidental leak of credentials or your project management.
+
+If you are familiar with AWS Cloud Formation, the application repository offers
+a [CF template](https://github.com/keboola/app-project-backup/blob/master/aws-cf-template.json)
+to create all required resources.
+
+- **Create an S3 Bucket** following the [Amazon documentation](https://docs.aws.amazon.com/AmazonS3/latest/gsg/CreatingABucket.html).
+Name it *keboola-data-takeout*, for example, and choose a region compatible with your Amazon subscription.
+If unsure, choose *US East (N. Virginia)*.
+
+- **Create an IAM User** (Identity and Access Management) following the [Amazon documentation](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_users_create.html#id_users_create_console).
+Creating the user does not issue keys. To get an *Access Key ID* and *Secret Access Key*, open the user, go to the **Security credentials** tab and click **Create access key**.
+You can create a new key there at any time.
+
+{/* Checked 2026-12-09: AWS IAM User Guide, "Manage access keys for IAM users" (Users, user name, Security credentials tab, Access keys, Create access key). */}
+
+- **Create and Assign a User Policy**. In Amazon IAM, select *Users* and user *data-takeout*.
+Then, on the *Permissions* tab, choose *Add permissions* and *Create inline policy*.
+In the policy editor, choose *JSON*.
+
+{/* Checked 2026-12-09: AWS IAM User Guide, "Adding and removing IAM identity permissions" (embed an inline policy: Permissions tab, Add permissions, Create inline policy, JSON editor). The old AWS screenshots were removed: they showed an AWS account ID and an access key ID. */}
+
+Paste the following definition into the JSON editor, click **Next**, name the policy, then click **Create policy**.
+
+```json
+{
+    "Statement": [
+        {
+            "Action": [
+                "s3:ListBucket",
+                "s3:GetObject",
+                "s3:PutObject",
+                "s3:DeleteObject"
+            ],
+            "Effect": "Allow",
+            "Resource": [
+                "arn:aws:s3:::keboola-data-takeout/*",
+                "arn:aws:s3:::keboola-data-takeout"
+            ]
+        }
+    ]
+}
+```
+
+Make sure to replace *keboola-data-takeout* in the above document with the true name of your S3 bucket.
+
+Having your S3 bucket named and its region set, along with the *Access Key ID* and *Secret Access Key* of the IAM user, you are ready to export the project.
+
+## Export Project
+Go to **Project settings** → **Project** and click **Request takeout** in the **Data Takeout** card.
+
+The **Data Takeout** page opens. Keep **Backend** set to **Amazon S3**, then fill in **Region**, **Access Key ID**,
+**Secret Access Key**, **Bucket** and **Path**.
+
+![The Data Takeout page, with the Path field ringed above Export project structure only and Run Export](/management/project/export/export-request-takeout.png)
+
+{/* Checked 2026-12-09 in the production branch of the screenshot project: Request takeout opens a Data Takeout page (Settings → Data Takeout) with Backend (Amazon S3 preselected), Region, Access Key ID*, Secret Access Key*, Bucket*, Path*, the checkbox Export project structure only, a preview line "This project will be exported to s3://" and the button Run Export. Path is marked required. VERIFY(Nikita): whether an export to the bucket root is still possible (the next paragraph said to leave the path empty), and the Azure Blob Storage variant of the form. */}
+
+**Path** is the folder inside the S3 bucket. For instance, set the path to `my-take/` and the data will be stored in `s3://keboola-data-takeout/my-take/`.
+The form marks **Path** as required.
+
+**Important**: The existing files will be overwritten.
+Optionally, select **Export project structure only**: only bucket and table metadata and component configurations are exported, no table data.
+When ready, **Run Export**.
+
+To monitor the progress of the data export, click the *Export started* link.
+The data takeout may take a considerable amount of time if your project is large.
+
+**Check:**
+
+<Tabs syncKey="howto">
+<TabItem label="Prompt">
+
+```text title="Prompt" wrap
+Did the latest Data Takeout job (component keboola.project-backup) in my project finish, and with what status?
+```
+
+Kai only reads here, so it asks for no approval, and its answer links to what it found in your project.
+
+</TabItem>
+<TabItem label="UI">
+
+When the export finishes, the S3 path you set contains `buckets.json`, `tables.json`, `configurations.json`
+and the `configurations/` folder, plus `in/` and `out/` folders for the stages that have tables, unless you exported the structure only
+(see [Exported Data](#exported-data)).
+
+</TabItem>
+<TabItem label="CLI / API">
+
+```bash
+kbagent job list --component-id keboola.project-backup --limit 1
+```
+
+**Status** is `success` once the export has finished; the files themselves are in your S3 bucket.
+
+</TabItem>
+</Tabs>
+
+## Exported Data
+The exported project has the following general structure:
+
+- `buckets.json` — all buckets in the project and their metadata. **Linked buckets are not exported.*
+- `tables.json` — all tables in the project and their metadata (bucket, columns, description, etc.)
+Table aliases are not exported.
+- `configurations.json` — all components used in the project and *main properties* of their configurations
+- `/in/`, `/out/` and `/sys/` folders — all project tables in the CSV format (compressed with
+[gzip](http://www.gzip.org/)). **Important**: `sys` tables contain only configuration of older components and may not be present in your project.
+- /configurations/ — all configurations created in the project organized by component names into a folder.
+Each configuration lists *all properties* (including configuration rows) and *all versions* of each configuration.
+These also contain definitions of all your transformation queries.
+
+A sample folder structure (folder names depend on your components and buckets):
+
+```text
+data-takeout/
+├── buckets.json
+├── tables.json
+├── configurations.json
+├── configurations/
+│   ├── keboola.ex-db-mysql/
+│   ├── keboola.ex-google-drive/
+│   ├── orchestrator/
+│   └── transformation/
+├── in/
+│   ├── c-my-source/
+│   └── c-my-other-source/
+├── out/
+│   └── c-main/
+└── sys/
+```
+
+If you select **Export project structure only**, no table data is exported.
+Only bucket and table metadata and component configurations go into the export.
+
+{/* The form text (export-request-takeout.png) reads "Only bucket and table metadata and component configurations will be exported." The earlier text here said that only configurations and `sys` tables (configurations of legacy components) are exported. VERIFY(Nikita): whether a structure-only export still writes `sys` tables; check keboola/app-project-backup. */}
+
+## Security Considerations
+1. The **Data Takeout** tool will overwrite existing files in your S3 bucket (no files will be deleted though).
+Make sure your S3 bucket is **empty**, or use an appropriate **S3 path**.
+
+2. If your configurations contain encrypted values (such as database server passwords), these
+values will be exported encrypted. **Exported encrypted values cannot be decrypted**.
+
+3. Once the files are written to your S3 bucket, make sure they are kept safely and only **authorized** persons can access them. Also, **deactivate** the AWS Key.
+
+**Next:** [Migration between stacks →](/management/project/migration/)

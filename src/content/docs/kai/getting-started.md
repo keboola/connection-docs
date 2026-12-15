@@ -1,9 +1,13 @@
 ---
 title: Getting Started with Kai
+lastUpdated: 2026-11-18
 slug: 'kai/getting-started'
+description: 'Enable Kai in a project, open the chat, and learn to use it, with example prompts, action approval, plan mode, attachments, slash commands and usage limits.'
 ---
 
 
+
+Read this page before your first chat with Kai. If you want to know what Kai is first, start with the [Kai overview](/kai/). Once you're set up, [Kai settings](/kai/settings/) covers tool permissions, instructions and context files.
 
 ## Access
 
@@ -11,7 +15,7 @@ Kai is **generally available** to all users in supported stacks.
 
 ### Enabling Kai
 
-Every user can see the Kai button in their project (on supported stacks). To enable Kai:
+On a supported stack, every user can see the **Kai Agent** button in their project. To enable Kai:
 
 - **Organization Admins** can enable the feature directly from the chat screen when first clicking the Kai button.
 - **Other users** need to ask their Organization Admin to enable the feature, or [contact Keboola Support](mailto:support@keboola.com) for assistance.
@@ -23,8 +27,9 @@ Click the **Kai Agent** button in your project's top bar, or use keyboard shortc
 
 | Shortcut | Action |
 |----------|--------|
-| **A** | Open the chat window (shows recent conversation) |
+| **A** | Open or close the chat window (opens with your recent conversation) |
 | **Shift + A** | Open a new chat |
+| **]** | Switch the open chat between the side panel and the expanded view |
 
 ![Kai open in a project](/kai/kai-open.png)
 
@@ -79,7 +84,7 @@ Each request shows the exact parameters Kai will use.
 
 You have three options:
 
-- **Approve** — run this action once.
+- **Approve** — run this action once. Shortcut: **Cmd/Ctrl + Enter**.
 - **Decline** — do not run it.
 - **Always allow** — run it, and stop asking for that tool in future.
 
@@ -135,7 +140,7 @@ message box.
 |--------|---------|--------------|
 | ![New chat](/kai/kai-new-chat.png) | **New chat** | Start a fresh conversation. Kai keeps no context from the previous one. |
 | ![Report a bug](/kai/kai-report-bug.png) | **Report a bug** | **Send support ticket** opens the support form with the details Keboola support needs — conversation ID, trace link, project, stack — pre-filled in its description. You still write the summary, pick a severity, and send it. **Copy debug info** puts the same details on your clipboard instead. On stacks without support tickets, **Report a bug** only copies. |
-| ![Settings](/kai/kai-settings-gear.png) | **Settings** | Open your [Tool Permissions and System Instructions](/kai/settings/). These are personal to you and apply to this project only. Project-wide settings live in **Settings → Kai Agent**. |
+| ![Settings](/kai/kai-settings-gear.png) | **Settings** | Open your [settings](/kai/settings/), with the **Tools**, **Instructions**, **Memory** and **Notifications** tabs. These are personal to you and apply to this project only. Project-wide settings live in **Project settings** → **Kai Agent**. |
 | ![Expand](/kai/kai-expand-chat.png) | **Expand** | Widen the panel. The expanded view also lists your chat history, so you can reopen a previous conversation. Useful when Kai returns a long table or diagram. |
 | ![Close](/kai/kai-close-chat.png) | **Close** | Close the panel. Your conversation is kept. |
 
@@ -240,7 +245,7 @@ message quota. A median conversation costs about **1.1 PPU**. New organizations 
 a [free allowance of 300 PPU](/kai/pricing/#free-allowance-for-new-organizations).
 
 Organization Admins cap Kai spend with a monthly project budget and per-user limits in
-**Settings → Kai Agent → Kai spend limits**. An indicator appears in your chat panel at 80%
+**Project settings** → **Kai Agent** → **Spend limits**. An indicator appears in your chat panel at 80%
 of your limit, and when a limit is reached, Kai stops and tells you which one applied. A
 reply that has already started always finishes, so a limit never cuts off work in progress —
 see [Hierarchy of limits](/kai/pricing/#hierarchy-of-limits) for what that means for your
@@ -263,6 +268,6 @@ For what a PPU buys, where to track spend, and how to set the limits, see
 
 ## Next Steps
 
-- [Kai Settings](/kai/settings/) — Configure Tool Permissions and System Instructions
+- [Kai Settings](/kai/settings/) — Configure the **Tools** and **Instructions** tabs
 - [Use Cases & Examples](/kai/use-cases/)
 - [Best Practices](/kai/best-practices/)

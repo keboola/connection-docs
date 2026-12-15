@@ -1,5 +1,7 @@
 ---
 title: Security & Privacy
+lastUpdated: 2026-11-26
+description: 'How Kai handles your data: data use and model training, the AI provider, access and control, compliance, terms, and security best practices.'
 slug: 'kai/security-and-privacy'
 ---
 
@@ -47,6 +49,8 @@ Contact [support@keboola.com](mailto:support@keboola.com) to discuss BYOLLM opti
 
 **Project isolation** — Kai only sees your current project and cannot access other projects.
 
+**Kai in apps** — In an app with a Kai chat, Kai reads only the data the app reads and cannot change anything. All visitors of one app share the same Kai access. See [Add a Kai chat to your app](/data-apps/kai-chat/#what-visitors-can-ask-and-what-kai-can-read).
+
 ## Security Best Practices
 
 - **Never paste credentials in chat** — Kai uses secure configuration forms. Tell Kai what you need, and it will prompt you securely.
@@ -57,7 +61,6 @@ Contact [support@keboola.com](mailto:support@keboola.com) to discuss BYOLLM opti
 
 Kai leverages Keboola's existing security certifications:
 - SOC 2 Type II
-- ISO 27001
 - GDPR compliant
 - Regional data residency
 

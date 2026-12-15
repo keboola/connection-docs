@@ -1,45 +1,43 @@
 ---
 title: Azure Storage Table
+lastUpdated: 2026-11-30
 slug: 'components/extractors/database/azure-storage-table'
+description: 'Fetch rows from Azure Table storage or the Cosmos DB Table API with a connection string, in raw or mapping mode, with optional incremental fetching.'
 ---
 
 
 
-The Azure Storage Table data source connector allows you to fetch data from the
-- [Azure Table storage](https://azure.microsoft.com/en-us/services/storage/tables) or the
-- [Azure Cosmos DB Table API](https://docs.microsoft.com/en-us/azure/cosmos-db/table-introduction).
+The connector reads from either of these services:
+
+- [Azure Table storage](https://azure.microsoft.com/en-us/services/storage/tables)
+- [Azure Cosmos DB Table API](https://docs.microsoft.com/en-us/azure/cosmos-db/table-introduction)
 
 If you want to use
 - the [Cosmos DB Mongo DB API](https://docs.microsoft.com/en-us/azure/cosmos-db/mongodb-introduction), use the [MongoDB data source connector](/components/extractors/database/mongodb/).
 - the [Cosmos DB SQL API](https://docs.microsoft.com/en-us/azure/cosmos-db/tutorial-query-sql-api), use the [CosmosDB data source connector](/components/extractors/database/cosmosdb/).
 
 ## Configuration
-[Create a new configuration](/components/#creating-component-configuration) of the **Azure Storage Table** connector.  
+[Create a new configuration](/components/configurations/#create-a-configuration) of the **Azure Storage Table** connector.  
 
 Fill in the **Connection String**. Then click **Save**.
 
-![Screenshot - Extractor configuration](/components/extractors/database/azure-storage-table/config.png)
+Click **Add row** to add one or more [configuration rows](/components/#configuration-rows).
 
-Click **Add Row** to add one or more [configuration rows](/components/#configuration-rows).
+![Azure Storage Table configuration with the Add row button ringed](/components/extractors/database/azure-storage-table/azure-storage-table-add-row.png)
 
-![Screenshot - Extractor configuration](/components/extractors/database/azure-storage-table/add-row.png)
-
-Fill in the **Name**, and, optionally, the **Description**. Then click **Add Row**.
-
-![Screenshot - Extractor configuration](/components/extractors/database/azure-storage-table/add-row-modal.png)
+Fill in the **Name** and click **Create**.
+<!-- Checked 2026-12-09: in the screenshot project, Add row opens a dialog titled Add row with one required Name field and a Create button. -->
 
 In the [Configuration Row](/components/#configuration-rows), fill in 
 the [**Configuration Parameters**](#configuration-parameters). Then click **Save**. 
-
-![Screenshot - Extractor configuration](/components/extractors/database/azure-storage-table/row.png)
 
 ### Configuration Parameters
 
 - **`table`**: string (required); the name of the input table in the Table storage
 - **`output`**: string (required); the name of the output CSV file
 - **`maxTries`**: integer (optional); the max number of retries if an error occurs; the default is `5`
-- **`incremental`**: boolean (optional); enables [Incremental Loading](https://help.keboola.com/storage/tables/#incremental-loading); the default is `false`
-- **`incrementalFetchingKey`**: string (optional); the name of the key for [incremental fetching](https://help.keboola.com/components/extractors/database/#incremental-fetching)
+- **`incremental`**: boolean (optional); enables [Incremental Loading](/storage/tables/incremental-loading/#incremental-loading); the default is `false`
+- **`incrementalFetchingKey`**: string (optional); the name of the key for [incremental fetching](/components/extractors/database/#incremental-fetching)
 - **`mode`**: enum (optional)
   - `mapping` (default) 
     - Row is exported using specified `mapping`.

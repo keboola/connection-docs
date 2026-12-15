@@ -1,6 +1,8 @@
 ---
 title: MySQL
+lastUpdated: 2026-11-30
 slug: 'components/extractors/database/mysql'
+description: 'Sync MySQL, MariaDB or Aurora data into Keboola with the query-based connector or log-based CDC, and set up the user, binlog and GTIDs that CDC needs.'
 ---
 
 
@@ -20,7 +22,7 @@ It is a straightforward approach suitable for most use cases, allowing for [time
 All connectors are [configured](/components/extractors/database/sqldb/#initial-setup) similarly and 
 offer an [advanced mode](/components/extractors/database/sqldb/#advanced-mode). 
 
-Basic configuration is covered in the [Tutorial - Loading Data from Database](/tutorial/load/database/). 
+Getting Started covers the basic configuration in [Load from a database](/getting-started/load/database/).
 
 ## MySQL Log-Based CDC
 
@@ -124,7 +126,7 @@ underlying [Debezium Schema Change Topic](https://debezium.io/documentation/refe
 
 ### Data Type Mapping
 
-MySQL data types are mapped to [Keboola Base Types](https://help.keboola.com/storage/tables/data-types/#base-types) as follows:
+MySQL data types are mapped to [Keboola Base Types](/storage/tables/data-types/reference/#base-types) as follows:
 
 | Source Type | Base Type | Note                                                                 |
 |-------------|-----------|----------------------------------------------------------------------|
@@ -497,7 +499,7 @@ set @@global.binlog_row_value_options="" ;
 
 ### Connection Settings
 
-![img_4.png](/components/extractors/database/mysql/img_4.png)
+![MySQL CDC configuration with the Connection Settings form, the Connector adapter field ringed](/components/extractors/database/mysql/mysql-cdc-connection.png)
 
 - **Connector adapter**: The connector adapter to be used. The following options are available:
     - `MySQL`: The connector uses the MySQL driver to connect to the MySQL database.
@@ -511,13 +513,11 @@ set @@global.binlog_row_value_options="" ;
 #### SSH tunnel
 
 You may opt to use an SSH Tunnel to secure your connection. Find detailed instructions for setting up an SSH tunnel in
-the [developer documentation](https://developers.keboola.com/integrate/database/). While setting up an SSH tunnel requires some work, it is the most reliable and secure
+the [database connectors overview](/components/extractors/database/#setting-up-an-ssh-tunnel). While setting up an SSH tunnel requires some work, it is the most reliable and secure
 option for connecting to your database server.
 
 ### Data Source
 
-
-![img_1.png](/components/extractors/database/mysql/img_1.png)
 
 - **Schemas**: The schemas to be included in the CDC. The schemas are the databases in the MySQL instance.
 - **Tables**: The tables to be included in the CDC. If left empty, all tables in the selected schemas will be included.
@@ -549,8 +549,6 @@ To match the name of a column, the connector applies the regular expression that
 expression_. That is, the expression is used to match the entire name string of the column; it does not match any substrings
 that might be present in the column name.
 
-![img_5.png](/components/extractors/database/column_masks.png)
-
 There are two types of masks available:
 
 #### Length Mask
@@ -558,7 +556,7 @@ There are two types of masks available:
 The connector masks the length of string columns in the output data. 
 The string is replaced with the specified number of  `*` characters.
 
-See the original [Debezium docs](https://debezium.io/documentation/reference/stable/connectors/postgresql.html#postgresql-property-column-mask-with-length-chars).
+See the original [Debezium docs](https://debezium.io/documentation/reference/stable/connectors/mysql.html#mysql-property-column-mask-with-length-chars).
 
 #### Hash Mask
 
@@ -570,11 +568,9 @@ Supported hash functions are described in the [MessageDigest section](https://do
 
 ***Note:** The hashing strategy version 2 is used to ensure fidelity across job runs and configurations.*
 
-See the original [Debezium docs](https://debezium.io/documentation/reference/stable/connectors/postgresql.html#postgresql-property-column-mask-hash).
+See the original [Debezium docs](https://debezium.io/documentation/reference/stable/connectors/mysql.html#mysql-property-column-mask-hash).
 
 ### Sync Options
-
-![img_2.png](/components/extractors/database/mysql/img_2.png)
 
 - **Replication Mode**: The replication mode used. The following options are available:
     - `Standard`: The connector performs an initial *consistent snapshot* of each database. The connector reads
@@ -596,8 +592,6 @@ how long the connector holds the MySQL global read lock during a snapshot:
 
 The destination is a mandatory configuration option. It is used to specify how the data is loaded into the destination
 tables.
-
-![img_3.png](/components/extractors/database/mysql/img_3.png)
 
 #### Load type
 

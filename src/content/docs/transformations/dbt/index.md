@@ -1,5 +1,7 @@
 ---
 title: dbt Transformation
+lastUpdated: 2026-11-30
+description: 'How Keboola runs dbt: the prerequisites, and which dbt component fits each use case.'
 slug: 'transformations/dbt'
 ---
 
@@ -30,31 +32,22 @@ You can schedule and run dbt code in three environment types:
 *   Orchestrate dbt Cloud jobs and extract details from the dbt Cloud API.
 
 
-All components can be used in the flows, thus orchestrated with data pipeline definitions.
+All dbt components can be added to a [flow](/flows/) like any other component, with a schedule and notifications, and orchestrated with the rest of your data pipeline.
 
 <table data-layout="wide">
 <tbody>
 <tr>
     <th>
-        <span>
-            <img loading="lazy" src="imgs/table-keboola.png" width="226px" alt="keboola">
-        </span>
         <p style="text-align: center;">
             <strong>Keboola infrastructure</strong>
         </p>
     </th>
     <th>
-        <span>
-            <img loading="lazy" src="imgs/table-remote.png" width="226px" alt="remote warehouse">
-        </span>
         <p style="text-align: center;">
             <strong>Customer external DWH</strong>
         </p>
     </th>
     <th>
-        <span>
-            <img loading="lazy" src="imgs/table-dbt.png" width="226px" alt="dbt">
-        </span>
         <p style="text-align: center;">
             <strong>dbt Cloud</strong>
         </p>
@@ -81,8 +74,8 @@ All components can be used in the flows, thus orchestrated with data pipeline de
     <td style="vertical-align: top !important;">
         <p>Go to:</p>
         <ul>
-            <li>Transformations</li>
-            <li>Create new transformation</li>
+            <li><strong>Transformations</strong></li>
+            <li><strong>Create Transformation</strong></li>
             <li>dbt transformation</li>
             <li>Keboola Storage (default)</li>
         </ul>  
@@ -90,8 +83,8 @@ All components can be used in the flows, thus orchestrated with data pipeline de
     <td style="vertical-align: top !important;">
         <p>Go to:</p>
         <ul>
-            <li>Transformations</li>
-            <li>Create new transformation</li>
+            <li><strong>Transformations</strong></li>
+            <li><strong>Create Transformation</strong></li>
             <li>dbt transformation</li>
             <li>select your DWH type</li>
         </ul> 
@@ -99,25 +92,11 @@ All components can be used in the flows, thus orchestrated with data pipeline de
     <td style="vertical-align: top !important;">
         <p>Go to:</p>
         <ul>
-            <li>Components</li>
+            <li><strong>Components</strong></li>
             <li>search for "dbt"</li> 
-        </ul>  
+        </ul>
+        <p>See <a href="/transformations/dbt/cloud/">dbt Cloud</a>.</p>
     </td> 
-</tr>
-<tr>
-    <td style="vertical-align: top !important;">
-        <img width="226px" loading="lazy" src="imgs/table-dbt-transformation.png" alt="dbt transformation" />
-    </td>
-    <td style="vertical-align: top !important;">
-        <span>
-            <img width="226px" loading="lazy" src="imgs/table-dbt-transformation-remote.png" alt="dbt transformation - remote" />
-        </span>
-    </td>
-    <td style="vertical-align: top !important;">
-        <span>
-            <img width="226px" loading="lazy" src="imgs/table-dbt-components.png" alt="dbt components" />
-        </span>
-    </td>
 </tr>
 <tr>
     <td style="vertical-align: top !important;">
@@ -130,15 +109,15 @@ All components can be used in the flows, thus orchestrated with data pipeline de
         <p>Additionally, the transformation UI provides deeper insights (thanks to artifacts) into the execution run, such as Timeline visualization and dbt docs.</p>
     </td>
     <td style="vertical-align: top !important;">
-        <p>To <strong>trigger dbt Cloud jobs</strong>, use Trigger App:</p>
-        <img alt="dbt Cloud Trigger app" loading="lazy" src="imgs/table-dbt-components-trigger.png" width="226px">
+        <p>To <strong>trigger dbt Cloud jobs</strong>, use the <strong>dbt Cloud Job Trigger</strong> application (<code>kds-team.app-dbt-cloud-job-trigger</code>).</p>
         <p>You can opt to wait for results and store job artifacts and job run details in Keboola Metastore.</p>
-        <p>To <strong>extract metadata from dbt Cloud</strong>, use the dbt Cloud API data source:</p>
-        <img loading="lazy" src="imgs/table-dbt-components-cloud-api-ex.png" alt="dbt Cloud API extractor" width="226px">
+        <p>To <strong>extract metadata from dbt Cloud</strong>, use the dbt Cloud API data source (<code>kds-team.ex-dbt-cloud-api</code>).</p>
     </td>
 </tr>
 </tbody>
 </table>
+
+<!-- VERIFY(Nikita): the New dbt Transformation dialog has no picture. The screenshot project (2026-11-30) offers only Snowflake SQL, Python, R and DuckDB under Create Transformation, so the dbt type and its Warehouse select could not be shot there; take a ringed still in a project with dbt enabled. -->
 
 ***Note:** Each component can have multiple configurations. They can differ by any configuration parameters. It is expected that users will have different configurations for different repositories. However, it is also possible for users to have different configurations for different branches (dev, prod, etc.), different run parameters (such as `tag: nighly`, model specification, etc.), or models to orchestrate portion of the dbt mono-repo.*
 

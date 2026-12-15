@@ -1,6 +1,8 @@
 ---
 title: API Tokens
+lastUpdated: 2026-11-30
 slug: 'management/project/tokens'
+description: 'Learn what Keboola API tokens are, how master tokens differ from limited ones, and how to create, refresh and share a token with restricted access.'
 redirect_from:
   - /storage/tokens/
 ---
@@ -23,15 +25,18 @@ the server backend. Therefore you need to work with tokens only when working wit
 To learn more about all the available programmatic approaches, please follow our 
 [developers documentation](/overview/api/).
 
-Tokens can be managed from the **Project Settings > API Tokens** page.
+You manage tokens on the **API tokens** page: in **Project settings**, select **API tokens**
+under **Developer settings** in the section list.
 
-![Screenshot - Storage Tokens](/management/project/tokens/API_tokens.png)
+![Project settings with API tokens ringed under Developer settings](/management/project/tokens/tokens-open.png)
+
+<!-- Explanation-type page. Source: keboola/connection-docs history; classified 2026-10-13. -->
 
 ## Master Tokens
 Tokens that belong to project administrators are called **master tokens**. Their description is 
 the email of the user they belong to. Master tokens cannot be modified, shared or deleted. 
 The only way to delete a master token is by [removing the user](/management/project/users/#removing-user) 
-from the project on the **Project Settings > Users** page. 
+from the project on the **Project settings** → **Users** page. 
 
 A single user has only a single master token. In addition, master tokens are the only ones which can be 
 used to create other tokens. A master token has always access to all components, so having it allows you 
@@ -43,7 +48,7 @@ API tokens are created
 1. automatically when joining a project (master token).
 2. automatically when creating a new configuration of certain components (for example, flows).
 3. automatically when running a JupyterLab workspace.
-4. automatically when using [external OAuth](/components/#external-authorization) authorization.
+4. automatically when using [external OAuth](/components/authorization/#ask-the-account-owner-to-authorize) authorization.
 5. manually when needed.
 
 Automatically created tokens have the lowest possible permissions for their task and also set expiration if possible.
@@ -72,13 +77,9 @@ someone with a Keboola token, create a new one.
 
 ## Token Events
 Keboola also tracks all operations performed by each token. You can view the list of events from 
-the token detail page. Click on the token you are interested in:
+the token detail page. Click the token, then open its **Events** tab to see every operation it performed:
 
-![Screenshot - Token List](/management/project/tokens/token-list.png)
-
-In the **Events** tab, you can see all operations performed by that token:
-
-![Screenshot - Token List](/management/project/tokens/events.png)
+![A token detail page with the Events tab ringed](/management/project/tokens/tokens-events.png)
 
 You can also see changes to the token itself (e.g., permission changes).
 
@@ -86,23 +87,18 @@ You can also see changes to the token itself (e.g., permission changes).
 events associated with a particular storage object, view the events in [Storage](/storage/).*
 
 ## Limited Tokens
-To add users with access limited to only some of your data, create a new token:
+To add users with access limited to only some of your data, click **New Token** on the **API tokens** page:
 
-![Screenshot - Access Tokens](/management/project/tokens/access-tokens.png)
+![The API tokens page with New Token ringed](/management/project/tokens/tokens-new.png)
 
 Limit access of that token to a single Storage bucket, for instance, `in.c-csv-import`.
 You can also limit the token validity.
 
-![Screenshot - Access Tokens](/management/project/tokens/access-token-detail.png)
-
 You can see and copy the token only once — right after it was created. If you
-need to access the token later, you can [share it](#sharing-token).
-
-![Screenshot - Access Tokens](/management/project/tokens/access-token-detail-2.png)
+need the token value later, [refresh the token](#refreshing-token) to get a new value. The old value stops
+working immediately, so update every script and integration that uses it.
 
 Token details can be accessed and updated on the token detail page anytime.
-
-![Screenshot - Access Tokens](/management/project/tokens/access-token-detail-3.png)
 
 ## Limited Access to Components
 For production use, it is recommended not to give away your master token but to create **dedicated** tokens for
@@ -112,49 +108,44 @@ For example, suppose that you need to trigger data extraction from a MySQL datab
 You would then create a token that is authorized for running the **MySQL database source connector** (`keboola.ex-db-mysql` component) and
 **write** access to the `in.c-csv-import` bucket (which is used as a destination in the particular configuration you want to run).
 
-![Screenshot - Component limited token](/management/project/tokens/component-limited.png)
-
 *Note: For historical reasons, specifying the Orchestrator component in component permissions is optional. 
 This means that the token will also work if it has access to no components.*
 
-You can then [share the token](#sharing-token) to the person responsible for the database process and be 
+You can then give the token to the person responsible for the database process and be 
 sure that they can use only that particular component in that particular bucket. They will be even able to 
 reconfigure it — e.g., update the extraction queries (but only via the API).
 Also, writing to a limited set of buckets is a good way of preventing accidentally overwriting data.
 
-You can also specify if a token is allowed to delete configurations in [Trash](/components/#delete-configuration) by 
+You can also specify if a token is allowed to delete configurations in [Trash](/components/configurations/#delete-and-restore-a-configuration) by 
 selecting **Full Access** for Trash. This is rarely needed.
 
 ## Refreshing Token
 Every token can be **refreshed**: a new token value (token string) is generated, and the old token becomes 
 immediately invalid. That means you have to update all places where the token was used.
 
-![Screenshot - Refresh Token Button](/management/project/tokens/refresh-token.png)
+To refresh a token, click its **Refresh token** icon in the token list.
+
+![The API tokens list with the Refresh token icon on the master token row ringed](/management/project/tokens/tokens-refresh.png)
+
+<!-- Checked 2026-12-09 in the production branch of the screenshot project: every master token row (yours and other users') has a Refresh token icon; internal tokens, such as the ones Scheduler creates, have only a Send via email icon in the list, and an internal token's detail has only Send via email plus the note "Internal token: Note that internal tokens cannot be modified by users in the UI". VERIFY(Nikita): where a regular (non-internal) limited token is refreshed; the screenshot project has none, so whether "Every token can be refreshed" holds in the UI is still open, and internal tokens look like an exception. -->
 
 A confirmation dialog is displayed. When you click **Refresh**, the old token will become invalid.
-
-![Screenshot - Refresh Token Detail](/management/project/tokens/refresh-token-detail.png)
-
-A new token is generated. Now you can copy it or send it to someone.
-
-![Screenshot - Refresh Token Done](/management/project/tokens/refresh-token-done.png)
+A new token is generated. Copy the new value now; it is shown only once.
 
 ## Sharing Token
+:::caution[Deprecated]
+Sending a token via email (the **Send via email** button) is deprecated and will be removed on February 4, 2027.
+To get a token value again, [refresh the token](#refreshing-token); the old value stops working immediately. See the
+[announcement](https://changelog.keboola.com/sending-api-tokens-via-email-will-be-removed-on-february-4-2027/) for details.
+:::
+
 An existing token can be shared to an arbitrary email address (including yours). You can
-share a token by clicking the **Send Token** button. Note that master tokens cannot be shared. 
+share a token by clicking the **Send via email** button on the token detail page (or its icon in the token list). Note that master tokens cannot be shared. 
 
-**Important:** Always use the **Send Token** feature instead of copying and sending the token yourself. 
-This is more secure because it does not actually send the token, only a link to retrieve it.
-
-![Screenshot - Access Tokens](/management/project/tokens/send-token-button.png)
+![A token detail page with Send via email ringed](/management/project/tokens/tokens-send.png)
 
 A message can be added to the email.
-
-![Screenshot - Send Token](/management/project/tokens/send-token.png)
-
-The recipient will obtain an email with an invitation link leading to the following screen:
-
-![Screenshot - Token Welcome Screen](/management/project/tokens/token-welcome.png)
+The recipient gets an email with a link to a page that shows the token.
 
 Only the buckets you made accessible will be accessible by the token. If you set the token to expire, 
 it will get deleted automatically after the specified period. In addition to sharing sections of 
@@ -170,11 +161,9 @@ Typical usecase of sharing a token with someone is giving them a partial access 
 project can be accessed via a **Storage API Console**. All that is needed to enter the console is 
 a valid Token.
 
-![Screenshot - Storage Console Login](/management/project/tokens/storage-console-login.png)
-
 The Storage Console allows some basic operations with the project [Storage](/storage/) such as table or file uploads and downloads.
 
-![Screenshot - Storage Console](/management/project/tokens/storage-console.png)
+<!-- VERIFY(Nikita): whether the Storage API Console is still offered. Its old screenshots were removed (one showed a token string, the other e-mail addresses); signing in needs a token, so it was not reshot. -->
 
 The link to the Storage API Console is available at the token retrieval page as it is different for each 
 [region](/overview/api/):
@@ -182,3 +171,7 @@ The link to the Storage API Console is available at the token retrieval page as 
 - [AWS US Region](https://storage-api-console.keboola.com/?endpoint=https%3A%2F%2Fconnection.keboola.com)
 - [AWS EU Region](https://storage-api-console.keboola.com/?endpoint=https%3A%2F%2Fconnection.eu-central-1.keboola.com)
 - [Azure EU Region](https://storage-api-console.keboola.com/?endpoint=https%3A%2F%2Fconnection.north-europe.azure.keboola.com)
+
+---
+
+**Next:** [Limits & Project Power →](/management/project/limits/)

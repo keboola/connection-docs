@@ -1,13 +1,13 @@
 ---
 title: Kai Use Cases & Examples
+lastUpdated: 2026-11-30
+description: 'Example prompts for Kai, grouped by task: troubleshooting jobs, SQL transformations, integration setup, apps, the semantic layer, and data exploration.'
 slug: 'kai/use-cases'
 ---
 
 
 
 Practical examples of what you can ask Kai to do.
-
-![Kai Capabilities](/kai/Capabilities.gif)
 
 ## Troubleshooting
 

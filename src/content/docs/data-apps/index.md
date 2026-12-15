@@ -1,5 +1,6 @@
 ---
 title: Apps
+lastUpdated: 2026-11-26
 slug: 'data-apps'
 description: 'Build and run Python/JS apps on your governed data in Keboola — what apps are, how to build them with Kai or locally, how to run and share them, and real examples.'
 redirect_from:
@@ -27,11 +28,13 @@ Dashboards and reports, internal tools, data narratives, configurators, and agen
 - **[Build locally](/data-apps/build-locally/)**: build on your own computer, for developers who want full control. [With an AI agent](/data-apps/build-locally/#with-an-ai-agent), you ask Claude Code, Claude Desktop, Cursor, VS Code or the ChatGPT app for the app in one prompt, and with Keboola's `dataapp-developer` plugin and [kbagent](/cli/) it reads your data, writes the code, creates the app and deploys it. [By hand](/data-apps/build-locally/#by-hand), you write the code and create the app from a terminal or connect your own repository. **You need:** for the agent, kbagent connected to your project and one of those clients; by hand, kbagent or a Git account and somewhere to host the repository, and about half an hour the first time.
   <!-- VERIFY(Nikita): the agent route ran end to end in Claude Code and the Codex CLI only. Claude Desktop may take the MCP-only path without kbagent; Cursor, VS Code and the ChatGPT app screens not run yet. -->
 
+To let the visitors of a React app ask Kai about its data, [add a Kai chat](/data-apps/kai-chat/) (public beta).
+
 On both routes, a Python/JS app ends up in a Git repository, either one Keboola manages for the app or one you host. [Two ways to run an app](/data-apps/what-are-apps/#two-ways-to-run-an-app) explains what each gives you, including why the Kai builder appears on one and not the other.
 
 ## Run and share
 
-Every app has its own settings page in **Apps**: who can open it ([Authentication](/data-apps/authentication/) — public, password, or your company SSO), its URL and how to [publish and share](/data-apps/publish-and-share/) it, and operational settings like backend size and auto-sleep ([Reference](/data-apps/reference/)). Deploying and redeploying is one click; logs are right on the app's detail. Once it's live, [Operate and update an app](/data-apps/operate/) covers the day-to-day work and [Troubleshooting](/data-apps/troubleshooting/) covers the days it goes wrong.
+Every app has its own settings page in **Apps**: who can open it ([Authentication](/data-apps/authentication/) — public, password, or your company SSO), its URL and how to [publish and share](/data-apps/publish-and-share/) it, and operational settings like backend size and auto-sleep ([Reference](/data-apps/reference/)). Deploying and redeploying is one click; logs are right on the app's detail. Once it's live, [Operate and update an app](/data-apps/operate/) covers the day-to-day work and [Troubleshooting](/data-apps/troubleshooting/) covers the days it goes wrong. To show each user of an app only the rows and columns they may read, see [Row- and column-level security](/storage/row-level-security/).
 
 ## Beyond dashboards
 
