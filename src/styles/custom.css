@@ -1530,6 +1530,21 @@ a[target='_blank'] > .sr-only[data-pagefind-ignore] {
   height: auto;
 }
 
+/* Embedded video players. Starlight gives every iframe in content `height: auto`,
+   and an iframe has no ratio of its own, so the player drops its height attribute
+   and shrinks to the 150px default, cutting the video in half. Keep it 16:9 at the
+   column width, with room above whatever follows (the prerequisites box, on the
+   dbt CLI page). */
+.sl-markdown-content :is(iframe[src*="youtube.com/embed"], iframe[src*="youtube-nocookie.com/embed"], iframe[src*="player.vimeo.com"], iframe[src*="loom.com/embed"]):not(:where(.not-content *)) {
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  margin-block: 1rem 1.5rem;
+  border: 0;
+  border-radius: 8px;
+}
+
 /* Standalone screenshots need more room than a run of text. Scoped to images that
    are alone in their paragraph, so table icons (in <td>) and inline images are
    untouched. */
@@ -1642,7 +1657,8 @@ a[target='_blank'] > .sr-only[data-pagefind-ignore] {
 }
 .sl-markdown-content ul.beacon-glossary > li {
   display: grid;
-  grid-template-columns: minmax(140px, 220px) 1fr;
+  /* minmax(0, …): a long unbreakable term (a URL in code) must wrap, not widen the page */
+  grid-template-columns: minmax(140px, 220px) minmax(0, 1fr);
   gap: 8px 22px;
   padding: 10px 0;
   margin: 0;
@@ -1665,7 +1681,7 @@ a[target='_blank'] > .sr-only[data-pagefind-ignore] {
   font-size: 13.5px;
 }
 @media (max-width: 720px) {
-  .sl-markdown-content ul.beacon-glossary > li { grid-template-columns: 1fr; gap: 2px; }
+  .sl-markdown-content ul.beacon-glossary > li { grid-template-columns: minmax(0, 1fr); gap: 2px; }
   .sl-markdown-content ul.beacon-glossary > li > :is(ul, ol, p:not(:first-child), pre, blockquote) {
     grid-column: 1;
   }
@@ -1701,6 +1717,17 @@ a[target='_blank'] > .sr-only[data-pagefind-ignore] {
   font-family: var(--font-mono);
   font-size: 13px;
   color: var(--fg-2);
+  /* values like token.description:john.doe@company.com have no break point and
+     push a phone-width table past the column. Starlight sets break-word on
+     code, which does not shrink the column, so the code needs it too. */
+  overflow-wrap: anywhere;
+}
+.sl-markdown-content table.beacon-spec-table td:last-child code {
+  overflow-wrap: anywhere;
+}
+/* On a phone the fixed 240px label leaves the value a sliver of the row. */
+@media (max-width: 50rem) {
+  .sl-markdown-content table.beacon-spec-table td:first-child { width: 36%; }
 }
 
 /* 4. Status-emoji table cells */
@@ -1779,8 +1806,13 @@ a[target='_blank'] > .sr-only[data-pagefind-ignore] {
   font-style: italic;
 }
 
-/* 7. Wide-table horizontal scroll wrapper */
+/* 7. Wide-table horizontal scroll wrapper.
+   position: relative keeps absolutely positioned children inside the scroller.
+   Without it, the visually hidden "(opens in a new tab)" span of an external
+   link in a cell past the right edge escapes the wrapper and widens the whole
+   page, so phones zoom the page out. */
 .sl-markdown-content .beacon-table-scroll {
+  position: relative;
   overflow-x: auto;
   margin: 16px 0;
   border: 1px solid var(--border-1);
@@ -1811,6 +1843,7 @@ a[target='_blank'] > .sr-only[data-pagefind-ignore] {
    non-status table scroll on its own instead of clipping under the TOC. */
 .sl-markdown-content
   table:not(.beacon-spec-table):not(.beacon-status-table):not(:where(.beacon-table-scroll *)):not(:where(.not-content *)) {
+  position: relative;
   display: block;
   overflow-x: auto;
 }
@@ -2272,6 +2305,19 @@ a[target='_blank'] > .sr-only[data-pagefind-ignore] {
   margin: 4px 0;
 }
 .skill-download-btn:hover { opacity: 0.85; color: var(--sl-color-white); }
+
+/* Telemetry Data diagram (public/assets/js/diagram-viewer.js). Its injected
+   styles keep the toolbar on one row, which cuts off the LAYOUT switches on a
+   phone. Two classes outrank the script's .dv-toolbar, whatever the order. The
+   container's not-content class (in the page) keeps Starlight's prose margins
+   from pushing the 2nd and 3rd mode buttons down. */
+.sl-markdown-content .dv-toolbar {
+  flex-wrap: wrap;
+}
+/* The label is longer than a phone column: let it wrap there instead of pushing the page sideways. */
+@media (max-width: 50rem) {
+  .skill-download-btn { white-space: normal; max-width: 100%; }
+}
 
 /* ==========================================================================
    404 page — recovery block + Ink-dash panel
