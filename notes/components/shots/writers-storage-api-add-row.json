@@ -1,0 +1,37 @@
+{
+  "viewport": [
+    760,
+    720
+  ],
+  "top": 52,
+  "hideAvatars": true,
+  "mask": [
+    {
+      "pattern": "[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[a-z]{2,}",
+      "with": "user@example.com"
+    },
+    {
+      "pattern": "\\d+ (minutes|hours) ago",
+      "with": "2 hours ago"
+    }
+  ],
+  "out": "/tmp/keboola-clips/writers-storage-api-add-row",
+  "steps": [
+    {
+      "goto": "https://connection.europe-west3.gcp.keboola.com/admin/projects/264/branch/434234/components/keboola.wr-storage/01m8q6az9q1epp40jxw6rbes99"
+    },
+    {
+      "wait": 3500
+    },
+    {
+      "shot": "storage-api-add-row",
+      "ring": {
+        "role": "button",
+        "name": "Add row"
+      }
+    },
+    {
+      "press": "Escape"
+    }
+  ]
+}
