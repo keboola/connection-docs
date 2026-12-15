@@ -63,7 +63,7 @@ You need to provide a *host name*, *user name*, *password*, *database name*, and
 The connector creates a Keboola Redshift database and provisions the credentials for you.
 To see them, click **Database credentials** in the configuration's side panel. You get the host name, port, user name, password, database name and schema.
 
-{/* VERIFY(Nikita): the **Database credentials** label is taken from the 2025 Snowflake still snowflake-3.png; older stills of the generic database destination UI (mysql-3.png, synapse-2.png) showed **Database Credentials** in the same place, but the Redshift still redshift-3.png (older UI, deleted in #1313) showed the fields on a separate **Credentials** page. Check the label on a project on an AWS stack. */}
+{/* VERIFY(Nikita): the **Database credentials** label comes from the 2025 Snowflake still snowflake-3.png. Older stills of the generic database destination UI (mysql-3.png, synapse-2.png) show **Database Credentials** in the same place, but the older Redshift still redshift-3.png (removed in #1313) shows the fields on a separate **Credentials** page; the field list above comes from it. Check the label in a project on an AWS stack. */}
 
 You can share the credentials with services that need to access your data — for example, with [Tableau Online](https://www.tableau.com/products/cloud-bi).
 Note that the database is provided solely for the purpose of **sharing your existing data** with the outside world. This means that it must not be receiving
@@ -75,7 +75,7 @@ The next step is to configure the tables you want to write. Click **Add Table**,
 
 {/* VERIFY(Nikita): picture missing: a ringed still on the button that adds a table; the connector (keboola.wr-redshift-v2) does not exist on the screenshot project's stack (GCP europe-west3, "Component not found"), so a project on an AWS stack is needed. */}
 
-{/* VERIFY(Nikita): the **Add Table** button and the **Create** button of its dialog are checked only on the 2025 Snowflake still snowflake-4.png (deleted in #1313); older stills of the generic database destination UI also showed ADD TABLE. Check both labels on this connector. */}
+{/* VERIFY(Nikita): only the 2025 Snowflake still snowflake-4.png (removed in #1313) shows **Add Table** and the **Create** button of its dialog. Older stills of the generic database destination UI show ADD TABLE on the page (synapse-2.png) and an Add new table dialog that confirms with ADD TABLE (mysql-3.png). Check both labels on this connector. */}
 
 The next step is to specify table configuration. Use the **preview** icon to peek at the column contents.
 
