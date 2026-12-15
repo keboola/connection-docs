@@ -47,6 +47,12 @@
     },
     "@vercel/node": {
       "undici": "^6.29.1"
+    },
+    "@vercel/nft": {
+      "glob": "^14.0.6"
+    },
+    "@mapbox/node-pre-gyp": {
+      "tar": "^8.0.0"
     }
   }
 }
