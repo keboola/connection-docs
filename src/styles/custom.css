@@ -2305,6 +2305,15 @@ a[target='_blank'] > .sr-only[data-pagefind-ignore] {
   margin: 4px 0;
 }
 .skill-download-btn:hover { opacity: 0.85; color: var(--sl-color-white); }
+
+/* Telemetry Data diagram (public/assets/js/diagram-viewer.js). Its injected
+   styles keep the toolbar on one row, which cuts off the LAYOUT switches on a
+   phone. Two classes outrank the script's .dv-toolbar, whatever the order. The
+   container's not-content class (in the page) keeps Starlight's prose margins
+   from pushing the 2nd and 3rd mode buttons down. */
+.sl-markdown-content .dv-toolbar {
+  flex-wrap: wrap;
+}
 /* The label is longer than a phone column: let it wrap there instead of pushing the page sideways. */
 @media (max-width: 50rem) {
   .skill-download-btn { white-space: normal; max-width: 100%; }
