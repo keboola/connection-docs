@@ -1,0 +1,34 @@
+{
+  "viewport": [
+    760,
+    720
+  ],
+  "top": 52,
+  "hideAvatars": true,
+  "mask": [
+    {
+      "pattern": "[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[a-z]{2,}",
+      "with": "user@example.com"
+    },
+    {
+      "pattern": "\\d+ (minutes|hours) ago",
+      "with": "2 hours ago"
+    }
+  ],
+  "out": "/tmp/keboola-clips/google-ads-authorize",
+  "steps": [
+    {
+      "goto": "https://connection.europe-west3.gcp.keboola.com/admin/projects/264/branch/434234/components/keboola.ex-google-ads/01m8q6tz1h7rn59s4r8pppskwh"
+    },
+    {
+      "wait": 4000
+    },
+    {
+      "shot": "a1",
+      "ring": {
+        "role": "button",
+        "name": "Authorize Account"
+      }
+    }
+  ]
+}

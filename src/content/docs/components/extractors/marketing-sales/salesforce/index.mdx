@@ -1,6 +1,6 @@
 ---
 title: Salesforce
-lastUpdated: 2026-11-27
+lastUpdated: 2026-11-30
 slug: 'components/extractors/marketing-sales/salesforce'
 description: 'Import Salesforce data through the Bulk API with a SOQL query or a whole object, authenticating with a security token or an External Client App.'
 redirect_from:
@@ -100,9 +100,9 @@ You can also configure:
 - **API Version** -- Select the Salesforce API version to use for data extraction.
 - **Proxy Settings** -- Configure an HTTPS proxy server if required by your network setup.
 
-After configuring the authorization, you can set up individual queries or objects in the [row based configuration](/components/#configuration-rows).
+After configuring the authorization, click **Add row** to set up individual queries or objects in the [row based configuration](/components/#configuration-rows).
 
-![Screenshot - Row configuration](/components/extractors/marketing-sales/salesforce/row_config.png)
+![Salesforce configuration with the Add row button ringed](/components/extractors/marketing-sales/salesforce/salesforce-add-row.png)
 
 In the row configuration select either `Query` or `Object` and use the corresponding text input to input a single query or 
 object. Then select if you wish to fetch deleted records by checking the checkbox. Finally, set the loading type to either Full or
@@ -125,15 +125,13 @@ last run of the component. You need to specify a date field in Salesforce that w
 The `LastModifiedDate` matches most of the Salesforce objects but there are some objects such as `*History` that do not contain this field 
 and only the `CreatedDate` field may be used. This also varies per custom Salesforce setup.
 
-![Screenshot - Incremental fetching](/components/extractors/marketing-sales/salesforce/incremental_fetching.png)
-
 #### Primary Key
 
 A primary key can be defined to enable deduplication and "upserts" while importing to Storage. It defaults to `Id`, which 
 will be valid in the vast majority of cases. However, if your custom implementation does not define this column or you would 
 like to have your destination table without any, you can modify it.
 
-Save the row and click **Run Component**.
+Save the row and click **Run component**.
 
 **Check:**
 
