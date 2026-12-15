@@ -25,10 +25,10 @@ the server backend. Therefore you need to work with tokens only when working wit
 To learn more about all the available programmatic approaches, please follow our 
 [developers documentation](/overview/api/).
 
-You manage tokens on the **API tokens** page: in **Project settings**, open the section menu and select **API tokens**
-under **Developer settings**.
+You manage tokens on the **API tokens** page: in **Project settings**, select **API tokens**
+under **Developer settings** in the section list.
 
-![The Project settings section menu open, with API tokens ringed](/management/project/tokens/tokens-open.png)
+![Project settings with API tokens ringed under Developer settings](/management/project/tokens/tokens-open.png)
 
 <!-- Explanation-type page. Source: keboola/connection-docs history; classified 2026-10-13. -->
 

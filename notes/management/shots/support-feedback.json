@@ -26,7 +26,22 @@
     {
       "click": {
         "role": "button",
+        "name": "Open navigation"
+      }
+    },
+    {
+      "wait": 800
+    },
+    {
+      "click": {
+        "role": "button",
         "name": "Support & Help"
+      }
+    },
+    {
+      "hover": {
+        "role": "menuitem",
+        "name": "Support & Feedback"
       }
     },
     {

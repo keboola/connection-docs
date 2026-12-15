@@ -29,15 +29,9 @@
       "wait": 3000
     },
     {
-      "click": {
-        "role": "button",
-        "name": "Developer settings / API tokens"
-      }
-    },
-    {
       "shot": "s",
       "ring": {
-        "role": "menuitem",
+        "role": "link",
         "name": "API tokens"
       }
     }

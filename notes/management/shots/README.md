@@ -9,8 +9,8 @@ Plans run in project 264. Pages that exist in a development branch use the `docs
 (`branch/434234`). Project settings → Project, Users and API tokens are project-level pages: a
 development branch redirects them to the dashboard, so the 11 plans for them open `branch/default`.
 Like every plan here, they only open a page, menu or form and ring a control; no plan submits, saves or
-creates anything. `tokens-events.json` and `tokens-send.json` open the detail page of one existing token by its
-numeric ID; the ID only names the token in the URL and gives no access without the token itself.
+creates anything. `tokens-events.json` opens the first token in the list (your own) and `tokens-send.json` the first
+Scheduler token, by clicking the row, so no token ID is written in a plan.
 
 | Plan | Output | Page | Step |
 |---|---|---|---|

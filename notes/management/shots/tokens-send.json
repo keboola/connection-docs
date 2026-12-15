@@ -18,7 +18,15 @@
   "out": "/tmp/keboola-clips/tokens-send",
   "steps": [
     {
-      "goto": "https://connection.europe-west3.gcp.keboola.com/admin/projects/264/branch/default/settings/tokens/7588159"
+      "goto": "https://connection.europe-west3.gcp.keboola.com/admin/projects/264/branch/default/settings/tokens"
+    },
+    {
+      "wait": 3000
+    },
+    {
+      "click": {
+        "text": "Schedule for"
+      }
     },
     {
       "wait": 3000

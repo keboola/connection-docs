@@ -18,7 +18,16 @@
   "out": "/tmp/keboola-clips/tokens-events",
   "steps": [
     {
-      "goto": "https://connection.europe-west3.gcp.keboola.com/admin/projects/264/branch/default/settings/tokens/7588159"
+      "goto": "https://connection.europe-west3.gcp.keboola.com/admin/projects/264/branch/default/settings/tokens"
+    },
+    {
+      "wait": 3000
+    },
+    {
+      "click": {
+        "css": "tr[data-testid=\"tokens-table-row\"] td:nth-child(2) a, tr[data-testid=\"tokens-table-row\"] a",
+        "nth": 0
+      }
     },
     {
       "wait": 3000

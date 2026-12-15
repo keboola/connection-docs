@@ -24,6 +24,15 @@
       "wait": 3000
     },
     {
+      "click": {
+        "role": "button",
+        "name": "Open navigation"
+      }
+    },
+    {
+      "wait": 800
+    },
+    {
       "shot": "s",
       "ring": {
         "role": "link",
