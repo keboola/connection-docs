@@ -15,7 +15,7 @@
       "with": "2 hours ago"
     }
   ],
-  "out": "/tmp/keboola-clips/writers-bigquery-set-service-account",
+  "out": "/tmp/keboola-clips/writers-bigquery-setup",
   "steps": [
     {
       "goto": "https://connection.europe-west3.gcp.keboola.com/admin/projects/264/branch/434234/components/keboola.wr-google-bigquery-v2/01m8q6a1rpcjjxe3fhhjds41q6"
@@ -24,7 +24,7 @@
       "wait": 3500
     },
     {
-      "shot": "bigquery-set-service-account",
+      "shot": "bigquery-setup",
       "ring": {
         "role": "button",
         "name": "Set Service Account Key"

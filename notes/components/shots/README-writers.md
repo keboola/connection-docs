@@ -19,7 +19,7 @@ the only place it exists; it clicks New Token to open the form and never Create,
 | `writers-tableau-add-table.json` | `public/components/writers/bi-tools/tableau/tableau-add-table.png` | `components/writers/bi-tools/tableau/index.mdx`, Configuration, create a table configuration |
 | `writers-tableau-set-up-upload.json` | `public/components/writers/bi-tools/tableau/tableau-set-up-upload.png` | `components/writers/bi-tools/tableau/index.mdx`, Uploading TDE File, first step |
 | `writers-thoughtspot-set-up-connection.json` | `public/components/writers/bi-tools/thoughtspot/thoughtspot-set-up-connection.png` | `components/writers/bi-tools/thoughtspot/index.mdx`, Configuration, Set up Credentials |
-| `writers-bigquery-set-service-account.json` | `public/components/writers/database/bigquery/bigquery-set-service-account.png` | `components/writers/database/bigquery/index.mdx`, Configuration, Set Service Account Key |
+| `writers-bigquery-setup.json` | `public/components/writers/database/bigquery/bigquery-setup.png` | `components/writers/database/bigquery/index.mdx`, Configuration, Set Service Account Key |
 | `writers-bigquery-add-row.json` | `public/components/writers/database/bigquery/bigquery-add-row.png` | `components/writers/database/bigquery/index.mdx`, Add Tables, first step |
 | `writers-exasol-set-up-connection.json` | `public/components/writers/database/exasol/exasol-set-up-connection.png` | `components/writers/database/exasol/index.mdx`, Configuration, first step |
 | `writers-firebolt-set-up-connection.json` | `public/components/writers/database/firebolt/firebolt-set-up-connection.png` | `components/writers/database/firebolt/index.md`, Configuration, first step |
@@ -131,7 +131,7 @@ a person's name, an e-mail, a photo avatar, a key or a token. Their byte-identic
 - `public/components/writers/bi-tools/thoughtspot/thoughtspot-4.png`: column form; text lists name and data type; avatar
 - `public/components/writers/bi-tools/thoughtspot/thoughtspot-5.png`: old UI; the screen needs what project 264 cannot give (VERIFY on the page): it needs a configured table, which needs saved credentials, and the docs-shot configuration in project 264 holds no credentials (2026-11-30).
 - `public/components/writers/bi-tools/thoughtspot/thoughtspot-6.png`: Load Settings dialog; text names the modes
-- `public/components/writers/database/bigquery/bigquery-1.png`: showed a full service-account private key and its client e-mail; the ringed still `bigquery-set-service-account.png` took its place
+- `public/components/writers/database/bigquery/bigquery-1.png`: showed a full service-account private key and its client e-mail; the ringed still `bigquery-setup.png` took its place
 - `public/components/writers/database/bigquery/bigquery-2.png`: 2020 top bar, service-account e-mail, name; the ringed still moved to Set Service Account Key
 - `public/components/writers/database/bigquery/bigquery-3.png`: pre-2026 UI; replaced by the ringed still `bigquery-add-row.png`
 - `public/components/writers/database/bigquery/bigquery-4.png`: table detail; text names table name and load types; name in Versions
