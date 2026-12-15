@@ -182,7 +182,7 @@ running there:
   protects the project from [race conditions](https://en.wikipedia.org/wiki/Race_condition).
 - Phases of a [Legacy Flow](/flows/flows-legacy/): running one creates the jobs for all phases at
   once, and a phase that depends on another waits.
-  <!-- VERIFY(Nikita): how Conditional Flows (keboola.flow) create their phase jobs. Their page says the next phase is decided after the previous one completes, and the job queue assigns phaseContainer only to keboola.orchestrator jobs, so this bullet is scoped to Legacy Flows (2026-09-09 review). -->
+  <!-- Checked 2026-11-30 in project 264: Conditional Flow (keboola.flow) runs also get phaseContainer jobs, but each phase job is created when the phase starts (here about a minute apart), not all at once, so this bullet stays scoped to Legacy Flows. -->
 - Parallel limits: a configuration with 10 rows and parallelism 2 creates 10 jobs, 2 start
   `processing` and 8 wait.
 
@@ -280,8 +280,8 @@ configuration keeps running the old image after new versions ship.
 `retryContainer`. Only `standard` jobs do actual work, consume billable time and count towards
 resource limits; the others are virtual containers around standard jobs. A `container` holds the
 [parallel executions](#job-runtime-configuration) of configuration rows; an `orchestrationContainer`
-holds a whole flow run; inside a [Legacy Flow](/flows/flows-legacy/) run, a `phaseContainer` holds
-the jobs of one phase. These containers have a strong parent-child relationship: when a child fails, the
+holds a whole flow run; inside it, a `phaseContainer` holds the jobs of one phase, in both
+[Conditional Flows](/flows/) and [Legacy Flows](/flows/flows-legacy/). These containers have a strong parent-child relationship: when a child fails, the
 container fails too, subject to the `onError` setting. You never choose the type; it is set
 automatically.
 

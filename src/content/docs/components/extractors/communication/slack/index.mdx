@@ -1,6 +1,6 @@
 ---
 title: Slack
-lastUpdated: 2026-11-27
+lastUpdated: 2026-11-30
 slug: 'components/extractors/communication/slack'
 description: 'Fetch Slack users, channels and messages into Keboola after you authorize, in Smart Mode for incremental loads or Full Mode for everything.'
 redirect_from:
@@ -27,6 +27,8 @@ The connector calls the [Slack API](https://api.slack.com/methods).
 [Create a new configuration](/components/configurations/#create-a-configuration) of the **Slack** connector.
 Then click **Authorize Account** to [authorize the configuration](/components/authorization/). 
 
+![Slack configuration with the Authorize Account button ringed](/components/extractors/communication/slack/slack-authorize.png)
+
 Select the template you wish to use:
 
 - Smart Mode -- using this mode you always get just missing data (recommended), loads data [incrementally](/storage/tables/incremental-loading/#incremental-loading).
@@ -39,8 +41,6 @@ You can download:
 - Messages
 
 After you select one of the two templates, remember to **save** the configuration.
-
-![Slack Configuration](/components/extractors/communication/slack/slack-1.png)
 
 You can also [switch to the JSON editor](/components/extractors/generic-extractor/#template-mode).
 

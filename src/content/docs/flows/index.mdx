@@ -316,7 +316,7 @@ The new schedule is listed on the **Schedules** tab.
 kbagent --json schedule list
 ```
 
-Under `data`, a **Date & Time** schedule is listed with its `schedule_name`, `cron` and `state` (`enabled` while it is on). {/* VERIFY(Nikita): key names against kbagent 1.4.1 --json output */}
+Under `data`, a **Date & Time** schedule is listed with its `schedule_name`, `cron` and `enabled` (`true` while it is on). {/* Checked 2026-11-30 in project 264: `kbagent --json schedule list` items carry `cron`, `enabled` (a boolean), `schedule_name` and `timezone`; there is no `state` key (the `--enabled-only` help says "state" in prose). */}
 
 </TabItem>
 </Tabs>
@@ -366,10 +366,10 @@ The run you started is listed in **All Runs**, and its detail shows a status for
 
 ```bash
 kbagent --json flow list
-kbagent job list --component-id keboola.flow --config-id 12345 --limit 5
+kbagent --json job list --component-id keboola.flow --config-id 12345 --limit 20
 ```
 
-Replace `12345` with your flow's `config_id`, under `data` in the first command's output. The list shows the run's own job and one job per phase: the run's own job is the row with the flow's component and the earliest **Created**, the others are its phases. The run's row shows its **Status**, **Created** and **Duration**.
+Replace `12345` with your flow's `config_id`, under `data` in the first command's output. Jobs are listed newest first, and each run has one job with `type` `orchestrationContainer` (the run itself) and one `phaseContainer` job per phase. The first `orchestrationContainer` job in the list is the latest run, and its `status` is the run's result. For a flow with more than 19 phases, raise `--limit`. {/* Checked 2026-11-30 in project 264: each keboola.flow run listed one orchestrationContainer job (empty parentRunId) and one phaseContainer job per phase whose parentRunId is the run's id; job list returns the newest first. */}
 
 </TabItem>
 </Tabs>

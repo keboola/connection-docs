@@ -1,6 +1,6 @@
 ---
 title: Keboola Storage
-lastUpdated: 2026-11-27
+lastUpdated: 2026-11-30
 slug: 'components/extractors/storage/storage-api'
 description: 'Copy tables from one bucket of another Keboola project, even in another organization or region, with a read-only token for that bucket.'
 redirect_from:
@@ -9,7 +9,6 @@ redirect_from:
 
 import { Tabs, TabItem } from '@astrojs/starlight/components';
 import Prereqs from '../../../../../../components/Prereqs.astro';
-
 
 
 This data source connector loads single or multiple tables from a Keboola project and stores them in a bucket in your
@@ -28,36 +27,36 @@ cannot, e.g., when moving data between two different [organizations](/management
 The connector requires an [API Token](/management/project/tokens/) with **read-only** access to a **single bucket**. 
 This limits the potential risks of token misuse.
 
-To create such a token, go to **Users & Settings** in the *source project* and create a new token. Use a name that will
-help you identify the token later, and set the **read** access to the desired bucket.
+To create such a token, in the *source project*, open the user menu (your avatar in the top right) and click **Project Settings**, then under **Developer settings** choose **API tokens** and click **New Token**. Use a name that will
+help you identify the token later, and set the **read** access to the desired bucket: under **Components & Buckets**, pick it in **Buckets with read access**.
 
-![Screenshot - Create API Token](/components/extractors/storage/storage-api/storage-api-1.png)
+![The New Token page, with Buckets with read access ringed under Components & Buckets](/components/extractors/storage/storage-api/storage-api-new-token.png)
+
+{/* Checked 2026-12-09: in the screenshot project (production), the user menu has Project Settings; its Developer settings group holds API tokens, with a New Token button. New Token opens a New Token page with General (Description, Expires In), Files, Components & Buckets (Custom Access preselected, with Components, Buckets with read access and Buckets with write access) and Trash. The screenshot shows only that form, no token list. */}
 
 After creating the token, copy it somewhere safe as you won't be able to see it again. If you lose the token,
 you can refresh it -- the current token will be deactivated and a new token will be issued.
 
 ## Configuration
 [Create a new configuration](/components/configurations/#create-a-configuration) of the **Keboola Storage** connector.
-Select the region of the *source project*, and paste the token you generated in the *source project*.
+In **Project stack**, select the stack of the *source project*, and paste the token you generated in the *source project* into **Storage API Token**.
 
-![Screenshot - Source Project](/components/extractors/storage/storage-api/storage-api-2.png)
+![Screenshot - A Keboola Storage configuration with Project stack marked](/components/extractors/storage/storage-api/storage-api-project-stack.png)
 
 ## Add Tables
 
-![Screenshot - Create table](/components/extractors/storage/storage-api/storage-api-3.png)
-
-To copy a table from the source project to the current project, click **Add Table**. 
+To copy a table from the source project to the current project, click **Add row** in the **Rows** section. 
 Then assign the table a name that will be used in your project. If the table name is not the same in the source and in the destination 
 project, you can change the source table name on the next page.
 
-![Screenshot - Set up table](/components/extractors/storage/storage-api/storage-api-4.png)
+![Screenshot - A Keboola Storage configuration with Add row marked](/components/extractors/storage/storage-api/storage-api-add-row.png)
+
+{/* VERIFY(Nikita): no screenshot of the row page (Table Name). The old 2019 shot (a person's name, avatar) was removed; the row page needs a configuration row, and only empty configurations may be created in the screenshot project. */}
 
 Configured tables are stored as [configuration rows](/components/#configuration-rows).
 Each table has different settings but they are all extracted from the **same project and bucket**.
 
 ## Modify Table Extraction Settings
-
-![Screenshot - Save Settings](/components/extractors/storage/storage-api/storage-api-5.png)
 
 ### Source
 
