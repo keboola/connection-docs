@@ -1,6 +1,6 @@
 ---
 title: Azure Cosmos DB
-lastUpdated: 2026-11-19
+lastUpdated: 2026-11-30
 slug: 'components/extractors/database/cosmosdb'
 description: 'Fetch items from Azure Cosmos DB over the SQL API with an endpoint, database ID and key, in raw or mapping mode, with a generated or custom query.'
 ---
@@ -16,20 +16,15 @@ If your CosmosDB instance uses the [MongoDB API](https://docs.microsoft.com/en-u
 
 Fill in the **Endpoint**, **Database ID** and **Key**. Then click **Save**.
 
-![Screenshot - Extractor configuration](/components/extractors/database/cosmosdb/config.png)
+Click **Add row** to add one or more [Configuration Rows](/components/#configuration-rows).
 
-Click **Add Row** to add one or more [Configuration Rows](/components/#configuration-rows).
+![Cosmos DB configuration with the Add row button ringed](/components/extractors/database/cosmosdb/cosmosdb-add-row.png)
 
-![Screenshot - Extractor configuration](/components/extractors/database/cosmosdb/add-row.png)
-
-Fill in the **name**, and optionally the **description**. Then click **Add Row**.
-
-![Screenshot - Extractor configuration](/components/extractors/database/cosmosdb/add-row-modal.png)
+Fill in the **Name** and click **Create**.
+<!-- Checked 2026-12-09: in the screenshot project, Add row opens a dialog titled Add row with one required Name field and a Create button. -->
 
 In the [Configuration Row](/components/#configuration-rows), fill in 
 the [**Configuration Parameters**](#configuration-parameters). Then click **Save**. 
-
-![Screenshot - Extractor configuration](/components/extractors/database/cosmosdb/row-config.png)
 
 ### Configuration Parameters
 
