@@ -102,7 +102,7 @@ about performing your changes safely.
 
 ## Keboola Governance
 ### Operational Metadata
-Keboola collects diverse [operational metadata](/management/jobs/#search-attributes), including user activity, job status, data flow, 
+Keboola collects diverse [operational metadata](/management/jobs/), including user activity, job status, data flow, 
 schema evolution, data pipeline performance, and adherence to a client's security rules. All project metadata is accessible in your project and enables you 
 to perform in-depth analyses, audits, or event-driven actions.
 
