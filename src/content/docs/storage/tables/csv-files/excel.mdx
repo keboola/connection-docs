@@ -1,6 +1,6 @@
 ---
 title: Use CSV files from Storage in Microsoft Excel
-lastUpdated: 2026-11-27
+lastUpdated: 2026-12-09
 slug: 'storage/tables/csv-files/excel'
 sidebar:
   label: CSV in Excel
@@ -33,22 +33,18 @@ export data correctly. There are a
 [number of options](https://stackoverflow.com/questions/4221176/excel-to-csv-with-utf8-encoding),
 but without using any non-standard Windows tools, the quickest is this:
 
-1. Save the Excel sheet as `Unicode Text (*.txt)` format:
-
-   ![Screenshot -- Excel Export - Save File](/storage/tables/excel-export-1.png)
+1. Save the Excel sheet as `Unicode Text (*.txt)` format.
 
    This will produce a tab-delimited file in UTF-16 encoding, which you can convert in Windows Notepad.
 
-2. Open the file in Notepad and, without making any modifications, save it with `UTF-8` encoding (and .csv extension):
-
-   ![Screenshot -- Excel Export - Notepad Convert](/storage/tables/excel-export-2.png)
+2. Open the file in Notepad and, without making any modifications, save it with `UTF-8` encoding (and .csv extension).
 
 3. Import the resulting file into Keboola Storage as a tab-delimited file: open the bucket, click **Add Table**, and on
    the **Upload CSV File** tab select the file under **CSV file** (drag and drop or **Select File**). Enter a
    **Table Name**, replace the **Delimiter** (`,` by default) with a tab, and click **Create table**.
    {/* Checked 2026-11-20 in the UI of project 264: bucket → Add Table → dialog Create New Table in Bucket … → tab Upload CSV File with CSV file* (drag and drop or Select File, max 2 GB), Table Name*, Delimiter* (default ","), Enclosure (default '"'), Primary Key (optional) → Create table. The dialog notes that uploaded tables are non-typed; for a typed table, use the Create New Table tab first. Not checked: how a tab is typed into the Delimiter field. */}
 
-   ![Screenshot -- Excel Export - KBC Import](/storage/tables/excel-export-3.png)
+   ![Screenshot - The Create New Table in Bucket dialog on its Upload CSV File tab, with CSV file, Table Name and Delimiter](/storage/tables/excel-upload-csv.png)
 
 **Result:** the sheet is in Storage as a table, loaded from a UTF-8 file with the tab as its delimiter.
 
@@ -90,17 +86,11 @@ Use your table ID. In the output's `data`, `columns` lists the sheet's columns; 
 The easiest way to import the CSV file exported from Keboola into Microsoft Excel is this:
 
 1. Start Excel and open a **blank workbook**.
-2. Use the **Data** -- **From Text** function and select the exported file:
+2. Use the **Data** -- **From Text** function and select the exported file.
 
-   ![Screenshot -- Excel Import -- Select file](/storage/tables/excel-import-1.png)
+3. An import wizard will start. On its first screen, select the **delimited** file and **Unicode UTF-8** encoding.
 
-3. An import wizard will start. On its first screen, select the **delimited** file and **Unicode UTF-8** encoding:
-
-   ![Screenshot -- Excel Import -- Import Wizard](/storage/tables/excel-import-2.png)
-
-4. On the next screen, make sure that *only* the **comma** delimiter is selected:
-
-   ![Screenshot -- Excel Import -- Import Wizard](/storage/tables/excel-import-3.png)
+4. On the next screen, make sure that *only* the **comma** delimiter is selected.
 
 **Result:** the exported table is in the workbook, one CSV column per Excel column.
 

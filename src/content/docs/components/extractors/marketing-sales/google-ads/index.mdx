@@ -1,6 +1,6 @@
 ---
 title: Google Ads
-lastUpdated: 2026-11-27
+lastUpdated: 2026-11-30
 slug: 'components/extractors/marketing-sales/google-ads'
 description: 'Import Google Ads reports by writing GAQL queries for your customer ID, with optional since and until dates and a primary key for each output table.'
 redirect_from:
@@ -30,9 +30,9 @@ This data source connector allows you to import data from Google Ads.
 [Create a new configuration](/components/configurations/#create-a-configuration) of the **Google Ads** connector.
 Then click **Authorize Account** to [authorize the configuration](/components/authorization/). 
 
-To run the connector, specify your [customer ID](https://support.google.com/google-ads/answer/1704344?hl=en).
+![Google Ads configuration with the Authorize Account button ringed](/components/extractors/marketing-sales/google-ads/google-ads-authorize.png)
 
-![Screenshot - Customer configuration](/components/extractors/marketing-sales/google-ads/google-ads-1.png)
+To run the connector, specify your [customer ID](https://support.google.com/google-ads/answer/1704344?hl=en).
 
 To download a report, specify a [GAQL query](https://developers.google.com/google-ads/api/docs/query/overview),
 through which you can customize the output of a [predefined report type](https://developers.google.com/google-ads/api/docs/reporting/overview). 
@@ -86,9 +86,7 @@ Replace `123456789` with your configuration ID: `status` shows whether the job s
 </Tabs>
 
 ## Example
-To download a campaign report, use the following query `SELECT campaign.id, campaign.name, metrics.clicks, metrics.impressions FROM campaign` configuration:
-
-![Screenshot - Query configuration](/components/extractors/marketing-sales/google-ads/example-config.png)
+To download a campaign report, use the query `SELECT campaign.id, campaign.name, metrics.clicks, metrics.impressions FROM campaign`.
 
 This downloads the report into a `report-campaign` table. The `campaign.id` column is listed as `campaignId` in the primary columns.
 
