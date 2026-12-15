@@ -41,6 +41,13 @@
       "after": 2500
     },
     {
+      "click": {
+        "role": "button",
+        "name": "Tools"
+      },
+      "after": 2000
+    },
+    {
       "shot": "s",
       "ring": {
         "role": "button",
