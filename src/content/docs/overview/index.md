@@ -44,7 +44,7 @@ The following diagram illustrates the structure of a single Keboola project, com
 
 ![Keboola Architecture 1](/overview/project-structure1.png)
 
-<!-- VERIFY(Nikita): the diagram is dated. Its storage row lists Snowflake, Redshift, Synapse and Exasol and no BigQuery, and Apps and Kai are missing. Redraw it as a docs-visuals SVG. -->
+<!-- VERIFY(Nikita): the diagram is dated. Its storage row lists Snowflake, Redshift, Synapse and Exasol and no BigQuery, and Apps and Kai are missing. Redraw it as an SVG. -->
 
 ### Data Source Connectors
 [Data source connectors](/components/extractors/), formerly known as extractors, are Keboola components used 
