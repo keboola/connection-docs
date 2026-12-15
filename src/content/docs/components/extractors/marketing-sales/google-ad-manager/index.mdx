@@ -1,6 +1,6 @@
 ---
 title: Google Ad Manager 
-lastUpdated: 2026-11-27
+lastUpdated: 2026-11-30
 slug: 'components/extractors/marketing-sales/google-ad-manager'
 description: 'Export Google Ad Manager report data with a Google service account key, setting the report type, dimensions, metrics, ad unit view and date range.'
 redirect_from:
@@ -29,12 +29,12 @@ Setting it up takes two steps: link a Google service account to your Google Ad M
 ## Authorization Configuration
 [Create a new configuration](/components/configurations/#create-a-configuration) of the **Google Ad Manager** connector. 
 To authenticate the component you must create a Google Service Account and link it to the Google Ad Manager account in the API settings. 
-Next fill in the authorization parameters into the corresponding fields in the user interface: the client email, private key, network code,
-and token URI that are specified in the JSON service account key. 
+Next, open **Google Ad Manager Authentication** and fill in the client email, private key, network code
+and token URI. All of them except the network code come from the JSON service account key.
 
-![Screenshot - Customer configuration](/components/extractors/marketing-sales/google-ad-manager/auth_config.png)
+![Google Ad Manager configuration with the Add row button ringed](/components/extractors/marketing-sales/google-ad-manager/google-ad-manager-add-row.png)
 
-Once the authorization is set up, click **Save** to save the authorization parameters and then click **Add Row** to create a
+Once the authorization is set up, click **Save** to save the authorization parameters and then click **Add row** to create a
 new report.
 
 ## Report Configuration
@@ -58,9 +58,7 @@ you can set a start date: **Date from** and an end date: **Date to**. In both yo
 
 When all settings are filled in, click **Save** to save the configuration row parameters.
 
-![Screenshot - Report configuration](/components/extractors/marketing-sales/google-ad-manager/row_config.png)
-
-Click **Run Component**.
+Click **Run component**.
 
 **Check:**
 
