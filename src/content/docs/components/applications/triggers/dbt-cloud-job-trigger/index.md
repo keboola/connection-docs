@@ -1,6 +1,6 @@
 ---
 title: dbt Cloud Job Trigger
-lastUpdated: 2026-11-23
+lastUpdated: 2026-11-30
 slug: 'components/applications/triggers/dbt-cloud-job-trigger'
 description: 'Trigger a dbt Cloud job from Keboola with your account ID, job ID and API key, optionally wait for the run, and store its results and artifacts.'
 ---
@@ -18,7 +18,8 @@ It saves the response from [triggerRun](https://docs.getdbt.com/dbt-cloud/api-v2
 If you check the **Wait for result** option, the component will wait for the job to finish for the maximum time set via the **Max wait time** field after it has been triggered. Then it will store the result of [getRunById](https://docs.getdbt.com/dbt-cloud/api-v2#tag/Runs/operation/getRunById) into the table dbt_cloud_run. It will also store all available artifacts, unless you turn that off with **Don't store artifacts**.
 
 
-![dbt Cloud Job Trigger - Configuration](/components/applications/triggers/dbt-cloud-job-trigger/dbt_trigger_config.png)
+![Screenshot - Account ID field of a dbt Cloud Job Trigger configuration](/components/applications/triggers/dbt-cloud-job-trigger/dbt-trigger-config.png)
+
 * Fill in **Account ID**
 * Fill in **Job ID**
 * Fill in **API Key**

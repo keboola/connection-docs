@@ -1,6 +1,6 @@
 ---
 title: What3words Augmentation
-lastUpdated: 2026-11-27
+lastUpdated: 2026-11-30
 slug: 'components/extractors/other/what3words'
 description: 'Translate what3words addresses to latitude and longitude, or coordinates to what3words addresses, with a what3words API key; each address costs one API call.'
 redirect_from:
@@ -9,7 +9,6 @@ redirect_from:
 
 import { Tabs, TabItem } from '@astrojs/starlight/components';
 import Prereqs from '../../../../../../components/Prereqs.astro';
-
 
 
 This data source connector allows you to translate [what3words](https://what3words.com/) addresses to coordinates and vice versa.
@@ -35,10 +34,14 @@ edit the [input mapping](/transformations/mappings/input/) details accordingly.
 You can test the extraction on this [sample file](/components/extractors/other/what3words/words.csv). 
 Upload it to the `in.c-w3w` bucket in Storage first, and call it *words*.
 After that, specify the table in the [input mapping](/transformations/mappings/input/) as the source table, 
-and select the **forward** method in the configuration.
+and select **forward** in **Direction**.
 (The names of the columns and the CSV file in the input mapping are not important, use any names you like.)
 
-![Screenshot - Add coordinates to w3w address](/components/extractors/other/what3words/what3words-1.png)
+To add the input table, click **Add Table Input**.
+
+![Screenshot - A What3words Augmentation configuration with Add Table Input marked](/components/extractors/other/what3words/what3words-add-table-input.png)
+
+{/* Checked 2026-12-09: Developer Portal configurationSchema of keboola.app-what3words (direction, title "Direction", options forward and reverse). */}
 
 ## Augment Coordinates
 In this case, you specify geographical latitude and longitude coordinates, and the data source connector fetches their what3words addresses.
@@ -49,10 +52,8 @@ details accordingly.
 You can test the extraction on this [sample file](/components/extractors/other/what3words/coords.csv). 
 Upload it to the `in.c-w3w` bucket in Storage first, and call it *coords*.
 Specify the table in the [input mapping](/transformations/mappings/input/) as the source, 
-and select the **reverse** method in the configuration.
+and select **reverse** in **Direction**.
 (The names of the columns and the CSV file in the input mapping are not important, use any name you like.)
-
-![Screenshot - Add w3w address to coordinates](/components/extractors/other/what3words/what3words-2.png)
 
 Save the configuration and click **Run Component**.
 

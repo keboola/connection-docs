@@ -1,0 +1,44 @@
+{
+  "viewport": [
+    760,
+    900
+  ],
+  "top": 52,
+  "hideAvatars": true,
+  "mask": [
+    {
+      "pattern": "[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[a-z]{2,}",
+      "with": "user@example.com"
+    }
+  ],
+  "redact": [
+    {
+      "css": "tr[data-testid=\"tokens-table-row\"] span[class~=\"tw:cursor-default\"]"
+    }
+  ],
+  "out": "/tmp/keboola-clips/storage-api-new-token",
+  "steps": [
+    {
+      "goto": "https://connection.europe-west3.gcp.keboola.com/admin/projects/264/branch/default/settings/tokens"
+    },
+    {
+      "wait": 3000
+    },
+    {
+      "click": {
+        "role": "link",
+        "name": "New Token"
+      }
+    },
+    {
+      "wait": 2000
+    },
+    {
+      "shot": "s",
+      "ring": {
+        "role": "combobox",
+        "name": "Buckets with read access"
+      }
+    }
+  ]
+}

@@ -1,12 +1,11 @@
 ---
 title: ServiceNow Data Source Connector
-lastUpdated: 2026-11-18
+lastUpdated: 2026-11-30
 slug: 'components/extractors/other/servicenow'
 description: 'Fetch ServiceNow tables with a username and password, filter rows with a sysparm query, limit fields, and load in backfill or incremental mode.'
 redirect_from:
     - /extractors/other/servicenow/
 ---
-
 
 
 The ServiceNow user you connect with needs roles that can read the tables you want to fetch.
@@ -32,12 +31,14 @@ The user is authenticated using:
 
 
 ## Row Configuration
+In the **Rows** section, click **Add row**, then fill in:
+
  - **Table** (table) - [REQ] Name of the table to be extracted
  - **Sysparm Query** (sysparm_query) - [OPT] Query that will be sent along with the get table request. For more information about querying please refer to the [Table API documentation](https://developer.servicenow.com/dev.do#!/reference/api/tokyo/rest/c_TableAPI#table-GET).
  - **Sysparm Fields** (sysparm_fields) - [OPT] Using this parameter you can limit fetched fields. Please use comma separation.
  - **Increment** (increment) - [OPT] Set this parameter to true if you want to do incremental load.
 
-![Screenshot - DynamoDB Streams Configuration](/components/extractors/other/servicenow/servicenow_tables_1.png)
+![Screenshot - A ServiceNow configuration with Add row marked](/components/extractors/other/servicenow/servicenow-add-row.png)
 
 When done, **save** the configuration. 
 
