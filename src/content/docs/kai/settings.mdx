@@ -1,6 +1,6 @@
 ---
 title: Kai Settings
-lastUpdated: 2026-11-27
+lastUpdated: 2026-11-30
 slug: 'kai/settings'
 description: Configure Kai's tool permissions, system instructions, context files (knowledge files), and skill files — in the UI or programmatically via the Storage Files API.
 ---
@@ -12,7 +12,11 @@ import Prereqs from '../../../components/Prereqs.astro';
 
 Kai's settings let you personalize how Kai behaves in your project. Open the Kai chat panel and click the **Settings** icon (gear) to access them. Settings are **per-user and per-project**, so each team member can configure their own preferences independently.
 
-The settings panel has two tabs: **Tool Permissions** and **System Instructions**. Project-wide customization — project-level instructions, [context files](#context-files), and [skill files](#skill-files) — is managed in **Settings → Kai Agent** in the main Keboola navigation (the tab is labeled **Kai Assistant** in projects not yet upgraded to the new Kai engine).
+The settings panel has four tabs: **Tools** (tool permissions), **Instructions** (your system instructions), **Memory** (choose **Save automatically** or **Ask before saving**) and **Notifications** (browser notifications and a notification sound when Kai needs a decision from you or finishes a response while the tab is in the background). Project-wide customization (project-level instructions, [context files](#context-files) and [skill files](#skill-files)) is managed in **Project settings** → **Kai Agent** → **Instructions & files** (**Kai Assistant** instead of **Kai Agent** in projects not yet upgraded to the new Kai engine).
+
+{/* Checked 2026-12-09 in the screenshot project: the Kai panel's Settings has the tabs Tools, Instructions, Memory and Notifications; the Notifications description above follows its on-screen text, and the Memory one names its two options. VERIFY(Nikita): ask the Kai team whether to describe what Memory keeps and who sees it, and how project tool permissions combine with personal ones. Checked 2026-12-09: the stills kai-settings-tool-permissions.png and kai-settings-user-instructions.png show these four tabs; the second is reshot on the Instructions tab from notes/kai/shots/kai-settings-user-instructions.json. */}
+
+{/* Checked 2026-12-15: the still /ai/mcp-server/mcp-server-settings.png shows Project settings → Kai Agent with the sub-pages Spend limits, Instructions & files, Tool permissions, Knowledge base and Description generation. VERIFY(Nikita): confirm that the System instructions, Context files and Skill files cards are on Instructions & files. */}
 
 {/* How-to-type page. Typed 2026-11-27 with its prerequisites and check steps (T4/T5). */}
 
@@ -23,7 +27,7 @@ The settings panel has two tabs: **Tool Permissions** and **System Instructions*
   <span slot="cli"><a href="/cli/getting-started/">kbagent</a>, connected to your project. The checks only read.</span>
 </Prereqs>
 
-{/* VERIFY(Nikita): which project roles can edit project-level instructions and upload or delete context and skill files in Settings → Kai Agent. The User roles page says Guest and ReadOnly can't change project settings, which points to Admin and Share, plus Production Manager in Governed Change Management projects. Check keboola/ui. */}
+{/* VERIFY(Nikita): which project roles can edit project-level instructions and upload or delete context and skill files in Project settings → Kai Agent. The User roles page says Guest and ReadOnly can't change project settings, which points to Admin and Share, plus Production Manager in Governed Change Management projects. Check keboola/ui. */}
 
 ## Tool Permissions
 
@@ -31,7 +35,7 @@ Tool Permissions let you control which tools Kai is allowed to use. This elimina
 
 These are your own settings. They apply to your Kai in this project and change nothing for your teammates, who set their own.
 
-![Kai Settings — Tool Permissions](/kai/kai-settings-tool-permissions.png)
+The **Project** button on the **Tools** tab opens **Project settings** → **Kai Agent**, which has a **Tool permissions** page for the project.
 
 ### Tool Categories
 
@@ -54,10 +58,14 @@ For each tool, you can set one of three permission levels:
 
 You can configure permissions in two ways:
 
-- **From the Settings panel** — Open **Settings → Tool Permissions**, find the tool, and select the desired permission level.
-- **From the approval dialog** — When Kai requests approval for a tool, click **Always allow** to automatically approve that tool for all future uses.
+- **From the Settings panel**: in the Kai panel, click **Settings** (the gear icon) and open the **Tools** tab. Find the tool and select the permission level you want.
+- **From the approval dialog**: when Kai requests approval for a tool, click **Always allow** to automatically approve that tool for all future uses.
 
 Your permissions persist across all conversations within the same project.
+
+![The Kai panel with Settings open on the Tools tab and a ring on the Settings gear](/kai/kai-settings-tool-permissions.png)
+
+{/* Checked 2026-12-09 in the screenshot project: Project settings → Kai Agent → Tool permissions lists the same read-only and write tools as the panel's Tools tab. The Project button on the panel's Tools tab links to Project settings → Kai Agent. */}
 
 ## System Instructions
 
@@ -69,15 +77,15 @@ Instructions are the place for short rules. For longer knowledge, such as data s
 
 ### Project-Level Instructions
 
-![Project-level system instructions in Settings → Kai Agent](/kai/kai-settings-project-instructions.png)
+![Project-level system instructions in Project settings → Kai Agent → Instructions & files](/kai/kai-settings-project-instructions.png)
 
 Project-level instructions apply to **all users** in the project. They are managed in the project settings:
 
-1. Go to **Settings → Kai Agent** in the main Keboola navigation.
+1. Go to **Project settings** → **Kai Agent** → **Instructions & files**.
 2. Enter your instructions in the **System instructions** text field.
 3. The instructions auto-save.
 
-**Check:** reopen **Settings → Kai Agent**. Your text is still in the **System instructions** field.
+**Check:** reopen **Instructions & files**. Your text is still in the **System instructions** field.
 
 Use project-level instructions for team-wide standards such as:
 
@@ -87,17 +95,17 @@ Use project-level instructions for team-wide standards such as:
 
 ### User-Level Instructions
 
-![User-level system instructions in the Kai chat panel](/kai/kai-settings-user-instructions.png)
+![The Kai panel with Settings open on the Instructions tab, a ring on Instructions and the empty instructions field](/kai/kai-settings-user-instructions.png)
 
 User-level instructions are **personal to you** and are added on top of the project-level instructions. They are configured in the Kai chat panel:
 
 1. Open the Kai chat panel.
 2. Click the **Settings** icon.
-3. Select the **System Instructions** tab.
+3. Select the **Instructions** tab.
 4. Enter your instructions in the text field.
 5. The instructions auto-save.
 
-**Check:** close the settings and open the **System Instructions** tab again. Your text is still there.
+**Check:** close the settings and open the **Instructions** tab again. Your text is still there.
 
 Use user-level instructions for personal preferences such as:
 
@@ -127,9 +135,9 @@ This means user-level instructions can refine or add to the project-level instru
 
 Context files (also called knowledge files) are Markdown documents that Kai reads automatically at the start of every conversation. Use them to give Kai project knowledge that is too long for system instructions: data standards and project-wide conventions. Kai cannot open links for security reasons, so anything it needs to read has to arrive as a file. Reference material for a single task, such as the documentation for one external system, is better placed in a [skill file](#skill-files), which is loaded only when the skill runs.
 
-To manage them, go to **Settings → Kai Agent** in the main Keboola navigation and use the **Context files** card:
+To manage them, go to **Project settings** → **Kai Agent** → **Instructions & files** and use the **Context files** card:
 
-![Context files card in Settings → Kai Agent](/kai/kai-settings-context-files.png)
+![Context files card in Project settings → Kai Agent → Instructions & files](/kai/kai-settings-context-files.png)
 
 1. Drag a Markdown (`.md`) file onto the card, or click **Select Files**.
 2. The file is uploaded and takes effect in every **new** conversation (running conversations are not affected).
@@ -226,9 +234,9 @@ A context file is read in every conversation and it can take up your context win
 A skill is used only when called, or when your request matches the skill's description.
 :::
 
-Manage them in **Settings → Kai Agent** using the **Skill files** card.
+Manage them in **Project settings** → **Kai Agent** → **Instructions & files** using the **Skill files** card.
 
-![Skill files card in Settings → Kai Agent](/kai/kai-settings-skill-files.png)
+![Skill files card in Project settings → Kai Agent → Instructions & files](/kai/kai-settings-skill-files.png)
 
 Two formats are accepted:
 
