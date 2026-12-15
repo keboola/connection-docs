@@ -6,9 +6,11 @@ changes, re-render from the plan instead of reshooting by hand. If a step fails,
 has moved or been renamed: check the page text too.
 
 Plans run in project 264. Pages that exist in a development branch use the `docs-screenshots` branch
-(`branch/434234`). **Project settings → Project, Users and API tokens exist only in the production
-branch** (a development branch redirects them to the dashboard), so those plans open
-`branch/default`; they only open pages and menus, and click nothing that changes the project.
+(`branch/434234`). Project settings → Project, Users and API tokens are project-level pages: a
+development branch redirects them to the dashboard, so the 11 plans for them open `branch/default`.
+Like every plan here, they only open a page, menu or form and ring a control; no plan submits, saves or
+creates anything. `tokens-events.json` and `tokens-send.json` open the detail page of one existing token by its
+numeric ID; the ID only names the token in the URL and gives no access without the token itself.
 
 | Plan | Output | Page | Step |
 |---|---|---|---|
@@ -46,8 +48,8 @@ cp /tmp/keboola-clips/users-invite/ring-frames/g009.png public/management/projec
 
 `g009.png` is the frame where the ring is fully drawn. Open it before copying.
 
-Privacy (the repo is public): project 264 lists real colleagues. The plans never name a
-person; they `redact` by CSS instead: the User column of the Users table, the creator chip in the
+Privacy (the repo is public): project 264 has members besides the capture account. The plans never
+name a person; they `redact` by CSS instead: the User column of the Users table, the creator chip in the
 API tokens list, the name on the Account & Security profile card and the name at the top of the user
 menu. Masks are patterns only: e-mail addresses, relative times, session dates and the
 organization name in the search toggle. The global search plan uses a 1000 px viewport: at 760 px
