@@ -16,7 +16,7 @@ This data destination connector sends data to a [Firebolt](https://www.firebolt.
 
 First, click **Set up Credentials**:
 
-![Screenshot - Set up Credentials](/components/writers/database/firebolt/firebolt-set-up-connection.png)
+![Firebolt configuration with the Set up Credentials button ringed in the Connect Database box](/components/writers/database/firebolt/firebolt-set-up-connection.png)
 
 Fill in your Firebolt **Username**, **Password**, and **Database Name**. To use the connector, you must fill in credentials for an S3 
 bucket, which will be used for staging. The data destination connector will push data to the bucket and Firebolt will download the data from it.
