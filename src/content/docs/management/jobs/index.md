@@ -26,9 +26,9 @@ All jobs are logged and their tracked history is virtually unlimited. Click on a
 
 Filter the list with the fields above it: **Status**, **User**, **Component**, **Configuration**, a time range
 (**All time** by default), **Duration**, **Job ID or Run ID** and **Row**.
-The Jobs page has these filter fields and no free-text search box.
+There is no free-text search box.
 
-<!-- Checked 2026-12-09 in the screenshot project (production branch): the Jobs page has the filters Status, User, Component, Configuration, a time range (All time), Duration, Job ID or Run ID and Row, and no free-text search box. The query syntax of the earlier jobs log (search attributes, modifiers and examples such as status:success or durationSeconds:>120) was taken off this page on 2026-12-15 and is kept in full in notes/management/MISSING.md. VERIFY(Nikita): confirm whether that syntax still works anywhere (the Jobs API?) and, if it does, put it back on the page that accepts it. -->
+<!-- Checked 2026-12-09 in the screenshot project (production branch): the Jobs page has the filters Status, User, Component, Configuration, a time range (All time), Duration, Job ID or Run ID and Row, and no free-text search box. The query syntax of the earlier jobs log (search attributes, modifiers and examples such as status:success or durationSeconds:>120) was taken off this page on 2026-12-15 and is kept in full in notes/management/MISSING.md. VERIFY(Nikita): does that syntax still work anywhere, such as the Jobs API? If it does, put it back on that page. -->
 
 For the API side of jobs (create, poll, debug, the job object), see [Jobs API](/extend/jobs/).
 
