@@ -26,9 +26,11 @@ bucket, which will be used for staging. The data destination connector will push
 
 
 ## Table Configuration
-The next step is to configure the tables you want to write. Click **Add New Table** and select an existing table from Storage.
+The next step is to configure the tables you want to write. Click **Add Table**, select an existing table from Storage and click **Create**.
 
 <!-- VERIFY(Nikita): picture missing: a ringed still on the button that adds a table; it appears only after the credentials are saved, and the docs-shot configuration in the screenshot project holds no credentials (2026-11-30). -->
+
+<!-- VERIFY(Nikita): the **Add Table** button and the **Create** button of its dialog are checked only on the 2025 Snowflake still snowflake-4.png (deleted in #1313); older stills of the generic database destination UI also showed ADD TABLE. Check both labels on this connector. -->
 
 Then specify table configuration. Use the **preview** icon to peek at the column contents.
 

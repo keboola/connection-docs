@@ -49,7 +49,7 @@ ALTER GROUP writer_sample ADD USER writer_sample;
 
 First, click **Set up Credentials**.
 
-{/* VERIFY(Nikita): picture missing: a ringed still on **Set up Credentials** (the label on the other database destination pages); the connector (keboola.wr-redshift-v2) does not exist on the screenshot project's stack (GCP europe-west3, "Component not found"), so a project on an AWS or Azure stack is needed (2026-11-30). */}
+{/* VERIFY(Nikita): picture missing: a ringed still on **Set up Credentials** (the label on the other database destination pages); the connector (keboola.wr-redshift-v2) does not exist on the screenshot project's stack (GCP europe-west3, "Component not found"), so a project on an AWS stack is needed (2026-11-30). */}
 
 There are two modes of operation of the connector:
 
@@ -61,6 +61,9 @@ You need to provide a *host name*, *user name*, *password*, *database name*, and
 
 ### Keboola Redshift Database
 The connector creates a Keboola Redshift database and provisions the credentials for you.
+To see them, click **Database credentials** in the configuration's side panel. You get the host name, port, user name, password, database name and schema.
+
+{/* VERIFY(Nikita): the **Database credentials** label is taken from the 2025 Snowflake still snowflake-3.png; older stills of the generic database destination UI (mysql-3.png, synapse-2.png) showed **Database Credentials** in the same place, but the Redshift still redshift-3.png (older UI, deleted in #1313) showed the fields on a separate **Credentials** page. Check the label on a project on an AWS stack. */}
 
 You can share the credentials with services that need to access your data — for example, with [Tableau Online](https://www.tableau.com/products/cloud-bi).
 Note that the database is provided solely for the purpose of **sharing your existing data** with the outside world. This means that it must not be receiving
@@ -68,9 +71,11 @@ any data (outside those provided by the connector itself, of course). This is a 
 Also note that the number of provisioned Redshift databases is part of [project limits](/management/project/limits/).
 
 ## Table Configuration
-The next step is to configure the tables you want to write. Click **Add New Table** and select an existing table from Storage.
+The next step is to configure the tables you want to write. Click **Add Table**, select an existing table from Storage and click **Create**.
 
-{/* VERIFY(Nikita): picture missing: a ringed still on the button that adds a table; the connector (keboola.wr-redshift-v2) does not exist on the screenshot project's stack (GCP europe-west3, "Component not found"), so a project on an AWS or Azure stack is needed. */}
+{/* VERIFY(Nikita): picture missing: a ringed still on the button that adds a table; the connector (keboola.wr-redshift-v2) does not exist on the screenshot project's stack (GCP europe-west3, "Component not found"), so a project on an AWS stack is needed. */}
+
+{/* VERIFY(Nikita): the **Add Table** button and the **Create** button of its dialog are checked only on the 2025 Snowflake still snowflake-4.png (deleted in #1313); older stills of the generic database destination UI also showed ADD TABLE. Check both labels on this connector. */}
 
 The next step is to specify table configuration. Use the **preview** icon to peek at the column contents.
 
@@ -87,7 +92,7 @@ When done configuring the columns, don't forget to **Save** the settings.
 At the top of the page, you can specify the target table name and additional load options. There are two main options how the connector
 can write data to tables — **Full Load** and **Incremental Load**.
 
-{/* VERIFY(Nikita): picture missing: a ringed still on the **Load Type** pencil in a table's detail; the connector (keboola.wr-redshift-v2) does not exist on the screenshot project's stack (GCP europe-west3, "Component not found"), so a project on an AWS or Azure stack is needed. */}
+{/* VERIFY(Nikita): picture missing: a ringed still on the **Load Type** pencil in a table's detail; the connector (keboola.wr-redshift-v2) does not exist on the screenshot project's stack (GCP europe-west3, "Component not found"), so a project on an AWS stack is needed. */}
 
 In the **Incremental Load**, the data are bulk inserted into
 the destination table and the table structure must match (including the data types). That means the structure of the target table
