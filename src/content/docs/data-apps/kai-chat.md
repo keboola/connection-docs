@@ -1,6 +1,6 @@
 ---
 title: Add a Kai chat to your app
-lastUpdated: 2026-12-03
+lastUpdated: 2026-12-10
 slug: 'data-apps/kai-chat'
 description: 'Give the visitors of your Python/JS app a ready-made Kai chat: turn on Kai in the app, mount the server relay, render the chat component, and know what Kai can read.'
 ---

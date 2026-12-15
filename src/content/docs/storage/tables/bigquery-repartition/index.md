@@ -1,5 +1,6 @@
 ---
 title: Repartition a BigQuery Table
+lastUpdated: 2026-12-08
 slug: 'storage/tables/bigquery-repartition'
 description: 'Convert an existing BigQuery Storage table to a partitioned or clustered layout: copy, validate, swap, and the clustering change in place.'
 ---
