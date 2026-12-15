@@ -1,6 +1,6 @@
 ---
 title: PostgreSQL
-lastUpdated: 2026-11-19
+lastUpdated: 2026-11-30
 slug: 'components/extractors/database/postgresql'
 description: 'Sync PostgreSQL data into Keboola with the query-based connector or log-based CDC, including snapshots, publications, server setup and connector settings.'
 ---
@@ -560,7 +560,7 @@ ALTER TABLE __<table_name>__ OWNER TO REPLICATION_GROUP;
 
 ### Connection Settings
 
-![img.png](/components/extractors/database/postgresql/img.png)
+![PostgreSQL CDC configuration with the Connection Settings form, the Hostname field ringed](/components/extractors/database/postgresql/postgresql-cdc-connection.png)
 
 - **Host**: The hostname of the PostgreSQL server.
 - **Port**: The port number of the PostgreSQL server.
@@ -573,8 +573,6 @@ You may opt to use an SSH Tunnel to secure your connection. The [database connec
 While setting up an SSH tunnel requires some work, it is the most reliable and secure option for connecting to your database server.
 
 ### Data Source
-
-![img_1.png](/components/extractors/database/postgresql/img_1.png)
 
 - **Schemas**: The schemas to be included in the CDC.
 - **Tables**: The tables to be included in the CDC. If left empty, all tables in the selected schemas will be included.
@@ -606,8 +604,6 @@ Specify a comma-separated list of fully qualified column names in the format `sc
 The connector applies the specified expression as an _anchored regular expression_ to match the full column name, not partial substrings
 that may appear in the name.
 
-![img_5.png](/components/extractors/database/column_masks.png)
-
 There are two types of masks available:
 
 #### Length mask
@@ -630,8 +626,6 @@ For more details, refer to the [Debezium documentation](https://debezium.io/docu
 
 ### Sync Options
 
-![img_6.png](/components/extractors/database/postgresql/sync_options.png)
-
 - **Replication Mode**: The replication mode to be used. The following options are available:
     - `Standard`: The connector performs an initial *consistent snapshot* of each of your databases and reads
       the transaction log (WAL) from the point at which the snapshot was made.
@@ -650,8 +644,6 @@ For more details, refer to the [Debezium documentation](https://debezium.io/docu
 
 Enable heartbeat signals to prevent the consumption of WAL disk space. The connector will periodically emit a heartbeat signal to the selected table.
 
-![Heartbeat settings: the Enable Heartbeat checkbox, Heartbeat Interval set to 3000 ms, and an Action Query that updates a heartbeat table](/components/extractors/database/postgresql/img_4.png)
-
 ***Note:** The heartbeat signal must also be selected in the `Datasource > Tables to sync` configuration property. For more information, see the [WAL disk space consumption](#wal-disk-space-consumption) section.*
 
 - **Heartbeat interval [ms]**: The interval in milliseconds at which the heartbeat signal is emitted. The default value
@@ -665,8 +657,6 @@ Enable heartbeat signals to prevent the consumption of WAL disk space. The conne
 These parameters control whether the connector creates a publication and how it is created. It is recommended to create publications manually before setting up the connector. Automatic creation works only if the user has owner permissions on the tables.
 
 More information about the publication creation process can be found in the [Publication Creation](#publication-creation) section.
-
-![Replication Plugin Advanced Options: the Publication Auto Create Mode, Publication Name, and Replica Identity override values fields](/components/extractors/database/postgresql/img_2.png)
 
 - **Publication Auto Create Mode**: The mode specifying how the connector creates publications. The following options
   are available:
@@ -688,8 +678,6 @@ More information about the publication creation process can be found in the [Pub
 
 The destination is a mandatory configuration option that specifies how the data is loaded into the destination
 tables.
-
-![img_3.png](/components/extractors/database/postgresql/img_3.png)
 
 #### Load type
 
