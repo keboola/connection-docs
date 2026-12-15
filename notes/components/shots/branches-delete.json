@@ -1,0 +1,57 @@
+{
+  "viewport": [
+    760,
+    720
+  ],
+  "top": 0,
+  "hideAvatars": true,
+  "mask": [
+    {
+      "pattern": "[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[a-z]{2,}",
+      "with": "user@example.com"
+    },
+    {
+      "pattern": "\\[Keboola\\] .*",
+      "with": "My Organization"
+    }
+  ],
+  "redact": [
+    {
+      "css": "nav[data-slot=navbar] [data-slot=scroll-area] ul > li:nth-child(1)",
+      "with": "My Organization"
+    },
+    {
+      "css": "nav[data-slot=navbar] [data-slot=scroll-area] ul > li:nth-child(2) button",
+      "with": "My Project"
+    }
+  ],
+  "out": "/tmp/keboola-clips/branches-delete",
+  "steps": [
+    {
+      "goto": "https://connection.europe-west3.gcp.keboola.com/admin/projects/264/branch/434234/queue"
+    },
+    {
+      "wait": 3500
+    },
+    {
+      "click": {
+        "role": "button",
+        "name": "docs-screenshots"
+      }
+    },
+    {
+      "hover": {
+        "text": "docs-screenshots",
+        "nth": 1
+      }
+    },
+    {
+      "shot": "s",
+      "keepPointer": true,
+      "ring": {
+        "role": "button",
+        "name": "Delete branch"
+      }
+    }
+  ]
+}
