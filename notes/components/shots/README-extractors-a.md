@@ -8,7 +8,9 @@ control it names has moved or been renamed, so check the page text as well.
 The plans open empty configurations named `docs-shot <connector>` in the `docs-screenshots`
 development branch (434234) of project 264. They were created for these shots with
 `kbagent config new --no-files --push --branch 434234`, hold no credentials, and were never run.
-Keep them: deleting a configuration breaks its plan.
+Keep them: deleting a configuration breaks its plan. The plans for the marketing and sales pages are
+listed in `README-extractors-a-2.md`; their configurations, re-render steps and missing pictures are
+here, with the rest.
 
 | Plan | Output | Page, step |
 |---|---|---|
