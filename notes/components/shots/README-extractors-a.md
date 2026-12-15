@@ -18,7 +18,7 @@ Keep them: deleting a configuration breaks its plan.
 | `email-imap-add-row.json` | `public/components/extractors/communication/email-imap/email-imap-add-row.png` | `components/extractors/communication/email-imap/index.mdx`, Row Configuration, click Add row |
 | `ms-outlook-add-row.json` | `public/components/extractors/communication/ms-outlook/ms-outlook-add-row.png` | `components/extractors/communication/ms-outlook/index.mdx`, Row Configuration, click Add row |
 | `azure-storage-table-add-row.json` | `public/components/extractors/database/azure-storage-table/azure-storage-table-add-row.png` | `components/extractors/database/azure-storage-table/index.md`, Configuration, click Add row |
-| `bigquery-set-service-account.json` | `public/components/extractors/database/bigquery/bigquery-set-service-account.png` | `components/extractors/database/bigquery/index.mdx`, Configuration, click Set Service Account Key |
+| `bigquery-setup.json` | `public/components/extractors/database/bigquery/bigquery-setup.png` | `components/extractors/database/bigquery/index.mdx`, Configuration, click Set Service Account Key |
 | `cosmosdb-add-row.json` | `public/components/extractors/database/cosmosdb/cosmosdb-add-row.png` | `components/extractors/database/cosmosdb/index.md`, Configuration, click Add row |
 | `filemaker-add-row.json` | `public/components/extractors/database/filemaker/filemaker-add-row.png` | `components/extractors/database/filemaker/index.mdx`, Authorization Setup, click Add row |
 | `mongodb-set-up-connection.json` | `public/components/extractors/database/mongodb/mongodb-set-up-connection.png` | `components/extractors/database/mongodb/index.mdx`, Set Up Database Credentials, click Set Up Credentials |
@@ -141,7 +141,7 @@ Project 264 cannot show these screens, so each page carries a `VERIFY(Nikita)` c
 - `public/components/extractors/communication/google-calendar/google-calendar-1.png`: replaced by a ringed still (`google-calendar-authorize.png`); old shot: 2019 UI, avatar
 - `public/components/extractors/communication/slack/slack-1.png`: replaced by a ringed still (`slack-authorize.png`); old shot: 2019 UI, e-mail, names, avatar
 - `public/components/extractors/database/azure-storage-table/add-row.png`: replaced by a ringed still (`*-add-row.png`); old shot: same leaks
-- `public/components/extractors/database/bigquery/bigquery-1.png`: replaced by a ringed still (`bigquery-set-service-account.png`); old shot: 2019 UI, avatar
+- `public/components/extractors/database/bigquery/bigquery-1.png`: replaced by a ringed still (`bigquery-setup.png`); old shot: 2019 UI, avatar
 - `public/components/extractors/database/cosmosdb/add-row.png`: replaced by a ringed still (`*-add-row.png`); old shot: same leaks
 - `public/components/extractors/database/mongodb/mongodb-1.png`: replaced by a ringed still (`mongodb-set-up-connection.png`); old shot: 2019 UI, organization name, avatar
 - `public/components/extractors/database/mongodb/mongodb-2.png`: replaced by a ringed still (`mongodb-add-row.png`); old shot: 2019 UI, avatar
