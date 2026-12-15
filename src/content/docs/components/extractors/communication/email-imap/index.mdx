@@ -1,6 +1,6 @@
 ---
 title: IMAP Email Contents and Attachments
-lastUpdated: 2026-11-27
+lastUpdated: 2026-11-30
 slug: 'components/extractors/communication/email-imap'
 description: 'Download email contents and attachments over IMAP with basic authentication, filter them with IMAP queries, and store attachments as files or tables.'
 redirect_from:
@@ -47,9 +47,7 @@ The IMAP protocol offers several advantages:
 
 ### IMAP Settings
 
-Fill in the `Username`, `Password`, `Hostname`, and `Port` of your provider's IMAP server. See the [Gmail example](#example-using-gmail-account) for guidance.
-
-![Screenshot - Auth configuration](/components/extractors/communication/email-imap/auth.png)
+Open **IMAP Settings** and fill in the `Username`, `Password`, `Hostname`, and `Port` of your provider's IMAP server. See the [Gmail example](#example-using-gmail-account) for guidance.
 
 ### Example using Gmail account
 
@@ -61,15 +59,15 @@ Fill in the `Username`, `Password`, `Hostname`, and `Port` of your provider's IM
 
 ## Row Configuration
 
-Click `Add Row` and name the row accordingly.
+Click **Add row** and name the row accordingly.
+
+![IMAP configuration with the Add row button ringed](/components/extractors/communication/email-imap/email-imap-add-row.png)
 
 ### Search Query
 
 Enter a `Search query` to filter the emails you want. By default, all emails are downloaded. A common use case is to filter 
 by Subject and Sender, e.g., `(FROM "sender-email@example.com" SUBJECT "the subject")`. More complex queries are also supported; 
 refer to the [query syntax](query-syntax) for examples. 
-
-![Screenshot - Row configuration](/components/extractors/communication/email-imap/row.png)
 
 ### IMAP Folder
 
@@ -205,7 +203,7 @@ It adds custom tags to the resulting files and offers additional options to crea
 
 ### Run the extraction
 
-Save the row and click **Run Component**.
+Save the row and click **Run component**.
 
 **Check:**
 
@@ -252,9 +250,9 @@ Results are inserted incrementally to avoid duplicates.
 
 **Attachments** are stored by default in File Storage, with filenames prefixed by the generated message primary key, e.g., `bb41793268d4a8710fb5ebd94eaed6bc_some_file.pdf`.
 
-Files include tags to distinguish their source:
-
-![Screenshot - Tags](/components/extractors/communication/email-imap/tags.png)
+Files carry tags that show where they came from. The connector sets `email_pk` and `email_date`, and Keboola adds
+its system tags, such as `componentId`, `configurationId`, `configurationRowId` and `runId`.
+{/* Checked 2026-12-09: keboola/components components/ex-email-content/src/imap_client.py and graph_client.py (email_pk, email_date); keboola/output-mapping src/SystemMetadata.php (system tags, which also include branchId). */}
 
 Additional tags can be specified with the [Create File Manifest processor](https://components.keboola.com/components/kds-team.processor-create-file-manifest). 
 Attachments can also be further processed and stored in Table Storage using other processors.

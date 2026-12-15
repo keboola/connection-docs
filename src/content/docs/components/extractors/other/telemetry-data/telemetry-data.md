@@ -35,7 +35,7 @@ To configure the data source connector, select one of the following modes:
 The interactive model below helps you understand relations between individual tables extracted by this component.
 Use the toolbar to filter tables by mode, switch layout direction, and expand tables to see their columns. You can zoom with the scroll wheel, pan by dragging the background, and drag individual tables to rearrange them.
 
-<div id="diagram-viewer"></div>
+<div id="diagram-viewer" class="not-content"></div>
 
 <script src="https://unpkg.com/d3@7/dist/d3.min.js"></script>
 <script src="https://unpkg.com/elkjs@0.9.3/lib/elk.bundled.js"></script>
