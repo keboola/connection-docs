@@ -5,10 +5,6 @@ description: 'The notification types for flows, jobs, apps, and credit usage, ho
 slug: 'management/notifications'
 ---
 
-
-
-# Keboola Notifications Guide
-
 Notifications in Keboola can be set up at various levels — from individual jobs and flows within a project to organization-wide credit usage. This guide outlines all available notification types, when to use them, and how to configure them. Notifications help you stay informed about the status of flows, jobs, apps and credit consumption — either via **email** or **webhooks**.
 
 ---

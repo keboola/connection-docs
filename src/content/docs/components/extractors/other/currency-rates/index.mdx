@@ -1,6 +1,6 @@
 ---
 title: ECB Currency Rates
-lastUpdated: 2026-11-27
+lastUpdated: 2026-11-30
 slug: 'components/extractors/other/currency-rates'
 description: 'Download ECB exchange rates from EUR, GBP or USD to 42 currencies for every working day since 4 January 1999, through the Fixer API.'
 redirect_from:
@@ -9,7 +9,6 @@ redirect_from:
 
 import { Tabs, TabItem } from '@astrojs/starlight/components';
 import Prereqs from '../../../../../../components/Prereqs.astro';
-
 
 
 The connector calls the [Fixer API](https://fixer.io/documentation) for the rates the European Central Bank (ECB) publishes.
@@ -24,9 +23,9 @@ The connector calls the [Fixer API](https://fixer.io/documentation) for the rate
 ## Configuration
 [Create a new configuration](/components/configurations/#create-a-configuration) of the **ECB Currency Rates** connector.
 
-From the dropdown list, select the source currency you wish to use. It is the only thing you need to do to configure this connector. 
+From the **Source Currency** dropdown list, select the source currency you wish to use. It is the only thing you need to do to configure this connector. 
 
-![Screenshot - Currency Rates Source Currency](/components/extractors/other/currency-rates/currency-rates-1.png)
+![Screenshot - An ECB Currency Rates configuration with Source Currency marked](/components/extractors/other/currency-rates/currency-rates-source-currency.png)
 
 There are three major currencies available to choose from: 
 
@@ -79,8 +78,6 @@ The output table contains the following columns:
  NZD, PHP, PLN, ROL, RON, RUB, SEK, SGD, SIT, SKK, THB, TRL, TRY, UAH, USD and ZAR)
 - **rate** -- exchange rate
 - **source** -- always 'ECB'
-
-![Screenshot - Currency Rates Output Table](/components/extractors/other/currency-rates/currency-rates-2.png)
 
 ***Note:** The reference rates are usually updated around 16:00 CET on every working day, except on TARGET closing days. 
 They are based on a regular daily concertation procedure between central banks across Europe, which normally takes place at 14:15 CET.*
