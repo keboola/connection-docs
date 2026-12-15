@@ -1,0 +1,186 @@
+---
+/**
+ * Page-signal beacon: records how each page view is driven (pointer, wheel,
+ * keys, touch, scroll, the automation flag) in memory, sums it up with
+ * src/lib/page-signals.ts and sends the summary to /api/page-signal, which
+ * adds the IP hash and forwards it to the request-log stream. That is how the
+ * log tells people from scripts that run a real browser.
+ *
+ * Sending, kept cheap: one sendBeacon when the tab is hidden or closed, with
+ * every page of the visit (client-side navigations included), plus one
+ * partial summary 15 s after the first page, so a browser that never hides
+ * its tab still reports. A hide with nothing new sends nothing. Only
+ * production builds send; `npm run dev` doesn't.
+ *
+ * Nothing is stored and no cookie is set. Coordinates, keys and text never
+ * leave the page: only counts, ratios and a verdict per page view.
+ *
+ * Debug: add `?signal-debug` to a page URL to log each payload to the console
+ * and read the live summary with `window.__pageSignal()`.
+ */
+---
+<script>
+  import { summarize, MAX_EVENTS, type EventLog } from '../lib/page-signals';
+
+  interface PageView {
+    pv: string;
+    path: string;
+    t0: number;
+    log: EventLog;
+    visibleSince: number | null;
+    sentEvents: number;
+  }
+
+  const ENDPOINT = '/api/page-signal';
+  const PAGES_PER_BEACON = 10;
+  const debug = /[?&]signal-debug\b/.test(location.search);
+  const enabled = !import.meta.env.DEV && typeof navigator.sendBeacon === 'function';
+
+  const queue: PageView[] = [];
+  let current: PageView | null = null;
+
+  function randomId(): string {
+    if (crypto.randomUUID) return crypto.randomUUID();
+    return Array.from(crypto.getRandomValues(new Uint8Array(12)), (b) => b.toString(16).padStart(2, '0')).join('');
+  }
+
+  function newPage(): PageView {
+    const now = performance.now();
+    return {
+      pv: randomId(),
+      path: location.pathname,
+      t0: now,
+      visibleSince: document.visibilityState === 'visible' ? now : null,
+      sentEvents: -1,
+      log: {
+        // The starting scroll position, so a first scripted jump counts too.
+        moves: [], clicks: [], wheels: [], scrolls: [{ t: 0, y: window.scrollY }], keys: [], touches: [],
+        visibleMs: 0,
+        webdriver: navigator.webdriver === true,
+        viewportH: window.innerHeight,
+      },
+    };
+  }
+
+  const eventCount = (l: EventLog) =>
+    l.moves.length + l.clicks.length + l.wheels.length + l.scrolls.length + l.keys.length + l.touches.length;
+
+  /** Visible time so far, without stopping the clock. */
+  function visibleNow(p: PageView): number {
+    return p.log.visibleMs + (p.visibleSince === null ? 0 : performance.now() - p.visibleSince);
+  }
+
+  function entry(p: PageView, partial: boolean) {
+    return { pv: p.pv, path: p.path, partial, ...summarize({ ...p.log, visibleMs: visibleNow(p) }) };
+  }
+
+  function send(pages: ReturnType<typeof entry>[]) {
+    for (let i = 0; i < pages.length; i += PAGES_PER_BEACON) {
+      const payload = { v: 1, pages: pages.slice(i, i + PAGES_PER_BEACON) };
+      if (debug) console.info('[page-signal]', JSON.stringify(payload));
+      if (!enabled) continue;
+      try {
+        navigator.sendBeacon(ENDPOINT, new Blob([JSON.stringify(payload)], { type: 'text/plain' }));
+      } catch {
+        /* a lost beacon only loses one sample */
+      }
+    }
+  }
+
+  /**
+   * Send the finished pages and where the current one stands, if anything
+   * changed. `final` when the page is going away for good (pagehide); a hidden
+   * tab may come back, so its summary is partial. A pagehide right after the
+   * hide that already sent everything sends nothing: the record stays partial,
+   * which only means the visit might have gone on.
+   */
+  function flush(final = false) {
+    const pages = queue.splice(0).map((p) => entry(p, false));
+    if (current) {
+      const n = eventCount(current.log);
+      if (n !== current.sentEvents || pages.length) {
+        pages.push(entry(current, !final));
+        current.sentEvents = n;
+      }
+    }
+    if (pages.length) send(pages);
+  }
+
+  /** Event time relative to the current page view, or null between pages. */
+  function rel(e: Event): number | null {
+    return current ? e.timeStamp - current.t0 : null;
+  }
+
+  function push<T>(list: T[], item: T) {
+    if (list.length < MAX_EVENTS) list.push(item);
+  }
+
+  const opts = { capture: true, passive: true } as const;
+
+  window.addEventListener('mousemove', (e) => {
+    const t = rel(e);
+    if (t === null || !e.isTrusted) return;
+    push(current!.log.moves, { t, x: e.clientX, y: e.clientY });
+  }, opts);
+
+  window.addEventListener('pointerdown', (e) => {
+    const t = rel(e);
+    if (t === null || !e.isTrusted) return;
+    if (e.pointerType === 'mouse') push(current!.log.clicks, { t, x: e.clientX, y: e.clientY });
+    else push(current!.log.touches, t);
+  }, opts);
+
+  window.addEventListener('wheel', (e) => {
+    const t = rel(e);
+    if (t === null || !e.isTrusted) return;
+    push(current!.log.wheels, { t, dy: e.deltaY });
+  }, opts);
+
+  window.addEventListener('keydown', (e) => {
+    const t = rel(e);
+    if (t === null || !e.isTrusted) return;
+    push(current!.log.keys, t); // the time only, never the key
+  }, opts);
+
+  window.addEventListener('scroll', (e) => {
+    const t = rel(e);
+    if (t === null) return;
+    push(current!.log.scrolls, { t, y: window.scrollY });
+  }, opts);
+
+  document.addEventListener('visibilitychange', () => {
+    if (!current) return;
+    const now = performance.now();
+    if (document.visibilityState === 'hidden') {
+      if (current.visibleSince !== null) current.log.visibleMs += now - current.visibleSince;
+      current.visibleSince = null;
+      flush();
+    } else {
+      current.visibleSince = now;
+    }
+  });
+
+  window.addEventListener('pagehide', () => flush(true));
+
+  // Client-side navigation (ClientRouter): the page being left is finished.
+  document.addEventListener('astro:before-preparation', () => {
+    if (!current) return;
+    if (current.visibleSince !== null) current.log.visibleMs += performance.now() - current.visibleSince;
+    current.visibleSince = null;
+    queue.push(current);
+    current = null;
+  });
+
+  document.addEventListener('astro:page-load', () => {
+    if (!current) current = newPage();
+  });
+
+  current = newPage();
+  window.setTimeout(() => flush(), 15000);
+
+  if (debug) {
+    (window as any).__pageSignal = () => (current ? entry(current, true) : null);
+    (window as any).__pageSignalFlush = flush;
+    console.info('[page-signal] debug on, sending =', enabled);
+  }
+</script>
