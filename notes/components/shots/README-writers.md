@@ -9,7 +9,7 @@ The plans run in project 264's development branch `docs-screenshots` (434234), a
 configurations created there for these shots (below). Nothing in them holds credentials, and none was
 ever run. Opening them read-only is all a plan does, with one exception: `writers-aws-s3-external-id.json`
 switches **Login Type** to `Role` on the form without saving, so that **External Id** shows.
-`writers-storage-api-new-token.json` opens the New Token page in the production branch (`branch/default`),
+`writers-storage-api-new-access.json` opens the New Token page in the production branch (`branch/default`),
 the only place it exists; it clicks New Token to open the form and never Create, and the form shows no names.
 
 | Plan | Output | Page, step |
@@ -20,16 +20,16 @@ the only place it exists; it clicks New Token to open the form and never Create,
 | `writers-looker-connect-account.json` | `public/components/writers/bi-tools/looker/looker-connect-account.png` | `components/writers/bi-tools/looker/index.mdx`, Configuration, set up your Looker credentials |
 | `writers-tableau-add-table.json` | `public/components/writers/bi-tools/tableau/tableau-add-table.png` | `components/writers/bi-tools/tableau/index.mdx`, Configuration, create a table configuration |
 | `writers-tableau-set-up-upload.json` | `public/components/writers/bi-tools/tableau/tableau-set-up-upload.png` | `components/writers/bi-tools/tableau/index.mdx`, Uploading TDE File, first step |
-| `writers-thoughtspot-set-up-credentials.json` | `public/components/writers/bi-tools/thoughtspot/thoughtspot-set-up-credentials.png` | `components/writers/bi-tools/thoughtspot/index.mdx`, Configuration, Set up Credentials |
-| `writers-bigquery-set-service-account-key.json` | `public/components/writers/database/bigquery/bigquery-set-service-account-key.png` | `components/writers/database/bigquery/index.mdx`, Configuration, Set Service Account Key |
+| `writers-thoughtspot-set-up-connection.json` | `public/components/writers/bi-tools/thoughtspot/thoughtspot-set-up-connection.png` | `components/writers/bi-tools/thoughtspot/index.mdx`, Configuration, Set up Credentials |
+| `writers-bigquery-set-service-account.json` | `public/components/writers/database/bigquery/bigquery-set-service-account.png` | `components/writers/database/bigquery/index.mdx`, Configuration, Set Service Account Key |
 | `writers-bigquery-add-row.json` | `public/components/writers/database/bigquery/bigquery-add-row.png` | `components/writers/database/bigquery/index.mdx`, Add Tables, first step |
-| `writers-exasol-set-up-credentials.json` | `public/components/writers/database/exasol/exasol-set-up-credentials.png` | `components/writers/database/exasol/index.mdx`, Configuration, first step |
-| `writers-firebolt-set-up-credentials.json` | `public/components/writers/database/firebolt/firebolt-set-up-credentials.png` | `components/writers/database/firebolt/index.md`, Configuration, first step |
-| `writers-mssql-set-up-credentials.json` | `public/components/writers/database/mssql/mssql-set-up-credentials.png` | `components/writers/database/mssql/index.mdx`, Configuration, first step |
-| `writers-mysql-set-up-credentials.json` | `public/components/writers/database/mysql/mysql-set-up-credentials.png` | `components/writers/database/mysql/index.mdx`, Configuration, first step |
-| `writers-oracle-set-up-credentials.json` | `public/components/writers/database/oracle/oracle-set-up-credentials.png` | `components/writers/database/oracle/index.mdx`, Configuration, first step |
-| `writers-postgresql-set-up-credentials.json` | `public/components/writers/database/postgresql/postgresql-set-up-credentials.png` | `components/writers/database/postgresql/index.mdx`, Configuration, first step |
-| `writers-snowflake-set-up-credentials.json` | `public/components/writers/database/snowflake/snowflake-set-up-credentials.png` | `components/writers/database/snowflake/index.mdx`, Configuration, first step |
+| `writers-exasol-set-up-connection.json` | `public/components/writers/database/exasol/exasol-set-up-connection.png` | `components/writers/database/exasol/index.mdx`, Configuration, first step |
+| `writers-firebolt-set-up-connection.json` | `public/components/writers/database/firebolt/firebolt-set-up-connection.png` | `components/writers/database/firebolt/index.md`, Configuration, first step |
+| `writers-mssql-set-up-connection.json` | `public/components/writers/database/mssql/mssql-set-up-connection.png` | `components/writers/database/mssql/index.mdx`, Configuration, first step |
+| `writers-mysql-set-up-connection.json` | `public/components/writers/database/mysql/mysql-set-up-connection.png` | `components/writers/database/mysql/index.mdx`, Configuration, first step |
+| `writers-oracle-set-up-connection.json` | `public/components/writers/database/oracle/oracle-set-up-connection.png` | `components/writers/database/oracle/index.mdx`, Configuration, first step |
+| `writers-postgresql-set-up-connection.json` | `public/components/writers/database/postgresql/postgresql-set-up-connection.png` | `components/writers/database/postgresql/index.mdx`, Configuration, first step |
+| `writers-snowflake-set-up-connection.json` | `public/components/writers/database/snowflake/snowflake-set-up-connection.png` | `components/writers/database/snowflake/index.mdx`, Configuration, first step |
 | `writers-azure-event-hub-add-row.json` | `public/components/writers/other/azure-event-hub/azure-event-hub-add-row.png` | `components/writers/other/azure-event-hub/index.mdx`, Configuration, Add row |
 | `writers-azure-event-hub-add-table-input.json` | `public/components/writers/other/azure-event-hub/azure-event-hub-add-table-input.png` | `components/writers/other/azure-event-hub/index.mdx`, Configuration, Add Table Input (in the row) |
 | `writers-yourpass-add-row.json` | `public/components/writers/other/yourpass/yourpass-add-row.png` | `components/writers/other/yourpass/index.mdx`, Configuration, Add row |
@@ -44,7 +44,7 @@ the only place it exists; it clicks New Token to open the form and never Create,
 | `writers-onedrive-add-row.json` | `public/components/writers/storage/onedrive/onedrive-add-row.png` | `components/writers/storage/onedrive/index.mdx`, Configuration, Add row |
 | `writers-sftp-add-row.json` | `public/components/writers/storage/sftp/sftp-add-row.png` | `components/writers/storage/sftp/index.mdx`, Configuration, Add row |
 | `writers-sftp-add-table-input.json` | `public/components/writers/storage/sftp/sftp-add-table-input.png` | `components/writers/storage/sftp/index.mdx`, Configuration, Add Table Input (in the row) |
-| `writers-storage-api-new-token.json` | `public/components/writers/storage/storage-api/storage-api-new-token.png` | `components/writers/storage/storage-api/index.mdx`, Prepare API Token, Buckets with write access (production branch) |
+| `writers-storage-api-new-access.json` | `public/components/writers/storage/storage-api/storage-api-new-access.png` | `components/writers/storage/storage-api/index.mdx`, Prepare API Token, Buckets with write access (production branch) |
 | `writers-storage-api-add-row.json` | `public/components/writers/storage/storage-api/storage-api-add-row.png` | `components/writers/storage/storage-api/index.mdx`, Add Tables, first step |
 
 
@@ -147,12 +147,12 @@ a person's name, an e-mail, a photo avatar, a key or a token. Their byte-identic
 - `public/components/writers/bi-tools/tableau/tableau-7.png`: text names Choose Destination
 - `public/components/writers/bi-tools/tableau/tableau-8.png`: Tableau Server credentials with a colleague's e-mail
 - `public/components/writers/bi-tools/tableau/tableau-9.png`: e-mail in Authorized for; text names Enable instant upload
-- `public/components/writers/bi-tools/thoughtspot/thoughtspot-1.png`: pre-2026 UI; replaced by the ringed still `thoughtspot-set-up-credentials.png`
+- `public/components/writers/bi-tools/thoughtspot/thoughtspot-1.png`: pre-2026 UI; replaced by the ringed still `thoughtspot-set-up-connection.png`
 - `public/components/writers/bi-tools/thoughtspot/thoughtspot-2.png`: old UI; the screen needs what project 264 cannot give (VERIFY on the page): it appears only after the credentials are saved, and the docs-shot configuration in project 264 holds no credentials (2026-11-30).
 - `public/components/writers/bi-tools/thoughtspot/thoughtspot-4.png`: column form; text lists name and data type; avatar
 - `public/components/writers/bi-tools/thoughtspot/thoughtspot-5.png`: old UI; the screen needs what project 264 cannot give (VERIFY on the page): it needs a configured table, which needs saved credentials, and the docs-shot configuration in project 264 holds no credentials (2026-11-30).
 - `public/components/writers/bi-tools/thoughtspot/thoughtspot-6.png`: Load Settings dialog; text names the modes
-- `public/components/writers/database/bigquery/bigquery-1.png`: showed a full service-account private key and its client e-mail; the ringed still `bigquery-set-service-account-key.png` took its place
+- `public/components/writers/database/bigquery/bigquery-1.png`: showed a full service-account private key and its client e-mail; the ringed still `bigquery-set-service-account.png` took its place
 - `public/components/writers/database/bigquery/bigquery-2.png`: 2020 top bar, service-account e-mail, name; the ringed still moved to Set Service Account Key
 - `public/components/writers/database/bigquery/bigquery-3.png`: pre-2026 UI; replaced by the ringed still `bigquery-add-row.png`
 - `public/components/writers/database/bigquery/bigquery-4.png`: table detail; text names table name and load types; name in Versions
@@ -160,9 +160,9 @@ a person's name, an e-mail, a photo avatar, a key or a token. Their byte-identic
 - `public/components/writers/database/exasol/case_sensitive_and_db_name.png`: text describes the pencil and the Case Sensitivity dropdown; name
 - `public/components/writers/database/exasol/credentials.png`: text lists hostname, port, user, token or password, schema
 - `public/components/writers/database/exasol/load_settings.png`: old UI; the screen needs what project 264 cannot give (VERIFY on the page): it needs a configured table, which needs saved credentials, and the docs-shot configuration in project 264 holds no credentials (2026-11-30).
-- `public/components/writers/database/exasol/select_cred_type.png`: pre-2026 UI; replaced by the ringed still `exasol-set-up-credentials.png`
+- `public/components/writers/database/exasol/select_cred_type.png`: pre-2026 UI; replaced by the ringed still `exasol-set-up-connection.png`
 - `public/components/writers/database/exasol/select_dataset.png`: Add new table dialog; name
-- `public/components/writers/database/firebolt/firebolt-1.png`: pre-2026 UI; replaced by the ringed still `firebolt-set-up-credentials.png`
+- `public/components/writers/database/firebolt/firebolt-1.png`: pre-2026 UI; replaced by the ringed still `firebolt-set-up-connection.png`
 - `public/components/writers/database/firebolt/firebolt-cols.png`: column form; text lists name, type, nullable; name
 - `public/components/writers/database/firebolt/firebolt-creds.png`: text lists the fields
 - `public/components/writers/database/firebolt/firebolt-index-settings.png`: old UI; the screen needs what project 264 cannot give (VERIFY on the page): it needs a configured table, which needs saved credentials, and the docs-shot configuration in project 264 holds no credentials (2026-11-30).
@@ -170,19 +170,19 @@ a person's name, an e-mail, a photo avatar, a key or a token. Their byte-identic
 - `public/components/writers/database/firebolt/firebolt-load.png`: old UI; the screen needs what project 264 cannot give (VERIFY on the page): it needs a configured table, which needs saved credentials, and the docs-shot configuration in project 264 holds no credentials (2026-11-30).
 - `public/components/writers/database/firebolt/firebolt-new-table.png`: old UI; the screen needs what project 264 cannot give (VERIFY on the page): it appears only after the credentials are saved, and the docs-shot configuration in project 264 holds no credentials (2026-11-30).
 - `public/components/writers/database/firebolt/firebolt-table-type.png`: text names Database Table Type and fact or dimension; name
-- `public/components/writers/database/mssql/mssql-2.png`: pre-2026 UI; replaced by the ringed still `mssql-set-up-credentials.png`
+- `public/components/writers/database/mssql/mssql-2.png`: pre-2026 UI; replaced by the ringed still `mssql-set-up-connection.png`
 - `public/components/writers/database/mssql/mssql-3.png`: old UI; the screen needs what project 264 cannot give (VERIFY on the page): it appears only after the credentials are saved, and the docs-shot configuration in project 264 holds no credentials (2026-11-30).
 - `public/components/writers/database/mssql/mssql-5.png`: column form; text lists name, type, nullable, default; avatar, name in Versions
 - `public/components/writers/database/mssql/mssql-6.png`: old UI; the screen needs what project 264 cannot give (VERIFY on the page): it needs a configured table, which needs saved credentials, and the docs-shot configuration in project 264 holds no credentials (2026-11-30).
-- `public/components/writers/database/mysql/mysql-2.png`: pre-2026 UI; replaced by the ringed still `mysql-set-up-credentials.png`
+- `public/components/writers/database/mysql/mysql-2.png`: pre-2026 UI; replaced by the ringed still `mysql-set-up-connection.png`
 - `public/components/writers/database/mysql/mysql-3.png`: old UI; the screen needs what project 264 cannot give (VERIFY on the page): it appears only after the credentials are saved, and the docs-shot configuration in project 264 holds no credentials (2026-11-30).
 - `public/components/writers/database/mysql/mysql-5.png`: column form; text lists name, type, nullable, default; avatar, name in Versions
 - `public/components/writers/database/mysql/mysql-6.png`: old UI; the screen needs what project 264 cannot give (VERIFY on the page): it needs a configured table, which needs saved credentials, and the docs-shot configuration in project 264 holds no credentials (2026-11-30).
-- `public/components/writers/database/oracle/oracle-2.png`: pre-2026 UI; replaced by the ringed still `oracle-set-up-credentials.png`
+- `public/components/writers/database/oracle/oracle-2.png`: pre-2026 UI; replaced by the ringed still `oracle-set-up-connection.png`
 - `public/components/writers/database/oracle/oracle-3.png`: old UI; the screen needs what project 264 cannot give (VERIFY on the page): it appears only after the credentials are saved, and the docs-shot configuration in project 264 holds no credentials (2026-11-30).
 - `public/components/writers/database/oracle/oracle-5.png`: column form; text lists name, type, nullable, default; avatar, name in Versions
 - `public/components/writers/database/oracle/oracle-6.png`: old UI; the screen needs what project 264 cannot give (VERIFY on the page): it needs a configured table, which needs saved credentials, and the docs-shot configuration in project 264 holds no credentials (2026-11-30).
-- `public/components/writers/database/postgresql/postgre-2.png`: pre-2026 UI; replaced by the ringed still `postgresql-set-up-credentials.png`
+- `public/components/writers/database/postgresql/postgre-2.png`: pre-2026 UI; replaced by the ringed still `postgresql-set-up-connection.png`
 - `public/components/writers/database/postgresql/postgre-3.png`: old UI; the screen needs what project 264 cannot give (VERIFY on the page): it appears only after the credentials are saved, and the docs-shot configuration in project 264 holds no credentials (2026-11-30).
 - `public/components/writers/database/postgresql/postgre-5.png`: column form; text lists name, type, nullable, default; avatar, name in Versions
 - `public/components/writers/database/postgresql/postgre-6.png`: old UI; the screen needs what project 264 cannot give (VERIFY on the page): it needs a configured table, which needs saved credentials, and the docs-shot configuration in project 264 holds no credentials (2026-11-30).
@@ -192,7 +192,7 @@ a person's name, an e-mail, a photo avatar, a key or a token. Their byte-identic
 - `public/components/writers/database/redshift/redshift-4.png`: old UI; the screen needs what project 264 cannot give (VERIFY on the page): the connector (keboola.wr-redshift-v2) does not exist on project 264's stack (GCP europe-west3, "Component not found"), so a project on an AWS or Azure stack is needed.
 - `public/components/writers/database/redshift/redshift-6.png`: column form; avatar, name
 - `public/components/writers/database/redshift/redshift-7.png`: old UI; the screen needs what project 264 cannot give (VERIFY on the page): the connector (keboola.wr-redshift-v2) does not exist on project 264's stack (GCP europe-west3, "Component not found"), so a project on an AWS or Azure stack is needed.
-- `public/components/writers/database/snowflake/snowflake-1.png`: pre-2026 UI; replaced by the ringed still `snowflake-set-up-credentials.png`
+- `public/components/writers/database/snowflake/snowflake-1.png`: pre-2026 UI; replaced by the ringed still `snowflake-set-up-connection.png`
 - `public/components/writers/database/snowflake/snowflake-2.png`: key-pair form; text lists every field
 - `public/components/writers/database/snowflake/snowflake-3.png`: provisioned credentials with a real workspace user and database; avatar
 - `public/components/writers/database/snowflake/snowflake-4.png`: old UI; the screen needs what project 264 cannot give (VERIFY on the page): it appears only after the credentials are saved, and the docs-shot configuration in project 264 holds no credentials (2026-11-30).
@@ -244,7 +244,7 @@ a person's name, an e-mail, a photo avatar, a key or a token. Their byte-identic
 - `public/components/writers/storage/sftp/newrow.png`: pre-2026 UI; replaced by the ringed still `sftp-add-row.png`
 - `public/components/writers/storage/sftp/rowconfig.png`: colleague name; the ringed still moved to Add Table Input
 - `public/components/writers/storage/sftp/sampleconfig.png`: text lists the fields; a private-key string, a host IP and a name in frame
-- `public/components/writers/storage/storage-api/storage-api-1.png`: old UI; the screen needs what project 264 cannot give (VERIFY on the page). The API token settings page exists only outside a development branch, and its token list shows creator names, so a new capture needs the creator column redacted. The page text still sends readers to **Users & Settings**; on 2026-11-30 the place was **Project settings**, with a **New Token** button. Replaced on 2026-12-09 by `storage-api-new-token.png`, a still of the New Token form only.
+- `public/components/writers/storage/storage-api/storage-api-1.png`: old UI; the screen needs what project 264 cannot give (VERIFY on the page). The API token settings page exists only outside a development branch, and its token list shows creator names, so a new capture needs the creator column redacted. The page text still sends readers to **Users & Settings**; on 2026-11-30 the place was **Project settings**, with a **New Token** button. Replaced on 2026-12-09 by `storage-api-new-access.png`, a still of the New Token form only.
 - `public/components/writers/storage/storage-api/storage-api-2.png`: text names region and token field; photo avatar, name
 - `public/components/writers/storage/storage-api/storage-api-3.png`: text says review the target project; avatar, name
 - `public/components/writers/storage/storage-api/storage-api-4.png`: pre-2026 UI; replaced by the ringed still `storage-api-add-row.png`

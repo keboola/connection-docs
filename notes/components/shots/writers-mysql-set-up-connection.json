@@ -15,16 +15,16 @@
       "with": "2 hours ago"
     }
   ],
-  "out": "/tmp/keboola-clips/writers-exasol-set-up-credentials",
+  "out": "/tmp/keboola-clips/writers-mysql-set-up-connection",
   "steps": [
     {
-      "goto": "https://connection.europe-west3.gcp.keboola.com/admin/projects/264/branch/434234/components/kds-team.wr-exasol/01m8q6a3caypaec2davhd0qghz"
+      "goto": "https://connection.europe-west3.gcp.keboola.com/admin/projects/264/branch/434234/components/keboola.wr-db-mysql/01m8q6a8h706drb7f56bke27kh"
     },
     {
       "wait": 3500
     },
     {
-      "shot": "exasol-set-up-credentials",
+      "shot": "mysql-set-up-connection",
       "ring": {
         "role": "link",
         "name": "Set up Credentials"

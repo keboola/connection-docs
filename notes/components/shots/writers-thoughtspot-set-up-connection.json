@@ -15,16 +15,16 @@
       "with": "2 hours ago"
     }
   ],
-  "out": "/tmp/keboola-clips/writers-firebolt-set-up-credentials",
+  "out": "/tmp/keboola-clips/writers-thoughtspot-set-up-connection",
   "steps": [
     {
-      "goto": "https://connection.europe-west3.gcp.keboola.com/admin/projects/264/branch/434234/components/kds-team.wr-firebolt/01m8q6a4yv2qcqs5810x9s7qn3"
+      "goto": "https://connection.europe-west3.gcp.keboola.com/admin/projects/264/branch/434234/components/keboola.wr-thoughtspot/01m8q6a01my8k3wdykxt7spxf8"
     },
     {
       "wait": 3500
     },
     {
-      "shot": "firebolt-set-up-credentials",
+      "shot": "thoughtspot-set-up-connection",
       "ring": {
         "role": "link",
         "name": "Set up Credentials"

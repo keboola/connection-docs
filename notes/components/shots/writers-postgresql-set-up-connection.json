@@ -15,19 +15,19 @@
       "with": "2 hours ago"
     }
   ],
-  "out": "/tmp/keboola-clips/writers-bigquery-set-service-account-key",
+  "out": "/tmp/keboola-clips/writers-postgresql-set-up-connection",
   "steps": [
     {
-      "goto": "https://connection.europe-west3.gcp.keboola.com/admin/projects/264/branch/434234/components/keboola.wr-google-bigquery-v2/01m8q6a1rpcjjxe3fhhjds41q6"
+      "goto": "https://connection.europe-west3.gcp.keboola.com/admin/projects/264/branch/434234/components/keboola.wr-db-pgsql/01m8q6abp34y5tt1rdyf9xef49"
     },
     {
       "wait": 3500
     },
     {
-      "shot": "bigquery-set-service-account-key",
+      "shot": "postgresql-set-up-connection",
       "ring": {
-        "role": "button",
-        "name": "Set Service Account Key"
+        "role": "link",
+        "name": "Set up Credentials"
       }
     },
     {

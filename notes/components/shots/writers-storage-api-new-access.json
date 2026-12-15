@@ -16,7 +16,7 @@
       "css": "tr[data-testid=\"tokens-table-row\"] span[class~=\"tw:cursor-default\"]"
     }
   ],
-  "out": "/tmp/keboola-clips/writers-storage-api-new-token",
+  "out": "/tmp/keboola-clips/writers-storage-api-new-access",
   "steps": [
     {
       "goto": "https://connection.europe-west3.gcp.keboola.com/admin/projects/264/branch/default/settings/tokens"
