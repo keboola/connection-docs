@@ -29,7 +29,7 @@
       "with": "2 hours ago by Keboola User"
     }
   ],
-  "out": "/tmp/keboola-clips/workspace-credentials",
+  "out": "/tmp/keboola-clips/workspace-connect-dialog",
   "steps": [
     {
       "goto": "https://connection.europe-west3.gcp.keboola.com/admin/projects/264/branch/434234/workspaces/01m1fms0327fty0tcdsw45qxpa"

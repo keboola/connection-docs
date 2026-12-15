@@ -17,7 +17,7 @@ editor opens full screen and its own header (Run, Save Queries) would be cropped
 | `workspace-load-data.json` | `public/workspace/workspace-load-data.png` | `workspace/create.mdx`, Load data into a workspace, step 2 |
 | `workspace-unload-data.json` | `public/workspace/workspace-unload-data.png` | `workspace/create.mdx`, Unload data from a workspace, step 2 |
 | `workspace-create-transformation.json` | `public/workspace/workspace-create-transformation.png` | `workspace/create.mdx`, Create a transformation from a workspace, step 2 |
-| `workspace-credentials.json` | `public/workspace/workspace-credentials.png` | `workspace/connect.mdx`, Connect to a workspace, Snowflake tab (Key Pair) |
+| `workspace-connect-dialog.json` | `public/workspace/workspace-connect-dialog.png` | `workspace/connect.mdx`, Connect to a workspace, Snowflake tab (Key Pair) |
 | `workspace-id.json` | `public/workspace/workspace-id.png` | `workspace/connect.mdx`, Use a Snowflake key pair with your own tools, step 1 |
 | `workspace-open-sql-editor.json` | `public/workspace/sql-editor/open-sql-editor.png` | `workspace/sql-editor/use.mdx`, Create an SQL workspace and open the editor, step 7 |
 | `sql-editor-overview.json` | `public/workspace/sql-editor/editor-overview.png` (no ring) | `workspace/sql-editor/index.md`, The interface |
@@ -45,7 +45,7 @@ Snowflake host and the workspace schema by pattern. Read every frame before comm
 
 The table menu in the Storage Explorer only appears while the pointer is on the table row; the two
 menu plans hover `[data-testid=sql-editor-table-item]` first, then click the button inside it.
-`workspace-id.json` and `workspace-credentials.json` click the Workspace ID value by its text
+`workspace-id.json` and `workspace-connect-dialog.json` click the Workspace ID value by its text
 (`10152077`): if the workspace is recreated, put the new ID in both plans.
 
 ## Not pictured yet
@@ -67,7 +67,7 @@ Each file was removed from `public/workspace/` together with its byte-identical 
 `src/content/docs/workspace/`.
 
 - `workspace-connect-pythonr.png` → old credentials dialog (CONNECT button) with a real host ID; no Python/R workspace in 264 to reshoot; VERIFY left.
-- `workspace-connect-snowflake-person.png` → old dialog (CONNECT button, no Use Own Key); replaced by `workspace-credentials.png`.
+- `workspace-connect-snowflake-person.png` → old dialog (CONNECT button, no Use Own Key); replaced by `workspace-connect-dialogs.png`.
 - `workspace-connect-snowflake-legacy.png` → Legacy Service (password) workspaces are being deprecated; none in 264; the text names the fields.
 - `workspace-connect-bigquery.png` → showed a real service-account e-mail and project ID; 264 is Snowflake.
 - `workspace-intro.png` → 2024 to 2025 top navigation with an organization name; replaced by `create-workspace.png`.

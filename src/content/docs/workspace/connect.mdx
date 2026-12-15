@@ -98,7 +98,7 @@ authentication, with the private key in the form the tool needs.
    previous key pair stops working), or click **Use Own Key** to set your own public key.
    {/* Checked 2026-11-20 in the UI of the screenshot project on a temporary Snowflake SQL workspace: no Connect button; the Workspace ID value (tooltip "Show workspace connection details") opens Workspace Credentials with Host, User, Key Pair (masked, with Reset Key Pair and Use Own Key), Database, Schema and Warehouse. Reset Key Pair asks "Reset the workspace key pair? The current key pair stops working. The new private key downloads automatically." (Cancel / Reset Private Key); Use Own Key opens Use Your Own Public Key (Public key, select file, Set Public Key). The create form offers no choice of authentication. VERIFY(Nikita): the name and extension of the downloaded private key file (the commands below assume `private_key.pem`); not confirmed, the reset was not run. */}
 
-   ![Workspace Credentials with Use Own Key ringed](/workspace/workspace-credentials.png)
+   ![Workspace Credentials with Use Own Key ringed](/workspace/workspace-connect-dialog.png)
 2. Get the private key into the form your tool needs. The options below are alternatives, not a sequence: each one
    starts from the unencrypted private key that **Reset Private Key** downloaded (the commands below call it
    `private_key.pem`). If you used **Use Own Key**, your tool already has your own private key.
