@@ -79,7 +79,8 @@
       '}',
       '.dv-toolbar {',
       '  display: flex;',
-      '  flex-wrap: nowrap;',
+      /* wrap: on a phone the MODE and LAYOUT groups do not fit one row */
+      '  flex-wrap: wrap;',
       '  gap: 8px;',
       '  padding: 8px 12px;',
       '  background: #f8f9fa;',
@@ -279,6 +280,9 @@
 
     injectStyles();
     container.classList.add('dv-container');
+    // not-content: Starlight's prose rules (a 1rem top margin between siblings)
+    // would push every toolbar button after the first one down a step.
+    container.classList.add('not-content');
 
     var state = {
       mode: 'activity_center',
