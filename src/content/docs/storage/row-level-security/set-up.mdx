@@ -67,7 +67,7 @@ kbagent --json workspace create --project my-project --name governed-ws --govern
 
 Write policies before you switch a project over: a governed workspace shows no data until a policy allows it. Who can write them is in [Before you start](#before-you-start).
 
-You can write policies in four ways. They all create the same `rls-policy` and `cls-policy` objects.
+You can write policies in five ways. They all create the same `rls-policy` and `cls-policy` objects.
 
 ### Create a policy in the Keboola UI
 
@@ -122,6 +122,16 @@ The `kbagent` plugin of [AI Kit](/ai/ai-kit/) teaches an assistant these command
 > Protect the table `in.c-crm.orders` so that people in the group `eu-analysts` see only the rows with `region` equal to `EU`, and let the administrator with ID 1234 see all rows. Show me the dry run first.
 
 Ask the assistant to run the dry run and show it to you before it writes. Commands that write are subject to the CLI's [permission settings](/cli/); an agent that runs them with `--json` is not asked for a confirmation, so the dry run is your check.
+
+### Create a policy with Kai in the Keboola UI
+
+[Kai](/kai/) in the Keboola UI chat writes policies for a user who may write them; what it reads to do so is in [step 1](#1-turn-on-the-feature). Such a user can name a colleague by e-mail address, for example:
+
+> Let `jana.novak@example.com` see all rows of the table `in.c-crm.orders`.
+
+Kai looks the address up among the members of the project, of any role, and writes the rule for that member's subject `keboola|<administrator ID>`. Give the whole address; case does not matter. Kai does not look up a partial address, a wildcard or a name, and asks for the whole address instead. An address that is not a member of the project, or that two members share, is reported, and Kai writes no rule for it.
+
+The lookup works only in the Keboola UI. Elsewhere, such as Kai in a Data App, the MCP Server or an AI assistant with kbagent, give the numeric administrator ID instead (see [Who a rule selects](/storage/row-level-security/policy-reference/#who-a-rule-selects)). Kai asks for the ID when it cannot look the address up, and never guesses one.
 
 ### Create a policy with the API
 
