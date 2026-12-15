@@ -46,7 +46,7 @@ cp /tmp/keboola-clips/users-invite/ring-frames/g009.png public/management/projec
 
 `g009.png` is the frame where the ring is fully drawn. Open it before copying.
 
-Privacy (the repo is public, PRDCT-616): project 264 lists real colleagues. The plans never name a
+Privacy (the repo is public): project 264 lists real colleagues. The plans never name a
 person; they `redact` by CSS instead: the User column of the Users table, the creator chip in the
 API tokens list, the name on the Account & Security profile card and the name at the top of the user
 menu. Masks are patterns only: e-mail addresses, relative times, session dates and the
