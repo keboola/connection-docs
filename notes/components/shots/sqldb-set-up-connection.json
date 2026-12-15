@@ -15,10 +15,10 @@
       "with": "2 hours ago"
     }
   ],
-  "out": "/tmp/keboola-clips/bigquery-set-key",
+  "out": "/tmp/keboola-clips/sqldb-set-up-connection",
   "steps": [
     {
-      "goto": "https://connection.europe-west3.gcp.keboola.com/admin/projects/264/branch/434234/components/keboola.ex-google-bigquery-v2/01m8q6t87ppsctta78ax8yvz1d"
+      "goto": "https://connection.europe-west3.gcp.keboola.com/admin/projects/264/branch/434234/components/keboola.ex-db-mysql/01m8q6tdq36v9e0mfh24s59rky"
     },
     {
       "wait": 4000
@@ -27,7 +27,7 @@
       "shot": "a1",
       "ring": {
         "role": "button",
-        "name": "Set Service Account Key"
+        "name": "Set Up Credentials"
       }
     }
   ]

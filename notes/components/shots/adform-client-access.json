@@ -15,10 +15,10 @@
       "with": "2 hours ago"
     }
   ],
-  "out": "/tmp/keboola-clips/mongodb-set-up-credentials",
+  "out": "/tmp/keboola-clips/adform-client-access",
   "steps": [
     {
-      "goto": "https://connection.europe-west3.gcp.keboola.com/admin/projects/264/branch/434234/components/keboola.ex-mongodb/01m8q6tbyfc7v4wm4wk3mbrfrb"
+      "goto": "https://connection.europe-west3.gcp.keboola.com/admin/projects/264/branch/434234/components/kds-team.ex-adform-reports/01m8q6vgb7y1a6kgt9qz1cqnmz"
     },
     {
       "wait": 4000
@@ -26,8 +26,7 @@
     {
       "shot": "a1",
       "ring": {
-        "role": "button",
-        "name": "Set Up Credentials"
+        "css": "input[type=password]"
       }
     }
   ]

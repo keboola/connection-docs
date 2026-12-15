@@ -15,10 +15,10 @@
       "with": "2 hours ago"
     }
   ],
-  "out": "/tmp/keboola-clips/pipedrive-api-token",
+  "out": "/tmp/keboola-clips/mongodb-set-up-connection",
   "steps": [
     {
-      "goto": "https://connection.europe-west3.gcp.keboola.com/admin/projects/264/branch/434234/components/keboola.ex-pipedrive/01m8q6v3z6e5f1das2t0r11rea"
+      "goto": "https://connection.europe-west3.gcp.keboola.com/admin/projects/264/branch/434234/components/keboola.ex-mongodb/01m8q6tbyfc7v4wm4wk3mbrfrb"
     },
     {
       "wait": 4000
@@ -26,7 +26,8 @@
     {
       "shot": "a1",
       "ring": {
-        "css": "input[type=password]"
+        "role": "button",
+        "name": "Set Up Credentials"
       }
     }
   ]

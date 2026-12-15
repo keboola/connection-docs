@@ -15,7 +15,7 @@
       "with": "2 hours ago"
     }
   ],
-  "out": "/tmp/keboola-clips/sklik-api-token",
+  "out": "/tmp/keboola-clips/sklik-api-access",
   "steps": [
     {
       "goto": "https://connection.europe-west3.gcp.keboola.com/admin/projects/264/branch/434234/components/keboola.ex-sklik/01m8q6v5rst0beq9g935y7aa3y"

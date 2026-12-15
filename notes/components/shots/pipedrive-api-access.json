@@ -15,10 +15,10 @@
       "with": "2 hours ago"
     }
   ],
-  "out": "/tmp/keboola-clips/adform-client-secret",
+  "out": "/tmp/keboola-clips/pipedrive-api-access",
   "steps": [
     {
-      "goto": "https://connection.europe-west3.gcp.keboola.com/admin/projects/264/branch/434234/components/kds-team.ex-adform-reports/01m8q6vgb7y1a6kgt9qz1cqnmz"
+      "goto": "https://connection.europe-west3.gcp.keboola.com/admin/projects/264/branch/434234/components/keboola.ex-pipedrive/01m8q6v3z6e5f1das2t0r11rea"
     },
     {
       "wait": 4000

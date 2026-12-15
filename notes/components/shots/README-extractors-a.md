@@ -18,16 +18,16 @@ Keep them: deleting a configuration breaks its plan.
 | `email-imap-add-row.json` | `public/components/extractors/communication/email-imap/email-imap-add-row.png` | `components/extractors/communication/email-imap/index.mdx`, Row Configuration, click Add row |
 | `ms-outlook-add-row.json` | `public/components/extractors/communication/ms-outlook/ms-outlook-add-row.png` | `components/extractors/communication/ms-outlook/index.mdx`, Row Configuration, click Add row |
 | `azure-storage-table-add-row.json` | `public/components/extractors/database/azure-storage-table/azure-storage-table-add-row.png` | `components/extractors/database/azure-storage-table/index.md`, Configuration, click Add row |
-| `bigquery-set-key.json` | `public/components/extractors/database/bigquery/bigquery-set-key.png` | `components/extractors/database/bigquery/index.mdx`, Configuration, click Set Service Account Key |
+| `bigquery-set-service-account.json` | `public/components/extractors/database/bigquery/bigquery-set-service-account.png` | `components/extractors/database/bigquery/index.mdx`, Configuration, click Set Service Account Key |
 | `cosmosdb-add-row.json` | `public/components/extractors/database/cosmosdb/cosmosdb-add-row.png` | `components/extractors/database/cosmosdb/index.md`, Configuration, click Add row |
 | `filemaker-add-row.json` | `public/components/extractors/database/filemaker/filemaker-add-row.png` | `components/extractors/database/filemaker/index.mdx`, Authorization Setup, click Add row |
-| `mongodb-set-up-credentials.json` | `public/components/extractors/database/mongodb/mongodb-set-up-credentials.png` | `components/extractors/database/mongodb/index.mdx`, Set Up Database Credentials, click Set Up Credentials |
+| `mongodb-set-up-connection.json` | `public/components/extractors/database/mongodb/mongodb-set-up-connection.png` | `components/extractors/database/mongodb/index.mdx`, Set Up Database Credentials, click Set Up Credentials |
 | `mongodb-add-row.json` | `public/components/extractors/database/mongodb/mongodb-add-row.png` | `components/extractors/database/mongodb/index.mdx`, Configure Exports, click Add row |
 | `mysql-cdc-connection.json` | `public/components/extractors/database/mysql/mysql-cdc-connection.png` | `components/extractors/database/mysql/index.md`, CDC Configuration, Connection Settings (first field) |
 | `postgresql-cdc-connection.json` | `public/components/extractors/database/postgresql/postgresql-cdc-connection.png` | `components/extractors/database/postgresql/index.md`, CDC Configuration, Connection Settings (Hostname) |
-| `sqldb-set-up-credentials.json` | `public/components/extractors/database/sqldb/sqldb-set-up-credentials.png` | `components/extractors/database/sqldb/index.mdx`, Initial Setup, click Set Up Credentials (shot on a MySQL configuration) |
+| `sqldb-set-up-connection.json` | `public/components/extractors/database/sqldb/sqldb-set-up-connection.png` | `components/extractors/database/sqldb/index.mdx`, Initial Setup, click Set Up Credentials (shot on a MySQL configuration) |
 | `k2-open-authorization.json` | `public/components/extractors/erp/k2/k2-open-authorization.png` | `components/extractors/erp/k2/index.mdx`, Configuration, open the K2 authorization settings |
-| `adform-client-secret.json` | `public/components/extractors/marketing-sales/adform-dsp-reports/adform-client-secret.png` | `components/extractors/marketing-sales/adform-dsp-reports/index.mdx`, Configuration, API client secret |
+| `adform-client-access.json` | `public/components/extractors/marketing-sales/adform-dsp-reports/adform-client-access.png` | `components/extractors/marketing-sales/adform-dsp-reports/index.mdx`, Configuration, API client secret |
 | `babelforce-template.json` | `public/components/extractors/marketing-sales/babelforce/babelforce-template.png` | `components/extractors/marketing-sales/babelforce/index.mdx`, Configuration, Select configuration template |
 | `bigcommerce-open-settings.json` | `public/components/extractors/marketing-sales/bigcommerce/bigcommerce-open-settings.png` | `components/extractors/marketing-sales/bigcommerce/index.md`, Global Configuration, open the settings |
 | `bing-ads-open-settings.json` | `public/components/extractors/marketing-sales/bing-ads/bing-ads-open-settings.png` | `components/extractors/marketing-sales/bing-ads/index.md`, Global Configuration, open the settings |
@@ -40,10 +40,10 @@ Keep them: deleting a configuration breaks its plan.
 | `google-analytics-authorize.json` | `public/components/extractors/marketing-sales/google-analytics/google-analytics-authorize.png` | `components/extractors/marketing-sales/google-analytics/index.md`, Configuration, click Authorize Account |
 | `linkedin-pages-authorize.json` | `public/components/extractors/marketing-sales/linkedin-pages/linkedin-pages-authorize.png` | `components/extractors/marketing-sales/linkedin-pages/index.md`, Global Configuration, click Authorize Account |
 | `mailchimp-template.json` | `public/components/extractors/marketing-sales/mailchimp/mailchimp-template.png` | `components/extractors/marketing-sales/mailchimp/index.mdx`, Configuration, Select configuration template |
-| `pipedrive-api-token.json` | `public/components/extractors/marketing-sales/pipedrive/pipedrive-api-token.png` | `components/extractors/marketing-sales/pipedrive/index.mdx`, Configuration, API token |
+| `pipedrive-api-access.json` | `public/components/extractors/marketing-sales/pipedrive/pipedrive-api-access.png` | `components/extractors/marketing-sales/pipedrive/index.mdx`, Configuration, API token |
 | `salesforce-add-row.json` | `public/components/extractors/marketing-sales/salesforce/salesforce-add-row.png` | `components/extractors/marketing-sales/salesforce/index.mdx`, Row configuration, click Add row |
 | `shoptet-add-additional-data.json` | `public/components/extractors/marketing-sales/shoptet/shoptet-add-additional-data.png` | `components/extractors/marketing-sales/shoptet/index.mdx`, Configuration, click Add Additional data |
-| `sklik-api-token.json` | `public/components/extractors/marketing-sales/sklik/sklik-api-token.png` | `components/extractors/marketing-sales/sklik/index.mdx`, Configuration, API token |
+| `sklik-api-access.json` | `public/components/extractors/marketing-sales/sklik/sklik-api-access.png` | `components/extractors/marketing-sales/sklik/index.mdx`, Configuration, API token |
 
 Re-render (keboola-docs plugin, a logged-in debug Chrome on port 9222, project 264), from the repo root:
 
@@ -55,7 +55,7 @@ cp /tmp/keboola-clips/gmail-authorize/ring-frames/g009.png public/components/ext
 
 `g009.png` is the frame with the ring fully drawn; open it before copying. The masks cover
 e-mail addresses and relative times; `hideAvatars` hides avatar images. Read every frame before
-committing (PRDCT-616).
+committing: the repo is public.
 
 ## Configurations in branch 434234
 
@@ -198,11 +198,11 @@ Project 264 cannot show these screens, so each page carries a `VERIFY(Nikita)` c
 - `public/components/extractors/communication/google-calendar/google-calendar-1.png`: replaced by a ringed still (`google-calendar-authorize.png`); old shot: 2019 UI, avatar
 - `public/components/extractors/communication/slack/slack-1.png`: replaced by a ringed still (`slack-authorize.png`); old shot: 2019 UI, e-mail, names, avatar
 - `public/components/extractors/database/azure-storage-table/add-row.png`: replaced by a ringed still (`*-add-row.png`); old shot: same leaks
-- `public/components/extractors/database/bigquery/bigquery-1.png`: replaced by a ringed still (`bigquery-set-key.png`); old shot: 2019 UI, avatar
+- `public/components/extractors/database/bigquery/bigquery-1.png`: replaced by a ringed still (`bigquery-set-service-account.png`); old shot: 2019 UI, avatar
 - `public/components/extractors/database/cosmosdb/add-row.png`: replaced by a ringed still (`*-add-row.png`); old shot: same leaks
-- `public/components/extractors/database/mongodb/mongodb-1.png`: replaced by a ringed still (`mongodb-set-up-credentials.png`); old shot: 2019 UI, organization name, avatar
+- `public/components/extractors/database/mongodb/mongodb-1.png`: replaced by a ringed still (`mongodb-set-up-connection.png`); old shot: 2019 UI, organization name, avatar
 - `public/components/extractors/database/mongodb/mongodb-2.png`: replaced by a ringed still (`mongodb-add-row.png`); old shot: 2019 UI, avatar
-- `public/components/extractors/database/sqldb/sqldb-1.png`: replaced by a ringed still (`sqldb-set-up-credentials.png`); old shot: 2019 UI, avatar
+- `public/components/extractors/database/sqldb/sqldb-1.png`: replaced by a ringed still (`sqldb-set-up-connection.png`); old shot: 2019 UI, avatar
 - `public/components/extractors/erp/k2/open_auth.png`: replaced by a ringed still (`k2-open-authorization.png`); old shot: 2023-25 top nav, a person's name in Versions
 - `public/components/extractors/marketing-sales/babelforce/babelforce-1.png`: replaced by a ringed still (`babelforce-template.png`); old shot: 2019 UI, name, avatar
 - `public/components/extractors/marketing-sales/bigcommerce/global_config_collapsed.png`: replaced by a ringed still (`*-open-settings.png`); old shot: 2023-25 top nav, a person's name
@@ -215,5 +215,5 @@ Project 264 cannot show these screens, so each page carries a `VERIFY(Nikita)` c
 - `public/components/extractors/marketing-sales/google-ads/google-ads-1.png`: replaced by a ringed still (`google-ads-authorize.png`); old shot: 2023 UI; e-mail and names
 - `public/components/extractors/marketing-sales/google-analytics/google-analytics-1.png`: replaced by a ringed still (`google-analytics-authorize.png`); old shot: 2019 UI, e-mail, avatar
 - `public/components/extractors/marketing-sales/mailchimp/mailchimp-1.png`: replaced by a ringed still (`mailchimp-template.png`); old shot: 2019 UI, name, avatar
-- `public/components/extractors/marketing-sales/pipedrive/pipedrive-1.png`: replaced by a ringed still (`pipedrive-api-token.png`); old shot: 2019 UI, name
-- `public/components/extractors/marketing-sales/sklik/sklik-1.png`: replaced by a ringed still (`sklik-api-token.png`); old shot: 2019 UI, name
+- `public/components/extractors/marketing-sales/pipedrive/pipedrive-1.png`: replaced by a ringed still (`pipedrive-api-access.png`); old shot: 2019 UI, name
+- `public/components/extractors/marketing-sales/sklik/sklik-1.png`: replaced by a ringed still (`sklik-api-access.png`); old shot: 2019 UI, name
