@@ -3,7 +3,7 @@
     760,
     720
   ],
-  "top": 52,
+  "top": 0,
   "hideAvatars": true,
   "mask": [
     {
@@ -13,6 +13,10 @@
     {
       "pattern": "\\d+ (minutes|hours) ago",
       "with": "2 hours ago"
+    },
+    {
+      "pattern": "\\[Keboola\\] .*",
+      "with": "My Organization"
     }
   ],
   "redact": [
@@ -37,7 +41,7 @@
       "shot": "s",
       "ring": {
         "role": "menuitem",
-        "name": "Account Settings"
+        "name": "Account settings"
       }
     }
   ]
