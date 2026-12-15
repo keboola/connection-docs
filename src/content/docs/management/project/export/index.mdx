@@ -46,7 +46,7 @@ to create all required resources.
 
 - **Create an S3 Bucket** following the [Amazon documentation](https://docs.aws.amazon.com/AmazonS3/latest/gsg/CreatingABucket.html).
 Name it *keboola-data-takeout*, for example, and choose a region compatible with your Amazon subscription.
-If unsure, choose *US Standard (N. Virginia)*.
+If unsure, choose *US East (N. Virginia)*.
 
 - **Create an IAM User** (Identity and Access Management) following the [Amazon documentation](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_users_create.html#id_users_create_console).
 Creating the user does not issue keys. To get an *Access Key ID* and *Secret Access Key*, open the user, go to the **Security credentials** tab and click **Create access key**.
@@ -169,8 +169,10 @@ data-takeout/
 └── sys/
 ```
 
-If you tick the `Export project structure only` checkbox when exporting, no actual data will be exported.
-Only configurations and `sys` tables as configurations of legacy components will be exported.
+If you select **Export project structure only** when exporting, no table data is exported:
+only bucket and table metadata and component configurations, as the form says.
+
+{/* The form text (export-request-takeout.png) reads "Only bucket and table metadata and component configurations will be exported." The earlier text here said that only configurations and `sys` tables (configurations of legacy components) are exported. VERIFY(Nikita): whether a structure-only export still writes `sys` tables; check keboola/app-project-backup. */}
 
 ## Security Considerations
 1. The **Data Takeout** tool will overwrite existing files in your S3 bucket (no files will be deleted though).

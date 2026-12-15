@@ -38,7 +38,9 @@ In your account settings, you can do the following:
 
 {/* VERIFY(Nikita): which browsers can register a security key. keboola/cli docs/auth.md says the second factor is WebAuthn/passkey, not the legacy U2F API, so the browser table in the U2F section may be out of date. Settle it in keboola/ui (navigator.credentials.create or u2f.register) or by trying a key in Safari and Edge. */}
 
-{/* VERIFY(Nikita): whether creating or revoking personal access tokens, changing MFA and revoking sessions need a recent sign-in. keboola/cli docs/auth.md describes a 3-hour sudo window for these. If the UI just asks you to sign in again, no item is needed; check with a session older than 3 hours. */}
+The **Account & Security**, **Access Tokens** and **User Sessions** pages ask you to verify your identity before a change.
+
+{/* The stills account-change-password.png, account-tokens.png and account-sessions.png all show "Changes here ask you to verify your identity first." VERIFY(Nikita): what the verification asks for (password, second factor or a new sign-in) and when. keboola/cli docs/auth.md describes a 3-hour sudo window for creating or revoking personal access tokens, changing MFA and revoking sessions; check with a session older than 3 hours and, if a step is needed, add it to the Prereqs above. */}
 
 ## Changing Password
 To change your password, go to **Account & Security** and fill in **Current password**, **New password** and
@@ -141,11 +143,14 @@ creating organizations and projects monitoring. This means that the Management A
 not available from the UI yet. Unless you need the features or have other reasons to work with
 the Management API, there is no need to create a management token.
 
+The **Access Tokens** page has two sections, each with its own button: **Personal access tokens** (**New token**)
+and **Manage API tokens** (**New Manage token**).
+
 To create a management token, click **New Manage token** in the **Manage API tokens** section:
 
 ![Access Tokens with New Manage token ringed in the Manage API tokens section](/management/account/account-tokens.png)
 
-{/* Checked 2026-12-09 in the screenshot project: Access Tokens has two sections, Personal access tokens (New token; columns Name, Access, Created, Last used, Expires) and Manage API tokens (New Manage token; columns Description, Scopes, Created, Last used, Expires); the page intro reads "Personal access tokens and Manage API tokens for the Keboola API." The New Manage token form was not opened. VERIFY(Nikita): the form labels (Create Token is the 2019 label) and which section makes tokens the X-KBC-ManageApiToken header accepts. */}
+{/* Checked 2026-12-09 in the screenshot project: Access Tokens has two sections, Personal access tokens (New token; columns Name, Access, Created, Last used, Expires) and Manage API tokens (New Manage token; columns Description, Scopes, Created, Last used, Expires); the page intro reads "Personal access tokens and Manage API tokens for the Keboola API." The New Manage token form was not opened. VERIFY(Nikita): which of the two sections makes the tokens the Management API (the X-KBC-ManageApiToken header) accepts, and the labels in the New Manage token form: "description" and Create Token below come from 2019, and the still does not show the form. */}
 
 Fill in a description for the token and click the **Create Token** button.
 The token will be shown to you.

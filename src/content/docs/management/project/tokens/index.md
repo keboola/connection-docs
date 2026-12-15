@@ -36,7 +36,7 @@ under **Developer settings**.
 Tokens that belong to project administrators are called **master tokens**. Their description is 
 the email of the user they belong to. Master tokens cannot be modified, shared or deleted. 
 The only way to delete a master token is by [removing the user](/management/project/users/#removing-user) 
-from the project on the **Project Settings > Users** page. 
+from the project on the **Project settings** → **Users** page. 
 
 A single user has only a single master token. In addition, master tokens are the only ones which can be 
 used to create other tokens. A master token has always access to all components, so having it allows you 
@@ -124,11 +124,10 @@ Every token can be **refreshed**: a new token value (token string) is generated,
 immediately invalid. That means you have to update all places where the token was used.
 
 To refresh a token, click its **Refresh token** icon in the token list.
-In the list, the **Refresh token** icon appears on the rows of master tokens. Internal tokens, such as the ones Scheduler creates, show only a **Send via email** icon, and their detail page says they can't be modified in the UI:
 
 ![The API tokens list with the Refresh token icon on the master token row ringed](/management/project/tokens/tokens-refresh.png)
 
-<!-- Checked 2026-12-09 in the production branch of the screenshot project: every master token row (yours and other users') has a Refresh token icon; the internal Scheduler token rows have only Send via email, and an internal token's detail has only Send via email plus the note "Internal token: Note that internal tokens cannot be modified by users in the UI". VERIFY(Nikita): where a regular (non-internal) limited token is refreshed; the screenshot project has none, so whether "Every token can be refreshed" holds in the UI is still open. -->
+<!-- Checked 2026-12-09 in the production branch of the screenshot project: every master token row (yours and other users') has a Refresh token icon; internal tokens, such as the ones Scheduler creates, have only a Send via email icon in the list, and an internal token's detail has only Send via email plus the note "Internal token: Note that internal tokens cannot be modified by users in the UI". VERIFY(Nikita): where a regular (non-internal) limited token is refreshed; the screenshot project has none, so whether "Every token can be refreshed" holds in the UI is still open, and internal tokens look like an exception. -->
 
 A confirmation dialog is displayed. When you click **Refresh**, the old token will become invalid.
 A new token is generated. Copy the new value now; it is shown only once.

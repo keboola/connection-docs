@@ -29,9 +29,7 @@ and read the **Organization** row:
 ![Project settings, Project page, with the Organization row ringed](/management/organization/organization-project.png)
 
 To see all organizations you are a member of, go to [**Account Settings**](/management/account/).
-{/* VERIFY(Nikita): on 2026-12-09, with an account that is not an organization admin, the user menu had Account Settings but no My Account & Organizations item, and Account Settings showed no Organizations section. Confirm where an organization admin finds the list (see the marker under Who Should Be an Organization Admin). */}
-
-{/* VERIFY(Nikita): picture missing for the organization page itself (members, projects, settings). The 2019 screenshot showed names and e-mails and an old UI; the account used for screenshots on 2026-11-30 is not an organization admin, so the page could not be shot. */}
+{/* Checked 2026-12-09 in the screenshot project, with an account that is not an organization admin: the user menu has Account Settings and Organization Usage and no My Account & Organizations item; Account Settings has Account & Security, Invitations, Access Tokens and User Sessions and no Organizations section. VERIFY(Nikita): where an organization admin sees the organizations list and the organization page today. A picture of the organization page itself (members, projects, settings) is also missing: the 2019 screenshot showed names and e-mails and an old UI, and the account used for screenshots on 2026-11-30 is not an organization admin, so the page could not be shot. */}
 
 ## Organization Admins
 An **organization admin** (also referred to as an organization member) is a user who has been explicitly added to an organization's membership list. This role is distinct from project-level roles and provides elevated permissions across all projects within the organization.
@@ -62,10 +60,8 @@ We recommend keeping the number of organization admins small (typically 2-4 peop
 
 For regular project work, users should be added directly to the relevant projects with appropriate [project roles](/management/project/users/#user-roles) rather than being made organization admins.
 
-{/* Checked 2026-12-09 in the screenshot project, with an account that is not an organization admin: the user menu has Account Settings and Organization Usage and no My Account & Organizations item; Account Settings has Account & Security, Invitations, Access Tokens and User Sessions and no Organizations section. VERIFY(Nikita): where an organization admin sees the organizations list and the organization page today. */}
-
 <Prereqs id="before-you-start" needs={[]}>
-  <li><strong>Organization admin (member) status</strong> in the organization, to manage its members, projects and settings. See <a href="#organization-admins">Organization admins</a>.</li>
+  <li><strong>Organization admin (member) status</strong> in the organization, to manage its members, projects and settings. If <strong>Account Settings</strong> has no <strong>Organizations</strong> section, you are not a member of any. See <a href="#organization-admins">Organization admins</a>.</li>
   <li><strong>To connect GitHub</strong>, you also need to be an owner of the GitHub organization (on github.com or a GitHub Enterprise host).</li>
 </Prereqs>
 
@@ -115,7 +111,9 @@ for all projects in the organization. When MFA is required for an entire organiz
 can still log in to Keboola, but they cannot access any projects in the organization. The list of users
 without MFA is shown when enabling the MFA requirement for the entire organization.
 
-{/* VERIFY(Nikita): picture missing, and the steps are not written out. Add the control that turns on the MFA requirement (the 2019 shot: Require MFA) with a ring; it needs an organization admin login. */}
+On the organization's **Settings** page, the **Multi-Factor Authentication** section lists the users without MFA. Click **Require MFA**.
+
+{/* Step transcribed from the 2019 screenshot (organization-7.png, removed because it showed a person's name and e-mail): Settings page of the organization, section Multi-Factor Authentication, the note "With required MFA, all users with disabled MFA will lose access to the project until they set it up.", the list "List of all users having MFA disabled:" and a red Require MFA button. VERIFY(Nikita): check the labels Settings, Multi-Factor Authentication and Require MFA on today's organization page, and add a ringed still; it needs an organization admin login. */}
 
 The organization page will show that MFA is required.
 

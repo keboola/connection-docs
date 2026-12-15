@@ -13,8 +13,10 @@ to create a ticket to reach your maintainer. **My Support Requests** in the same
 
 ![The Support & Help menu open, with Support & Feedback ringed](/management/support/support-feedback.png)
 
-Secondly, if you happen to trigger a server error while working with Keboola, there will be
-a button to contact our support in the error alert message.
+Secondly, if you happen to trigger a server error while working with Keboola, click **Contact Support**
+in the error alert message.
+
+<!-- The label comes from the 2019 screenshot support-error.png (removed because it showed a person's name and photo): a job detail with an error alert and a CONTACT SUPPORT button under the message. VERIFY(Nikita): check the button label in today's error alert. -->
 
 ## Keboola Support Users
 In order to solve an issue or gain context regarding an application error, a technical support member

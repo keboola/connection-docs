@@ -121,7 +121,7 @@ AWS key in the frame.
 - `project/users/invitation-1.png`, `invitation-2.png`, `invitation-3.png`: 2020 home, account invitations and Unauthorized pages; names and photos
 - `project/users/login-1.png`: 2020 login page; needs a signed-out browser to reshoot (VERIFY on the page)
 - `support/help-support-new-widget.png`: the floating help button is gone; replaced by `support-feedback.png`
-- `support/support-error.png`: 2019 error alert with a name and photo; the text names the button
+- `support/support-error.png`: 2019 error alert with a name and photo; its button label, **Contact Support**, is now in the text (VERIFY on the page)
 - `support/users.png`: 2019 users list with names; the text names the octopus badge
 - `support/organization-allow-auto-join-on.png`: duplicate of `organization-4.png`; names
 - `support/access-request-mail.png`: an e-mail, not UI; a name and e-mail
