@@ -188,7 +188,7 @@ Symptoms after adding a range condition (`gt`, `gte`, `lt`, `lte`):
 
 In schema versions 1.0.0, 1.1.0 and 1.2.0, range operators have no `type` and compare the column as it is stored. On an untyped table, where every column is stored as text (the Keboola default), that is a text comparison: `"10" >= "2"` is false, and dates not in `YYYY-MM-DD` compare wrong. Existing policies are not migrated to 1.3.0 and keep this behavior. Changing an existing policy keeps its version.
 
-To move a policy to 1.3.0, create a new policy with a `type` next to the old one, and delete the old one only after that. Several policies on one table combine with AND, so while both exist readers never see more rows than before; the steps are in [Move a policy to schema version 1.3.0](/storage/row-level-security/set-up/#move-a-policy-to-schema-version-130).
+To move a policy to 1.3.0, create a new policy with a `type` next to the old one, and delete the old one only after that. Several policies on one table combine with AND, so while both exist readers never see more rows than before, and an App or a bound workspace applies the new policy only once it lists it; the steps are in [Move a policy to schema version 1.3.0](/storage/row-level-security/set-up/#move-a-policy-to-schema-version-130).
 
 ### Values that come from the reader
 
