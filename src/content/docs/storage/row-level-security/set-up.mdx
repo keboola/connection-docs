@@ -4,7 +4,7 @@ lastUpdated: 2026-11-27
 slug: 'storage/row-level-security/set-up'
 sidebar:
   label: Set Up
-description: 'Turn on row-level and column-level security: turn on the feature, use a governed workspace, write policies in the UI, with the CLI, an AI assistant or the API, and govern a Data App.'
+description: 'Turn on row-level and column-level security: turn on the feature, use a governed workspace, write policies in the UI, with Kai, the CLI, an AI assistant or the API, and govern a Data App.'
 ---
 
 import Prereqs from '../../../../components/Prereqs.astro';
@@ -129,7 +129,7 @@ Ask the assistant to run the dry run and show it to you before it writes. Comman
 
 > Let `jana.novak@example.com` see all rows of the table `in.c-crm.orders`.
 
-Kai looks the address up among the members of the project, of any role, and writes the rule for that member's subject `keboola|<administrator ID>`. Give the whole address; case does not matter. Kai does not look up a partial address, a wildcard or a name, and asks for the whole address instead. An address that is not a member of the project, or that two members share, is reported, and Kai writes no rule for it.
+Kai looks the address up among the members of the project, of any role, and writes the rule for that member's subject `keboola|<administrator ID>`. Give the whole address; case does not matter. Kai does not look up a partial address, a wildcard or a name. An address that is not a member of the project, or that two members share, is reported, and Kai writes no rule for it.
 
 The lookup works only in the Keboola UI. Elsewhere, such as Kai in a Data App, the MCP Server or an AI assistant with kbagent, give the numeric administrator ID instead (see [Who a rule selects](/storage/row-level-security/policy-reference/#who-a-rule-selects)). Kai asks for the ID when it cannot look the address up, and never guesses one.
 
