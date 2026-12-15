@@ -18,6 +18,10 @@
  * the header (SocialIcons.astro → /cli/for-agents/). Styles live in
  * src/styles/custom.css (.pa-*).
  */
+// Absolute, so the link also works where JS doesn't run: production serves a
+// page without its trailing slash too, and there a relative "index.md" would
+// open the parent page's twin.
+const twinHref = `${Astro.url.pathname.replace(/index\.html$/, '').replace(/\/?$/, '/')}index.md`;
 ---
 <div class="pa-bar" role="group" aria-label="Page actions" data-pagefind-ignore>
   <button type="button" class="pa-btn pa-item" data-pa="ask" data-kai-entry title="Ask Kai a question about this page">
@@ -47,7 +51,7 @@
       <a data-pa-open="claude" href="https://claude.ai/new" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3h7v7"></path><path d="M10 14 21 3"></path><path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"></path></svg><span>Open in Claude</span></a>
     </span>
   </span>
-  <a class="pa-btn pa-item" data-pa="view" href="index.md" target="_blank" rel="noopener" title="Open this page as plain Markdown">
+  <a class="pa-btn pa-item" data-pa="view" href={twinHref} target="_blank" rel="noopener" title="Open this page as plain Markdown">
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <rect x="2" y="5" width="20" height="14" rx="2.5"></rect>
       <path d="M6 15V9l2.5 3L11 9v6"></path>
@@ -206,8 +210,9 @@
       var bar = document.querySelector('.pa-bar');
       if (!bar) return;
 
-      // View as Markdown: the relative "index.md" works without JS; make it
-      // absolute so a copied link points at the twin too.
+      // View as Markdown: the build already writes the absolute twin path;
+      // set it again from location in case the page was served from a URL
+      // the build didn't know (a client-side navigation, say).
       var view = bar.querySelector('[data-pa="view"]');
       if (view) view.setAttribute('href', twinPath());
 
