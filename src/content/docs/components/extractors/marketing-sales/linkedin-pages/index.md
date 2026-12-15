@@ -1,6 +1,6 @@
 ---
 title: LinkedIn Pages 
-lastUpdated: 2026-11-20
+lastUpdated: 2026-11-30
 slug: 'components/extractors/marketing-sales/linkedin-pages'
 description: 'Look up the LinkedIn Pages connector settings for organization IDs, endpoints for page, follower and share statistics or posts, sync dates and load type.'
 redirect_from:
@@ -18,6 +18,9 @@ This data source connector downloads data from the [LinkedIn Pages API](https://
 
 ### Global Configuration
 To configure this connector, you need to authenticate with a **LinkedIn Profile** using OAuth. More info on this topic can be found in [LinkedIn API Documentation](https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access).
+Click **Authorize Account** on the configuration page to sign in.
+
+![LinkedIn Pages configuration with the Authorize Account button ringed](/components/extractors/marketing-sales/linkedin-pages/linkedin-pages-authorize.png)
 
  - **Organization IDs (organizations)** - [OPT] Comma-separated list of organization IDs you wish to fetch data from, e.g., 123, 234. If left empty, data from all organizations will be fetched.
 
@@ -39,11 +42,6 @@ To configure this connector, you need to authenticate with a **LinkedIn Profile*
  - **Destination (destination)** - [REQ] Options specifying how to save extracted data into Keboola Storage:
     - **Load Type (load_type)** - [REQ] If full load is used, the destination table will be overwritten every run. If incremental load is used, data will be upserted into the destination table.
 
-
-**Configuration example:**
-
-![LinkedIn Pages - Global Configuration](/components/extractors/marketing-sales/linkedin-pages/linkedin-pages-1.png)
-![LinkedIn Pages - Row Configuration](/components/extractors/marketing-sales/linkedin-pages/linkedin-pages-2.png)
 
 ## Post Statistics
 When **Download Post Statistics** is enabled, the **Posts** row also downloads the [share statistics](https://learn.microsoft.com/en-us/linkedin/marketing/community-management/organizations/share-statistics) of each post into the table `post_statistics`. The table contains these columns:

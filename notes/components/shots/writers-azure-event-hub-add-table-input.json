@@ -1,0 +1,37 @@
+{
+  "viewport": [
+    760,
+    720
+  ],
+  "top": 52,
+  "hideAvatars": true,
+  "mask": [
+    {
+      "pattern": "[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[a-z]{2,}",
+      "with": "user@example.com"
+    },
+    {
+      "pattern": "\\d+ (minutes|hours) ago",
+      "with": "2 hours ago"
+    }
+  ],
+  "out": "/tmp/keboola-clips/writers-azure-event-hub-add-table-input",
+  "steps": [
+    {
+      "goto": "https://connection.europe-west3.gcp.keboola.com/admin/projects/264/branch/434234/components/keboola.wr-azure-event-hub/01m8q6afv9adbz1bmg1t94kq85/rows/01m8q7tkcgh5mbe64s1bm4ewj6"
+    },
+    {
+      "wait": 3500
+    },
+    {
+      "shot": "azure-event-hub-add-table-input",
+      "ring": {
+        "role": "button",
+        "name": "Add Table Input"
+      }
+    },
+    {
+      "press": "Escape"
+    }
+  ]
+}

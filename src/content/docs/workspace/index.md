@@ -1,6 +1,6 @@
 ---
 title: Workspaces
-lastUpdated: 2026-11-20
+lastUpdated: 2026-11-30
 description: 'What a Keboola workspace is for, the Python, R, Snowflake and BigQuery types, the workspace lifecycle, read-only access to Storage, and a map of the section.'
 slug: 'workspace'
 redirect_from:
@@ -65,7 +65,7 @@ For these projects, use these alternatives:
 Projects with a dedicated Snowflake backend get two versions of the Snowflake workspace, **Person** and
 **Legacy Service**. They differ in how you sign in; both are described in
 [Connect to a workspace](/workspace/connect/).
-<!-- VERIFY(Nikita): the Connect page carries a marker on the Legacy Service deprecation date. If Legacy Service workspaces are gone, drop them here as well. Evidence 2026-11-20: of the 25 workspaces in project 264, 21 use snowflake-service-keypair, 2 snowflake-person-sso and 2 none; none uses a password (Legacy Service) login. -->
+<!-- VERIFY(Nikita): the Connect page carries a marker on the Legacy Service deprecation date. If Legacy Service workspaces are gone, drop them here as well. Evidence 2026-11-20: of the 25 workspaces in the screenshot project, 21 use snowflake-service-keypair, 2 snowflake-person-sso and 2 none; none uses a password (Legacy Service) login. -->
 
 ### BigQuery
 
@@ -82,14 +82,15 @@ You may not want to share workspace credentials with other people unless it's ac
 
 With **read-only input mappings** disabled, only tables listed in the input mapping are accessible.
 
-![Workspace - Create new workspace with Read Only](/workspace/create-new-ws-with-ro.png)
+In the create dialog, this is the **Grant read-only access to all storage data** option. Some projects show a
+**Read-Only Access** note instead and grant this access by default. See [Create a workspace](/workspace/create/).
 
 So, if we enable this feature when we create a workspace, we can access individual tables in the workspace,
 without needing to define any tables in the input mapping. Alias tables are materialized as database VIEWs and are fully accessible via read-only input mappings — including filtered aliases.
 This also applies to linked buckets. Note that buckets and tables belong to another project, so you must access, for example, the database of another project depending on the backend.
 For example, say your bucket `in.c-customers` is linked from bucket `in.c-crm-extractor` in project 123. You then need to reference the tables in the transformation like this: `"KEBOOLA_123"."in.c-crm-extractor"."my-table"`. When developing transformation code, it's easiest to create a workspace with **read-only input mappings** enabled and look directly in the database to find the correct database and schema names. 
 
-![Example - Empty Input Mapping](/workspace/example-of-empty-im.png)
+With read-only input mapping, a table is visible in the workspace even when the workspace's input mapping is empty.
 
 ![Example - Table in workspace](/workspace/table-in-ws.png)
 
