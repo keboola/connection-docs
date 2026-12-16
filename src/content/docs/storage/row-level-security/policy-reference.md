@@ -116,11 +116,13 @@ In schema version 1.3.0 of `rls-policy`, the range operators `gt`, `gte`, `lt` a
 
 | `type` | Compares as | `value` |
 |---|---|---|
-| `number` | Decimals with up to 38 digits, 9 of them after the decimal point. `2.5` stays 2.5; it is not rounded. | A JSON number, or a string of plain digits with an optional minus sign and decimal point, for example `2` or `"2.5"` |
+| `number` | Decimals with up to 38 digits, 9 of them after the decimal point. `2.5` stays 2.5; it is not rounded to a whole number. | A JSON number, or a string of plain digits with an optional minus sign and decimal point, for example `2` or `"2.5"` |
 | `date` | Dates, or points in time with `ISO8601`. The cell and the `value` are both read with the condition's `format`. | A string in the same format as the cells |
 | `text` | Strings, character by character, so `"10"` is less than `"2"`. Characters compare by their character codes, not alphabetically: digits sort before uppercase letters, and uppercase letters before lowercase ones. So `"abc"` sorts after `"M"`, and `gte "M"` also matches values that start with a lowercase letter. Use it for codes written in one consistent case. | A string, or `{"$identity": "email"}` |
 
 A number string such as `"1e3"`, `"+2"`, `".5"` or `"2,5"` is refused when the policy is saved.
+
+A cell with more than 9 digits after the decimal point is not hidden. It is rounded half away from zero to 9 decimal places before the comparison, on both Snowflake and BigQuery. So `1.9999999996` matches `gte 2`, and `2.0000000004` matches `lte 2`. This matters for FLOAT columns and for division results such as `14.285714285714286`.
 
 `text` is the only type that accepts `{"$identity": "email"}` as the value of a range condition.
 
@@ -141,6 +143,8 @@ On a typed table the `type` works the same way: a NUMBER column compares as a nu
 
 With `ISO8601`, the cells and the value compare as points in time. A text cell may carry the offset as `Z`, `±HH:MM`, `±HHMM` or `±HH`, for example `+02:00`, `+0200` or `+02`. A value or a cell without a time zone offset is read as UTC on both Snowflake and BigQuery, whatever the session time zone. A date-only cell such as `2024-01-05` is midnight UTC.
 
+With `YYYY-MM-DD`, `MM/DD/YYYY` and `DD.MM.YYYY`, a text cell is read only when it has the full shape of the format: a 4-digit year, and month and day with two digits each. Any other cell does not match, and its row is hidden, on both Snowflake and BigQuery. With `MM/DD/YYYY`, `01/05/2024` matches, but `1/5/2024`, common in CSV exports, and `01/05/24` hide their rows.
+
 Write the `value` in the same format as the cells. With `MM/DD/YYYY`, `"01/05/2024"` is 5 January 2024:
 
 ```json
@@ -157,7 +161,7 @@ Write the `value` in the same format as the cells. With `MM/DD/YYYY`, `"01/05/20
 
 #### Values that cannot be read as the type
 
-- With `number` and `date`, a **cell** that cannot be read as the type, such as an empty string `''`, `n/a` or a date in another format, does not match. The row is hidden for that condition, and the query does not fail.
+- With `number` and `date`, a **cell** that cannot be read as the type, such as an empty string `''`, `n/a`, a date in another format or a date without zero padding (`1/5/2024` with `MM/DD/YYYY`), does not match. The row is hidden for that condition, and the query does not fail.
 - With `text`, every cell can be read. An empty string sorts before any other value, so `lt` and `lte` match empty cells. To leave them out, combine the range with `ne ""` using `and`:
 
   ```json
@@ -186,7 +190,7 @@ Symptoms after adding a range condition (`gt`, `gte`, `lt`, `lte`):
 
 In schema versions 1.0.0, 1.1.0 and 1.2.0, range operators have no `type` and compare the column as it is stored. On an untyped table, where every column is stored as text (the Keboola default), that is a text comparison: `"10" >= "2"` is false, and dates not in `YYYY-MM-DD` compare wrong. Existing policies are not migrated to 1.3.0 and keep this behavior. Changing an existing policy keeps its version.
 
-To move a policy to 1.3.0, create a new policy with a `type` next to the old one, and delete the old one only after that. Several policies on one table combine with AND, so while both exist readers never see more rows than before, and an App or a bound workspace applies the new policy only once it lists it; the steps are in [Move a policy to schema version 1.3.0](/storage/row-level-security/set-up/#move-a-policy-to-schema-version-130).
+To move a policy to 1.3.0, create a new policy with a `type` next to the old one, and delete the old one only after that. Several policies on one table combine with AND, so while both are applied, readers never see more rows than before. Once only the new policy applies, they see what it allows, which can include rows the old one hid. An App or a bound workspace applies the new policy only once it lists it; the steps are in [Move a policy to schema version 1.3.0](/storage/row-level-security/set-up/#move-a-policy-to-schema-version-130).
 
 ### Values that come from the reader
 
