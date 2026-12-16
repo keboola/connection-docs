@@ -57,7 +57,7 @@ A minute in, `doctor` has confirmed the connection, you've seen your last five j
 
 ## Why a CLI (and not just the UI)?
 
-The UI is great for one project, one change at a time. kbagent is for the things the UI makes hard: doing the same thing across **many projects at once**, putting your configuration **under version control**, wiring Keboola into **CI/CD**, and letting an **AI agent** do the work while you keep approval of anything destructive. It talks only to your Keboola stacks and stores its connections locally. Signing in opens a browser once; after that every command runs in your terminal, and a Storage API token skips the browser entirely.
+The UI is great for one project, one change at a time. kbagent is for the things the UI makes hard: doing the same thing across **many projects at once**, putting your configuration **under version control**, wiring Keboola into **CI/CD**, and letting an **AI agent** do the work while you keep approval of anything destructive. It talks only to your Keboola stacks and stores its connections locally. Signing in opens a browser once; after that every command runs in your terminal. CI and other unattended runs can still register a legacy Storage API token instead — see [Get started](/cli/getting-started/#step-2--connect-your-project).
 
 ## This section
 
