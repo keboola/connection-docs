@@ -139,9 +139,7 @@ On a typed table the `type` works the same way: a NUMBER column compares as a nu
 | `DD.MM.YYYY` | `05.01.2024` | `"05.01.2024"` |
 | `ISO8601` | `2024-01-05T14:30:00+02:00` | `"2024-07-01T00:00:00Z"` |
 
-With `ISO8601`, the cells and the value compare as timestamps (points in time). A value without a time zone offset is read as UTC. A cell without an offset is read as UTC on BigQuery, and on Snowflake in the session time zone, which is UTC in Keboola workspaces.
-
-<!-- VERIFY(Miroslav): Snowflake reads an ISO8601 cell without offset in the session TIMEZONE; confirm Keboola workspaces run in UTC. -->
+With `ISO8601`, the cells and the value compare as points in time. A value or a cell without a time zone offset is read as UTC on both Snowflake and BigQuery, whatever the session time zone. A date-only cell such as `2024-01-05` is midnight UTC.
 
 Write the `value` in the same format as the cells. With `MM/DD/YYYY`, `"01/05/2024"` is 5 January 2024:
 
