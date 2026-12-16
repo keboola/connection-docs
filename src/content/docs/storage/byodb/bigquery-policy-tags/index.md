@@ -128,14 +128,12 @@ account, so the project needs that role to copy tagged data.
 Without it, the project cannot:
 
 - clone or copy a table with a tagged column, pull it into a development branch, or create a table from it;
+- restore it with [time travel](/storage/tables/backups/#restore-a-table-with-time-travel);
 - preview or export it;
 - load it incrementally, because the merge reads the tagged column. Only a full load succeeds.
 
 Each of these fails with the error `storage.backend.policyTagAccessDenied`. The error names the policy tag, the column
 where BigQuery reports it, and the role to ask for. A job that fails this way is not retried.
-
-A [time travel](/storage/tables/backups/#restore-a-table-with-time-travel) restore of a table with a tagged column needs
-the role too, because it reads the column to fill the new table.
 
 Neither enabling the backend nor turning on the project feature grants this role. They only let Keboola attach tags.
 Which projects may see protected data is your decision: grant the role per project, on the taxonomy, to the principal set
