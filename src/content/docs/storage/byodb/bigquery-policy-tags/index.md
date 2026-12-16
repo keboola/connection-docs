@@ -203,8 +203,8 @@ Before it sets a tag that the column does not carry yet, Keboola checks that:
 - the backend is enabled and the project has the feature;
 - the tag belongs to the backend's taxonomy and exists there;
 - on a taxonomy that enforces fine-grained access, the project can read data that the tag protects. The project's
-  service account must hold the Fine-Grained Reader role on the tag itself or on any of its parent tags. Without this
-  check, setting the tag would lock the project out of its own column.
+  service account must hold the Fine-Grained Reader role on the tag itself, on any of its parent tags, or on the
+  taxonomy. Without this check, setting the tag would lock the project out of its own column.
 
 If a check fails, nothing is changed. Sending the tag that a column already carries changes nothing and records no
 event.
@@ -338,7 +338,7 @@ Policy-tag support keeps protection on the copies Keboola makes within your BigQ
   when it verifies the backend. If you switch enforcement on afterwards, tell Keboola support, so that the backend is
   verified again. Until then, Keboola may accept a tag that the project cannot read.
 - **Keboola does not see BigQuery data masking.** When Keboola checks whether a project can read a tag, it looks for
-  the Fine-Grained Reader role on the tag and its parent tags. It does not read your
+  the Fine-Grained Reader role on the tag, its parent tags and the taxonomy. It does not read your
   [data policies](https://cloud.google.com/bigquery/docs/column-data-masking-intro). BigQuery evaluates roles starting
   at a column's tag and uses the first role it finds going up the tag hierarchy, so a Masked Reader role on a tag takes
   precedence over a Fine-Grained Reader role on its parent (see
