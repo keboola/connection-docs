@@ -134,6 +134,9 @@ Without it, the project cannot:
 Each of these fails with the error `storage.backend.policyTagAccessDenied`. The error names the policy tag, the column
 where BigQuery reports it, and the role to ask for. A job that fails this way is not retried.
 
+A [time travel](/storage/tables/backups/#restore-a-table-with-time-travel) restore of a table with a tagged column needs
+the role too, because it reads the column to fill the new table.
+
 Neither enabling the backend nor turning on the project feature grants this role. They only let Keboola attach tags.
 Which projects may see protected data is your decision: grant the role per project, on the taxonomy, to the principal set
 of the project's data project, named by project number:
@@ -173,9 +176,15 @@ the tag's name, a dash for a column without a tag, or **Unknown** when Keboola c
 The picker lists a tag that the project cannot read, but you cannot choose it. A tag that Keboola could not check
 stays selectable, and the check runs when you confirm.
 
-A column in the **Unknown** state offers only **Assign**. Where Keboola has not read the column yet, the new tag
-replaces a tag that was set in BigQuery; refresh the bucket's table information first to see the current tag. Where
-the column carries several tags or a tag on a nested field, the request is refused (see [Errors](#errors)).
+A column in the **Unknown** state offers only **Assign**, because Keboola does not know the column's current tag:
+
+- If the column carries one tag in BigQuery, **Assign** replaces it. Keboola reads that tag before the change, but it
+  neither refuses the change nor compares the two tags, so you can weaken the column's protection. The
+  `storage.policyTagsChanged` event names the previous tag. To see the current tag before you decide, refresh the
+  bucket's table information first.
+- If the column carries several tags or a tag on a nested field, the request is refused (see [Errors](#errors)).
+
+The Storage API behaves the same way: it replaces the existing tag without a warning in the response.
 
 The controls appear only when the project has the feature turned on, you have write access to the bucket, and the
 table is not an alias, a view or a table in an external bucket. The column itself is shown on every BigQuery table.
