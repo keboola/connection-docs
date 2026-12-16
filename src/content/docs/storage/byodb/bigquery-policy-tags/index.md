@@ -180,8 +180,8 @@ A column in the **Unknown** state offers only **Assign**, because Keboola does n
 
 - If the column carries one tag in BigQuery, **Assign** replaces it. Keboola reads that tag before the change, but it
   neither refuses the change nor compares the two tags, so you can weaken the column's protection. The
-  `storage.policyTagsChanged` event names the previous tag. To see the current tag before you decide, refresh the
-  bucket's table information first.
+  `storage.policyTagsChanged` event names the previous tag. Check the column in BigQuery before you assign, or refresh
+  the bucket's table information so that the table detail shows its current tag.
 - If the column carries several tags or a tag on a nested field, the request is refused (see [Errors](#errors)).
 
 The Storage API behaves the same way: it replaces the existing tag without a warning in the response.
