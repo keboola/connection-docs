@@ -27,7 +27,9 @@ With policy-tag support turned on, Keboola does four things:
   Storage API. See [Assigning policy tags](#assigning-policy-tags).
 
 On a copy, Keboola keeps the tags that the source already carries. It never adds a tag to a copy whose source has none.
-A column gets a new tag only when you set one.
+A column of a Storage table gets a new tag only when you set one. In a workspace, an
+[incremental load](#incremental-loads-into-an-existing-workspace-table) can also add the source's tags to a table that
+already exists.
 
 The feature is available only on your own BigQuery backend ([BYODB](/storage/byodb/)). It is off by default. See
 [Enable BigQuery policy tags](/storage/byodb/bigquery-policy-tags/enable/).
@@ -204,8 +206,13 @@ Before it sets a tag that the column does not carry yet, Keboola checks that:
   service account must hold the Fine-Grained Reader role on the tag itself or on any of its parent tags. Without this
   check, setting the tag would lock the project out of its own column.
 
-If a check fails, nothing is changed. Removing a tag needs only the first check. Sending the tag that a column already
-carries changes nothing and records no event.
+If a check fails, nothing is changed. Sending the tag that a column already carries changes nothing and records no
+event.
+
+Removing a tag needs the first check, but not the two checks of the tag itself. Keboola also refuses a removal when the
+table cannot take tags (`storage.policyTags.assignmentNotAvailable`), when it cannot read the column's current tags
+(`storage.policyTags.currentTagsNotVerified`), and when the column carries several tags or a tag on a nested field
+(`storage.policyTags.unrepresentable`). See [Errors](#errors).
 
 A table created with a tag, or a column added with one, carries the tag before any row exists.
 
@@ -223,13 +230,14 @@ A refused request changes nothing, except where an item below says otherwise.
   project does not have the feature, or the table is an alias, a view or a table in an external bucket. Ask Keboola to
   turn the feature on. For an alias, set the tag on its source table. For a view, set it on the tables the view reads.
   For an external bucket, set it in BigQuery.
-- **Keboola cannot tag the column** (`storage.policyTags.unrepresentable`). When you change a column, it carries
-  several tags or a tag on a nested field. When you change or add a column, it is a `RECORD` column. Change the tags in
-  BigQuery; a `RECORD` column cannot take a tag.
+- **Keboola cannot change the column's tag** (`storage.policyTags.unrepresentable`). The column carries several tags or
+  a tag on a nested field, and you set or remove a tag: change these tags in BigQuery. Or you set a tag on a `RECORD`
+  column, when you add or change it: a `RECORD` column cannot take a tag.
 - **The tag could not be checked** (`storage.policyTags.existenceNotVerified`). Keboola could not check the tag, or
   one of its parent tags, with Google Data Catalog. Try again.
-- **The current tags could not be read** (`storage.policyTags.currentTagsNotVerified`). Keboola could not read the
-  column's current tags from BigQuery. Try again.
+- **The current tags could not be read** (`storage.policyTags.currentTagsNotVerified`). Before it sets
+  or removes a tag on an existing column, Keboola reads the column's current tags from BigQuery. That read failed. Try
+  again.
 - **The tags could not be listed** (`storage.policyTags.catalogUnavailable`). The list of tags could not be loaded
   from Google Data Catalog. Try again.
 - **BigQuery refused the tag** (`storage.policyTags.assignmentFailed`). BigQuery refused the tag while the job ran,
