@@ -61,7 +61,7 @@ A condition is a filter on the rows of the table. It is built from the following
 {"column": "status", "op": "eq", "value": "active"}
 ```
 
-Comparison operators are `eq`, `ne`, `gt`, `gte`, `lt` and `lte`, with a string, number or boolean `value`. The range operators `gt`, `gte`, `lt` and `lte` also take a `type` that says how to compare the values: see [Range conditions and types](#range-conditions-and-types).
+Comparison operators are `eq`, `ne`, `gt`, `gte`, `lt` and `lte`. `eq` and `ne` take a string, number or boolean `value`. In schema version 1.3.0, the range operators `gt`, `gte`, `lt` and `lte` require a `type` (`number`, `date` or `text`), and their `value` must fit it: a number or number string for `number`, a date string for `date`, and a string or `{"$identity": "email"}` for `text`. None of them takes a boolean. See [Range conditions and types](#range-conditions-and-types). Policies in versions 1.0.0 to 1.2.0 have no `type` ([older schema versions](#older-schema-versions)).
 
 ```json
 {"column": "region", "op": "in", "values": ["EU", "US"]}
@@ -181,7 +181,8 @@ A range condition with `"type": "number"` or `"type": "date"` therefore never sh
 :::agent
 Symptoms after adding a range condition (`gt`, `gte`, `lt`, `lte`):
 
-- Rows with empty or malformed cells disappeared, with `"type": "number"` or `"date"`: expected. Point the user to the `or` workaround above.
+- Rows with empty cells disappeared, with `"type": "number"` or `"date"`: expected. Point the user to the `or` workaround above.
+- Rows with malformed cells (`n/a`, a date in another format, an unpadded date such as `1/5/2024` with `MM/DD/YYYY`) disappeared, with `"type": "number"` or `"date"`: expected. The `or` workaround does not bring them back. The fix is to clean the data (zero-pad dates, replace placeholders such as `n/a`) or to pick the `format` that matches the cells.
 - Rows with empty cells appear, with `"type": "text"` and `lt` or `lte`: expected. Point the user to combining the range with `ne ""` above.
 - Every query that reads the table is refused (`RULE_INVALID`), together with the other tables in the query: check that the condition's `value` parses as its `type` and `format`.
 :::
