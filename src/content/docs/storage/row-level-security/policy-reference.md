@@ -155,10 +155,6 @@ Write the `value` in the same format as the cells. With `MM/DD/YYYY`, `"01/05/20
 {"column": "created_at", "op": "lt", "type": "date", "format": "ISO8601", "value": "2024-07-01T00:00:00Z"}
 ```
 
-```json
-{"column": "customer_code", "op": "lt", "type": "text", "value": "M"}
-```
-
 #### Values that cannot be read as the type
 
 - With `number` and `date`, a **cell** that cannot be read as the type, such as an empty string `''`, `n/a`, a date in another format or a date without zero padding (`1/5/2024` with `MM/DD/YYYY`), does not match. The row is hidden for that condition, and the query does not fail.
