@@ -1,6 +1,6 @@
 ---
 title: Primary keys and incremental loading
-lastUpdated: 2026-11-20
+lastUpdated: 2026-11-30
 slug: 'storage/tables/incremental-loading'
 sidebar:
   label: Primary Keys & Incremental Loading
@@ -240,10 +240,8 @@ imported row was completely identical to the existing one). Therefore,
 when using incremental processing, that row will not be loaded in input mapping.
 
 The component (e.g., writer) will receive only the highlighted rows. If there are no added or updated rows since the last successful run,
-an empty table will be passed to the component. The image below shows the setting of automatic incremental processing for
-the [Snowflake writer](/components/writers/database/snowflake/):
-
-![Screenshot - Automatic Incremental Processing](/storage/tables/adaptive-1.png)
+an empty table will be passed to the component. The image below shows the **Load Settings** of a table in the
+[Snowflake writer](/components/writers/database/snowflake/), with **Automatic Incremental Load** selected:
 
 ![Screenshot - Automatic Incremental Processing Detail](/storage/tables/adaptive-2.png)
 
@@ -251,13 +249,9 @@ Automatic incremental processing offers the most efficient way to process data, 
 The date used to identify newly arrived data is stored internally and can be reset via the **Reset** button. This will cause the
 component to process the entire input table on the next run.
 
-You can always verify the load date used in a particular job using the [Job events](/management/jobs/). Search for an event *Exported table X*:
+You can always verify the load date used in a particular job using the [Job events](/management/jobs/). Search for an event *Exported table X*.
 
-![Screenshot - Automatic Incremental Processing Events](/storage/tables/adaptive-events-1.png)
-
-Click the event to show its detail; the `changedSince` parameter shows the date used to select the added and updated data:
-
-![Screenshot - Automatic Incremental Processing Event Detail](/storage/tables/adaptive-events-2.png)
+Click the event to show its detail; the `changedSince` parameter shows the date used to select the added and updated data.
 
 ### Manual incremental processing
 When the [Automatic Incremental Processing](#automatic-incremental-processing) feature is not available, or you
