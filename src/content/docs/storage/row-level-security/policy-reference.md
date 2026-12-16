@@ -124,9 +124,9 @@ A number string such as `"1e3"`, `"+2"`, `".5"` or `"2,5"` is refused when the p
 
 `text` is the only type that accepts `{"$identity": "email"}` as the value of a range condition.
 
-On a typed table the `type` works the same way: a NUMBER column compares as a number, and a DATE column is read as `YYYY-MM-DD`, so leave `format` out. For a TIMESTAMP column, use `"format": "ISO8601"`: read with the default `YYYY-MM-DD`, its values carry a time, do not match, and every row is hidden.
+On a typed table the `type` works the same way: a NUMBER column compares as a number, and a DATE column is read as `YYYY-MM-DD`, so leave `format` out. For a timestamp column, use `"format": "ISO8601"`. It works for TIMESTAMP_NTZ, TIMESTAMP_TZ and TIMESTAMP_LTZ columns on Snowflake, and for TIMESTAMP and DATETIME columns on BigQuery. Without `format`, a timestamp column is read as `YYYY-MM-DD`, its values do not match, and every row is hidden.
 
-<!-- VERIFY(Miroslav): TIMESTAMP column with type date and no format hides every row, and ISO8601 matches it, on Snowflake and BigQuery. -->
+<!-- VERIFY(Miroslav): ISO8601 on typed TIMESTAMP_NTZ/TZ/LTZ (Snowflake) and TIMESTAMP/DATETIME (BigQuery) columns needs the keboola/go-monorepo#725 engine fix; check on a stack after its release. -->
 
 #### Date formats
 
@@ -139,7 +139,7 @@ On a typed table the `type` works the same way: a NUMBER column compares as a nu
 | `DD.MM.YYYY` | `05.01.2024` | `"05.01.2024"` |
 | `ISO8601` | `2024-01-05T14:30:00+02:00` | `"2024-07-01T00:00:00Z"` |
 
-With `ISO8601`, the cells and the value compare as points in time. A value or a cell without a time zone offset is read as UTC on both Snowflake and BigQuery, whatever the session time zone. A date-only cell such as `2024-01-05` is midnight UTC.
+With `ISO8601`, the cells and the value compare as points in time. A text cell may carry the offset as `Z`, `±HH:MM`, `±HHMM` or `±HH`, for example `+02:00`, `+0200` or `+02`. A value or a cell without a time zone offset is read as UTC on both Snowflake and BigQuery, whatever the session time zone. A date-only cell such as `2024-01-05` is midnight UTC.
 
 Write the `value` in the same format as the cells. With `MM/DD/YYYY`, `"01/05/2024"` is 5 January 2024:
 
