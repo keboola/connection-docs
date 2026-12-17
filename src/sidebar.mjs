@@ -241,6 +241,7 @@ export const sidebar = [
                 collapsed: true,
                 items: [
                   { label: "Overview", slug: "components/extractors/database" },
+                  { label: "How CDC works", slug: "components/extractors/database/cdc" },
                   { slug: "components/extractors/database/mysql" },
                   { slug: "components/extractors/database/postgresql" },
                   { slug: "components/extractors/database/oracle" },
