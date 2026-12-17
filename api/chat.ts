@@ -276,7 +276,13 @@ export function fixDocsUrl(url: string, paths: Set<string>): string | null {
   }
   if (u.hostname !== 'help.keboola.com') return url;
   if (u.pathname === '/' || /\.[a-z0-9]+$/i.test(u.pathname)) return url; // root, or a file (llms.txt, .md twin)
-  const fixed = resolveDocsPath(decodeURI(u.pathname), paths);
+  let path = u.pathname;
+  try {
+    path = decodeURI(path);
+  } catch {
+    // A malformed %-escape in a model-written link: check the raw path instead of throwing mid-answer.
+  }
+  const fixed = resolveDocsPath(path, paths);
   if (!fixed) return null;
   // Keep the #anchor only when the page itself was right.
   const hash = fixed === (u.pathname.endsWith('/') ? u.pathname : `${u.pathname}/`) ? u.hash : '';

@@ -277,6 +277,9 @@ test('link guard: a docs link that does not exist becomes its nearest existing p
   // A valid page keeps its anchor; a replaced one drops it.
   assert.equal(fixDocsUrl('https://help.keboola.com/storage/#buckets', paths), 'https://help.keboola.com/storage/#buckets');
   assert.equal(fixDocsUrl('https://help.keboola.com/components/extractors/database/mysql/cdc/#setup', paths), 'https://help.keboola.com/components/extractors/database/mysql/');
+  // A malformed %-escape does not throw; the raw path is resolved like any other.
+  assert.equal(fixDocsUrl('https://help.keboola.com/storage/%E0%A4%A/', paths), 'https://help.keboola.com/storage/');
+  assert.equal(fixAnswerLinks('See [x](/storage/100%/).', paths), 'See [x](/storage/).');
   // Files, other hosts and the root pass through.
   assert.equal(fixDocsUrl('https://help.keboola.com/llms.txt', paths), 'https://help.keboola.com/llms.txt');
   assert.equal(fixDocsUrl('https://components.keboola.com/components/x', paths), 'https://components.keboola.com/components/x');
