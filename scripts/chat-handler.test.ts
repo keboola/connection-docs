@@ -158,7 +158,10 @@ test('per-IP limit: the handler answers 429 with JSON and never calls upstream',
 test('a 5xx is retried with a waking-up event, then the answer streams', async () => {
   const mod = await load(LIVE, 'retry-5xx');
   let calls = 0;
-  globalThis.fetch = (async () => (++calls === 1 ? new Response('', { status: 503 }) : answer('Hi.'))) as any;
+  globalThis.fetch = (async (url: string) => {
+    if (String(url).endsWith('/valid-paths.json')) return new Response('[]'); // the link guard's list
+    return ++calls === 1 ? new Response('', { status: 503 }) : answer('Hi.');
+  }) as any;
   const r = res();
   await mod.default(req('POST', { message: 'Hello' }), r);
   const ev = events(r);
@@ -262,4 +265,45 @@ test('source chips: repo files that are not pages are dropped, the CLI reference
   // Published URLs and other hosts pass through.
   assert.equal(normalizeSourceUrl('https://help.keboola.com/kai/pricing/'), 'https://help.keboola.com/kai/pricing/');
   assert.equal(normalizeSourceUrl('https://components.keboola.com/components/keboola.ex-db-mssql'), 'https://components.keboola.com/components/keboola.ex-db-mssql');
+});
+
+test('link guard: a docs link that does not exist becomes its nearest existing parent', async () => {
+  const { fixAnswerLinks, fixDocsUrl, resolveDocsPath } = await load(LIVE, 'link-guard');
+  const paths = new Set(['/', '/components/', '/components/extractors/', '/components/extractors/database/',
+    '/components/extractors/database/mysql/', '/components/extractors/database/ms-sql/', '/storage/']);
+  assert.equal(resolveDocsPath('/components/extractors/database/mysql/cdc/', paths), '/components/extractors/database/mysql/');
+  assert.equal(resolveDocsPath('/storage', paths), '/storage/');
+  assert.equal(resolveDocsPath('/nope/deeper/', paths), null);
+  // A valid page keeps its anchor; a replaced one drops it.
+  assert.equal(fixDocsUrl('https://help.keboola.com/storage/#buckets', paths), 'https://help.keboola.com/storage/#buckets');
+  assert.equal(fixDocsUrl('https://help.keboola.com/components/extractors/database/mysql/cdc/#setup', paths), 'https://help.keboola.com/components/extractors/database/mysql/');
+  // Files, other hosts and the root pass through.
+  assert.equal(fixDocsUrl('https://help.keboola.com/llms.txt', paths), 'https://help.keboola.com/llms.txt');
+  assert.equal(fixDocsUrl('https://components.keboola.com/components/x', paths), 'https://components.keboola.com/components/x');
+
+  const text = [
+    'See [MySQL CDC](https://help.keboola.com/components/extractors/database/mysql/cdc/).',
+    'Also https://help.keboola.com/components/extractors/database/postgresql/cdc/, and [Storage](/storage/).',
+    'Gone: [old page](/nope/deeper/). API: `POST /v2/storage/branch/{id}/buckets`.',
+  ].join('\n');
+  assert.equal(fixAnswerLinks(text, paths), [
+    'See [MySQL CDC](https://help.keboola.com/components/extractors/database/mysql/).',
+    'Also https://help.keboola.com/components/extractors/database/, and [Storage](/storage/).',
+    'Gone: old page. API: `POST /v2/storage/branch/{id}/buckets`.',
+  ].join('\n'));
+});
+
+test('link guard: the answer text and chips are fixed before they are sent', async () => {
+  const mod = await load(LIVE, 'link-guard-e2e');
+  globalThis.fetch = (async (url: string) => {
+    if (String(url).endsWith('/valid-paths.json')) {
+      return Response.json(['/', '/kai/', '/storage/', ...Array.from({ length: 60 }, (_, i) => `/p${i}/`)]);
+    }
+    return Response.json({ text: 'Read [Kai](https://help.keboola.com/kai/setup/).', sourceUrls: ['https://help.keboola.com/storage/x/', 'https://help.keboola.com/zzz/'] });
+  }) as any;
+  const r = res();
+  await mod.default(req('POST', { message: 'Kai?' }, { 'x-forwarded-for': '203.0.113.99' }), r);
+  const ev = events(r);
+  assert.deepEqual(ev.find((e) => e.type === 'text-delta'), { type: 'text-delta', text: 'Read [Kai](https://help.keboola.com/kai/).' });
+  assert.deepEqual(ev.find((e) => e.type === 'sources').items.map((i: any) => i.url), ['https://help.keboola.com/storage/']);
 });
