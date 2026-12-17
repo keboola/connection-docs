@@ -392,6 +392,7 @@ where you can verify that the variables were replaced.
 
 <details>
   <summary>Click to expand the configuration.</summary>
+
 ```json
 {
     "storage": {
@@ -448,6 +449,7 @@ where you can verify that the variables were replaced.
     "authorization": {}
 }
 ```
+
 </details>
 
 #### Run 2: run with stored values

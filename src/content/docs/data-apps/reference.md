@@ -1,6 +1,6 @@
 ---
 title: Apps reference
-lastUpdated: 2026-11-19
+lastUpdated: 2026-12-09
 slug: 'data-apps/reference'
 description: Per-app settings, environment variables, data access, backend versions, and limits for Keboola apps.
 redirect_from:
@@ -26,6 +26,7 @@ Each app has its own configuration.
 | Auto-sleep | The inactivity timeout before the app suspends. See [Sleep and resume](#sleep-and-resume). |
 | URL | The address where the app is served. You can add your own domain; see [Custom domains](/data-apps/custom-domains/). |
 | Versioning | Draft vs production versions of the app, on the **Versions** tab. |
+| Kai in the app | Gives the app its own read-only Kai token at the next deploy, for a Kai chat in the app. See [Add a Kai chat to your app](/data-apps/kai-chat/). |
 
 ## Environment variables
 
@@ -41,6 +42,8 @@ Sensitive values — API keys, tokens, passwords — should be stored as **secre
 | `BRANCH_ID` | Storage API branch ID of the project. |
 | `KBC_APP_PUBLIC_URL` | The app's primary URL. It is the Keboola address until you make a [custom domain](/data-apps/custom-domains/#make-a-domain-the-primary-url) primary. It changes, with one restart, when you make a custom domain primary or reset it. |
 | `QUERY_SERVICE_URL` | URL of the Query Service API (stack-specific). Set with Storage Access. |
+| `KAI_ENABLED` | Set when **Kai in the app** is on. See [Add a Kai chat to your app](/data-apps/kai-chat/). |
+| `KAI_STORAGE_API_TOKEN` | The app's own Kai token, valid for 90 days and renewed at each deploy. Set with **Kai in the app**. Keep it server-side. |
 
 ### Secrets
 
@@ -69,7 +72,7 @@ When deploying an app, you select a **backend version** — the runtime image �
 - **Backend version** (`1.6.1`): the release of the base image that runs your app.
 - **Python / Node / Bun versions**: the interpreters available to your code.
 
-Python/JS apps bring their own dependencies from the repository — `requirements.txt` for Python, `package.json` for Node — installed on deploy. There is no pre-installed package list to depend on.
+Python/JS apps bring their own dependencies from the repository, installed on deploy by the repo's own `keboola-config/setup.sh`: `pyproject.toml` for Python with [uv](https://docs.astral.sh/uv/), `package.json` for Node. There is no pre-installed package list to depend on. [App structure](/data-apps/build-locally/#app-structure) links the skill's templates and its reference for `keboola-config/`, and [The app doesn't start](/data-apps/troubleshooting/#the-app-doesnt-start) covers a failing install step.
 
 Building a **Streamlit** app? Its backend versions, supported Python variants, and the pre-installed package list live in the [Streamlit section](/data-apps/streamlit/#backend-versions).
 
@@ -216,13 +219,11 @@ The Suspend/Resume feature saves resources by putting your app to sleep after a 
 - **Automatic resumption** — the next request wakes the app, except after a failed start (see below). The first request after waking may take slightly longer.
 - **Cost efficiency** — you're billed only for the time the app was active or waiting to suspend.
 
-If you open the URL of a sleeping app, it triggers wakeup and shows a **waking up** page.
+If you open the URL of a sleeping app, the visit wakes it and shows a page headed **Starting** and the app's name (or **Starting your application**).
 
-![Waking up](/data-apps/proxy-wakeup.png)
+If waking fails, an error page appears instead, with an exception ID. If it has a **Technical details** section, open it to see the reason.
 
-If something goes wrong, a **wakeup error** page appears; click **Show More** for details.
-
-![Wakeup error](/data-apps/proxy-error-wakeing-up.png)
+<!-- Checked 2026-12-15: the same template folder's spinner.gohtml heads the starting page "Starting" and the app's name, or "Starting your application" when the name is missing. Checked 2026-12-09: keboola/keboola-as-code main, internal/pkg/service/appsproxy/proxy/pagewriter/template/error.gohtml (redesigned in August 2026) has a "Technical details" disclosure and no Show More link. VERIFY(Nikita): confirm the redesigned page is what a failed wakeup shows on the stacks, then shoot it with a ring on Technical details. -->
 
 If a deploy or start of a stopped or sleeping app fails, Keboola stops trying, and visits no longer wake the app. Its URL shows a page headed **This app is not running** instead, which tells visitors to contact the app's maintainer. The app's page in Keboola warns that it "was disabled because it failed to start automatically multiple times", though one failed start is enough. It stays off until someone fixes the cause and starts it by hand with **Start**, which turns waking on visits back on (`kbagent data-app deploy` starts it from a terminal); [Troubleshooting](/data-apps/troubleshooting/#sleeping-and-waking) explains how to find the cause. A failed **Redeploy** of a running app doesn't disable it: the previous version keeps running.
 
@@ -234,7 +235,13 @@ When you **Deploy**, a wizard prompts for the backend version, the backend size 
 
 If the app deployment job fails, you can see the logs from its container in the event log of the deployment job. For example, there may be a conflict with the specified packages:
 
-![Job error log](/data-apps/job-error-log.png)
+```text
+Failed to build fbprophet
+ERROR: Could not build wheels for fbprophet, which is required to install pyproject.toml-based projects
+./run.sh: line 39: streamlit: command not found
+```
+
+<!-- VERIFY(Nikita): no picture of where the deployment job's event log is. The old screenshot was a 2023 job page from another stack. The screenshot project's development branch has no Data Apps page, and causing a failed deployment is not allowed. Shoot a ringed still of a failed deploy job's events in a project that has one. -->
 
 ## Limits
 

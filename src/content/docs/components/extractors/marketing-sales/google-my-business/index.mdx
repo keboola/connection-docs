@@ -1,0 +1,65 @@
+---
+title: Google My Business
+lastUpdated: 2026-11-27
+slug: 'components/extractors/marketing-sales/google-my-business'
+description: 'Collect daily metrics, reviews, media and questions for your businesses on a Google Business profile, choosing endpoints, a date range and the load type.'
+redirect_from:
+    - /extractors/marketing-sales/google-my-business/
+---
+
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+import Prereqs from '../../../../../../components/Prereqs.astro';
+
+
+
+{/* How-to-type page. Source: keboola/connection-docs history; classified 2026-10-13. */}
+
+<Prereqs id="before-you-start" needs={[]} tabs={3}>
+  <li><strong>A Google account that is an Owner or Manager</strong> of each <a href="https://www.google.com/business/">Google Business Profile</a> you want to read. To see which ones it can access, visit <a href="https://business.google.com/locations">business.google.com/locations</a>.</li>
+  <span slot="cli"><a href="/cli/getting-started/">kbagent</a>, connected to your project. The checks only read.</span>
+</Prereqs>
+
+{/* Checked 2026-11-30: Google Business Profile roles (support.google.com/business/answer/3403100), a Manager has the Owner's access except user management and deleting the profile. */}
+
+## Configuration
+[Create a new configuration](/components/configurations/#create-a-configuration) of the **Google My Business** connector.
+Then click **Authorize Account** to [authorize the configuration](/components/authorization/). 
+
+Next, specify the endpoints from which you want to fetch data.
+
+For daily metrics, you also have an option to specify a date range for fetching data. 
+
+Lastly, in the Destination options, you can select a full load or an incremental load.
+The destination table is overwritten for every run of a full load. In contrast, data are upserted into the destination table for an incremental load. 
+
+Save the configuration and click **Run Component**.
+
+**Check:**
+
+<Tabs syncKey="howto">
+<TabItem label="Prompt">
+
+```text title="Prompt" wrap
+Did the latest job of my Google My Business configuration succeed, and did it load the accounts and locations tables, and which others? Give their row counts.
+```
+
+Kai only reads here, so it asks for no approval, and its answer links to what it found in your project.
+
+</TabItem>
+<TabItem label="UI">
+
+The job ends with status **Success** and Storage has the `accounts` and `locations` tables, plus a table for each endpoint you
+selected.
+
+</TabItem>
+<TabItem label="CLI / API">
+
+```bash
+kbagent job list --component-id kds-team.ex-google-my-business --config-id 123456789 --limit 1
+kbagent storage tables --bucket-id in.c-kds-team-ex-google-my-business-123456789
+```
+
+Replace `123456789` with your configuration ID: `status` shows whether the job succeeded, and `id` and `rows_count` list the tables it loaded.
+
+</TabItem>
+</Tabs>

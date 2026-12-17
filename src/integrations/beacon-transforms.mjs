@@ -29,7 +29,7 @@
  * Per-page opt-out via `beacon: false` in frontmatter.
  */
 
-import { visit } from 'unist-util-visit';
+import { visit, SKIP } from 'unist-util-visit';
 
 const ADVANTAGE_MAX_ITEM_LEN = 90;
 const ADVANTAGE_MIN_ITEMS = 3;
@@ -574,6 +574,7 @@ function transformGlossaryList(tree) {
         },
       ];
     }
+    return SKIP;
   });
 }
 

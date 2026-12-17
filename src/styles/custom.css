@@ -627,75 +627,105 @@ nav.sidebar {
   border-color: rgba(0,0,0,0.15);
 }
 
-/* CopyMarkdown button placement */
-.page-title-row > :last-child button {
-  font-size: 12.5px;
-  color: var(--fg-2);
-  background: var(--bg-1);
-  border: 1px solid var(--border-1);
-  border-radius: 6px;
-  padding: 6px 12px;
-  font-weight: 500;
+/* ───────── Page actions (PageActions.astro) ─────────
+   A row of text actions under the title and lede, with thin dividers:
+   Ask about this page · Copy for LLM ▾ · View as Markdown. */
+.pa-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 28px;
+  /* 4px of side padding (cancelled by the margin) leaves room for the focus
+     outline, while overflow-x: clip hides the divider of whichever action
+     starts a row, including a wrapped second row. */
+  margin: -6px -4px 4px;
+  padding: 0 4px 14px;
+  overflow-x: clip;
+  border-bottom: 1px solid var(--border-1);
 }
-.page-title-row > :last-child button:hover {
-  border-color: var(--border-2);
-}
-
-/* Page actions split-button: [Copy as Markdown][▾] + dropdown menu */
-.copy-md-group {
+.pa-btn {
   position: relative;
   display: inline-flex;
-  align-items: stretch;
-}
-/* Specificity note: these must beat `.page-title-row > :last-child button`
-   above (0-2-1), hence the class-based 0-3-0 selectors. */
-.page-title-row .copy-md-group .copy-md-btn {
-  border-top-right-radius: 0;
-  border-bottom-right-radius: 0;
-}
-.page-title-row .copy-md-group .copy-md-toggle {
-  display: inline-flex;
   align-items: center;
-  border-top-left-radius: 0;
-  border-bottom-left-radius: 0;
-  border-left: 0;
-  padding: 6px 7px;
+  gap: 6px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 18px;
+  color: var(--fg-3);
+  text-decoration: none;
+  white-space: nowrap;
   cursor: pointer;
+  transition: color 0.15s;
 }
-.copy-md-group .copy-md-toggle[aria-expanded='true'] {
-  color: var(--fg-1);
-  background: var(--bg-2);
+.pa-btn svg { flex-shrink: 0; opacity: 0.85; }
+.pa-btn:hover,
+.pa-btn:focus-visible { color: var(--fg-1); }
+.pa-btn:hover svg { opacity: 1; }
+.pa-btn:focus-visible { outline: 2px solid var(--kbc-blue-500); outline-offset: 3px; border-radius: 3px; }
+.pa-btn[hidden] { display: none; }
+/* Divider before every visible action that follows another visible one,
+   so hiding Ask (Kai off) doesn't leave a stray line at the start. */
+.pa-item { position: relative; }
+.pa-bar > .pa-item:not([hidden]) ~ .pa-item:not([hidden])::before {
+  content: '';
+  position: absolute;
+  left: -14px;
+  top: 2px;
+  bottom: 2px;
+  border-left: 1px solid var(--border-2);
 }
-.copy-md-menu {
+.pa-btn .pa-icon-done { display: none; }
+.pa-btn.pa-done { color: #16a34a; }
+.pa-btn.pa-done .pa-icon-idle { display: none; }
+.pa-btn.pa-done .pa-icon-done { display: inline; }
+.pa-btn.pa-failed { color: #dc2626; }
+.pa-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Copy for LLM ▾: the chevron opens Open in ChatGPT / Claude. */
+.pa-split { display: inline-flex; align-items: center; gap: 4px; }
+.pa-more-toggle { padding: 2px 3px; border-radius: 4px; }
+.pa-more-toggle[aria-expanded='true'] { color: var(--fg-1); background: var(--bg-2); }
+.pa-menu {
   position: absolute;
   top: calc(100% + 6px);
-  right: 0;
+  left: 0;
   z-index: 20;
-  min-width: 190px;
+  display: flex;
+  flex-direction: column;
+  min-width: 180px;
   padding: 4px;
-  background: var(--bg-1);
   border: 1px solid var(--border-1);
   border-radius: 8px;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+  background: var(--bg-1);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
 }
-.copy-md-menu a {
+.pa-menu[hidden] { display: none; }
+.pa-menu a {
   display: flex;
   align-items: center;
   gap: 8px;
   padding: 7px 10px;
-  border-radius: 6px;
-  font-size: 12.5px;
+  border-radius: 5px;
+  font-size: 13px;
   font-weight: 500;
   color: var(--fg-2);
   text-decoration: none;
   white-space: nowrap;
 }
-.copy-md-menu a:hover {
-  background: var(--bg-2);
-  color: var(--fg-1);
-}
-.copy-md-menu a svg { flex-shrink: 0; opacity: 0.7; }
-.copy-md-menu a:hover svg { opacity: 1; }
+.pa-menu a svg { color: var(--fg-4); }
+.pa-menu a:hover,
+.pa-menu a:focus-visible { background: var(--bg-2); color: var(--fg-1); outline: none; }
 
 /* ───────── Markdown content ───────── */
 .sl-markdown-content {
@@ -1509,8 +1539,17 @@ a[target='_blank'] > .sr-only[data-pagefind-ignore] {
 }
 .sl-markdown-content img:not(:where(.not-content *)) {
   border-radius: 8px;
-  border: 1px solid var(--border-1);
+  /* A ring, not a border: with width/height on the tag and border-box sizing, a
+     1px border would come out of the image and downscale it by 2px. */
+  box-shadow: 0 0 0 1px var(--border-1);
   background: var(--bg-2);
+}
+/* Forced-colors mode drops box-shadow; an outline survives it and, like the
+   ring, takes no layout space. */
+@media (forced-colors: active) {
+  .sl-markdown-content img:not(:where(.not-content *)) {
+    outline: 1px solid CanvasText;
+  }
 }
 /* Looping demo clips ("GIFs") get the same frame as screenshots */
 .sl-markdown-content video:not(:where(.not-content *)) {
@@ -1519,6 +1558,21 @@ a[target='_blank'] > .sr-only[data-pagefind-ignore] {
   background: var(--bg-2);
   max-width: 100%;
   height: auto;
+}
+
+/* Embedded video players. Starlight gives every iframe in content `height: auto`,
+   and an iframe has no ratio of its own, so the player drops its height attribute
+   and shrinks to the 150px default, cutting the video in half. Keep it 16:9 at the
+   column width, with room above whatever follows (the prerequisites box, on the
+   dbt CLI page). */
+.sl-markdown-content :is(iframe[src*="youtube.com/embed"], iframe[src*="youtube-nocookie.com/embed"], iframe[src*="player.vimeo.com"], iframe[src*="loom.com/embed"]):not(:where(.not-content *)) {
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  margin-block: 1rem 1.5rem;
+  border: 0;
+  border-radius: 8px;
 }
 
 /* Standalone screenshots need more room than a run of text. Scoped to images that
@@ -1633,7 +1687,8 @@ a[target='_blank'] > .sr-only[data-pagefind-ignore] {
 }
 .sl-markdown-content ul.beacon-glossary > li {
   display: grid;
-  grid-template-columns: minmax(140px, 220px) 1fr;
+  /* minmax(0, …): a long unbreakable term (a URL in code) must wrap, not widen the page */
+  grid-template-columns: minmax(140px, 220px) minmax(0, 1fr);
   gap: 8px 22px;
   padding: 10px 0;
   margin: 0;
@@ -1644,13 +1699,22 @@ a[target='_blank'] > .sr-only[data-pagefind-ignore] {
 .sl-markdown-content ul.beacon-glossary > li > p:first-child {
   display: contents;
 }
-.sl-markdown-content ul.beacon-glossary > li strong:first-child {
+.sl-markdown-content ul.beacon-glossary > li > :is(ul, ol, p:not(:first-child), pre, blockquote) {
+  grid-column: 2;
+  margin-top: 0;
+  margin-bottom: 0;
+}
+.sl-markdown-content ul.beacon-glossary > li > strong:first-child,
+.sl-markdown-content ul.beacon-glossary > li > p:first-child > strong:first-child {
   color: var(--fg-1);
   font-weight: 600;
   font-size: 13.5px;
 }
 @media (max-width: 720px) {
-  .sl-markdown-content ul.beacon-glossary > li { grid-template-columns: 1fr; gap: 2px; }
+  .sl-markdown-content ul.beacon-glossary > li { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .sl-markdown-content ul.beacon-glossary > li > :is(ul, ol, p:not(:first-child), pre, blockquote) {
+    grid-column: 1;
+  }
 }
 
 /* 3. Label-value spec tables */
@@ -1683,6 +1747,17 @@ a[target='_blank'] > .sr-only[data-pagefind-ignore] {
   font-family: var(--font-mono);
   font-size: 13px;
   color: var(--fg-2);
+  /* values like token.description:john.doe@company.com have no break point and
+     push a phone-width table past the column. Starlight sets break-word on
+     code, which does not shrink the column, so the code needs it too. */
+  overflow-wrap: anywhere;
+}
+.sl-markdown-content table.beacon-spec-table td:last-child code {
+  overflow-wrap: anywhere;
+}
+/* On a phone the fixed 240px label leaves the value a sliver of the row. */
+@media (max-width: 50rem) {
+  .sl-markdown-content table.beacon-spec-table td:first-child { width: 36%; }
 }
 
 /* 4. Status-emoji table cells */
@@ -1761,8 +1836,13 @@ a[target='_blank'] > .sr-only[data-pagefind-ignore] {
   font-style: italic;
 }
 
-/* 7. Wide-table horizontal scroll wrapper */
+/* 7. Wide-table horizontal scroll wrapper.
+   position: relative keeps absolutely positioned children inside the scroller.
+   Without it, the visually hidden "(opens in a new tab)" span of an external
+   link in a cell past the right edge escapes the wrapper and widens the whole
+   page, so phones zoom the page out. */
 .sl-markdown-content .beacon-table-scroll {
+  position: relative;
   overflow-x: auto;
   margin: 16px 0;
   border: 1px solid var(--border-1);
@@ -1793,6 +1873,7 @@ a[target='_blank'] > .sr-only[data-pagefind-ignore] {
    non-status table scroll on its own instead of clipping under the TOC. */
 .sl-markdown-content
   table:not(.beacon-spec-table):not(.beacon-status-table):not(:where(.beacon-table-scroll *)):not(:where(.not-content *)) {
+  position: relative;
   display: block;
   overflow-x: auto;
 }
@@ -2254,6 +2335,76 @@ a[target='_blank'] > .sr-only[data-pagefind-ignore] {
   margin: 4px 0;
 }
 .skill-download-btn:hover { opacity: 0.85; color: var(--sl-color-white); }
+
+/* Telemetry Data diagram (public/assets/js/diagram-viewer.js). Its injected
+   styles keep the toolbar on one row, which cuts off the LAYOUT switches on a
+   phone. Two classes outrank the script's .dv-toolbar, whatever the order. The
+   container's not-content class (in the page) keeps Starlight's prose margins
+   from pushing the 2nd and 3rd mode buttons down. */
+.sl-markdown-content .dv-toolbar {
+  flex-wrap: wrap;
+}
+/* The label is longer than a phone column: let it wrap there instead of pushing the page sideways. */
+@media (max-width: 50rem) {
+  .skill-download-btn { white-space: normal; max-width: 100%; }
+}
+/* Dark theme: the accent is a light blue there, so white text on it reads at
+   2.8:1. Dark text on the same blue clears 4.5:1. */
+:root[data-theme='dark'] .skill-download-btn,
+:root[data-theme='dark'] .skill-download-btn:hover {
+  color: var(--kbc-grey-900) !important;
+}
+
+/* Telemetry Data diagram in the dark theme. The script injects light colors
+   only (white canvas, white nodes, #333 text). These rules outrank its single
+   classes, and CSS fill/stroke beat the SVG attributes it sets. The mode
+   colors and the white node titles stay as they are. */
+:root[data-theme='dark'] .dv-container {
+  background: var(--bg-3);
+  border-color: var(--border-2);
+}
+:root[data-theme='dark'] .dv-toolbar {
+  background: var(--bg-2);
+  border-bottom-color: var(--border-2);
+}
+:root[data-theme='dark'] .dv-label { color: var(--fg-3); }
+:root[data-theme='dark'] .dv-separator { background: var(--border-2); }
+:root[data-theme='dark'] .dv-btn:not(.active) {
+  background: var(--bg-3);
+  border-color: var(--border-2);
+  color: var(--fg-2);
+}
+:root[data-theme='dark'] .dv-btn:not(.active):hover { background: var(--bg-1); }
+:root[data-theme='dark'] .dv-dir-btn.active {
+  background: var(--fg-2);
+  border-color: var(--fg-2);
+  color: var(--kbc-grey-900);
+}
+:root[data-theme='dark'] .dv-ctrl-group,
+:root[data-theme='dark'] .dv-fullscreen-btn {
+  background: var(--bg-2);
+  border-color: var(--border-2);
+}
+:root[data-theme='dark'] .dv-ctrl-btn {
+  background: var(--bg-2);
+  border-bottom-color: var(--border-2);
+}
+:root[data-theme='dark'] .dv-ctrl-btn,
+:root[data-theme='dark'] .dv-fullscreen-btn { color: var(--fg-3); }
+:root[data-theme='dark'] .dv-ctrl-btn:hover,
+:root[data-theme='dark'] .dv-fullscreen-btn:hover {
+  background: var(--bg-1);
+  color: var(--fg-1);
+}
+:root[data-theme='dark'] .dv-tooltip { border: 1px solid var(--border-2); }
+:root[data-theme='dark'] .dv-node-bg { fill: var(--bg-2); stroke: var(--border-2); }
+/* Column rows alternate: odd rows were #f8f9fa, even rows #fff. */
+:root[data-theme='dark'] .dv-node-columns > rect:nth-of-type(odd) { fill: #2a2e34; }
+:root[data-theme='dark'] .dv-node-columns > rect:nth-of-type(even) { fill: var(--bg-2); }
+:root[data-theme='dark'] .dv-node-columns > text { fill: var(--fg-2); }
+/* Edges: #999 stays readable, but the #333 hover color disappears on a dark canvas. */
+:root[data-theme='dark'] .dv-edge:hover { stroke: var(--fg-2); }
+:root[data-theme='dark'] #arrowhead-hover polygon { fill: var(--fg-2); }
 
 /* ==========================================================================
    404 page — recovery block + Ink-dash panel

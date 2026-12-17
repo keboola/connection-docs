@@ -1,6 +1,6 @@
 ---
 title: Output mapping options
-lastUpdated: 2026-11-12
+lastUpdated: 2026-11-30
 slug: 'transformations/mappings/output'
 sidebar:
   label: Output Mapping
@@ -43,8 +43,6 @@ The supported staging for CSV files is a storage local to the transformation.
 <!-- VERIFY(Nikita): carried over from main; "Snowflake" only looks stale next to BigQuery transformations and the
      BigQuery-only partition-aware import below. -->
 
-![Table Output Mapping](/transformations/mappings/table-output-mapping.png)
-
 *See an example of [setting up an output mapping](/getting-started/transform/#set-it-up) in our tutorial — in the **UI** tab.*
 
 ### Options
@@ -70,6 +68,9 @@ table. It requires a partitioned destination table; see [Partition-aware import]
 - **Import method** *(Snowflake only)* — Chooses how Snowflake writes the loaded data into the destination table:
 in one statement (`MERGE` or `INSERT OVERWRITE`), or in several statements. Leave it at
 **Platform default** unless you need a specific method; see [Import method](#import-method-snowflake).
+- **Partitioning and clustering** *(BigQuery only)* — Sets the partitioning and the clustering of the destination
+table when the output mapping creates it. The layout of an existing table is not changed; see
+[BigQuery partitioning and clustering](/transformations/mappings/bigquery-partitioning-clustering/).
 
 **Important:** Multiple output mappings can be created for your transformation. Each source table can be used only once however.
 
@@ -185,8 +186,6 @@ are to be used in another transformation.
 
 Only the files stored directly in the `out/files/` directory can be mapped, subdirectories are not supported
 (`out/files/file.txt` will work, `out/files/subdir/file.txt` won't).
-
-![File Output Mapping](/transformations/mappings/file-output-mapping.png)
 
 ### Options
 

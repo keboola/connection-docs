@@ -25,7 +25,7 @@ Policies are enforced by Query Service on queries sent to a **governed workspace
 
 | Reader | Policies apply |
 |---|---|
-| [MCP Server](/ai/mcp-server/) session of a project administrator (`query_data`), when the project has the `row-level-security` feature | Yes |
+| [Kai](/kai/) in the Keboola UI and [MCP Server](/ai/mcp-server/) sessions (`query_data`, table metadata) of a project administrator, when the project has the `row-level-security` feature | Yes |
 | A script, the [Keboola CLI](/cli/) or another client that queries a governed workspace through Query Service | Yes |
 | End users of a [Data App](/data-apps/) signed in through single sign-on (OIDC) | Yes, when the app runs under policies (set in the **Row-level security** box of its **Advanced settings** tab or in its configuration) and passes the user's token to Query Service (see [Apply policies to a Data App](/storage/row-level-security/set-up/#apply-policies-to-a-data-app)) |
 | Transformations, component runs, the SQL editor, ordinary workspaces, table exports | **No** |
@@ -55,7 +55,7 @@ In a governed workspace nothing is readable until a policy allows it. What the r
 | A reader Query Service **cannot identify** | Refused | Refused |
 
 - A column policy alone opens a table for the readers it names: they read all rows and only the columns the policy allows. A reader it does not name is refused. When the table has a row policy too, the rows come from the row policy and the columns from the column policy.
-- Integration tokens, Data App tokens without a user token, and Kai are not identified readers. A password-protected Data App, or an app that does not forward the user's token, is refused too (HTTP 403), it does not read an empty table.
+- Integration tokens, Data App tokens without a user token, and the Kai token of a Data App are not identified readers. Kai in the Keboola UI is: it reads as the signed-in user. A password-protected Data App, or an app that does not forward the user's token, is refused too (HTTP 403), it does not read an empty table.
 
 A refused query fails with one generic message, `Row-level security does not allow this query`, whatever the reason. It does not tell the reader whether a policy exists. Because an end user gets an empty result instead of a refusal for a missing policy or an unmatched rule, an empty result can also mean "no access".
 
@@ -65,7 +65,7 @@ A different failure is the HTTP 503 `Row-level security could not be applied to 
 
 - **`query_data` in the MCP Server** returns only the allowed rows and columns. A refused query returns an error with the message `Row-level security does not allow this query` and an exception ID.
 - **The query you sent** is what the status and history of a query show, not the rewritten SQL that Query Service runs, so a reader never sees the conditions of a policy.
-- **The metadata tools of the MCP Server** (`get_tables`, `get_buckets`, `search`) list only the tables the reader can read, and only the columns a column policy allows. A table the reader cannot read is reported as not found. A readable table is shown without `rows_count` and `data_size_bytes`, because they count rows that a row policy hides. Table names inside the configurations that `get_configs` and `search` return, and shared buckets of other projects, are not filtered.
+- **The metadata tools of the MCP Server** (`get_tables`, `search`) list only the tables the reader can read, and only the columns a column policy allows. A table the reader cannot read, including a table that no policy covers, appears by ID only, in `tables_hidden_by_policy`: `get_tables` lists the hidden tables among those you asked for, `search` the hidden tables whose ID or name matches. Their columns and data are not shown and a query on them is still refused, so an assistant such as Kai tells you that the table is hidden by row-level security; the fix is a policy (see the caution in [Turn on the feature](/storage/row-level-security/set-up/#1-turn-on-the-feature)). Only a user's own token gets this list. To any other token, such as an integration token, a hidden table looks like a table that does not exist. A readable table is shown without `rows_count` and `data_size_bytes`, because they count rows that a row policy hides. `get_buckets` lists every bucket, without `tables_count` and `data_size_bytes`, because they count tables the reader cannot read. Table names inside the configurations that `get_configs` and `search` return, and shared buckets of other projects, are not filtered.
 - **Debugging a refusal:** the message is deliberately the same for a missing policy, a rule that does not match and an unsupported statement (an end user of a Data App gets an empty result for the first two, not a message). The precise reason is recorded in the Query Service log. When you contact [support](mailto:support@keboola.com), include the exception ID from the error. Use `rls list` to check that the table has a policy, and check that a rule selects the reader.
 
 ## Data Apps

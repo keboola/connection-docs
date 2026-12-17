@@ -1,0 +1,102 @@
+---
+title: Keboola Storage
+lastUpdated: 2026-11-30
+slug: 'components/writers/storage/storage-api'
+description: 'Copy tables into one bucket of another Keboola project, even in another organization or region, with a write token and update, replace or recreate mode.'
+redirect_from:
+    - /writers/storage/storage-api/
+---
+
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+import Prereqs from '../../../../../../components/Prereqs.astro';
+
+
+
+This data destination connector loads single or multiple tables from your current project into a different Keboola project.
+The component can be used in situations where [Data Catalog](/catalog/)
+cannot, e.g., moving data between two different [organizations](/management/organization) or regions.
+
+{/* How-to-type page. Source: keboola/connection-docs history; classified 2026-10-13. */}
+
+<Prereqs id="before-you-start" needs={[]} tabs={3}>
+  <li><strong>The Admin or Share role in the <em>target project</em></strong> (any organization or region), so you can create an API token there, or someone with that role who creates it for you. The bucket to write to must already exist in that project.</li>
+  <li><strong>A Storage API token</strong> from the target project with <strong>write</strong> access to that one bucket only. The next section shows how to create it.</li>
+  <span slot="cli"><a href="/cli/getting-started/">kbagent</a>, connected to your project. The checks only read.</span>
+</Prereqs>
+
+### Prepare API Token
+An [API token](/management/project/tokens/) scoped to a single bucket limits the potential risks of token misuse.
+
+To create such a token, in the *target project*, open the user menu (your avatar in the top right) and click **Project Settings**, then under **Developer settings** choose **API tokens** and click **New Token**. Use a name that will
+help you identify the token later, and set the **write** access to the desired bucket: under **Components & Buckets**, pick it in **Buckets with write access**.
+
+![The New Token page, with Buckets with write access ringed under Components & Buckets](/components/writers/storage/storage-api/storage-api-new-access.png)
+
+{/* Checked 2026-12-09: in the screenshot project (production), the user menu has Project Settings; its Developer settings group holds API tokens, with a New Token button. New Token opens a New Token page with General (Description, Expires In), Files, Components & Buckets (Custom Access preselected, with Components, Buckets with read access and Buckets with write access) and Trash. The screenshot shows only that form, no token list. */}
+
+After creating the token, copy it somewhere safe as you won't be able to see it again. If you lose the token,
+you can refresh it -- the current token will be deactivated and a new token will be issued.
+
+If you want to write to multiple buckets, you'll have to create multiple tokens (each with access to a single bucket only)
+and multiple configurations.
+
+## Configuration
+[Create a new configuration](/components/configurations/#create-a-configuration) of the **Keboola Storage** data destination connector.
+
+## Specify Target Project
+Select the region of the *target project* and paste the token [you generated](#prepare-api-token) in the *target project*.
+
+You can review the name of the target project and bucket in the *Target project* configuration section.
+
+## Add Tables
+To create a new table, click the **Add row** button, select the table you want to write to the *target project* (or a bucket, to add one row for each of its tables), and click **Create**.
+
+![Screenshot - Add row](/components/writers/storage/storage-api/storage-api-add-row.png)
+{/* Checked 2026-12-09: in the screenshot project, Add row opens a dialog titled Add row with one required field, Select a table or a bucket (a bucket adds a row for each of its tables), and a Create button. */}
+
+Configured tables are stored as [configuration rows](/components/#configuration-rows).
+Each table has different settings but they are all written to the **same project and bucket**.
+
+### Source
+- **Table** specifies the table in the *source project*. This value cannot be changed. If you want to write another table,
+create a new item in the configuration.
+- **Changed In Last** allows you to use [incremental processing](/storage/tables/incremental-loading/#incremental-processing) to write only the recent part of the data.
+
+### Destination
+- **Table Name** -- table name in the *target project* and bucket.
+- **Mode** -- One of `Update`, `Replace` or `Recreate`. The update mode enables [incremental loading](/storage/tables/incremental-loading/#incremental-loading) 
+in the *target project*. The **primary key** setting will be used from the table in the current project. The replace mode replaces all data
+in the target table, but keeps the table structure. The Recreate mode drops and creates the target table. Note that the
+Recreate mode creates a brief moments where the target table does not exist. This can create problems for example when an orchestration
+reading the table runs very often -- it may fail occasionally.
+
+Don't forget to **Save** the configuration, then click **Run Component**.
+
+**Check:**
+
+<Tabs syncKey="howto">
+<TabItem label="Prompt">
+
+```text title="Prompt" wrap
+Did the last job of the Keboola Storage data destination configuration my-storage-config end with success? Give its end time.
+```
+
+Kai only reads here, so it asks for no approval, and its answer links to what it found in your project.
+
+</TabItem>
+<TabItem label="UI">
+
+The job ends with **Success**, and in the target project the bucket holds the
+table under its destination name, with the rows from the source table.
+
+</TabItem>
+<TabItem label="CLI / API">
+
+```bash
+kbagent job list --component-id keboola.wr-storage --limit 1
+```
+
+If you have several configurations, add `--config-id` with yours; the job's `status` shows `success`, and then check the destination as in the UI tab.
+
+</TabItem>
+</Tabs>
