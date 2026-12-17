@@ -117,7 +117,7 @@ In schema version 1.3.0 of `rls-policy`, the range operators `gt`, `gte`, `lt` a
 | `type` | Compares as | `value` |
 |---|---|---|
 | `number` | Decimals with up to 38 digits, 9 of them after the decimal point. `2.5` stays 2.5; it is not rounded to a whole number. | A JSON number, or a string of plain digits with an optional minus sign and decimal point, for example `2` or `"2.5"` |
-| `date` | Dates, or points in time with `ISO8601`. The cell and the `value` are both read with the condition's `format`. | A string in the same format as the cells |
+| `date` | Dates, or points in time with `ISO8601`. A text cell and the `value` are read with the condition's `format`; for typed columns see below. | A string in the same format as the cells |
 | `text` | Strings, character by character, so `"10"` is less than `"2"`. Characters compare by their character codes, not alphabetically: digits sort before uppercase letters, and uppercase letters before lowercase ones. So `"abc"` sorts after `"M"`, and `gte "M"` also matches values that start with a lowercase letter. Use it for codes written in one consistent case. | A string, or `{"$identity": "email"}` |
 
 A number string such as `"1e3"`, `"+2"`, `".5"` or `"2,5"` is refused when the policy is saved.
@@ -126,9 +126,14 @@ A cell with more than 9 digits after the decimal point is not hidden. It is roun
 
 `text` is the only type that accepts `{"$identity": "email"}` as the value of a range condition.
 
-On a typed table the `type` works the same way: a NUMBER column compares as a number, and a DATE column is read as `YYYY-MM-DD`, so leave `format` out. For a timestamp column, use `"format": "ISO8601"`. It works for TIMESTAMP_NTZ, TIMESTAMP_TZ and TIMESTAMP_LTZ columns on Snowflake, and for TIMESTAMP and DATETIME columns on BigQuery. Without `format`, a timestamp column is read as `YYYY-MM-DD`, its values do not match, and every row is hidden.
+On a typed table, a NUMBER column compares as a number. For a DATE column, leave `format` out. For a timestamp column, use `"format": "ISO8601"`: it works for TIMESTAMP_NTZ, TIMESTAMP_TZ and TIMESTAMP_LTZ columns on Snowflake, and for TIMESTAMP and DATETIME columns on BigQuery. Other combinations behave differently on the two backends:
 
-<!-- VERIFY(Miroslav): ISO8601 on typed TIMESTAMP_NTZ/TZ/LTZ (Snowflake) and TIMESTAMP/DATETIME (BigQuery) columns needs the keboola/go-monorepo#725 engine fix; check on a stack after its release. -->
+- **Snowflake**: with `ISO8601`, TIMESTAMP_TZ and TIMESTAMP_LTZ cells compare as points in time, a TIMESTAMP_NTZ cell is read as UTC wall-clock time, and a DATE cell is midnight UTC. Without `format`, or with `YYYY-MM-DD`, `MM/DD/YYYY` or `DD.MM.YYYY`, a DATE cell compares as a date and the `format` is not used, because it describes text cells only. A TIMESTAMP_TZ or TIMESTAMP_LTZ cell then compares on its UTC date, and a TIMESTAMP_NTZ cell on its wall-clock date. Rows match by date: `lte "2024-01-05"` includes the whole of 5 January, and `lt "2024-01-05"` excludes all of it.
+- **BigQuery**: with `ISO8601`, TIMESTAMP, DATETIME and DATE cells compare as points in time. A DATETIME cell is read as UTC, and a DATE cell is midnight UTC. Without `format`, or with another format, the cell is read as its text. A DATE column then matches only with `YYYY-MM-DD`, the default. With `MM/DD/YYYY` or `DD.MM.YYYY`, no DATE cell matches, and every row is hidden. A TIMESTAMP or DATETIME column without `ISO8601` matches no cell, and every row is hidden.
+
+On a typed DATE or timestamp column, hiding every row happens only on BigQuery. Don't rely on it to catch a wrong `format`: on Snowflake the same condition compares by date and shows the matching rows.
+
+<!-- VERIFY(Miroslav): ISO8601 on typed TIMESTAMP_NTZ/TZ/LTZ (Snowflake) and TIMESTAMP/DATETIME/DATE (BigQuery) columns, and the behavior without ISO8601 (Snowflake compares typed DATE and timestamp cells by date; BigQuery hides every row of a timestamp column, and of a DATE column under MM/DD/YYYY or DD.MM.YYYY), need the keboola/go-monorepo#725 engine fix; check on a stack after its release. -->
 
 #### Date formats
 
@@ -180,6 +185,7 @@ Symptoms after adding a range condition (`gt`, `gte`, `lt`, `lte`):
 - Rows with empty cells disappeared, with `"type": "number"` or `"date"`: expected. Point the user to the `or` workaround above.
 - Rows with malformed cells (`n/a`, a date in another format, an unpadded date such as `1/5/2024` with `MM/DD/YYYY`) disappeared, with `"type": "number"` or `"date"`: expected. The `or` workaround does not bring them back. The fix is to clean the data (zero-pad dates, replace placeholders such as `n/a`) or to pick the `format` that matches the cells.
 - Rows with empty cells appear, with `"type": "text"` and `lt` or `lte`: expected. Point the user to combining the range with `ne ""` above.
+- On BigQuery, every row of a typed timestamp column disappeared with `"type": "date"` and no `ISO8601`, or every row of a typed DATE column with `MM/DD/YYYY` or `DD.MM.YYYY`: expected. Use `"format": "ISO8601"` for timestamp columns and leave `format` out for DATE columns. On Snowflake the same condition compares by date instead, so rows do not disappear.
 - Every query that reads the table is refused (`RULE_INVALID`), together with the other tables in the query: check that the condition's `value` parses as its `type` and `format`.
 :::
 
