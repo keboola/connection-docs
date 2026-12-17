@@ -3,8 +3,6 @@ title: Microsoft SQL
 lastUpdated: 2026-11-30
 slug: 'components/extractors/database/microsoft-sql'
 description: 'Sync SQL Server and Azure SQL data into Keboola with queries, or with native CDC on CDC-enabled tables to capture deletions too.'
-redirect_from:
-  - /components/extractors/database/ms-sql/
 ---
 
 

@@ -1,5 +1,5 @@
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, statSync, existsSync } from 'node:fs';
-import { join, extname } from 'node:path';
+import { join, extname, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 /**
@@ -9,6 +9,11 @@ import { fileURLToPath } from 'node:url';
  * this integration generates a static HTML redirect page at each listed path.
  * The redirect page uses a <meta http-equiv="refresh"> tag to redirect to the
  * page's actual URL (derived from its `slug` frontmatter field).
+ *
+ * It also redirects a page's file path to its slug when the two differ
+ * (ms-sql/index.md published at /…/microsoft-sql/). Kai's index (the AI
+ * Service) knows pages by their repo file paths, so its links and source chips
+ * use the file path; without this redirect they 404.
  *
  * Runs in the `astro:build:done` hook, after all pages have been built,
  * so it will not overwrite any real pages that already exist.
@@ -97,6 +102,16 @@ function redirectHtml(targetUrl) {
 }
 
 /**
+ * The URL a content file would have if its slug followed its path:
+ * `components/x/ms-sql/index.md` -> `/components/x/ms-sql/`.
+ */
+export function filePathUrl(contentDir, file) {
+  const rel = relative(contentDir, file).split(sep).join('/');
+  const path = rel.replace(/\.mdx?$/i, '').replace(/(^|\/)index$/i, '');
+  return normalizePath(path);
+}
+
+/**
  * Normalize a URL path to ensure it has a leading and trailing slash.
  */
 function normalizePath(p) {
@@ -140,15 +155,20 @@ export default function redirectFrom() {
             redirectPaths = [fm.redirect_from];
           }
 
-          if (redirectPaths.length === 0) continue;
-
-          // Determine target URL from the slug field
           if (!fm.slug) {
-            logger.warn(`File has redirect_from but no slug: ${file}`);
+            if (redirectPaths.length) logger.warn(`File has redirect_from but no slug: ${file}`);
             continue;
           }
 
           const targetUrl = normalizePath(fm.slug);
+
+          // The file path, when it differs from the slug (see the header).
+          const fromFile = filePathUrl(contentDir, file);
+          if (fromFile !== '/' && fromFile !== targetUrl && !redirectPaths.some((r) => normalizePath(r) === fromFile)) {
+            redirectPaths.push(fromFile);
+          }
+
+          if (redirectPaths.length === 0) continue;
 
           for (const redirectPath of redirectPaths) {
             const cleanPath = redirectPath.replace(/^\//, '').replace(/\/$/, '');
