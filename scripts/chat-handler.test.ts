@@ -141,7 +141,8 @@ test('per-IP limit: the 21st question in 10 minutes gets 429, other IPs pass', a
 test('per-IP limit: the handler answers 429 with JSON and never calls upstream', async () => {
   const mod = await load(LIVE, 'ratelimit-handler');
   let calls = 0;
-  globalThis.fetch = (async () => {
+  globalThis.fetch = (async (url: string) => {
+    if (String(url).endsWith('/valid-paths.json')) return new Response('[]');
     calls++;
     return answer();
   }) as any;
@@ -174,7 +175,8 @@ test('a 5xx is retried with a waking-up event, then the answer streams', async (
 test('a timeout ends the request without a retry it has no budget for', async () => {
   const mod = await load(LIVE, 'retry-timeout');
   let calls = 0;
-  globalThis.fetch = (async () => {
+  globalThis.fetch = (async (url: string) => {
+    if (String(url).endsWith('/valid-paths.json')) return new Response('[]');
     calls++;
     throw new DOMException('The operation was aborted due to timeout', 'TimeoutError');
   }) as any;
@@ -190,7 +192,8 @@ test('a timeout ends the request without a retry it has no budget for', async ()
 test('a 4xx from upstream is not retried', async () => {
   const mod = await load(LIVE, 'retry-4xx');
   let calls = 0;
-  globalThis.fetch = (async () => {
+  globalThis.fetch = (async (url: string) => {
+    if (String(url).endsWith('/valid-paths.json')) return new Response('[]');
     calls++;
     return new Response('', { status: 401 });
   }) as any;
@@ -208,6 +211,7 @@ test('a client disconnect aborts the upstream call and stops retries', async () 
   let upstreamSignal: AbortSignal | undefined;
   const r = res();
   globalThis.fetch = ((_url: string, init: any) => {
+    if (String(_url).endsWith('/valid-paths.json')) return Promise.resolve(new Response('[]'));
     calls++;
     upstreamSignal = init.signal;
     // The reader closes the drawer while the AI Service is still thinking.
@@ -230,7 +234,8 @@ test('a client disconnect aborts the upstream call and stops retries', async () 
 test('a message over the cap is a 400 whose error the widget can show', async () => {
   const mod = await load(LIVE, 'toolong');
   let calls = 0;
-  globalThis.fetch = (async () => {
+  globalThis.fetch = (async (url: string) => {
+    if (String(url).endsWith('/valid-paths.json')) return new Response('[]');
     calls++;
     return answer();
   }) as any;
@@ -309,4 +314,38 @@ test('link guard: the answer text and chips are fixed before they are sent', asy
   const ev = events(r);
   assert.deepEqual(ev.find((e) => e.type === 'text-delta'), { type: 'text-delta', text: 'Read [Kai](https://help.keboola.com/kai/).' });
   assert.deepEqual(ev.find((e) => e.type === 'sources').items.map((i: any) => i.url), ['https://help.keboola.com/storage/']);
+});
+
+test('link guard: edge cases from review', async () => {
+  const { fixAnswerLinks, fixDocsUrl, resolveDocsPath } = await load(LIVE, 'link-guard-edges');
+  const paths = new Set(['/a/', '/storage/', '/storage/buckets/']);
+  // Empty segments and protocol-relative links terminate.
+  assert.equal(resolveDocsPath('/a//b/', paths), '/a/');
+  assert.equal(resolveDocsPath('//', paths), null);
+  assert.equal(fixAnswerLinks('[x](/a//b/)', paths), '[x](/a/)');
+  assert.equal(fixAnswerLinks('[x](//evil.com/s/)', paths), '[x](//evil.com/s/)');
+  // Code is left alone, prose around it is fixed.
+  const fenced = '```\ncurl https://help.keboola.com/storage/nope/x\n[a](/zzz/q/)\n```';
+  assert.equal(fixAnswerLinks(fenced, paths), fenced);
+  assert.equal(fixAnswerLinks('Run `curl https://help.keboola.com/zzz/y/` then see /x [S](/storage/nope/).', paths),
+    'Run `curl https://help.keboola.com/zzz/y/` then see /x [S](/storage/).');
+  // A docs URL alone in backticks reads as a link, so it is fixed.
+  assert.equal(fixAnswerLinks('Docs: `https://help.keboola.com/storage/nope/`', paths), 'Docs: `https://help.keboola.com/storage/`');
+  // [url](url) with no page left does not collapse into a bare URL scanned twice.
+  assert.equal(fixAnswerLinks('[https://help.keboola.com/zzz/](https://help.keboola.com/zzz/)', paths), 'https://help.keboola.com/');
+  // A title survives; query and anchor survive on a valid page, encoded or not.
+  assert.equal(fixAnswerLinks('[x](/storage/nope/ "Storage")', paths), '[x](/storage/ "Storage")');
+  assert.equal(fixDocsUrl('/storage/buckets/?a=1#top', paths), '/storage/buckets/?a=1#top');
+  assert.equal(fixDocsUrl('/%73torage/buckets/#top', paths), '/storage/buckets/#top');
+});
+
+test('link guard: when the path list fails to load, the answer is sent unchanged', async () => {
+  const mod = await load(LIVE, 'link-guard-down');
+  globalThis.fetch = (async (url: string) => {
+    if (String(url).endsWith('/valid-paths.json')) return new Response('nope', { status: 500 });
+    return Response.json({ text: 'Read [Kai](https://help.keboola.com/kai/setup/).', sourceUrls: [] });
+  }) as any;
+  const r = res();
+  await mod.default(req('POST', { message: 'Kai?' }, { 'x-forwarded-for': '203.0.113.98' }), r);
+  assert.deepEqual(events(r).find((e) => e.type === 'text-delta'), { type: 'text-delta', text: 'Read [Kai](https://help.keboola.com/kai/setup/).' });
 });

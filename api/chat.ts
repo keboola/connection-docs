@@ -235,42 +235,61 @@ export function normalizeSourceUrl(url: string): string | null {
  * cites one. The build publishes every page and redirect path in
  * /valid-paths.json; a link whose path is not on that list is replaced with
  * its nearest existing parent page (`…/mysql/`), or loses its link when no
- * parent below the site root exists. Without the list (fetch failed), links
- * pass through unchanged.
+ * parent below the site root exists. Code spans and fenced blocks are left
+ * alone. Without the list (fetch failed), links pass through unchanged.
+ *
+ * The list always comes from production, so on a preview deployment a page
+ * that is new in that PR is rewritten to its parent.
  */
+const DOCS_ORIGIN = 'https://help.keboola.com';
 const PATHS_TTL_MS = 10 * 60 * 1000;
-let pathsCache: { at: number; paths: Set<string> } | null = null;
+const PATHS_RETRY_MS = 60 * 1000;
+let pathsCache: { at: number; paths: Set<string> | null } | null = null;
+let pathsInFlight: Promise<Set<string> | null> | null = null;
 
-async function loadValidPaths(): Promise<Set<string> | null> {
-  if (pathsCache && Date.now() - pathsCache.at < PATHS_TTL_MS) return pathsCache.paths;
-  try {
-    const r = await fetch('https://help.keboola.com/valid-paths.json', { signal: AbortSignal.timeout(2000) });
-    if (!r.ok) return pathsCache?.paths ?? null;
-    const list = await r.json();
-    if (!Array.isArray(list) || list.length < 50) return pathsCache?.paths ?? null;
-    pathsCache = { at: Date.now(), paths: new Set(list.filter((p) => typeof p === 'string')) };
-    return pathsCache.paths;
-  } catch {
-    return pathsCache?.paths ?? null;
+/** The cached list, or one shared fetch of it. Never rejects; a failure is remembered for a minute. */
+function loadValidPaths(): Promise<Set<string> | null> {
+  if (pathsCache && Date.now() - pathsCache.at < (pathsCache.paths ? PATHS_TTL_MS : PATHS_RETRY_MS)) {
+    return Promise.resolve(pathsCache.paths);
   }
+  pathsInFlight ??= (async () => {
+    let paths: Set<string> | null = null;
+    try {
+      const r = await fetch(`${DOCS_ORIGIN}/valid-paths.json`, { signal: AbortSignal.timeout(2000) });
+      const list = r.ok ? await r.json() : null;
+      if (Array.isArray(list) && list.length >= 50) paths = new Set(list.filter((p) => typeof p === 'string'));
+    } catch {
+      // Timeout, network error or not JSON: keep the last good list.
+    }
+    // A failed refresh keeps serving the last good list for another minute.
+    pathsCache = { at: Date.now(), paths: paths ?? pathsCache?.paths ?? null };
+    if (!paths && pathsCache.paths) pathsCache.at = Date.now() - PATHS_TTL_MS + PATHS_RETRY_MS;
+    return pathsCache.paths;
+  })().finally(() => {
+    pathsInFlight = null;
+  });
+  return pathsInFlight;
 }
 
 /** The path itself when it exists, else its nearest existing parent below the root, else null. */
 export function resolveDocsPath(path: string, paths: Set<string>): string | null {
-  let p = path.endsWith('/') ? path : `${path}/`;
+  let p = `/${path}/`.replace(/\/{2,}/g, '/');
   while (p !== '/') {
     if (paths.has(p)) return p;
-    p = p.replace(/[^/]+\/$/, '');
+    const parent = p.replace(/[^/]+\/$/, '');
+    if (parent === p) return null; // cannot shorten: never loop
+    p = parent;
   }
   return null;
 }
 
 /** Fix one help.keboola.com URL (absolute or root-relative); null when nothing below the root fits. */
 export function fixDocsUrl(url: string, paths: Set<string>): string | null {
-  const abs = url.startsWith('/') ? `https://help.keboola.com${url}` : url;
+  if (url.startsWith('//')) return url; // protocol-relative: another host
+  const relative = url.startsWith('/');
   let u: URL;
   try {
-    u = new URL(abs);
+    u = new URL(relative ? `${DOCS_ORIGIN}${url}` : url);
   } catch {
     return url;
   }
@@ -284,27 +303,45 @@ export function fixDocsUrl(url: string, paths: Set<string>): string | null {
   }
   const fixed = resolveDocsPath(path, paths);
   if (!fixed) return null;
-  // Keep the #anchor only when the page itself was right.
-  const hash = fixed === (u.pathname.endsWith('/') ? u.pathname : `${u.pathname}/`) ? u.hash : '';
-  const out = `${fixed}${hash}`;
-  return url.startsWith('/') ? out : `https://help.keboola.com${out}`;
+  // Keep the query and #anchor only when the page itself was right.
+  const exact = fixed === `/${path}/`.replace(/\/{2,}/g, '/');
+  const out = exact ? `${fixed}${u.search}${u.hash}` : fixed;
+  return relative ? out : `${DOCS_ORIGIN}${out}`;
 }
 
-/** Rewrite every docs link in an answer: markdown links, then bare URLs. */
-export function fixAnswerLinks(text: string, paths: Set<string>): string {
-  const md = text.replace(
-    /\[([^\]]*)\]\(((?:https?:\/\/help\.keboola\.com)?\/[^)\s]*)\)/g,
-    (all, label: string, url: string) => {
+// A markdown link to a docs page (optional "title"), or a bare docs URL. One
+// pass, so a link replaced by its label is not scanned again as a bare URL.
+const DOCS_LINK =
+  /\[([^\]]*)\]\(((?:https?:\/\/help\.keboola\.com)?\/(?!\/)[^)\s]*)(\s+"[^"]*")?\)|(?<![(\w/])https?:\/\/help\.keboola\.com\/[^\s)\]"'<>`*]*/g;
+
+function fixProse(text: string, paths: Set<string>): string {
+  return text.replace(DOCS_LINK, (all, label?: string, url?: string, title = '') => {
+    if (url !== undefined) {
       const fixed = fixDocsUrl(url, paths);
-      return fixed === null ? label : fixed === url ? all : `[${label}](${fixed})`;
-    },
-  );
-  return md.replace(/(?<![(\w])https?:\/\/help\.keboola\.com\/[^\s)\]"'<>`*]*/g, (url) => {
-    const trail = url.match(/[.,;:!?]+$/)?.[0] ?? '';
-    const bare = trail ? url.slice(0, -trail.length) : url;
-    const fixed = fixDocsUrl(bare, paths);
-    return (fixed ?? 'https://help.keboola.com/') + trail;
+      if (fixed === url) return all;
+      if (fixed !== null) return `[${label}](${fixed}${title})`;
+      // No page fits: keep the words. A label that is itself a docs URL would be a broken link again.
+      return /^https?:\/\/help\.keboola\.com\//.test(label ?? '') ? `${DOCS_ORIGIN}/` : label ?? '';
+    }
+    const trail = all.match(/[.,;:!?]+$/)?.[0] ?? '';
+    const bare = trail ? all.slice(0, -trail.length) : all;
+    return (fixDocsUrl(bare, paths) ?? `${DOCS_ORIGIN}/`) + trail;
   });
+}
+
+/** Rewrite every docs link in an answer, outside code spans and fenced code blocks. */
+export function fixAnswerLinks(text: string, paths: Set<string>): string {
+  // Odd parts are code: ``` fences (to the end if unclosed) and `inline` spans.
+  // Kai often writes a docs URL alone in backticks; that span is a link to the
+  // reader, so it is fixed. Any other code is left as it is.
+  return text
+    .split(/(```[\s\S]*?(?:```|$)|`[^`\n]*`)/)
+    .map((part, i) => {
+      if (i % 2 === 0) return fixProse(part, paths);
+      const url = part.match(/^`(https?:\/\/help\.keboola\.com\/\S*)`$/)?.[1];
+      return url ? `\`${fixDocsUrl(url, paths) ?? `${DOCS_ORIGIN}/`}\`` : part;
+    })
+    .join('');
 }
 
 // ─── Source label helpers ────────────────────────────────────────────────
@@ -347,6 +384,8 @@ async function handleDocsQuestion(
     label: `Searching docs for "${message.slice(0, 60)}"…`,
   });
 
+  // Fetched while the AI Service works, so the link guard adds no wait.
+  const pathsPromise = loadValidPaths();
   const startedAt = Date.now();
   const budgetMs = 15_000;
   const maxAttempts = 4;
@@ -411,20 +450,27 @@ async function handleDocsQuestion(
   }
 
   writeSse(res, { type: 'progress', label: 'Writing answer…' });
-  const paths = await loadValidPaths();
-  const text = paths ? fixAnswerLinks(answer.text.trim(), paths) : answer.text.trim();
-  writeSse(res, { type: 'text-delta', text });
+  const paths = await pathsPromise;
+  // The guard must never cost the reader the answer: on any error, send it unchanged.
+  const guard = (fn: () => string | null, fallback: string | null) => {
+    try {
+      return paths ? fn() : fallback;
+    } catch (e) {
+      console.warn('[chat] link guard failed', e);
+      return fallback;
+    }
+  };
+  const raw = answer.text.trim();
+  writeSse(res, { type: 'text-delta', text: guard(() => fixAnswerLinks(raw, paths!), raw) });
 
-  if (answer.source_urls.length) {
-    const seen = new Set<string>();
-    const items = answer.source_urls
-      .map((raw) => normalizeSourceUrl(raw))
-      .map((url) => (url && paths ? fixDocsUrl(url, paths) : url))
-      .filter((url): url is string => url !== null && !seen.has(url) && Boolean(seen.add(url)))
-      .slice(0, 6)
-      .map((url) => ({ url, label: labelForUrl(url) }));
-    if (items.length) writeSse(res, { type: 'sources', items });
+  const urls: string[] = [];
+  for (const source of answer.source_urls) {
+    let url = normalizeSourceUrl(source);
+    if (url) url = guard(() => fixDocsUrl(url!, paths!), url);
+    if (url && !urls.includes(url)) urls.push(url);
+    if (urls.length === 6) break;
   }
+  if (urls.length) writeSse(res, { type: 'sources', items: urls.map((url) => ({ url, label: labelForUrl(url) })) });
 
   writeSse(res, { type: 'done' });
   res.end();
