@@ -108,7 +108,6 @@ Column names are matched exactly, including case.
 In schema version 1.3.0 of `rls-policy`, the range operators `gt`, `gte`, `lt` and `lte` require a `type`: `number`, `date` or `text`. New policies are created in 1.3.0. The version of an existing policy is in its `meta.schemaVersion`. `eq`, `ne`, `in` and `not_in` do not take a `type` and compare as before.
 
 [kbagent](/cli/getting-started/) writes range conditions with `type` and `format` from version 1.5.0. Older versions refuse a condition with a `type` (`unexpected keys ['type']`). Because new policies are created in 1.3.0, an older kbagent cannot create a policy with a range condition. It also cannot change a policy that has a typed range condition, not even only its `default`, because it checks the stored rules again on every update. Update kbagent, or use the policy editor, Kai or the API.
-<!-- VERIFY(Miroslav): 1.5.0 is a placeholder; set it to the first keboola/cli release that accepts type and format on range conditions. -->
 
 ```json
 {"column": "injured", "op": "gte", "type": "number", "value": 2}
@@ -173,9 +172,7 @@ Write the `value` in the same format as the cells. With `MM/DD/YYYY`, `"01/05/20
   ```
 
 - A NULL cell, which only a typed table can hold, matches no range condition of any type.
-- A policy **`value`** that the schema can check is rejected when the policy is saved, for example text where a number is expected, or a `format` that is not in the list. A value the schema cannot check is saved, and then rejected when the policies are loaded for a query, which refuses the whole request (code `RULE_INVALID`): a query that reads the table is refused as a whole, including the other tables it reads, and a request about several tables is refused for all of them. Examples: a date that does not exist (`"02/30/2024"` with `MM/DD/YYYY`), a date that does not fit the `format`, a date without zero padding (`"1/5/2024"` with `MM/DD/YYYY`; write `"01/05/2024"`), or a number with more than 9 digits after the decimal point.
-
-<!-- VERIFY(Miroslav): which values the metastore rls-policy schema rejects on save; match this list to the schema once it is merged. -->
+- A policy **`value`** for `number` is checked when the policy is saved. Text where a number is expected, or a number with more than 9 digits after the decimal point, is rejected. So is a `format` that is not in the list. A `date` value is only checked to be text when the policy is saved. A date value that cannot be read is saved, and then rejected when the policies are loaded for a query, which refuses the whole request (code `RULE_INVALID`): a query that reads the table is refused as a whole, including the other tables it reads, and a request about several tables is refused for all of them. Examples: a date that does not exist (`"02/30/2024"` with `MM/DD/YYYY`), a date that does not fit the `format`, or a date without zero padding (`"1/5/2024"` with `MM/DD/YYYY`; write `"01/05/2024"`).
 
 A range condition with `"type": "number"` or `"type": "date"` therefore never shows a row whose cell cannot be read as that type. If readers should see rows with empty cells, give those rows their own condition combined with `or`: `{"column": "...", "op": "eq", "value": ""}` on an untyped table. On a typed table use `is_null`, and for a text column also `eq ""`, combined with `or`.
 
@@ -186,7 +183,7 @@ Symptoms after adding a range condition (`gt`, `gte`, `lt`, `lte`):
 - Rows with malformed cells (`n/a`, a date in another format, an unpadded date such as `1/5/2024` with `MM/DD/YYYY`) disappeared, with `"type": "number"` or `"date"`: expected. The `or` workaround does not bring them back. The fix is to clean the data (zero-pad dates, replace placeholders such as `n/a`) or to pick the `format` that matches the cells.
 - Rows with empty cells appear, with `"type": "text"` and `lt` or `lte`: expected. Point the user to combining the range with `ne ""` above.
 - On BigQuery, every row of a typed timestamp column disappeared with `"type": "date"` and no `ISO8601`, or every row of a typed DATE column with `MM/DD/YYYY` or `DD.MM.YYYY`: expected. Use `"format": "ISO8601"` for timestamp columns and leave `format` out for DATE columns. On Snowflake the same condition compares by date instead, so rows do not disappear.
-- Every query that reads the table is refused (`RULE_INVALID`), together with the other tables in the query: check that the condition's `value` parses as its `type` and `format`.
+- Every query that reads the table is refused (`RULE_INVALID`), together with the other tables in the query: check that the `value` of each `"type": "date"` condition is a real date written in its `format`, zero-padded.
 :::
 
 #### Older schema versions
