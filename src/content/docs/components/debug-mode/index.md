@@ -33,7 +33,7 @@ to the visual form whenever possible and vice versa.
 
 When in Debug Mode, the **Run Custom Tag** option allows you to execute a specific version of a component.
 
-In most cases, you will not need to use this option directly. However, our team may occasionally ask you to run a component under a custom tag — either as part of troubleshooting an issue you have reported to our [support](https://help.keboola.com/management/support/) team, or as part of the release management process to test a new version before its official release.
+In most cases, you will not need to use this option directly. However, our team may occasionally ask you to run a component under a custom tag — either as part of troubleshooting an issue you have reported to our [support](/management/support/) team, or as part of the release management process to test a new version before its official release.
 
 1. In debug mode, open the menu next to **Run Job** (the arrow, **Additional actions**) and select **Run custom tag**.
 
