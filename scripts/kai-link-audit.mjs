@@ -2,17 +2,13 @@
 // Ask Kai (the docs chatbot) a set of questions and check every link it gives.
 //
 //   node scripts/kai-link-audit.mjs [--base https://help.keboola.com] [--dist dist]
-//                                   [--questions file.txt] [--out answers.json]
-//
-// --questions reads one question per line instead of the built-in list;
-// --out saves each question with its answer text and links.
 //
 // Each question spends AI quota on the shared token, and /api/chat allows 20
 // questions per IP in 10 minutes, so keep the list at 20 or fewer. For a
 // help.keboola.com link it checks the live URL and, with --dist, the local
 // build (redirect pages count). Exits 1 when a link is broken.
 
-import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync } from 'node:fs';
 
 const args = process.argv.slice(2);
 const opt = (name, dflt) => {
@@ -21,10 +17,8 @@ const opt = (name, dflt) => {
 };
 const BASE = opt('--base', 'https://help.keboola.com').replace(/\/$/, '');
 const DIST = opt('--dist', '');
-const QUESTIONS_FILE = opt('--questions', '');
-const OUT = opt('--out', '');
 
-const BUILT_IN = [
+const QUESTIONS = [
   'How does CDC work in Keboola? Is it based on Debezium?',
   'How do I set up the MS SQL extractor with CDC mode?',
   'How do I set up PostgreSQL log-based CDC?',
@@ -46,9 +40,6 @@ const BUILT_IN = [
   'How do I read e-mail attachments with the IMAP connector query syntax?',
   'How do I use the AWS Cost and Usage Reports connector?',
 ];
-const QUESTIONS = QUESTIONS_FILE
-  ? readFileSync(QUESTIONS_FILE, 'utf8').split('\n').map((l) => l.trim()).filter(Boolean)
-  : BUILT_IN;
 
 // Markdown links and bare keboola.com URLs in the answer text.
 const TEXT_LINK = /\]\((\/[^)\s]+)\)|https?:\/\/[a-z0-9.-]*keboola\.com[^\s)\]"'>`]*/gi;
@@ -69,7 +60,7 @@ async function ask(question) {
     if (ev.type === 'error') throw new Error(ev.message);
   }
   const inText = [...text.matchAll(TEXT_LINK)].map((m) => (m[1] ? BASE + m[1] : m[0]));
-  return { text, sources, inText };
+  return [...sources, ...inText];
 }
 
 async function check(url) {
@@ -89,18 +80,14 @@ async function check(url) {
 }
 
 const links = new Map();
-const answers = [];
 for (const q of QUESTIONS) {
   try {
-    const a = await ask(q);
-    answers.push({ q, ...a });
-    for (const url of [...a.sources, ...a.inText]) links.set(url, [...(links.get(url) ?? []), q]);
+    for (const url of await ask(q)) links.set(url, [...(links.get(url) ?? []), q]);
     process.stdout.write('.');
   } catch (e) {
     console.log(`\n! ${q}: ${e.message}`);
   }
 }
-if (OUT) writeFileSync(OUT, JSON.stringify(answers, null, 1));
 console.log(`\n${links.size} distinct links from ${QUESTIONS.length} questions`);
 
 let broken = 0;

@@ -121,24 +121,6 @@ function normalizePath(p) {
   return s;
 }
 
-/**
- * Every URL path the build serves as a page or a redirect page, sorted.
- * Written to dist/valid-paths.json so the Ask Kai function can check the
- * links in an answer before the reader sees them (api/chat.ts).
- */
-export function collectPaths(outDir) {
-  const paths = [];
-  const walk = (dir, url) => {
-    for (const entry of readdirSync(dir)) {
-      const full = join(dir, entry);
-      if (statSync(full).isDirectory()) walk(full, `${url}${entry}/`);
-      else if (entry === 'index.html') paths.push(url);
-    }
-  };
-  walk(outDir, '/');
-  return paths.sort();
-}
-
 export default function redirectFrom() {
   return {
     name: 'redirect-from',
@@ -209,10 +191,6 @@ export default function redirectFrom() {
         }
 
         logger.info(`Generated ${redirectCount} redirect pages (${skippedCount} skipped, page already exists)`);
-
-        const paths = collectPaths(outDir).filter((p) => !p.startsWith('/_astro/') && !p.startsWith('/pagefind/'));
-        writeFileSync(join(outDir, 'valid-paths.json'), JSON.stringify(paths));
-        logger.info(`Wrote ${paths.length} paths to valid-paths.json`);
       },
     },
   };

@@ -209,7 +209,6 @@ export function normalizeSourceUrl(url: string): string | null {
     }
     // Any other repo file outside src/content/docs is not a page.
     if (/^\/connection-docs\/(?!src\/content\/docs\/)/.test(u.pathname)) return null;
-    if (/^\/(?:notes|_data)\//.test(u.pathname)) return null;
 
     // Match an optional leading `/connection-docs` then `/src/content/docs`.
     const prefix = /^\/(?:connection-docs\/)?src\/content\/docs\//;
@@ -217,88 +216,14 @@ export function normalizeSourceUrl(url: string): string | null {
 
     let path = u.pathname.replace(prefix, '');
     // Defensive: drop a trailing `/index` and any markdown extension.
-    path = path.replace(/\.mdx?$/i, '').replace(/(^|\/)index$/i, '');
+    path = path.replace(/\.mdx?$/i, '').replace(/\/index$/i, '');
     // Exactly one leading + trailing slash.
-    path = path.replace(/^\/+|\/+$/g, '');
-    path = path ? `/${path}/` : '/';
+    path = '/' + path.replace(/^\/+|\/+$/g, '') + '/';
 
     return `https://help.keboola.com${path}`;
   } catch {
     return url;
   }
-}
-
-// ─── Link guard ──────────────────────────────────────────────────────────
-
-/**
- * Kai sometimes writes a docs link that does not exist (`…/mysql/cdc/`), or
- * cites one. The build publishes every page and redirect path in
- * /valid-paths.json; a link whose path is not on that list is replaced with
- * its nearest existing parent page (`…/mysql/`), or loses its link when no
- * parent below the site root exists. Without the list (fetch failed), links
- * pass through unchanged.
- */
-const PATHS_TTL_MS = 10 * 60 * 1000;
-let pathsCache: { at: number; paths: Set<string> } | null = null;
-
-async function loadValidPaths(): Promise<Set<string> | null> {
-  if (pathsCache && Date.now() - pathsCache.at < PATHS_TTL_MS) return pathsCache.paths;
-  try {
-    const r = await fetch('https://help.keboola.com/valid-paths.json', { signal: AbortSignal.timeout(2000) });
-    if (!r.ok) return pathsCache?.paths ?? null;
-    const list = await r.json();
-    if (!Array.isArray(list) || list.length < 50) return pathsCache?.paths ?? null;
-    pathsCache = { at: Date.now(), paths: new Set(list.filter((p) => typeof p === 'string')) };
-    return pathsCache.paths;
-  } catch {
-    return pathsCache?.paths ?? null;
-  }
-}
-
-/** The path itself when it exists, else its nearest existing parent below the root, else null. */
-export function resolveDocsPath(path: string, paths: Set<string>): string | null {
-  let p = path.endsWith('/') ? path : `${path}/`;
-  while (p !== '/') {
-    if (paths.has(p)) return p;
-    p = p.replace(/[^/]+\/$/, '');
-  }
-  return null;
-}
-
-/** Fix one help.keboola.com URL (absolute or root-relative); null when nothing below the root fits. */
-export function fixDocsUrl(url: string, paths: Set<string>): string | null {
-  const abs = url.startsWith('/') ? `https://help.keboola.com${url}` : url;
-  let u: URL;
-  try {
-    u = new URL(abs);
-  } catch {
-    return url;
-  }
-  if (u.hostname !== 'help.keboola.com') return url;
-  if (u.pathname === '/' || /\.[a-z0-9]+$/i.test(u.pathname)) return url; // root, or a file (llms.txt, .md twin)
-  const fixed = resolveDocsPath(decodeURI(u.pathname), paths);
-  if (!fixed) return null;
-  // Keep the #anchor only when the page itself was right.
-  const hash = fixed === (u.pathname.endsWith('/') ? u.pathname : `${u.pathname}/`) ? u.hash : '';
-  const out = `${fixed}${hash}`;
-  return url.startsWith('/') ? out : `https://help.keboola.com${out}`;
-}
-
-/** Rewrite every docs link in an answer: markdown links, then bare URLs. */
-export function fixAnswerLinks(text: string, paths: Set<string>): string {
-  const md = text.replace(
-    /\[([^\]]*)\]\(((?:https?:\/\/help\.keboola\.com)?\/[^)\s]*)\)/g,
-    (all, label: string, url: string) => {
-      const fixed = fixDocsUrl(url, paths);
-      return fixed === null ? label : fixed === url ? all : `[${label}](${fixed})`;
-    },
-  );
-  return md.replace(/(?<![(\w])https?:\/\/help\.keboola\.com\/[^\s)\]"'<>`*]*/g, (url) => {
-    const trail = url.match(/[.,;:!?]+$/)?.[0] ?? '';
-    const bare = trail ? url.slice(0, -trail.length) : url;
-    const fixed = fixDocsUrl(bare, paths);
-    return (fixed ?? 'https://help.keboola.com/') + trail;
-  });
 }
 
 // ─── Source label helpers ────────────────────────────────────────────────
@@ -405,15 +330,12 @@ async function handleDocsQuestion(
   }
 
   writeSse(res, { type: 'progress', label: 'Writing answer…' });
-  const paths = await loadValidPaths();
-  const text = paths ? fixAnswerLinks(answer.text.trim(), paths) : answer.text.trim();
-  writeSse(res, { type: 'text-delta', text });
+  writeSse(res, { type: 'text-delta', text: answer.text.trim() });
 
   if (answer.source_urls.length) {
     const seen = new Set<string>();
     const items = answer.source_urls
       .map((raw) => normalizeSourceUrl(raw))
-      .map((url) => (url && paths ? fixDocsUrl(url, paths) : url))
       .filter((url): url is string => url !== null && !seen.has(url) && Boolean(seen.add(url)))
       .slice(0, 6)
       .map((url) => ({ url, label: labelForUrl(url) }));
