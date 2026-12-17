@@ -4,7 +4,7 @@ lastUpdated: 2026-11-27
 slug: 'storage/row-level-security/set-up'
 sidebar:
   label: Set Up
-description: 'Turn on row-level and column-level security: turn on the feature, use a governed workspace, write policies in the UI, with the CLI, an AI assistant or the API, and govern a Data App.'
+description: 'Turn on row-level and column-level security: turn on the feature, use a governed workspace, write policies in the UI, with Kai, the CLI, an AI assistant or the API, and govern a Data App.'
 ---
 
 import Prereqs from '../../../../components/Prereqs.astro';
@@ -32,9 +32,9 @@ Row-level and column-level security is in free public beta until 28 February 202
 A project admin opens **Project settings → Features**, finds `row-level-security` and turns it on. During the beta you do this yourself.
 
 :::caution[It applies to the whole project]
-The feature is not only for Data Apps. With it on, [Kai](/kai/) in the Keboola UI and the [MCP Server](/ai/mcp-server/) read only the tables a policy allows, and that includes project administrators. A table without a policy disappears from table lists and search, and a query on it is refused, so Kai may say that the table does not exist.
+The feature is not only for Data Apps. With it on, [Kai](/kai/) in the Keboola UI and the [MCP Server](/ai/mcp-server/) read only the tables a policy allows, and that includes project administrators. A table without a policy is left out of table lists and search, and a query on it is refused. Kai still tells you that such a table exists and is hidden by row-level security. Until a policy allows it, Kai cannot show its data, and it shows its column names only when a user who may write policies asks it to write a policy (see the next paragraph).
 
-Give every table that Kai and the MCP Server should keep reading a policy, either before you turn the feature on (with the Keboola CLI or the API) or right after it (in **Data access**) with a rule that selects them: `"*"` (every identified reader, see [A table everyone may read](/storage/row-level-security/policy-reference/#a-table-everyone-may-read)) or `keboola|<administrator ID>`. A rule with `"*"` opens the rows it allows to every identified reader, which includes the end users of every Data App that lists the policy, so use it only for tables everyone in the project may read. A rule by group does not match Kai or the MCP Server, because their groups are unknown. See [Who a rule selects](/storage/row-level-security/policy-reference/#who-a-rule-selects). Turning the feature off brings the tables back to table lists and search, and the MCP Server can query a table without a policy again, through an ordinary workspace. If you run the MCP Server locally, use version 1.122.2 or later; an older version keeps refusing those queries.
+Give every table that Kai and the MCP Server should keep reading a policy, either before you turn the feature on (with the Keboola CLI or the API) or right after it (in **Data access**) with a rule that selects them: `"*"` (every identified reader, see [A table everyone may read](/storage/row-level-security/policy-reference/#a-table-everyone-may-read)) or `keboola|<administrator ID>`. If you ask Kai to write the policy, it reads the column names of the tables you name, also of a table without a policy, but never their rows or values; it does this only for a user who may write policies. A rule with `"*"` opens the rows it allows to every identified reader, which includes the end users of every Data App that lists the policy, so use it only for tables everyone in the project may read. A rule by group does not match Kai or the MCP Server, because their groups are unknown. See [Who a rule selects](/storage/row-level-security/policy-reference/#who-a-rule-selects). Turning the feature off brings the tables back to table lists and search, and the MCP Server can query a table without a policy again, through an ordinary workspace. If you run the MCP Server locally, use version 1.122.2 or later; an older version keeps refusing those queries.
 :::
 
 {/* Checked 2026-12-02 with keboola-mcp-server 1.122.2 on a Snowflake project, and 1.122.0 as a control: with the feature off, 1.122.2 lists all tables and answers a query on a table without a policy through an ordinary workspace (the governed workspace is kept, not deleted, and is used again if the feature is turned back on); 1.122.0 still refuses that query. Not checked on BigQuery or with Kai in the UI. */}
@@ -67,7 +67,7 @@ kbagent --json workspace create --project my-project --name governed-ws --govern
 
 Write policies before you switch a project over: a governed workspace shows no data until a policy allows it. Who can write them is in [Before you start](#before-you-start).
 
-You can write policies in four ways. They all create the same `rls-policy` and `cls-policy` objects.
+You can write policies in five ways. They all create the same `rls-policy` and `cls-policy` objects.
 
 ### Create a policy in the Keboola UI
 
@@ -122,6 +122,16 @@ The `kbagent` plugin of [AI Kit](/ai/ai-kit/) teaches an assistant these command
 > Protect the table `in.c-crm.orders` so that people in the group `eu-analysts` see only the rows with `region` equal to `EU`, and let the administrator with ID 1234 see all rows. Show me the dry run first.
 
 Ask the assistant to run the dry run and show it to you before it writes. Commands that write are subject to the CLI's [permission settings](/cli/); an agent that runs them with `--json` is not asked for a confirmation, so the dry run is your check.
+
+### Create a policy with Kai in the Keboola UI
+
+[Kai](/kai/) in the Keboola UI chat writes policies for a user who may write them; what it reads to do so is in [step 1](#1-turn-on-the-feature). Such a user can name a colleague by e-mail address, for example:
+
+> Let `jana.novak@example.com` see all rows of the table `in.c-crm.orders`.
+
+Kai looks the address up among the members of the project, of any role, and writes the rule for that member's subject `keboola|<administrator ID>`. Give the whole address; case does not matter. Kai does not look up a partial address, a wildcard or a name. An address that is not a member of the project, or that two members share, is reported, and Kai writes no rule for it.
+
+The lookup works only in the Keboola UI. Elsewhere, such as Kai in a Data App, the MCP Server or an AI assistant with kbagent, give the numeric administrator ID instead (see [Who a rule selects](/storage/row-level-security/policy-reference/#who-a-rule-selects)). Kai asks for the ID when it cannot look the address up, and never guesses one.
 
 ### Create a policy with the API
 

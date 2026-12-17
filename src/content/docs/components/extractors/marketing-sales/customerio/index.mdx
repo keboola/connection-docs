@@ -1,6 +1,6 @@
 ---
 title: Customer IO
-lastUpdated: 2026-11-27
+lastUpdated: 2026-11-30
 slug: 'components/extractors/marketing-sales/customerio'
 description: 'Extract campaigns, segments, messages, customers and activities from Customer.io with an App API key, and choose how activity data is parsed into tables.'
 ---
@@ -33,8 +33,6 @@ Learn more about [managing credentials in Customer.io](https://docs.customer.io/
 
 Then insert the **API key** you obtained from Customer.io.
 
-![API Key](/components/extractors/marketing-sales/customerio/api_key.png)
-
 Continue configuring other parameters. Once finished, don't forget to **save** everything.
 
 ### Load Type
@@ -46,8 +44,6 @@ Select one of the following two load types:
 ***Note**: When set to incremental updates, the primary key is set automatically based on the selected dimensions. If 
 the dimension list is changed in an existing configuration, the existing result table might need to be dropped, or the
 primary key changed before the load, since its structure will be different. If set to `Full Load`, **no primary key** is set.*
-
-![Load type](/components/extractors/marketing-sales/customerio/load_type.png)
 
 Continue by selecting what data you want to download.
 
@@ -98,9 +94,9 @@ Learn [more](https://customer.io/docs/api/#apibeta-apimessagesmessages_list).
 You can select the **Continue since last run** option. When checked, only those messages 
 that appeared since the last run will be downloaded. 
 
-To backfill without changing this attribute, click the **Reset State** button.
+To backfill without changing this attribute, click the **Clear state** button.
 
-![Load type](/components/extractors/marketing-sales/customerio/incremental.png)
+![Customer.io configuration with the Clear state button ringed](/components/extractors/marketing-sales/customerio/customerio-clear-state.png)
 
 ### Customers
 When downloading customers, you can filter them using JSON. You can also select only the attributes you want to see.
@@ -150,7 +146,7 @@ Example:
 | David| \{'daysofinactivity': 76, 'lastactivitydate': '2020-10-21', 'project': 'test', 'projecturl': 'example.com'\} |             |               | 1234d | 1609808524 | event |
 | Tom  | \{'project': 'test2', 'start': '2020-10-19T11:18:55Z'\}                                                |             |               | 01EN0Q4 | 1603120800 | event |
 
-Save the configuration and click **Run Component**.
+Save the configuration and click **Run component**.
 
 **Check:**
 

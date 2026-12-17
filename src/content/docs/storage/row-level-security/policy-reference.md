@@ -51,6 +51,8 @@ To find the administrator ID that goes after `keboola|`, list the tokens of the 
 kbagent --json token list --project my-project
 ```
 
+In the Keboola UI chat, [Kai can look up a project member's ID](/storage/row-level-security/set-up/#create-a-policy-with-kai-in-the-keboola-ui) from their whole e-mail address; the rule still selects the `keboola|<administrator ID>` subject, not the e-mail.
+
 ## Conditions
 
 A condition is a filter on the rows of the table. It is built from the following shapes. There is no free-text SQL, which keeps the policy safe to author.

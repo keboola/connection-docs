@@ -1,6 +1,6 @@
 ---
 title: How input and output mapping work
-lastUpdated: 2026-11-20
+lastUpdated: 2026-11-30
 slug: 'transformations/mappings'
 sidebar:
   label: Input and Output Mapping
@@ -22,8 +22,6 @@ When manipulating your data, there is no need to worry about accidentally modify
 with data copied from specified tables and brings only specified tables and files back to Storage.
 While the concept of mapping is most important for transformations, it actually applies to every
 single [component](/components/).
-
-![Simple input and output mapping](/transformations/mappings/mappings.png)
 
 The concept of mapping helps to make the transformations repeatable and protect the project [Storage](/storage/).
 You can always rely on the following:
