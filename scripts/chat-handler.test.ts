@@ -246,20 +246,3 @@ test('the widget textarea maxlength matches MAX_MESSAGE_CHARS', async () => {
   assert.ok(m, 'textarea #ak-input has a maxlength');
   assert.equal(Number(m[1]), mod.MAX_MESSAGE_CHARS);
 });
-
-test('source chips: repo files that are not pages are dropped, the CLI reference is mapped', async () => {
-  const { normalizeSourceUrl } = await load(LIVE, 'normalize-sources');
-  // Pages indexed by repo path become their published URL.
-  assert.equal(normalizeSourceUrl('https://help.keboola.com/connection-docs/src/content/docs/storage/index.md'), 'https://help.keboola.com/storage/');
-  // A file path that differs from the slug is kept; the build redirects it.
-  assert.equal(normalizeSourceUrl('https://help.keboola.com/connection-docs/src/content/docs/components/extractors/database/ms-sql/index.md'), 'https://help.keboola.com/components/extractors/database/ms-sql/');
-  // The generated kbagent reference, including the name the index mangles.
-  assert.equal(normalizeSourceUrl('https://help.keboola.com/connection-docs/_data/cli/command-#reference.md'), 'https://help.keboola.com/cli/commands/');
-  assert.equal(normalizeSourceUrl('https://help.keboola.com/connection-docs/_data/cli/command-reference.md'), 'https://help.keboola.com/cli/commands/');
-  // Maintainer notes are not pages.
-  assert.equal(normalizeSourceUrl('https://help.keboola.com/connection-docs/notes/getting-started/DECISIONS.md'), null);
-  assert.equal(normalizeSourceUrl('https://help.keboola.com/connection-docs/notes/page-maps/kai-and-ai.md'), null);
-  // Published URLs and other hosts pass through.
-  assert.equal(normalizeSourceUrl('https://help.keboola.com/kai/pricing/'), 'https://help.keboola.com/kai/pricing/');
-  assert.equal(normalizeSourceUrl('https://components.keboola.com/components/keboola.ex-db-mssql'), 'https://components.keboola.com/components/keboola.ex-db-mssql');
-});

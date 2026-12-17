@@ -154,7 +154,6 @@ tell the person you're working with what needs checking.
 CI runs `npm run check:cli` and `npm run build` on every PR. Run both locally first.
 
 - For link, image or table changes, run `node scripts/audit-phase2.mjs` after building.
-- To check the links Kai gives, run `node scripts/kai-link-audit.mjs --dist dist` after building. It asks the live Kai 20 questions (the per-IP limit, and each spends AI quota) and reports every link that 404s live or is missing from the build.
 - For CSS that must survive client-side navigation, check a production build
   (`npm run build && npm run preview`). The dev server injects `<style>` tags
   that Astro view-transition swaps drop.

@@ -185,30 +185,14 @@ async function askDocsQuestion(
  *   https://help.keboola.com/storage/
  * which 404s. Strip the repo-path prefix and normalize to the published form.
  *
- * The index also holds repo files that are not pages (notes/, _data/, the
- * README), served as https://help.keboola.com/connection-docs/<file>, which
- * 404 too. The generated CLI reference maps to the page that renders it; the
- * rest return null and are dropped from the source chips.
- *
- * A file path that differs from the page slug (ms-sql/ for microsoft-sql/)
- * is left as is: the build redirects it (src/integrations/redirect-from.mjs).
- *
  * Idempotent: URLs that don't carry the prefix (or live on another host such as
  * developers.keboola.com / components.keboola.com) are returned unchanged, so
  * this becomes a no-op once the upstream index is fixed.
  */
-export function normalizeSourceUrl(url: string): string | null {
+function normalizeSourceUrl(url: string): string {
   try {
     const u = new URL(url);
     if (u.hostname !== 'help.keboola.com') return url;
-
-    // The generated kbagent reference (the index has also mangled its name
-    // into `command-#reference.md`, so match the folder) renders at /cli/commands/.
-    if (/^\/(?:connection-docs\/)?_data\/cli\//.test(u.pathname)) {
-      return 'https://help.keboola.com/cli/commands/';
-    }
-    // Any other repo file outside src/content/docs is not a page.
-    if (/^\/connection-docs\/(?!src\/content\/docs\/)/.test(u.pathname)) return null;
 
     // Match an optional leading `/connection-docs` then `/src/content/docs`.
     const prefix = /^\/(?:connection-docs\/)?src\/content\/docs\//;
@@ -333,13 +317,13 @@ async function handleDocsQuestion(
   writeSse(res, { type: 'text-delta', text: answer.text.trim() });
 
   if (answer.source_urls.length) {
-    const seen = new Set<string>();
     const items = answer.source_urls
-      .map((raw) => normalizeSourceUrl(raw))
-      .filter((url): url is string => url !== null && !seen.has(url) && Boolean(seen.add(url)))
       .slice(0, 6)
-      .map((url) => ({ url, label: labelForUrl(url) }));
-    if (items.length) writeSse(res, { type: 'sources', items });
+      .map((raw) => {
+        const url = normalizeSourceUrl(raw);
+        return { url, label: labelForUrl(url) };
+      });
+    writeSse(res, { type: 'sources', items });
   }
 
   writeSse(res, { type: 'done' });
