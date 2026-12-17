@@ -293,8 +293,12 @@ export function fixDocsUrl(url: string, paths: Set<string>): string | null {
   } catch {
     return url;
   }
-  if (u.hostname !== 'help.keboola.com') return url;
-  if (u.pathname === '/' || /\.[a-z0-9]+$/i.test(u.pathname)) return url; // root, or a file (llms.txt, .md twin)
+  // developers.keboola.com is the retired developer site; its pages now live
+  // on help.keboola.com, almost always under the same path.
+  const dev = u.hostname === 'developers.keboola.com';
+  if (!dev && u.hostname !== 'help.keboola.com') return url;
+  if (/\.[a-z0-9]+$/i.test(u.pathname)) return url; // a file (llms.txt, .md twin)
+  if (u.pathname === '/') return dev ? `${DOCS_ORIGIN}/` : url;
   let path = u.pathname;
   try {
     path = decodeURI(path);
@@ -309,10 +313,14 @@ export function fixDocsUrl(url: string, paths: Set<string>): string | null {
   return relative ? out : `${DOCS_ORIGIN}${out}`;
 }
 
+const DOCS_HOST = String.raw`(?:help|developers)\.keboola\.com`;
+
 // A markdown link to a docs page (optional "title"), or a bare docs URL. One
 // pass, so a link replaced by its label is not scanned again as a bare URL.
-const DOCS_LINK =
-  /\[([^\]]*)\]\(((?:https?:\/\/help\.keboola\.com)?\/(?!\/)[^)\s]*)(\s+"[^"]*")?\)|(?<![(\w/])https?:\/\/help\.keboola\.com\/[^\s)\]"'<>`*]*/g;
+const DOCS_LINK = new RegExp(
+  String.raw`\[([^\]]*)\]\(((?:https?:\/\/${DOCS_HOST})?\/(?!\/)[^)\s]*)(\s+"[^"]*")?\)|(?<![(\w/])https?:\/\/${DOCS_HOST}\/[^\s)\]"'<>\x60*]*`,
+  'g',
+);
 
 function fixProse(text: string, paths: Set<string>): string {
   return text.replace(DOCS_LINK, (all, label?: string, url?: string, title = '') => {
@@ -321,7 +329,7 @@ function fixProse(text: string, paths: Set<string>): string {
       if (fixed === url) return all;
       if (fixed !== null) return `[${label}](${fixed}${title})`;
       // No page fits: keep the words. A label that is itself a docs URL would be a broken link again.
-      return /^https?:\/\/help\.keboola\.com\//.test(label ?? '') ? `${DOCS_ORIGIN}/` : label ?? '';
+      return new RegExp(String.raw`^https?:\/\/${DOCS_HOST}\/`).test(label ?? '') ? `${DOCS_ORIGIN}/` : label ?? '';
     }
     const trail = all.match(/[.,;:!?]+$/)?.[0] ?? '';
     const bare = trail ? all.slice(0, -trail.length) : all;
@@ -338,7 +346,7 @@ export function fixAnswerLinks(text: string, paths: Set<string>): string {
     .split(/(```[\s\S]*?(?:```|$)|`[^`\n]*`)/)
     .map((part, i) => {
       if (i % 2 === 0) return fixProse(part, paths);
-      const url = part.match(/^`(https?:\/\/help\.keboola\.com\/\S*)`$/)?.[1];
+      const url = part.match(new RegExp(String.raw`^\x60(https?:\/\/${DOCS_HOST}\/\S*)\x60$`))?.[1];
       return url ? `\`${fixDocsUrl(url, paths) ?? `${DOCS_ORIGIN}/`}\`` : part;
     })
     .join('');

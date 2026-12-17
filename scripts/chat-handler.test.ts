@@ -349,3 +349,16 @@ test('link guard: when the path list fails to load, the answer is sent unchanged
   await mod.default(req('POST', { message: 'Kai?' }, { 'x-forwarded-for': '203.0.113.98' }), r);
   assert.deepEqual(events(r).find((e) => e.type === 'text-delta'), { type: 'text-delta', text: 'Read [Kai](https://help.keboola.com/kai/setup/).' });
 });
+
+test('link guard: links to the retired developers.keboola.com go to the same page on help', async () => {
+  const { fixAnswerLinks, fixDocsUrl } = await load(LIVE, 'link-guard-dev');
+  const paths = new Set(['/extend/', '/extend/component/', '/integrate/storage/api/import-export/']);
+  assert.equal(fixDocsUrl('https://developers.keboola.com/integrate/storage/api/import-export/#manually-uploading-a-file', paths),
+    'https://help.keboola.com/integrate/storage/api/import-export/#manually-uploading-a-file');
+  assert.equal(fixDocsUrl('https://developers.keboola.com/extend/component/php/', paths), 'https://help.keboola.com/extend/component/');
+  assert.equal(fixDocsUrl('https://developers.keboola.com/', paths), 'https://help.keboola.com/');
+  assert.equal(
+    fixAnswerLinks('See [Extend](https://developers.keboola.com/extend/), https://developers.keboola.com/nope/x/ and `https://developers.keboola.com/extend/`.', paths),
+    'See [Extend](https://help.keboola.com/extend/), https://help.keboola.com/ and `https://help.keboola.com/extend/`.',
+  );
+});
