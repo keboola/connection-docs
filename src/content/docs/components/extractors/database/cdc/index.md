@@ -5,10 +5,10 @@ slug: 'components/extractors/database/cdc'
 description: 'How Keboola database connectors capture changes: Debezium log-based CDC for MySQL and PostgreSQL, native CDC tables for SQL Server, and timestamp-based fetching elsewhere.'
 ---
 
-<!-- Explanation-type page. Facts checked 2026-12-17 against the component list (apps-api.keboola.com), the ex-db-mssql component README (8.14.0), and the MySQL CDC and PostgreSQL CDC component descriptions. Moved here from the CDC section of the database connectors overview. -->
-
 Change data capture (CDC) finds the rows in a source table that changed since the last run and loads only those changes into Storage.
 Keboola has three ways to do this. The database decides which of them you can use, and MySQL, PostgreSQL and SQL Server each offer both a query-based connector and a CDC method.
+
+<!-- Explanation-type page. Facts checked 2026-12-17 against the component list (apps-api.keboola.com), the ex-db-mssql component README (8.14.0), and the MySQL CDC and PostgreSQL CDC component descriptions. Moved here from the CDC section of the database connectors overview. -->
 
 ## Which method each database uses
 
