@@ -208,11 +208,11 @@ export function normalizeSourceUrl(url: string): string | null {
       return 'https://help.keboola.com/cli/commands/';
     }
     // Any other repo file outside src/content/docs is not a page.
-    if (/^\/connection-docs\/(?!src\/content\/docs\/)/.test(u.pathname)) return null;
+    if (/^\/connection-docs(?:\/|$)(?!src\/content\/docs(?:\/|$))/.test(u.pathname)) return null;
     if (/^\/(?:notes|_data)\//.test(u.pathname)) return null;
 
     // Match an optional leading `/connection-docs` then `/src/content/docs`.
-    const prefix = /^\/(?:connection-docs\/)?src\/content\/docs\//;
+    const prefix = /^\/(?:connection-docs\/)?src\/content\/docs(?:\/|$)/;
     if (!prefix.test(u.pathname)) return url;
 
     let path = u.pathname.replace(prefix, '');
