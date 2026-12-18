@@ -11,7 +11,7 @@ description: 'The concepts behind the kbagent CLI — the connection and config 
 
 This page explains the ideas behind [kbagent](/cli/) so the commands make sense. You don't need it to get going — [Get started](/cli/getting-started/) is enough for that — but it's worth reading before you script kbagent or hand it to an agent.
 
-![How kbagent works: you or an AI agent issue commands to kbagent running locally, which keeps a config store of project aliases and tokens and a local serve process for the Web UI and scheduled agents; every call passes through the permission firewall (--deny-writes, --deny-destructive, persisted policies) before reaching your Keboola projects' APIs across US/EU stacks, with read commands fanning out organization-wide](/cli/how-it-works.svg)
+![How kbagent works: you or an AI agent issue commands to kbagent running locally, which keeps a config store of project aliases and their sessions (or legacy tokens) and a local serve process for the Web UI and scheduled agents; every call passes through the permission firewall (--deny-writes, --deny-destructive, persisted policies) before reaching your Keboola projects' APIs across US/EU stacks, with read commands fanning out organization-wide](/cli/how-it-works.svg)
 
 Everything below is that picture in words: connections feed the config store, the firewall decides what may pass, and the same commands address one project or the whole organization.
 
@@ -19,7 +19,9 @@ Everything below is that picture in words: connections feed the config store, th
 
 ## Connections and config
 
-kbagent doesn't log in interactively. You register **connections** — a project alias, its stack URL, and a token — and kbagent stores them in a config file it reads on every command:
+kbagent signs you in interactively: [`kbagent auth login`](/cli/getting-started/#step-2--connect-your-project) opens your browser (PKCE) and stores a **session**. You then register **connections** — a project alias and its stack URL, tied to that session — with `auth register-projects`, and kbagent stores them in a config file it reads on every command:
+
+For CI and other unattended runs, a legacy static Storage API token can still be registered per project instead (`project add` with the `--legacy-token` flag — see [Get started](/cli/getting-started/#ci-and-unattended-legacy-storage-token)).
 
 - **Global config** (default): `~/Library/Application Support/keboola-agent-cli/config.json` on macOS, `~/.config/keboola-agent-cli/config.json` on Linux (`kbagent doctor` prints the active path). Shared across all your shells.
 - **Local config**: run `kbagent init` in a directory to create a project-scoped `.kbagent/` workspace. When present, it takes precedence over the global config, so different repos can target different projects.
@@ -30,7 +32,7 @@ kbagent doesn't log in interactively. You register **connections** — a project
 
 A single kbagent install can hold **many projects across many stacks** (US/EU, AWS/Azure/GCP). Commands accept `--project <alias>`; set a default with `kbagent project use`. Read commands like `search`, `job list` and `config list` fan out across **all** connected projects at once with `--all-projects` (by default they read the active project) — the reason kbagent is useful for organization-wide audits, not just one project.
 
-You connect projects one at a time (`project add`, a Storage token each) or in bulk (`org setup` with a Manage API token, which registers every project and mints per-project tokens).
+You connect projects one at a time after signing in (`auth register-projects`, or `auth login --register-projects` to do both in one step), or in bulk (`org setup` with a Manage API token, which registers every project and mints per-project static tokens — a legacy route meant for unattended onboarding).
 
 ## Development-branch propagation
 
