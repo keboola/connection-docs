@@ -230,7 +230,7 @@ All names and values below are made up.
 
 ### Rows by region for a group, and own rows for sales representatives
 
-The group `eu-analysts` sees the rows of the region `EU`. A representative in the group `sales-reps` sees the rows whose `owner_email` is their own email. Everyone else gets no rows.
+The group `eu-analysts` sees the rows of the region `EU`. A representative in the group `sales-reps` sees the rows whose `owner_email` is their own email. A reader with known groups in neither `eu-analysts` nor `sales-reps` gets no rows. An administrator is refused (see [How rules and policies combine](#how-rules-and-policies-combine)).
 
 ```json
 {
@@ -250,7 +250,7 @@ The group `eu-analysts` sees the rows of the region `EU`. A representative in th
 
 ### A numeric range for a group
 
-The group `finance` sees the rows whose `amount` is at least 1000. The `type` makes the comparison numeric, so `950` is left out and `1200.50` is included. Everyone else gets no rows.
+The group `finance` sees the rows whose `amount` is at least 1000. The `type` makes the comparison numeric, so `950` is left out and `1200.50` is included. A reader with known groups outside `finance` gets no rows. An administrator is refused (see [How rules and policies combine](#how-rules-and-policies-combine)).
 
 ```json
 {

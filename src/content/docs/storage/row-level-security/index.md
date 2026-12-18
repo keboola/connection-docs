@@ -50,7 +50,7 @@ In a governed workspace nothing is readable until a policy allows it. What the r
 | Situation | Administrator (Storage token, MCP Server, CLI) | End user of a Data App |
 |---|---|---|
 | A table with **no policy** | Refused. This also applies to project and organization administrators. | An empty result (no rows), not an error |
-| A table with a policy, and **no rule selects the reader** and the policy has no `default` | Refused | An empty result |
+| A table with a policy, and **no rule selects the reader** and the policy has no `default`, or has a `groups` rule and the reader's groups are unknown (a Storage token carries none) | Refused | An empty result |
 | A table whose **column policy does not list the reader** (also when the table has a row policy) | Refused | Refused |
 | A reader Query Service **cannot identify** | Refused | Refused |
 
