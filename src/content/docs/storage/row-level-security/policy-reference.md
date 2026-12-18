@@ -132,7 +132,7 @@ On a typed table, a NUMBER column compares as a number. For a DATE column, leave
 
 On a typed DATE or timestamp column, hiding every row happens only on BigQuery. Don't rely on it to catch a wrong `format`: on Snowflake the same condition compares by date and shows the matching rows.
 
-<!-- VERIFY(Miroslav): ISO8601 on typed TIMESTAMP_NTZ/TZ/LTZ (Snowflake) and TIMESTAMP/DATETIME/DATE (BigQuery) columns, and the behavior without ISO8601 (Snowflake compares typed DATE and timestamp cells by date; BigQuery hides every row of a timestamp column, and of a DATE column under MM/DD/YYYY or DD.MM.YYYY), need the keboola/go-monorepo#725 engine fix; check on a stack after its release. -->
+<!-- VERIFY(Miroslav): ISO8601 on typed TIMESTAMP_NTZ/TZ/LTZ (Snowflake) and TIMESTAMP/DATETIME/DATE (BigQuery) columns, and the behavior without ISO8601 (Snowflake compares typed DATE and timestamp cells by date; BigQuery hides every row of a timestamp column, and of a DATE column under MM/DD/YYYY or DD.MM.YYYY; BigQuery hides ISO8601 text cells with more than 6 fraction digits or a space before the offset), need the keboola/go-monorepo#725 engine fix; check on a stack after its release. -->
 
 #### Date formats
 
@@ -145,7 +145,7 @@ On a typed DATE or timestamp column, hiding every row happens only on BigQuery. 
 | `DD.MM.YYYY` | `05.01.2024` | `"05.01.2024"` |
 | `ISO8601` | `2024-01-05T14:30:00+02:00` | `"2024-07-01T00:00:00Z"` |
 
-With `ISO8601`, the cells and the value compare as points in time. A text cell may carry the offset as `Z`, `±HH:MM`, `±HHMM` or `±HH`, for example `+02:00`, `+0200` or `+02`. A `value` is stricter than a cell: at most 6 digits after the decimal point of the seconds, and no space before the offset. A value copied from a cell such as `2024-01-05 14:30:00.123456789 +02:00` is saved, but then every read of the table is refused (`RULE_INVALID`); write it as `"2024-01-05 14:30:00.123456+02:00"` or `"2024-01-05T14:30:00.123456+02:00"` instead. A value or a cell without a time zone offset is read as UTC on both Snowflake and BigQuery, whatever the session time zone. A date-only cell such as `2024-01-05` is midnight UTC.
+With `ISO8601`, the cells and the value compare as points in time. A text cell may carry the offset as `Z`, `±HH:MM`, `±HHMM` or `±HH`, for example `+02:00`, `+0200` or `+02`. A `value` has at most 6 digits after the decimal point of the seconds, and no space before the offset, on both Snowflake and BigQuery. On BigQuery, the same two limits apply to text cells: a cell with more digits or a space before the offset does not match, and its row is hidden. Only Snowflake reads a cell with 7 to 9 digits after the decimal point or a space before the offset. A value copied from a cell such as `2024-01-05 14:30:00.123456789 +02:00` is saved, but then every read of the table is refused (`RULE_INVALID`); write it as `"2024-01-05 14:30:00.123456+02:00"` or `"2024-01-05T14:30:00.123456+02:00"` instead. A value or a cell without a time zone offset is read as UTC on both Snowflake and BigQuery, whatever the session time zone. A date-only cell such as `2024-01-05` is midnight UTC.
 
 With `YYYY-MM-DD`, `MM/DD/YYYY` and `DD.MM.YYYY`, a text cell is read only when it has the full shape of the format: a 4-digit year, and month and day with two digits each. Any other cell does not match, and its row is hidden, on both Snowflake and BigQuery. With `MM/DD/YYYY`, `01/05/2024` matches, but `1/5/2024`, common in CSV exports, and `01/05/24` hide their rows.
 
@@ -161,7 +161,7 @@ Write the `value` in the same format as the cells. With `MM/DD/YYYY`, `"01/05/20
 
 #### Values that cannot be read as the type
 
-- With `number` and `date`, a **cell** that cannot be read as the type, such as an empty string `''`, `n/a`, a date in another format or a date without zero padding (`1/5/2024` with `MM/DD/YYYY`), does not match. The row is hidden for that condition, and the query does not fail.
+- With `number` and `date`, a **cell** that cannot be read as the type, such as an empty string `''`, `n/a`, a date in another format, a date without zero padding (`1/5/2024` with `MM/DD/YYYY`) or, on BigQuery, an `ISO8601` cell with more than 6 digits after the decimal point or a space before the offset, does not match. The row is hidden for that condition, and the query does not fail.
 - With `text`, every cell can be read. An empty string sorts before any other value, so `lt` and `lte` match empty cells. To leave them out, combine the range with `ne ""` using `and`:
 
   ```json
