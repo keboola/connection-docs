@@ -25,7 +25,7 @@ schema, holding a copy of the Storage tables you ask for, where a wrong query co
     <a href="/getting-started/transform/">Transform data</a> if you are following the guide.
   </li>
   <span slot="cli">
-    <a href="/cli/getting-started/">kbagent</a>, connected with an admin (master) token.
+    <a href="/cli/getting-started/">kbagent</a>, connected with <code>kbagent auth login</code>.
   </span>
 </Prereqs>
 
@@ -167,12 +167,11 @@ a live run shows it does, this tab should say so instead. */}
 Every click above is an API call underneath, and [kbagent](/cli/) is the same calls from a
 terminal. It needs to be [installed](/cli/getting-started/) and connected to your project once with
 `kbagent auth login`, which stores the connection under an alias. The examples use `docs-demo`,
-substitute yours. Creating a workspace needs an admin (master) token.
-{/* VERIFY(Nikita): the admin-token requirement comes from our own cli/getting-started.mdx:148 and
-cli/troubleshooting.md:42. The fact-checker (2026-09-25) found no master-token check in the CLI's
-workspace service and a Storage API 403 that names only write access and the read-only role, so a
-token with write access may be enough. An admin token works either way, which is why the page
-recommends it until someone confirms. */}
+substitute yours. A browser login is enough for the workspace commands; creating a workspace needs a
+project role with write access, not the read-only role.
+{/* VERIFY(Nikita): the CLI has no master-token check for workspace commands, and its auth docs list
+`workspace` as working on a browser session. The Storage API 403 names only write access and the
+read-only role. Confirm the exact role needed to create a workspace. */}
 
 **Create the workspace**
 
