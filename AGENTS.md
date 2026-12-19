@@ -43,6 +43,7 @@ public/           # static assets served as-is (images, favicon, llms)
 api/chat.ts       # "Ask Kai" backend (Vercel function → Keboola AI Service)
 api/feedback.ts   # "Was this page helpful?" backend (Vercel function → Linear issues)
 api/log-ingest.ts # Vercel log drain → Keboola Data Stream (people vs AI agents)
+api/page-signal.ts # page-signal beacon → the same stream (people vs scripted browsers)
 scripts/
   convert-nav.mjs          # builds src/sidebar.mjs from _data/navigation.yml
   audit-phase2.mjs         # read-only link/image/heading/table audit of dist/
@@ -195,6 +196,19 @@ CI runs `npm run check:cli` and `npm run build` on every PR. Run both locally fi
   secret), `LOG_INGEST_URL` and `LOG_INGEST_IP_SALT`, and answers 503 while any
   is missing. Rows carry the
   drain entry `id`; a retried batch arrives twice, so keep one row per id.
+  Tests: `npm test`.
+- `api/page-signal.ts` receives the page-signal beacon that
+  `src/components/PageSignal.astro` sends from every page: one summary per page
+  view of how it was used (mouse, wheel, keys, touch, scroll, the automation
+  flag), computed in the browser by `src/lib/page-signals.ts`, with a verdict
+  (`automation`, `no_input`, `low_input`, `bot_like`, `human_like`). No raw
+  coordinates, keys, cookies or storage leave the page. It forwards records of
+  kind `signal` to the same stream as `api/log-ingest.ts`, with the same IP hash,
+  so they join with the request log on `ip_hash` + `path`. Keep the last record
+  per `signal.pv` (a page view can report twice). Only requests from
+  help.keboola.com are forwarded; others get 204 and are dropped. It needs
+  `LOG_INGEST_URL` and `LOG_INGEST_IP_SALT` (503 without them). Add
+  `?signal-debug` to any page URL to see the payload in the console.
   Tests: `npm test`.
 
 ## Don't run
