@@ -15,6 +15,11 @@
       "with": "2 hours ago"
     }
   ],
+  "redact": [
+    {
+      "text": "ago by"
+    }
+  ],
   "out": "/tmp/keboola-clips/writers-tableau-set-up-upload",
   "steps": [
     {
