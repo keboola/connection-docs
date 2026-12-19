@@ -40,8 +40,7 @@ Using a portal for a different stack than your token's stack will result in `Inv
 | [Synchronous Actions API](https://api.keboola.com/?service=sync-actions)                                    | API to trigger [Synchronous Actions](/extend/common-interface/actions/). |
 | [Vault](https://api.keboola.com/?service=vault)                                                             | Service handling variables & credentials storage.                                                                                                                   |
 
-If you're unsure which API to use, refer to our [integration guide](https://developers.keboola.com/integrate/). It describes the roles of different APIs and contains examples of commonly
-performed actions.
+If you're unsure which API to use, the table above says what each one does. For examples of common calls, start with the [Storage API](/storage/api/) page and [Manually Importing and Exporting Data](/storage/api/import-export/).
 
 ## Stacks and Endpoints
 Keboola is available in multiple [stacks](/overview/#stacks), which can be 

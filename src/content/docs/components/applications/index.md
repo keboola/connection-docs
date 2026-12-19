@@ -19,7 +19,7 @@ They can perform really advanced tasks, such as sentiment analysis, association 
 histogram grouping. They can also enhance data by calling on 3rd party services to bring in additional data 
 such as Weather or Exchange Rates. 
 
-All applications are **implemented as [components](https://developers.keboola.com/extend/)** 
+All applications are **implemented as [components](/extend/)** 
 and as such can be completely created by 3rd party developers. 
 You can even create your own application. 
 Applications can be created either for a particular end-user, or they may be offered 
@@ -35,7 +35,7 @@ Applications may
 - have support provided by their author. 
 
 If you want to learn more about Applications or are interested in creating one, go to 
-our [Developer Documentation](https://developers.keboola.com/extend/).
+[Extending Keboola](/extend/).
 
 If you want to see a short **demo on using a 3rd party app in Keboola** (analyzing text data), [click here](https://www.youtube.com/watch?v=dx03hlA7dTo). 
 The video shows how to quickly extract text data from Twitter's API, process the data through Geneea's
@@ -64,7 +64,7 @@ Applications are versioned externally.
 - How applications are built, and how their data interface compares with that of transformations, is described in [Components](/extend/component/) in the developer documentation.
 
 When deciding between the two, consider your capabilities, available resources and the
-complexity of the task you need to perform. For more details, go to our [Developer Documentation](https://developers.keboola.com/extend/).
+complexity of the task you need to perform. For more details, go to [Extending Keboola](/extend/).
 
 ## This section
 
