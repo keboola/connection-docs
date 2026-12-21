@@ -31,7 +31,7 @@ does, out of your own project.
   </span>
   <span slot="cli">
     <a href="/cli/getting-started/">kbagent</a>, with the project registered through the{' '}
-    <a href="/cli/getting-started/#ci-and-unattended-legacy-storage-token">legacy Storage token route</a>{' '}
+    <a href="/cli/getting-started/#ci-and-unattended-runs">legacy Storage token route</a>{' '}
     (the project's master token, <code>project add --legacy-token</code>). A browser login from{' '}
     <code>kbagent auth login</code> does not reach Kai.
   </span>
@@ -206,8 +206,7 @@ Storage's own **Data Sample** tab answers the simpler half without a workspace a
 is one shot: no chat to keep, nothing created. It needs [kbagent](/cli/) connected to the
 project. Because Kai still requires the project's master token rather than a browser session, register the
 project through the legacy route — `project add` with the `--legacy-token` flag and the token
-fed from `--token-env` or `--token-stdin` (see [CI and unattended: legacy Storage
-token](/cli/getting-started/#ci-and-unattended-legacy-storage-token)).
+fed from `--token-env` or `--token-stdin` (see [CI and unattended runs](/cli/getting-started/#ci-and-unattended-runs)).
 
 ```bash
 kbagent kai ask --project docs-demo -m "Using out.c-Boolabean-staffing-outlook.staffing_outlook, which cafe and day has the highest expected units per person, and how many rows are flagged short_handed?"

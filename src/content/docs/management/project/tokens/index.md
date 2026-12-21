@@ -2,25 +2,24 @@
 title: API Tokens
 lastUpdated: 2026-11-30
 slug: 'management/project/tokens'
-description: 'Learn what Keboola API tokens are, how master tokens differ from limited ones, and how to create, refresh and share a token with restricted access.'
+description: 'Learn what Keboola API tokens are, how your own token differs from limited ones, and how to create, refresh and share a token with restricted access.'
 redirect_from:
   - /storage/tokens/
 ---
 
 
 
-All operations in a Keboola project must be authorized. This is technically done using **API tokens**
-(also called **Storage API tokens**, **SAPI tokens**, and **Storage tokens**). 
+All operations in a Keboola project must be authorized. This is technically done using **API tokens**. 
 
 Keboola is built using the [API-first approach](https://apigee.com/about/tags/api-first-0); almost every 
 operation done in Keboola is in fact an API call and uses an API token. A token is valid only within 
-a **single project** (hence the name Storage API token). 
+a **single project**. 
 
 Apart from API tokens, there are also [management tokens](/management/account/#tokens), which are used 
 to perform operations outside individual projects.
 
-Normally, when you are using the user interface, your API token is exchanged automatically with
-the server backend. Therefore you need to work with tokens only when working with Keboola programmatically 
+Normally, when you use the Keboola user interface, you sign in and the server handles your credentials
+automatically. Therefore you need to work with tokens only when working with Keboola programmatically 
 (or if you need to limit a user's authorization to certain operations or data). 
 To learn more about all the available programmatic approaches, please follow our 
 [developers documentation](/overview/api/).
@@ -32,20 +31,22 @@ under **Developer settings** in the section list.
 
 <!-- Explanation-type page. Source: keboola/connection-docs history; classified 2026-10-13. -->
 
-## Master Tokens
-Tokens that belong to project administrators are called **master tokens**. Their description is 
-the email of the user they belong to. Master tokens cannot be modified, shared or deleted. 
-The only way to delete a master token is by [removing the user](/management/project/users/#removing-user) 
-from the project on the **Project settings** → **Users** page. 
+## Your token
+Each project administrator has a token of their own, described by their email address; on the **API tokens**
+page it is the row with your own email. Your token cannot be modified, shared or deleted.
+The only way to delete it is by [removing the user](/management/project/users/#removing-user)
+from the project on the **Project settings** → **Users** page.
 
-A single user has only a single master token. In addition, master tokens are the only ones which can be 
-used to create other tokens. A master token has always access to all components, so having it allows you 
-to do everything that can be otherwise done via the Keboola administration user interface.
+A single user has only a single token of their own. Your token can create other tokens, as can a personal
+access token created by a project admin; a personal access token derived from a CLI login cannot
+(the server refuses it). Your token always has access to all components, so having it allows you
+to do everything available in the Keboola user interface. Its value can be revealed again in the Keboola
+UI, in the browser only.
 
 ## Working with Tokens
 API tokens are created
 
-1. automatically when joining a project (master token).
+1. automatically when joining a project (your token).
 2. automatically when creating a new configuration of certain components (for example, flows).
 3. automatically when running a JupyterLab workspace.
 4. automatically when using [external OAuth](/components/authorization/#ask-the-account-owner-to-authorize) authorization.
@@ -58,8 +59,9 @@ These are the typical reasons to manually create a new API token:
 - You need to limit access to certain data (for example, share a single table) or components.
 
 Although tokens cannot be used to directly log in to the Keboola user interface, they do allow executing almost all 
-operations in a Keboola project. As such, they must be treated as secret. Therefore the token 
-string is shown only when the token is created and it is not accessible later. You should 
+operations in a Keboola project. As such, they must be treated as secret. For a limited token, the token 
+string is shown only when the token is created and it is not accessible later (your token can be revealed
+in the browser, see [Your token](#your-token)). You should 
 immediately [refresh a token](#refreshing-token) in case there is a suspicion that the 
 token string was revealed to unauthorized persons.
 
@@ -69,7 +71,7 @@ When creating a new token, the following rules apply:
 - Token bearers can only access **permitted** Storage buckets via the [Storage API](http://developers.keboola.com/integrate/storage/) or
 [Storage console](https://storage-api-console.keboola.com/). 
 - Tokens **cannot** be used to run any actions in your project. However, they can trigger flows.
-- Tokens **cannot** be used to create other tokens (only a master token can be used to create new tokens).
+- Tokens **cannot** be used to create other tokens; that requires your token or a personal access token created by a project admin.
 
 You should never share the same token in multiple applications. The number of tokens is not 
 limited in any way, and there are no charges associated with them. Therefore, every time you need to provide
@@ -101,8 +103,9 @@ working immediately, so update every script and integration that uses it.
 Token details can be accessed and updated on the token detail page anytime.
 
 ## Limited Access to Components
-For production use, it is recommended not to give away your master token but to create **dedicated** tokens for
-different uses. This also simplifies refreshing tokens as it is clear for what each token is used.
+For production use, it is recommended not to give away your token but to create **dedicated** tokens for
+different uses, each with a description that names its tool or user (for example "kbagent - Jane").
+This also simplifies refreshing tokens as it is clear for what each token is used.
 
 For example, suppose that you need to trigger data extraction from a MySQL database from within your own environment.
 You would then create a token that is authorized for running the **MySQL database source connector** (`keboola.ex-db-mysql` component) and
@@ -125,9 +128,9 @@ immediately invalid. That means you have to update all places where the token wa
 
 To refresh a token, click its **Refresh token** icon in the token list.
 
-![The API tokens list with the Refresh token icon on the master token row ringed](/management/project/tokens/tokens-refresh.png)
+![The API tokens list with the Refresh token icon on your token row ringed](/management/project/tokens/tokens-refresh.png)
 
-<!-- Checked 2026-12-09 in the production branch of the screenshot project: every master token row (yours and other users') has a Refresh token icon; internal tokens, such as the ones Scheduler creates, have only a Send via email icon in the list, and an internal token's detail has only Send via email plus the note "Internal token: Note that internal tokens cannot be modified by users in the UI". VERIFY(Nikita): where a regular (non-internal) limited token is refreshed; the screenshot project has none, so whether "Every token can be refreshed" holds in the UI is still open, and internal tokens look like an exception. -->
+<!-- Checked 2026-12-09 in the production branch of the screenshot project: every project admin's own token row has a Refresh token icon; internal tokens, such as the ones Scheduler creates, have only a Send via email icon in the list, and an internal token's detail has only Send via email plus the note "Internal token: Note that internal tokens cannot be modified by users in the UI". VERIFY(Nikita): where a regular (non-internal) limited token is refreshed; the screenshot project has none, so whether "Every token can be refreshed" holds in the UI is still open, and internal tokens look like an exception. -->
 
 A confirmation dialog is displayed. When you click **Refresh**, the old token will become invalid.
 A new token is generated. Copy the new value now; it is shown only once.
@@ -140,7 +143,7 @@ To get a token value again, [refresh the token](#refreshing-token); the old valu
 :::
 
 An existing token can be shared to an arbitrary email address (including yours). You can
-share a token by clicking the **Send via email** button on the token detail page (or its icon in the token list). Note that master tokens cannot be shared. 
+share a token by clicking the **Send via email** button on the token detail page (or its icon in the token list). Note that your token cannot be shared. 
 
 ![A token detail page with Send via email ringed](/management/project/tokens/tokens-send.png)
 

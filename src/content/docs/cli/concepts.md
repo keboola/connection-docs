@@ -21,7 +21,7 @@ Everything below is that picture in words: connections feed the config store, th
 
 kbagent signs you in interactively: [`kbagent auth login`](/cli/getting-started/#step-2--connect-your-project) opens your browser (PKCE) and stores a **session**. You then register **connections** — a project alias and its stack URL, tied to that session — with `auth register-projects`, and kbagent stores them in a config file it reads on every command:
 
-For CI and other unattended runs, a legacy static Storage API token can still be registered per project instead (`project add` with the `--legacy-token` flag — see [Get started](/cli/getting-started/#ci-and-unattended-legacy-storage-token)).
+For CI and other unattended runs, a legacy static Storage API token can still be registered per project instead (`project add` with the `--legacy-token` flag — see [Get started](/cli/getting-started/#ci-and-unattended-runs)).
 
 - **Global config** (default): `~/Library/Application Support/keboola-agent-cli/config.json` on macOS, `~/.config/keboola-agent-cli/config.json` on Linux (`kbagent doctor` prints the active path). Shared across all your shells.
 - **Local config**: run `kbagent init` in a directory to create a project-scoped `.kbagent/` workspace. When present, it takes precedence over the global config, so different repos can target different projects.

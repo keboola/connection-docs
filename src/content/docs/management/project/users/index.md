@@ -19,7 +19,7 @@ This means that you need to enter correct email addresses for existing users.
 Be especially careful about company aliases; from Keboola's point of view, they are different users.
 
 All operations performed by a user are technically done using the
-[master token](/management/project/tokens/#master-tokens). This is important for
+[master token](/management/project/tokens/#your-token). This is important for
 [tracing operations](/management/project/tokens/#token-events) done by that user.
 
 ## User Roles
