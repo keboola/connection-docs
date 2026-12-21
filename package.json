@@ -47,6 +47,18 @@
     },
     "@vercel/node": {
       "undici": "^6.29.1"
+    },
+    "css-select": {
+      "css-what": "^8.1.0"
+    },
+    "svgo": {
+      "css-what": "^8.1.0"
+    },
+    "@vercel/nft": {
+      "glob": "^14.0.6"
+    },
+    "@mapbox/node-pre-gyp": {
+      "tar": "^8.0.2"
     }
   }
 }
