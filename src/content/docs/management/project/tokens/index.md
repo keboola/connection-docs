@@ -2,7 +2,7 @@
 title: API Tokens
 lastUpdated: 2026-11-30
 slug: 'management/project/tokens'
-description: 'Learn what Keboola API tokens are, how your own token differs from limited ones, and how to create, refresh and share a token with restricted access.'
+description: 'Learn what Keboola API tokens are, how the legacy storage token differs from limited ones, and how to create, refresh and share a token with restricted access.'
 redirect_from:
   - /storage/tokens/
 ---
@@ -31,22 +31,22 @@ under **Developer settings** in the section list.
 
 <!-- Explanation-type page. Source: keboola/connection-docs history; classified 2026-10-13. -->
 
-## Your token
-Each project administrator has a token of their own, described by their email address; on the **API tokens**
-page it is the row with your own email. Your token cannot be modified, shared or deleted.
+## Legacy Storage Token
+Each project administrator has a legacy storage token, described by their email address; on the **API tokens**
+page it is the row with your own email. The legacy storage token cannot be modified, shared or deleted.
 The only way to delete it is by [removing the user](/management/project/users/#removing-user)
 from the project on the **Project settings** → **Users** page.
 
-A single user has only a single token of their own. Your token can create other tokens, as can a personal
+A single user has only a single legacy storage token. The legacy storage token can create other tokens, as can a personal
 access token created by a project admin; a personal access token derived from a CLI login cannot
-(the server refuses it). Your token always has access to all components, so having it allows you
+(the server refuses it). The legacy storage token always has access to all components, so having it allows you
 to do everything available in the Keboola user interface. Its value can be revealed again in the Keboola
 UI, in the browser only.
 
 ## Working with Tokens
 API tokens are created
 
-1. automatically when joining a project (your token).
+1. automatically when joining a project (legacy storage token).
 2. automatically when creating a new configuration of certain components (for example, flows).
 3. automatically when running a JupyterLab workspace.
 4. automatically when using [external OAuth](/components/authorization/#ask-the-account-owner-to-authorize) authorization.
@@ -60,8 +60,8 @@ These are the typical reasons to manually create a new API token:
 
 Although tokens cannot be used to directly log in to the Keboola user interface, they do allow executing almost all 
 operations in a Keboola project. As such, they must be treated as secret. For a limited token, the token 
-string is shown only when the token is created and it is not accessible later (your token can be revealed
-in the browser, see [Your token](#your-token)). You should 
+string is shown only when the token is created and it is not accessible later (the legacy storage token can be revealed
+in the browser, see [Legacy Storage Token](#legacy-storage-token)). You should 
 immediately [refresh a token](#refreshing-token) in case there is a suspicion that the 
 token string was revealed to unauthorized persons.
 
@@ -71,7 +71,7 @@ When creating a new token, the following rules apply:
 - Token bearers can only access **permitted** Storage buckets via the [Storage API](http://developers.keboola.com/integrate/storage/) or
 [Storage console](https://storage-api-console.keboola.com/). 
 - Tokens **cannot** be used to run any actions in your project. However, they can trigger flows.
-- Tokens **cannot** be used to create other tokens; that requires your token or a personal access token created by a project admin.
+- Tokens **cannot** be used to create other tokens; that requires the legacy storage token or a personal access token created by a project admin.
 
 You should never share the same token in multiple applications. The number of tokens is not 
 limited in any way, and there are no charges associated with them. Therefore, every time you need to provide
@@ -103,7 +103,7 @@ working immediately, so update every script and integration that uses it.
 Token details can be accessed and updated on the token detail page anytime.
 
 ## Limited Access to Components
-For production use, it is recommended not to give away your token but to create **dedicated** tokens for
+For production use, it is recommended not to give away your legacy storage token but to create **dedicated** tokens for
 different uses, each with a description that names its tool or user (for example "kbagent - Jane").
 This also simplifies refreshing tokens as it is clear for what each token is used.
 
@@ -128,7 +128,7 @@ immediately invalid. That means you have to update all places where the token wa
 
 To refresh a token, click its **Refresh token** icon in the token list.
 
-![The API tokens list with the Refresh token icon on your token row ringed](/management/project/tokens/tokens-refresh.png)
+![The API tokens list with the Refresh token icon on the legacy storage token row ringed](/management/project/tokens/tokens-refresh.png)
 
 <!-- Checked 2026-12-09 in the production branch of the screenshot project: every project admin's own token row has a Refresh token icon; internal tokens, such as the ones Scheduler creates, have only a Send via email icon in the list, and an internal token's detail has only Send via email plus the note "Internal token: Note that internal tokens cannot be modified by users in the UI". VERIFY(Nikita): where a regular (non-internal) limited token is refreshed; the screenshot project has none, so whether "Every token can be refreshed" holds in the UI is still open, and internal tokens look like an exception. -->
 
@@ -143,7 +143,7 @@ To get a token value again, [refresh the token](#refreshing-token); the old valu
 :::
 
 An existing token can be shared to an arbitrary email address (including yours). You can
-share a token by clicking the **Send via email** button on the token detail page (or its icon in the token list). Note that your token cannot be shared. 
+share a token by clicking the **Send via email** button on the token detail page (or its icon in the token list). Note that the legacy storage token cannot be shared. 
 
 ![A token detail page with Send via email ringed](/management/project/tokens/tokens-send.png)
 

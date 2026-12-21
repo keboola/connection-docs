@@ -33,7 +33,7 @@ pip install kai-client
 
 ## Prerequisites
 
-The Kai Python Client requires a [Master Token](/management/project/tokens/#your-token) to authenticate with the Keboola API. Standard tokens with limited permissions will not work. You can create a Master Token in your project's **Settings → API Tokens**.
+The Kai Python Client requires a [Master Token](/management/project/tokens/#legacy-storage-token) to authenticate with the Keboola API. Standard tokens with limited permissions will not work. You can create a Master Token in your project's **Settings → API Tokens**.
 
 ## Quick Start
 
