@@ -1,6 +1,6 @@
 ---
 title: BigQuery policy tags
-lastUpdated: 2026-11-19
+lastUpdated: 2026-12-16
 slug: 'storage/byodb/bigquery-policy-tags'
 description: Keep BigQuery column-level access control on the copies Keboola makes within your BigQuery backend, and set policy tags on columns from Keboola.
 ---

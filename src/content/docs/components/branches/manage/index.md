@@ -1,6 +1,6 @@
 ---
 title: Manage development branches
-lastUpdated: 2026-11-30
+lastUpdated: 2026-12-09
 slug: 'components/branches/manage'
 sidebar:
   label: Manage Branches

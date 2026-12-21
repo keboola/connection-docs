@@ -1,6 +1,6 @@
 ---
 title: Multi-Project Architecture
-lastUpdated: 2026-11-30
+lastUpdated: 2026-12-01
 description: Split extraction, transformation and delivery across several Keboola projects, and share data between them through the Data Catalog.
 slug: 'catalog/multi-project'
 ---

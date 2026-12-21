@@ -1,6 +1,6 @@
 ---
 title: BigCommerce
-lastUpdated: 2026-11-30
+lastUpdated: 2026-12-15
 slug: 'components/extractors/marketing-sales/bigcommerce'
 description: 'Download brands, customers, orders and products from your BigCommerce store with an API path and read-only access token, as full or incremental loads.'
 redirect_from:

@@ -1,6 +1,6 @@
 ---
 title: Jobs
-lastUpdated: 2026-11-30
+lastUpdated: 2026-12-15
 slug: 'management/jobs'
 description: Track component jobs in Keboola — the jobs log and its filters, the job lifecycle and states, waiting and parallelism limits, and how to terminate a running job.
 ---
