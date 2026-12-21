@@ -37,7 +37,7 @@ Then specify table configuration. Use the **preview** icon to peek at the column
 For each column you can specify its
 
 - **name** in the destination database; you can also use the select box in the table header to bulk convert the case of all names.
-- **data type** (one of [Firebolt data types](https://docs.firebolt.io/general-reference/data-types)); you can also use the select box in the table header to bulk set the type for all columns. Setting the data type to `IGNORE` means that the column will not be present in the destination table.
+- **data type** (one of [Firebolt data types](https://docs.firebolt.io/reference-sql/data-types)); you can also use the select box in the table header to bulk set the type for all columns. Setting the data type to `IGNORE` means that the column will not be present in the destination table.
 - **nullable**; when checked, the column will be marked as nullable and empty values (`''`) in that column will be converted to `NULL`. Use this for non-string columns with missing data.
 
 The Firebolt connector can take advantage of the [column metadata](/storage/tables/#metadata). If they are available, the
@@ -78,7 +78,7 @@ You can set the type of load for the output to Firebolt using **Full Load** or *
 ## Firebolt Indexes
 
 Using this data destination connector you can also set up Firebolt Indexes for your specific table. More information about each index can be found in the
-following index sections or on the [Firebolt documentation page](https://docs.firebolt.io/concepts/get-instant-query-response-time). 
+following index sections or on the [Firebolt documentation page](https://docs.firebolt.io/performance-and-observability/storage-and-indexing). 
 To set the indexes, click on the pencil icon on either the primary index or join/aggregation index. Join indexes are available for 
 dimension tables and aggregation indexes are available for fact tables.
 

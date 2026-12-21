@@ -28,7 +28,7 @@ especially the part on [debugging](/extend/component/tutorial/debugging/).
 
 ## Basic Run
 The basic run command we use (assuming that we want to run the
-[`keboola-test.ex-docs-tutorial`](https://github.com/keboola/ex-docs-tutorial) component) is as follows:
+`keboola-test.ex-docs-tutorial` component) is as follows:
 
     docker run --volume=/user/johndoe/data/:/data --memory=4000m --net=bridge -e KBC_RUNID=123456789 -e KBC_PROJECTID=123 -e KBC_DATADIR=/data/ -e KBC_CONFIGID=test-123 quay.io/keboola/keboola-test.ex-docs-tutorial
 

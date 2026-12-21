@@ -11,7 +11,7 @@ redirect_from:
 
 Ads, ad sets and campaigns come from the [ads](https://developers.facebook.com/docs/marketing-api/reference/adgroup) endpoint of the
 [Facebook Marketing API](https://developers.facebook.com/docs/marketing-api/reference), and insights from
-[ads insights](https://developers.facebook.com/docs/marketing-api/reference/adgroup/insights).
+[ads insights](https://developers.facebook.com/docs/marketing-api/insights/).
 
 ## Configuration
 [Create a new configuration](/components/configurations/#create-a-configuration) of the **Meta Ads V2 (formerly Facebook Ads)** connector.
@@ -41,7 +41,7 @@ make creating a query easy because all options except `name` represent the [Face
 request](https://developers.facebook.com/docs/graph-api/using-graph-api) parameters.
 
 ### Async Insights Query
-The *Async Insights Query* option specify the way the connector requests data. If it is checked then data will be extracted asynchronously, the connector will make an initial request, then by polling fb api waits for the result and once ready extracts it. This allows for bigger amount of data to be extracted especially when the synchronous extraction ends up with error `Please reduce the amount of data you're asking for`. Note that only data of the [ads objects (Ad Account, Ad Campaign, Ad Set and Ad)](https://developers.facebook.com/docs/marketing-api/insights/parameters/) can be extracted asynchronously.
+The *Async Insights Query* option specify the way the connector requests data. If it is checked then data will be extracted asynchronously, the connector will make an initial request, then by polling fb api waits for the result and once ready extracts it. This allows for bigger amount of data to be extracted especially when the synchronous extraction ends up with error `Please reduce the amount of data you're asking for`. Note that only data of the [ads objects (Ad Account, Ad Campaign, Ad Set and Ad)](https://developers.facebook.com/docs/marketing-api/insights/) can be extracted asynchronously.
 
 ### Name
 The *Name* option describes the query and is used to prefix all table names resulting from the query.
@@ -71,16 +71,16 @@ case is `id,name,adset_id`.
 - **Fields/Endpoint Nesting** —
     Ads can contain recommendations and these can be included in the *fields* as well: `id,name,adset_id,recommendations{title,code,message}`. The comma separated list
     in between the curly brackets `{}` specifies fields of the "nested" field/endpoint
-    [ad-recommendation](https://developers.facebook.com/docs/marketing-api/reference/ad-recommendation). This way more endpoints can be nested and there is no limit of nesting levels.
+    `ad-recommendation`. This way more endpoints can be nested and there is no limit of nesting levels.
 
 - **Fields Parametrization** —
     Each field can be parametrized by a dot followed by a modifier name and a value in brackets.
-    A typical parameter could be `since`, `until`, `limit`, or any other parameters or modifiers that the particular endpoint offers such as `date_preset` for the [ads insights](https://developers.facebook.com/docs/marketing-api/reference/adgroup/insights) endpoint.
+    A typical parameter could be `since`, `until`, `limit`, or any other parameters or modifiers that the particular endpoint offers such as `date_preset` for the [ads insights](https://developers.facebook.com/docs/marketing-api/insights/) endpoint.
     The following is an example of parametrized fields:     `insights.action_breakdowns(action_type).date_preset(last_month).time_increment(1){ad_id,impressions,reach,actions,clicks,spend}`
 
 
 ### Parameters
-The *Parameters* options is the only input beside name for *Async Insights Query* extraction. It represents parameters of [ads objects](https://developers.facebook.com/docs/marketing-api/insights/parameters) of which insights will be extracted asynchronously. The parameters is in query string format, where each `key=value` pair is separated by an ampersand(`&`).
+The *Parameters* options is the only input beside name for *Async Insights Query* extraction. It represents parameters of [ads objects](https://developers.facebook.com/docs/marketing-api/insights/) of which insights will be extracted asynchronously. The parameters is in query string format, where each `key=value` pair is separated by an ampersand(`&`).
 For example `fields=ad_id,actions&level=ad&action_breakdowns=action_type&date_preset=last_month&time_increment=1`.
 
 ### Ad Accounts

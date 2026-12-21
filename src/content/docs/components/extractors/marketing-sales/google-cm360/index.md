@@ -30,7 +30,7 @@ The connector supports three modes:
 1. **Template-Based Report Execution:** Use an existing report definition as a template and execute it across selected accounts.
    - It's ideal if you need to set up a complex report in the [CM360 Report Builder](https://www.google.com/analytics/dfa/) and use it across multiple accounts. 
    - The selected report is left untouched, and its copy is created in all selected accounts. The resulting reports are linked to the configuration. Naming convention: `keboola_generated_{PROJECT_ID}_{CONFIG_ID}_{ROWID}`
-2. **Running and Downloading Existing Report Definitions**: Suitable for multiple identical reports across required ad accounts, previously defined using the [CM360 Report Builder](https://support.google.com/campaignmanager/answer/2823849?sjid=16894252783161215189-EU&visit_id=638403222303021904-3691116343&rd=1).
+2. **Running and Downloading Existing Report Definitions**: Suitable for multiple identical reports across required ad accounts, previously defined using the [CM360 Report Builder](https://support.google.com/campaignmanager/answer/7674615).
 3. **Direct UI Report Definition:** Set up a simple report definition directly in the configuration UI, automatically creating an offline report in the [CM360 Report Builder](https://www.google.com/analytics/dfa/) that will be linked to the configuration. Naming convention: `keboola_generated_{PROJECT_ID}_{CONFIG_ID}_{ROWID}`
 
 ### Creating and Running Reports from Existing Report Definitions
@@ -42,7 +42,7 @@ The naming convention of the created report is: `keboola_generated_{PROJECT_ID}_
 All results are downloaded into a single table.
 
 To use an existing report as a template, follow these steps:
-1. Set up your report in the [CM360 Report Builder](https://www.google.com/analytics/dfa/) (see the official [documentation](https://support.google.com/campaignmanager/answer/2823849?sjid=16894252783161215189-EU&visit_id=638403222303021904-3691116343&rd=1)).
+1. Set up your report in the [CM360 Report Builder](https://www.google.com/analytics/dfa/) (see the official [documentation](https://support.google.com/campaignmanager/answer/7674615)).
 2. Select `Report template` in `Report definition mode`.
 3. Choose the existing report from the dropdown to be used as a template across selected accounts.
 4. Set the desired `Time Range` (either a predefined period or `Custom date range`). This option allows you to define a relative report period range.
@@ -53,7 +53,7 @@ To use an existing report as a template, follow these steps:
 This option is suitable when you already have multiple identical reports set up across required ad accounts.
 
 To run an existing report, follow these steps:
-1. Set up your report in the [CM360 Report Builder](https://www.google.com/analytics/dfa/) (see the official [documentation](https://support.google.com/campaignmanager/answer/2823849?sjid=16894252783161215189-EU&visit_id=638403222303021904-3691116343&rd=1)).
+1. Set up your report in the [CM360 Report Builder](https://www.google.com/analytics/dfa/) (see the official [documentation](https://support.google.com/campaignmanager/answer/7674615)).
 2. Select `Existing report ID(s)` in `Report specification mode`.\
    **WARNING**: Ensure selected reports have the same structure and definition; otherwise extraction will fail.
 3. Select the existing report ID from the dropdown of available reports.
