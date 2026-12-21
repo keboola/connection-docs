@@ -7,7 +7,7 @@ description: 'The Oracle connector syncs data from an Oracle database into Keboo
 
 
 
-Keboola reads Oracle with a query-based connector. The log-based CDC connectors cover MySQL and PostgreSQL only; [Database Data Source Connectors](/components/extractors/database/) compares the two approaches.
+Keboola reads Oracle with a query-based connector. The log-based CDC connectors cover MySQL and PostgreSQL only; [How change data capture works](/components/extractors/database/cdc/) compares the methods per database.
 
 ## Query-Based connector
 
