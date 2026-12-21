@@ -101,10 +101,11 @@ test('classifyPath keeps pages, twins, llms.txt, robots.txt and page bundles, dr
   assert.equal(classifyPath('/storage/tables/index.md'), 'markdown');
   assert.equal(classifyPath('/llms.txt'), 'llms');
   assert.equal(classifyPath('/llms-full.txt'), 'llms');
+  assert.equal(classifyPath('/storage/llms-full.txt'), 'llms');
   assert.equal(classifyPath('/robots.txt'), 'robots');
   assert.equal(classifyPath('/_astro/page.D1x2.js'), 'assets');
   assert.equal(classifyPath('/_astro/index.Ab3.css'), 'assets');
-  for (const p of ['/_astro/fonts/inter.woff2', '/_astro/shot.D1.webp', '/pagefind/x.pf_meta', '/api/chat', '/api/log-ingest', '/favicon.ico', '/storage/shot.png', '/components/ip-addresses/kbc-public-ip.json']) {
+  for (const p of ['/storage/llms.txt', '/storage/tables/llms-full.txt', '/api/llms-full.txt', '/_astro/llms-full.txt', '/_astro/fonts/inter.woff2', '/_astro/shot.D1.webp', '/pagefind/x.pf_meta', '/api/chat', '/api/log-ingest', '/favicon.ico', '/storage/shot.png', '/components/ip-addresses/kbc-public-ip.json']) {
     assert.equal(classifyPath(p), null, p);
   }
 });
