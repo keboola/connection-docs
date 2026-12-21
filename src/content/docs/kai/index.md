@@ -53,7 +53,7 @@ Every user on a supported stack can see the **Kai Agent** button in the project'
 
 ## Learn More
 
-- [Settings (Tool Permissions & System Instructions)](/kai/settings/)
+- [Settings (Tools and Instructions)](/kai/settings/)
 - [Use Cases & Examples](/kai/use-cases/)
 - [Best Practices](/kai/best-practices/)
 - [Python Client](/kai/python-client/)

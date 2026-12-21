@@ -31,7 +31,7 @@ various components that demonstrate the different aspects of branches.
 ## From a terminal
 
 [kbagent](/cli/) drives a branch from the shell; the merge on the pages below stays in the UI. The examples name
-the project by the alias `kbagent project add` stored for it, `docs-demo` here. Substitute yours:
+the project by the alias stored for it when you connected it with `kbagent auth login`, `docs-demo` here. Substitute yours:
 
 ```bash
 kbagent branch create --project docs-demo --name "Try the new transformation"

@@ -160,27 +160,13 @@ Do **not** use the word `localhost` — our connectors have a problem with it. U
 
 ## Change Data Capture (CDC)
 
-Change data capture (CDC) refers to the process of identifying and capturing changes made to data in a database and then
-delivering those changes to the destination system.
-In short, CDC identifies the rows in source tables that have changed since the last replication and propagates them to the Storage.
+Change data capture (CDC) loads only the rows that changed since the last run. Keboola uses three methods, and the database decides which of them you can choose from:
+log-based CDC built on Debezium for [MySQL](/components/extractors/database/mysql/#mysql-log-based-cdc) and [PostgreSQL](/components/extractors/database/postgresql/#postgresql-log-based-cdc),
+SQL Server's own native CDC tables in the [Microsoft SQL](/components/extractors/database/microsoft-sql/#cdc-change-data-capture-mode) connector,
+and timestamp-based [incremental fetching](#incremental-fetching) in the query-based connectors that support it.
+[How change data capture works](/components/extractors/database/cdc/) compares them per database, including deletes and schema changes.
 
-Different approaches CDC may exist. Keboola database connectors support a variety of these approaches, so you can choose the most suitable one.
-
-- **Timestamp-based**: Using the last_updated timestamp or other incremental column, the database can be queried to retrieve only the latest changes each run.
-- **Trigger-based**: DBAs may create a set of triggers that replicate change on each INSERT, UPDATE, DELETE. These tables can then be queried, and changes replicated in the destination.
-- **Log-based**: Reading the database low-level proprietary transaction log directly to replicate the changes.
-
-| CDC Type | Pros | Cons | Keboola Implementation |
-|---|---|---|---|
-| [**Timestamp-based**](/components/extractors/database/#incremental-fetching) | Low cost.<br/>Simple to use. | May increase the load on the database.<br/>Can only process soft-deletes, not DELETE statements.<br/>The source tables must have appropriate columns available. | Incremental Fetching |
-| **Trigger-based** | Can capture DELETES.<br/>Customizable. | Executional overhead and higher load on the production.<br/>Implementation overhead.<br/>Events may need to be replicated in downstream logic. | Using standard [DB data source connectors](/components/extractors/database/sqldb/). |
-| [**Log-based**](/components/extractors/database/#log-based-replication) | No computational overhead on production.<br/>Can detect hard DELETEs.<br/>Fast | Higher costs.<br/>May be overkill for small use cases. | Binlog-type data source connectors like [MySQL Binlog CDC](/components/extractors/database/mysql/). |
-
-***NOTE:** All our connectors are currently based on a "micro batching" approach, meaning that they run in scheduled intervals and do not stream the captured changes immediately as they appear 
-in the source. This approach is common in ETL tools and is suitable for most use cases while keeping the costs significantly lower than true streaming replication. We will also introduce 
-real-time streaming replication in the future.*
-
-### Incremental Fetching
+## Incremental Fetching
 
 Some database connectors support the feature **Incremental Fetching**. This is an implementation of the `timestamp-based replication`. Incremental fetching dramatically reduces the amount of data loaded 
 from the source database server if the nature of the database permits. It can be used when the source table contains an ordering (ordinal) column and no rows are deleted (or the deletions are unimportant).
@@ -210,33 +196,8 @@ process only the newly added rows. In that case, however, you should do so using
 over having only newly added rows in a Storage table is that the table contains all loaded data, and it is not necessary
 to synchronize extraction and processing.
 
-***NOTE:** Our MS SQL connector leverages the MS SQL server's CDC Tables feature to perform Incremental Fetching.
+***NOTE:** The Microsoft SQL connector can instead read SQL Server's native CDC tables (not Debezium), which also captures deletions.
 See more in the [MS SQL CDC Mode](/components/extractors/database/microsoft-sql/#cdc-change-data-capture-mode) section.*
-
-### Log-Based Replication
-
-Due to the differences in log replication implementation in different systems,
-our log-based connectors may differ in configuration options and behavior based on the source database.
-
-Our log-based connectors are based on the widely used Open-Source project [Debezium](https://debezium.io/), providing a
-reliable and efficient way to replicate data from the source database.
-
-In general, the log-based connectors function in this way:
-
-- The frequency of updates depends on the user (e.g., every 5 minutes), hence running in micro-batches.
-- The initial load is performed as full sync using chunked direct queries.
-- Each consecutive load is performed from the database log incrementally.
-- Load Types:
-    - Append modes (Incremental, Full) -> capture every change and append (or replace) to the destination table. The result
-      table might need to be processed further to replicate the source.
-    - Deduplicated modes (Incremental, Full) -> deduplicate each batch (keep only the latest event) and upsert (or replace)
-      to the destination. The result table is a replica of the source.
-- Most of our connectors can handle Schema changes without enforcing full sync.
-
-The currently supported log-based connectors:
-
-- [MySql CDC](/components/extractors/database/mysql/)
-- [PostgreSQL CDC](/components/extractors/database/postgresql/)
 
 ---
 
