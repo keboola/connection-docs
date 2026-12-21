@@ -15,7 +15,7 @@ import Prereqs from '../../../../components/Prereqs.astro';
 
 
 :::caution[Storage token deprecation]
-The current release still accepts a project Storage API token in `KBC_STORAGE_TOKEN`, `--storage-token` or an `X-StorageAPI-Token` header, but logs a deprecation warning for it. Sign in with [`login`](#signing-in-to-the-local-server) instead, or use a Keboola access token (`kbc_at_`) or personal access token (`kbc_pat_`) — over HTTP in an `Authorization: Bearer` header. A bare token without the `kbc_at_` or `kbc_pat_` prefix is planned to stop being accepted in version 2.0.0; the date announced for 1 December 2026 has passed and the removal has not shipped yet. See [Migrating from a Storage token](#migrating-from-a-storage-token). The remote server with OAuth is not affected.
+The current release still accepts a project Storage API token in `KBC_STORAGE_TOKEN`, `--storage-token` or an `X-StorageAPI-Token` header, but logs a deprecation warning for it. Sign in with [`login`](#signing-in-to-the-local-server) instead, or use a Keboola access token (`kbc_at_`) or personal access token (`kbc_pat_`) — over HTTP in an `Authorization: Bearer` header. See [Migrating from a Storage token](#migrating-from-a-storage-token). The remote server with OAuth is not affected.
 :::
 
 Connect your MCP clients and AI assistants to your **Keboola Project** and give them the powers of a Keboola Expert user:
