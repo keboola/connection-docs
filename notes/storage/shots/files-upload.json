@@ -1,0 +1,38 @@
+{
+  "viewport": [
+    760,
+    720
+  ],
+  "top": 52,
+  "hideAvatars": true,
+  "mask": [
+    {
+      "pattern": "[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[a-z]{2,}",
+      "with": "user@example.com"
+    },
+    {
+      "pattern": "\\d+ (minutes|hours) ago",
+      "with": "2 hours ago"
+    },
+    {
+      "pattern": "Expires in \\d+ days",
+      "with": "Expires in 14 days"
+    }
+  ],
+  "out": "/tmp/keboola-clips/files-upload",
+  "steps": [
+    {
+      "goto": "https://connection.europe-west3.gcp.keboola.com/admin/projects/264/branch/default/storage/files"
+    },
+    {
+      "wait": 3000
+    },
+    {
+      "shot": "b1",
+      "ring": {
+        "role": "button",
+        "name": "Upload Files"
+      }
+    }
+  ]
+}

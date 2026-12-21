@@ -1,6 +1,6 @@
 ---
 title: Development Branches
-lastUpdated: 2026-11-19
+lastUpdated: 2026-11-30
 description: 'How development branches work: isolated branch storage, the merge request lifecycle, what a merge leaves behind, and which components are limited in a branch.'
 slug: 'components/branches'
 ---
@@ -57,7 +57,7 @@ With Branched Storage:
 - **Reads are transparent** — if a table hasn't been modified in the branch, you're reading live production data, with no extra cost.
 - **Clean Storage** — the branch has its own storage namespace. No prefixed buckets visible in production.
 
-![Screenshot - Branched Storage in Storage UI](/components/branches/branched_storage.png)
+<!-- VERIFY(Nikita): a 2026-11-30 cleanup removed a screenshot of the Storage page inside a branch (older UI, another project's name in the top bar). The namespace a branch gets next to production would read better as a diagram (docs-visuals). -->
 
 ### How it behaves in practice
 

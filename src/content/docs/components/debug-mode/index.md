@@ -1,6 +1,6 @@
 ---
 title: Debug mode
-lastUpdated: 2026-11-20
+lastUpdated: 2026-11-30
 slug: 'components/debug-mode'
 sidebar:
   label: Debug Mode
@@ -17,7 +17,7 @@ Debug mode shows the JSON behind a [component configuration](/components/configu
 
 1. Open the configuration and click **Debug mode** in its right-hand panel. Clicking the **Debug mode** link allows you to access the JSON configuration directly, along with some advanced options on how to run the component.
 
-   ![Screenshot - Advanced](/components/configuration-24.png)
+   ![Screenshot - Debug mode in the right-hand panel](/components/debug-mode-open.png)
 
 2. By editing the full JSON configuration, you can set up the component (all options are
    described in the component's documentation, linked as **Documentation** under **Additional Links** at the top of the configuration) and the processors (to learn more about processors,
@@ -35,20 +35,15 @@ When in Debug Mode, the **Run Custom Tag** option allows you to execute a specif
 
 In most cases, you will not need to use this option directly. However, our team may occasionally ask you to run a component under a custom tag — either as part of troubleshooting an issue you have reported to our [support](https://help.keboola.com/management/support/) team, or as part of the release management process to test a new version before its official release.
 
-1. In debug mode, open the menu next to **Run Job** and select **Run custom tag**.
+1. In debug mode, open the menu next to **Run Job** (the arrow, **Additional actions**) and select **Run custom tag**.
+
+   ![Screenshot - Run custom tag in the Run Job menu of debug mode](/components/debug-mode-run-custom-tag.png)
+
 2. In the **Set Tag** dialog, enter the tag and click **Run With Tag**.
 
-<!-- Checked 2026-11-20 in the UI of project 264: Debug mode (right panel) opens a full-screen editor with the tabs Update Configuration and Update State; its run button is Run Job, with Run debug job and Run custom tag in the dropdown, next to a Save split button. Outside debug mode the button is Run Component (Run transformation for transformations). -->
+<!-- Checked 2026-11-20 in the UI of the screenshot project: Debug mode (right panel) opens a full-screen editor with the tabs Update Configuration and Update State; its run button is Run Job, with Run debug job and Run custom tag in the dropdown, next to a Save split button. Outside debug mode the button is Run Component (Run transformation for transformations). -->
 
-<p align="center" class="image-popup">
-  <img src="/components/configuration-25.png" width="45%">
-  &nbsp;&nbsp;
-  <img src="/components/configuration-26.png" width="45%">
-</p>
-
-**Result:** the job runs under the tag you entered. You can confirm that the job ran under the custom tag in the job's Parameters & Results section.
-
-![Screenshot - Advanced](/components/components_job_parameters.png)
+**Result:** the job runs under the tag you entered. You can confirm that the job ran under the custom tag in the job's **Parameters & Results** section.
 
 ---
 

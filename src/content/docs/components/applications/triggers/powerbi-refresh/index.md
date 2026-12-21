@@ -1,6 +1,6 @@
 ---
 title: Power BI Refresh
-lastUpdated: 2026-11-19
+lastUpdated: 2026-11-30
 description: 'Refresh Power BI datasets at the end of a flow: authorize, find the dataset ID, and create one configuration per Power BI workspace.'
 slug: 'components/applications/triggers/powerbi-refresh'
 ---
@@ -20,23 +20,26 @@ The Power BI Refresh application automatically triggers dataset refreshes in you
 
 ## Authorization
 
-[Create a new configuration](/components/configurations/#create-a-configuration) of the **Power BI Refresh** application and authorize it using OAuth2. Click **Authorize** and sign in with the Microsoft account that has access to the Power BI workspace you want to refresh.
+[Create a new configuration](/components/configurations/#create-a-configuration) of the **PowerBI Refresh** application (its name in the component list) and authorize it using OAuth2. Click **Authorize Account** and sign in with the Microsoft account that has access to the Power BI workspace you want to refresh.
+
+![Screenshot - Authorize Account in a PowerBI Refresh configuration](/components/applications/triggers/powerbi-refresh/powerbi-authorize.png)
 
 ## Create New Configuration
 
-Once authorized, fill in the configuration parameters:
+Once authorized, fill in the configuration parameters.
 
-![Power BI Refresh - Configuration](/components/applications/triggers/powerbi-refresh/powerbi-refresh-config.png)
+<!-- Checked 2026-12-09: Developer Portal (apps-api.keboola.com/apps/kds-team.app-powerbi-refresh) names the component PowerBI Refresh; its schema has tenant_id, titled Tenant ID (optional, external/B2B guest accounts only), ordered before PowerBI workspace. -->
 
-- **PowerBI workspace** — Enter the workspace ID (UUID) or use the **Load workspaces** button to select from available workspaces. Leave it blank, or set it to `Default Workspace`, to refresh a dataset that is not assigned to a workspace.
-- **PowerBI datasets** — Enter the dataset ID (UUID) of the dataset to refresh. Use the **Reload dataset names** button to select from datasets available in the selected workspace. You can add multiple datasets to refresh them in sequence.
-- **Wait for refresh jobs to finish** — Set to **Yes** to poll the refresh status after sending the request and wait until all refreshes complete. **No** (default) finishes as soon as the refresh requests are sent.
+- **Tenant ID (optional, external/B2B guest accounts only)**: leave it blank unless you authorized with an external (B2B guest) account. In that case, enter the Microsoft Entra tenant ID (GUID) or the domain name of the tenant that hosts the workspace. Set it before you load the workspace and dataset lists, because they list the tenant this field points at.
+- **PowerBI workspace**: Enter the workspace ID (UUID) or use the **Load workspaces** button to select from available workspaces. Leave it blank, or set it to `Default Workspace`, to refresh a dataset that is not assigned to a workspace.
+- **PowerBI datasets**: Enter the dataset ID (UUID) of the dataset to refresh. Use the **Reload dataset names** button to select from datasets available in the selected workspace. You can add multiple datasets to refresh them in sequence.
+- **Wait for refresh jobs to finish**: Set to **Yes** to poll the refresh status after sending the request and wait until all refreshes complete. **No** (default) finishes as soon as the refresh requests are sent.
 
 The following options apply when **Wait for refresh jobs to finish** is set to **Yes**:
 
-- **Wait for all datasets to finish** — Set to **Yes** to end the job with an error if any dataset finishes with a failed status, preventing downstream processes from running on stale data. Default **No**.
-- **Refresh job status polling interval(s)** — How often (in seconds) to check the refresh status. Default `30`.
-- **Refresh job status polling timeout** — How long (in seconds) to keep polling before the component stops. Default `3600`. A maximum timeout is also set in the project settings.
+- **Wait for all datasets to finish**: Set to **Yes** to end the job with an error if any dataset finishes with a failed status, preventing downstream processes from running on stale data. Default **No**.
+- **Refresh job status polling interval(s)**: How often (in seconds) to check the refresh status. Default `30`.
+- **Refresh job status polling timeout**: How long (in seconds) to keep polling before the component stops. Default `3600`. A maximum timeout is also set in the project settings.
 
 ## Finding Your Dataset ID
 

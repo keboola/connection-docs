@@ -1,6 +1,6 @@
 ---
 title: Keboola Overview
-lastUpdated: 2026-11-12
+lastUpdated: 2026-11-30
 slug: 'overview'
 description: "What Keboola is and how its parts fit together: deployment options, architecture, governance, extending the platform, and the terms you meet everywhere, including stacks, jobs, tokens and the APIs."
 redirect_from:
@@ -43,6 +43,8 @@ data warehouse structure for various needs and use cases.
 The following diagram illustrates the structure of a single Keboola project, composed of various categorized components described below.
 
 ![Keboola Architecture 1](/overview/project-structure1.png)
+
+<!-- VERIFY(Nikita): the diagram is dated. Its storage row lists Snowflake, Redshift, Synapse and Exasol and no BigQuery, and Apps and Kai are missing. Redraw it as an SVG. -->
 
 ### Data Source Connectors
 [Data source connectors](/components/extractors/), formerly known as extractors, are Keboola components used 
@@ -100,7 +102,7 @@ about performing your changes safely.
 
 ## Keboola Governance
 ### Operational Metadata
-Keboola collects diverse [operational metadata](/management/jobs/#search-attributes), including user activity, job status, data flow, 
+Keboola collects diverse [operational metadata](/management/jobs/), including user activity, job status, data flow, 
 schema evolution, data pipeline performance, and adherence to a client's security rules. All project metadata is accessible in your project and enables you 
 to perform in-depth analyses, audits, or event-driven actions.
 

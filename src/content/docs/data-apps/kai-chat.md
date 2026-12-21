@@ -68,7 +68,7 @@ What the relay does for you:
 
 - **Picks the token.** It uses `KAI_STORAGE_API_TOKEN` when `KAI_ENABLED` is on, and never `KBC_TOKEN`. It sends the app's workspace with every request.
 - **Keeps the token on the server.** The browser talks only to your app. The token never reaches it.
-- **Rebuilds every chat request.** It passes on one text message (up to 8,000 characters) and a flag that hides a message from the chat, such as the "continue" sent on reconnect. It drops everything else the browser sends, such as a model, project or branch. Kai always runs with read-only tools.
+- **Rebuilds every chat request.** It passes on three things: one text message (up to 8,000 characters), a flag that hides a message from the chat, such as the "continue" sent on reconnect, and a short description of the visitor's page, with a title cut to 200 characters and a text cut to 2,000. Kai doesn't read the page description yet. The relay drops everything else the browser sends, such as a model, project or branch, and asks Kai for read-only tools in every request.
 - **Binds chats to the browser.** The relay issues chat IDs and keeps them in a signed cookie (`HttpOnly; Secure; SameSite=None; Partitioned`). A chat opens only in the browser that started it. The cookie keeps the last 5 chats.
 - **Refuses approvals.** A visitor can decline an action Kai proposes, never approve it.
 - **Refuses requests from other sites.** A request from another origin gets 403; a request body over 64 KB gets 413.
@@ -196,8 +196,8 @@ Visitors can ask anything about the data Kai can read: totals, trends, compariso
 
 Kai reads the same data the app reads. It depends on the app's input mapping:
 
-- **Read-only access to the whole Storage** (the default). Kai reads every bucket that exists in the app's branch when the app is deployed. Its queries run in the app's workspace.
-- **Direct Grant input mapping.** Kai sees only the buckets of the tables the app maps, and its queries reach only the mapped tables. The access is granted per bucket, not per table: Kai lists every table in such a bucket with its columns and row count, also the tables the app doesn't map. Keep a table that visitors must not learn about in a bucket the app doesn't map.
+- **Read-only access to the whole Storage** (the default). Kai reads every bucket that exists in the app's branch when the app is deployed. Its queries run in the app's workspace. Kai also answers with the notes an admin approved in **Settings → Kai → Knowledge base**, so visitors can learn what those notes say.
+- **Direct Grant input mapping.** Kai sees only the buckets of the tables the app maps, and its queries reach only the mapped tables. The access is granted per bucket, not per table: Kai lists every table in such a bucket with its columns and row count, also the tables the app doesn't map. Keep a table that visitors must not learn about in a bucket the app doesn't map. Kai leaves the knowledge base out, so use this mapping when its notes aren't meant for visitors.
 
 Both depend on the buckets that exist at deploy time. Deploy the app again after you add a bucket or change the mapping.
 
@@ -217,7 +217,7 @@ All visitors of one app are one Kai user. Kai doesn't know who is asking, and ev
 
 If your app doesn't use React, or you want full control, your backend can call Kai's HTTP API itself. The app-building skill's [Kai integration reference](https://github.com/keboola/ai-kit/blob/main/plugins/dataapp-developer/skills/dataapp-development/references/kai-integration.md) describes the token, the headers, the stream and a relay for an Express backend.
 
-If you write your own relay, keep the same rules: the token stays on the server, and the relay passes on only "no" to an approval. Every visitor is the same Kai user, so an approval from one visitor would run Kai's action for all of them.
+If you write your own relay, keep the same rules: the token stays on the server, and the relay passes on only "no" to an approval. Every visitor is the same Kai user, so an approval from one visitor would run Kai's action for all of them. Your relay also sends `toolRestrictions: { readOnlyMode: true }` in the JSON body of the chat request, at least with the first message of each chat: Kai doesn't switch to read-only tools by itself, and it keeps the first message's setting for the whole chat.
 
 ## Troubleshooting
 
