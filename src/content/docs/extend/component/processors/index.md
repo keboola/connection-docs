@@ -255,7 +255,7 @@ from the format specified in the manifest to the standard format:
     "2050-12-11","56","1","2"
     "2050-12-12","131","9","7","3"
 
-Finally, you can use the [processor-headers](https://github.com/keboola/processor-headers) to make the data orthogonal:
+Finally, you can use the [processor-orthogonal](https://github.com/keboola/components/tree/main/components/processor-orthogonal) to make the data orthogonal:
 
     "Day","AnvilsDelivered","col1","col2","col3"
     "2050-12-10","100","5","4","4"
