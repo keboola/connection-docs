@@ -39,7 +39,7 @@ Data that is copied out of a governed table is not governed: transformation outp
 ## How it works
 
 - A project admin turns on the `row-level-security` feature in **Project settings → Features**. This adds **Data access** to Project settings and a **Row-level security** box to the **Advanced settings** tab of each Data App.
-- You write **policies**, one per protected table. A policy is a list of *rules*; each rule selects readers and says which rows or columns they get. Row policies can be written in **Project settings → Data access**; both kinds can be written with the Keboola CLI, an AI assistant or the API. See the [policy reference](/storage/row-level-security/policy-reference/).
+- You write **policies**, usually one of each kind per protected table (the policy editor and the Keboola CLI keep it that way). A policy is a list of *rules*; each rule selects readers and says which rows or columns they get. Row policies can be written in **Project settings → Data access**; both kinds can be written with the Keboola CLI, an AI assistant or the API. See the [policy reference](/storage/row-level-security/policy-reference/).
 - A **governed workspace** serves the queries. The MCP Server creates its own governed workspace when the project has the `row-level-security` feature. You can also create one yourself: see [Make sure queries go through a governed workspace](/storage/row-level-security/set-up/#2-make-sure-queries-go-through-a-governed-workspace).
 - For every query, Query Service identifies the reader, looks up the policies of the tables the query uses and rewrites the query so it can only return the allowed rows and columns.
 
@@ -50,7 +50,7 @@ In a governed workspace nothing is readable until a policy allows it. What the r
 | Situation | Administrator (Storage token, MCP Server, CLI) | End user of a Data App |
 |---|---|---|
 | A table with **no policy** | Refused. This also applies to project and organization administrators. | An empty result (no rows), not an error |
-| A table with a policy, and **no rule selects the reader** and the policy has no `default` | Refused | An empty result |
+| A table with a policy, and **no rule selects the reader** and the policy has no `default`, or has a `groups` rule and the reader's groups are unknown (a Storage token carries none) | Refused | An empty result |
 | A table whose **column policy does not list the reader** (also when the table has a row policy) | Refused | Refused |
 | A reader Query Service **cannot identify** | Refused | Refused |
 
@@ -86,7 +86,7 @@ For the end users of a [Data App](/data-apps/) who sign in through single sign-o
 - On BigQuery, create the governed workspace with the MCP Server, the API, or the `--governed` flag of `kbagent workspace create` (Keboola CLI 1.2.0 or later).
 <!-- Checked 2026-11-20: keboola/cli supports --governed on Snowflake and BigQuery since 1.2.0 (changelog #892, #922; GOVERNED_WORKSPACE_BACKENDS in constants.py). -->
 - Column policies are an allowlist of visible columns. Masking a column's values is not supported.
-- Range conditions (`gt`, `gte`, `lt`, `lte`) compare the values as text on columns stored as text, which is the default for Keboola tables (untyped tables). For example `"10" >= "2"` is false, so a numeric range, or a range on dates that are not in ISO format (`YYYY-MM-DD`), on such a column can hide or show the wrong rows without an error. Use a typed table for columns you filter by range, or use `eq` or `in` conditions.
+- In policies of schema version 1.2.0 and older, range conditions (`gt`, `gte`, `lt`, `lte`) compare the values as text on columns stored as text, which is the default for Keboola tables. For example `"10" >= "2"` is false, so a numeric range, or a range on dates that are not in `YYYY-MM-DD`, can hide or show the wrong rows without an error. Policies in 1.3.0, the default for new policies, set a `type` on each range condition: see [Range conditions and types](/storage/row-level-security/policy-reference/#range-conditions-and-types).
 - The project feature `row-level-security` is checked by the MCP Server and by the Keboola UI (**Data access** in Project settings and the **Row-level security** box of a Data App) only. A workspace you create with the login type `governed` is enforced regardless of the feature.
 
 ## This section

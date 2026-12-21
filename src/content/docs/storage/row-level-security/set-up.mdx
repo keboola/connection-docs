@@ -76,7 +76,7 @@ You can write policies in five ways. They all create the same `rls-policy` and `
 To create a row policy, click **New policy** and go through three steps:
 
 1. **Table:** pick the table to protect.
-2. **Who sees which rows:** add rules. The conditions of a rule are joined by AND; presets fill in common rules.
+2. **Who sees which rows:** add rules. The conditions of a rule are joined by AND; presets fill in common rules. A range condition has a type picker (**Number**, **Date**, **Text**), and a date range also a format picker.
 3. **Apps:** pick the Data Apps the policy applies to. Saving updates the policy lists of the apps you picked; each app uses the change from its next deployment, so redeploy it.
 
 The UI creates row policies (`rls-policy`) only. Write column policies with the Keboola CLI, an AI assistant or the API. A rule with OR or nested conditions opens as raw JSON in the editor.
@@ -108,7 +108,7 @@ kbagent rls create --project my-project --table-id in.c-crm.orders \
 kbagent cls create --project my-project --table-id in.c-crm.orders --rules "$(cat cls-rules.json)" --yes
 ```
 
-The rule files are described in the [policy reference](/storage/row-level-security/policy-reference/).
+The rule files are described in the [policy reference](/storage/row-level-security/policy-reference/). A range condition (`gt`, `gte`, `lt`, `lte`) needs a [`type`](/storage/row-level-security/policy-reference/#range-conditions-and-types), which kbagent accepts from version 1.5.0.
 
 Each file holds only the `rules` array, for example `[{"groups": ["eu-analysts"], "condition": {"column": "region", "op": "eq", "value": "EU"}}]`. In `cls-rules.json` each rule has `visible_columns` instead of `condition`. Pass a row policy's `default` with `--default`, not in the file. From a policy reference example, copy only the value of `rules`.
 {/* Checked 2026-11-20 with kbagent 1.4.1 in project 264 (rls create --dry-run): an array is accepted and compiled; an object with `rules` is refused ("--rules must be a JSON array"); `--rules @file` and `--rules -` are refused ("--rules takes JSON text"), so the commands pass the file's text. The rule schema fetched live from the metastore (kbagent rls schema) requires `table` and `rules`, each rule `condition` plus `groups` or `subjects`; `default` is a separate field. */}
@@ -137,7 +137,7 @@ The lookup works only in the Keboola UI. Elsewhere, such as Kai in a Data App, t
 
 Policies are objects of the Keboola Metastore, so you can create them with `curl` and an administrator's Storage token. The Metastore address is the address of your stack with `connection.` replaced by `metastore.`, for example `https://metastore.<stack>.keboola.com`. Authenticate with the project administrator's Storage token in the `X-StorageApi-Token` header.
 
-The `name` of the object is the table ID, and a project can have one policy of each kind per table. The `rules` and `default` in `data` are the ones from the [examples in the policy reference](/storage/row-level-security/policy-reference/#examples).
+The `name` of the object is the table ID. The policy editor and kbagent name every policy this way, so with them a project has one policy of each kind per table. The `rules` and `default` in `data` are the ones from the [examples in the policy reference](/storage/row-level-security/policy-reference/#examples).
 
 ```bash
 curl -sS -X POST "https://metastore.<stack>.keboola.com/api/v1/repository/rls-policy" \
@@ -167,7 +167,7 @@ curl -sS "https://metastore.<stack>.keboola.com/api/v1/repository/rls-policy" \
   -H "X-StorageApi-Token: $KBC_STORAGE_TOKEN"
 ```
 
-A rule that selects by email is rejected by the schema validation (HTTP `422`), and a second policy of the same kind for the same table is rejected as a duplicate (HTTP `409`).
+A rule that selects by email is rejected by the schema validation (HTTP `422`), and a second object with the same `name` is rejected (HTTP `409`). To have two policies on one table, for example while [moving a policy to 1.3.0](#move-a-policy-to-schema-version-130), give the second one another `name`.
 
 `"branch": "main"` is a fixed value: kbagent sends it with every policy it creates, and it is not a branch ID. `$KBC_STORAGE_TOKEN` is the token named in [Before you start](#before-you-start). A created policy returns HTTP `201` with `{"data": {"type": "rls-policy", "id": "<policy-id>", "attributes": {…}, "meta": {…}}}`. `data.id` is the ID a Data App lists in `rlsPolicies` or `clsPolicies`.
 
@@ -270,6 +270,42 @@ orders = load_orders(get_app_user_key())
 A query that carries only the app's Storage token, without the user token, is refused (HTTP 403, `Row-level security does not allow this query`). So is a background job without a signed-in user.
 
 **Check:** sign in to the app as a user whom a rule selects. It shows only the rows and columns the listed policies allow for that user.
+
+## Move a policy to schema version 1.3.0
+
+Policies in schema versions 1.0.0 to 1.2.0 keep comparing range operators as the column is stored, and changing them keeps their version; see [Older schema versions](/storage/row-level-security/policy-reference/#older-schema-versions).
+
+To move a policy to 1.3.0, create a new policy with a `type` next to the old one, and remove the old one only after that. New policies are created in 1.3.0. While both exist, a workspace without a [policy binding](/storage/row-level-security/policy-reference/#how-rules-and-policies-combine) reads the table under both, combined with AND, so its readers see only the rows that both allow. An App or a workspace bound to policies applies only the policy IDs it lists: until step 2 it keeps returning the rows the old policy allows, including rows the new policy would hide, and from step 2 it applies both. While both policies are applied, no reader sees more rows than before. An App or a bound workspace gets the new policy's narrowing only from step 2. After step 3 it applies only the new policy, and a workspace without a binding does so after step 4. The new policy can show rows the old one hid, because a typed range compares differently: under the old text comparison `"10" >= "2"` is false, and with `"type": "number"` it is true. A new policy that replaces a 1.0.0 or 1.1.0 policy can also show rows to App users without a verified email and without groups; see the notes for step 1.
+
+1. Create the new policy with the [Metastore API](#create-a-policy-with-the-api), with the same `table`, `scope` and `targetProjectIds` as the old policy and a `name` other than the table ID, for example `in.c-crm.orders-v2`. Copy the old policy's `rules` and `default` into the new one, and change only the range conditions (add the `type`, and `format` where needed) and any `principal` or `principals` selectors. See the notes after the steps.
+2. If an App lists the old policy in `rlsPolicies`, or a workspace binding lists it, add the ID of the new policy next to the old one and redeploy the App or update the binding. Updating a binding replaces both of its lists, so pass every row policy and every column policy the binding already lists, plus the new row policy, for example `kbagent rls bind --workspace-id <id> --stack-id <stack-id> --rls-policy <old-id> --rls-policy <new-id> --rls-policy <other-rls-id> --cls-policy <cls-id>`. Leaving one out drops it. A row policy of another table that you leave out stops filtering that table, and if a listed column policy still covers that table, its readers see all of its rows. A column policy you leave out makes the columns it hides readable. `kbagent rls bindings --workspace-id <id>` shows the current lists. `--stack-id` is required (or set `KBAGENT_STACK_ID`). The stack ID is the part of the KID column in that output right after `KID:`, up to the next colon: `KID:<stack-id>:project-<project-id>:workspace-<workspace-id>`. If the old policy is shared with other projects (`targetProjectIds`) or organization-scoped, Apps and workspace bindings in those projects can list it too. Each such project has to do steps 2 and 3 for its own Apps and bindings before step 4. Until then they apply only the old policy, with the old text comparison.
+3. If you did step 2, remove the old ID: from `rlsPolicies` of the App, then redeploy the App and archive its older deployments, because each deployment keeps its own binding; or update the workspace binding again with every row and column policy it lists except the old row policy, with `--stack-id` as in step 2.
+4. Check the result, then delete the old policy. An App or a bound workspace applies only the new policy after step 3, so check it before the delete: sign in to the App as a user whom a rule selects, as in the **Check** of [Apply policies to a Data App](#apply-policies-to-a-data-app), or query through the bound workspace. A workspace without a binding applies both policies until the old one is deleted, so before the delete it shows only the rows both allow; [check it as the reader](#4-check-it-as-the-reader) after the delete to see what the new policy alone allows. To delete the old policy, see `rls delete` in [Create a policy with the Keboola CLI](#create-a-policy-with-the-keboola-cli). A policy that a workspace binding still lists cannot be deleted (HTTP 409).
+
+For step 1:
+
+- The rule and `"default": {"false": true}` in the example request are only an example. Replace them with the old policy's `rules` and `default`. If the old policy has no `default`, remove the `"default"` line and the comma before it; don't keep `{"false": true}`. In a policy with a `groups` rule, like the example, an administrator whom no rule selects is refused with or without a `default`, because a Storage token carries no groups. In a policy without a `groups` rule, `{"false": true}` gives them an empty result instead of a refusal; see [How rules and policies combine](/storage/row-level-security/policy-reference/#how-rules-and-policies-combine). A new policy without the old `default` can take rows away from readers.
+- A policy in schema 1.0.0 or 1.1.0 can select readers with `principal` or `principals` (an email). Schema 1.3.0 refuses them when the policy is saved, so replace each of them with `subjects` or `groups` in the new policy; see [Who a rule selects](/storage/row-level-security/policy-reference/#who-a-rule-selects). This changes who the rule selects, so check it as in step 4.
+- Moving a policy from 1.0.0 or 1.1.0 can also widen access. Those versions identify an App user only by email or groups, so a user whose identity provider verified no email and sent no groups is refused by the old policy. Schema 1.3.0 also identifies a user by subject, so the new policy gives that user the rows of its `"*"` rules, and its `default` if it has no `groups` rule. The check in step 4 signs in as a user whom a rule selects and does not show this, so check what the new policy's `"*"` rules and `default` give, and sign in as a user without a verified email and without groups if the App's identity provider allows that.
+- Use the API. The policy editor and kbagent name a policy after its table, and a project can have only one object with a given name, so they cannot create a second policy for the table.
+- Read `scope` and `targetProjectIds` from the `meta` of the old policy in the project that owns it. `targetProjectIds` is returned only to that project.
+- In the example request, keep `"scope"` at the old policy's value. For an organization policy, replace `"targeted"` with `"organization"` and do not add a second `scope` key. If the old policy is `targeted` and has `targetProjectIds`, add `"targetProjectIds": [...]` next to `name` and `data`. An `organization` policy takes no `targetProjectIds`.
+- Creating an `organization` policy, or a `targeted` policy with `targetProjectIds`, needs the organization administrator role (see [Scope and permissions](/storage/row-level-security/policy-reference/#scope-and-permissions)).
+- Without the same scope and targets, a workspace without a binding in a project that got the old policy through sharing or organization scope loses the row filter in step 4. Its readers can then see more rows if a column policy or its own row policy still opens the table.
+
+The `kbagent rls update` commands below need kbagent 1.5.0 or later. Older versions refuse any update to a policy with a typed range condition (`unexpected keys ['type']`); see [Range conditions and types](/storage/row-level-security/policy-reference/#range-conditions-and-types).
+
+kbagent sends the policy name, which is the table ID, only when you pass `--table-id`. Otherwise it changes only the fields you pass and keeps the name. While both policies exist, `kbagent rls update --table-id <table>` on the new policy fails with HTTP 409, because the old policy still has that name. Without `--table-id` the update works, and the name stays, for example `in.c-crm.orders-v2`.
+
+After step 4, rename the new policy to the table ID once:
+
+```bash
+kbagent rls update --project my-project --policy-id <new-policy-id> --table-id in.c-crm.orders
+```
+
+Otherwise a later `kbagent rls create` for the table does not fail with HTTP 409 but adds a second policy, because the names differ.
+
+Do not delete the old policy first. Until the new policy exists, the table is read under its remaining policies: with none, it is refused for an administrator and empty for an App user, and with only a column policy, the readers it names see all rows.
 
 ---
 

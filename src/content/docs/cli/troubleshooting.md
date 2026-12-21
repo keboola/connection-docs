@@ -29,10 +29,17 @@ uvx --from keboola-cli kbagent --version
 
 **Cause:** the Storage API token registered for the project was revoked, expired, or mistyped.
 
-**Fix:** create a fresh token in the Keboola UI and give it to the project you already registered:
+**Fix:** for a project you signed in with `auth login`, simply sign in again:
 
 ```bash
-kbagent project edit --project prod --token NEW_TOKEN
+kbagent auth login --stack https://connection.keboola.com --register-projects
+```
+
+For a legacy static-token project, create a fresh token in the Keboola UI and give it to the project you already registered:
+
+<!-- kbagent-check: skip-next. `--legacy-token` ships with the next kbagent release (keboola/cli PR1); the vendored command reference is v1.4.5. -->
+```bash
+kbagent project edit --project prod --legacy-token --token NEW_TOKEN
 ```
 
 For projects onboarded via `org setup`, `kbagent project refresh` re-mints the project token instead.
