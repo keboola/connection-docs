@@ -5,6 +5,7 @@ slug: 'components/ip-addresses'
 description: 'The IP addresses Keboola uses on each stack to reach your systems, so you can allow them in your firewall, and the JSON file that lists them.'
 redirect_from:
     - /extractors/ip-addresses/
+    - /extractors/other/ip-addresses/
 
 ---
 

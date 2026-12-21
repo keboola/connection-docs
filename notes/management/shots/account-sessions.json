@@ -1,0 +1,38 @@
+{
+  "viewport": [
+    760,
+    720
+  ],
+  "top": 52,
+  "hideAvatars": true,
+  "mask": [
+    {
+      "pattern": "[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[a-z]{2,}",
+      "with": "user@example.com"
+    },
+    {
+      "pattern": "\\d+ (minutes|hours) ago",
+      "with": "2 hours ago"
+    },
+    {
+      "pattern": "\\d{1,2}/\\d{1,2}/\\d{4}, \\d{1,2}:\\d{2}:\\d{2} [AP]M",
+      "with": "11/30/2026, 10:00:00 AM"
+    }
+  ],
+  "out": "/tmp/keboola-clips/account-sessions",
+  "steps": [
+    {
+      "goto": "https://connection.europe-west3.gcp.keboola.com/admin/projects/264/branch/434234/settings/account/sessions"
+    },
+    {
+      "wait": 3000
+    },
+    {
+      "shot": "s",
+      "ring": {
+        "role": "button",
+        "name": "Revoke Mozilla"
+      }
+    }
+  ]
+}

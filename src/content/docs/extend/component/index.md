@@ -97,7 +97,7 @@ and configuration options. These are created by Keboola. If you wish to bring yo
     [dedicated API](https://api.keboola.com/?service=storage) to work with Storage.
 
 ## Next Steps
-- Create a [developer account](/extend/component/tutorial/#before-you-start) so that you can create your own components.
+- Create a [developer account](/extend/component/tutorial/#get-a-developer-portal-account) so that you can create your own components.
 - Follow our [tutorial](/extend/component/tutorial/) to build a "Hello, World!" component in 10 minutes.
 - Follow the [next steps](/extend/component/tutorial/input-mapping/) of the tutorial to understand how your component interacts with Keboola.
 - See more about [testing and debugging of components](/extend/component/tutorial/debugging/) in the Keboola environment.

@@ -22,10 +22,10 @@ Sources are managed using the Stream API. See the full [Stream API reference](ht
 
 Events are received via HTTP. Each source can be associated with `sinks`, which represent `mappings` from event data to `columns` in a destination `table`. Data may be mapped using pre-defined mappings or a custom `template`. For how many sources, sinks, and columns you can have, see [Limits](#limits).
 
-:::note[Admin token required for writes]
+:::note[Admin or Share token required for writes]
 All write operations on the Stream API (creating, updating, deleting, enabling, and disabling
 sources and sinks, and changing settings) require the **master token of a project user with the
-admin role**. Custom Storage API tokens, and master tokens of guest or read-only users, are
+admin or share role**. Custom Storage API tokens, and master tokens of guest or read-only users, are
 rejected with `403 only admin token can do write operations on streams`. Reading and ingesting
 data are not affected — ingest is authenticated by the secret embedded in the source's URL.
 :::

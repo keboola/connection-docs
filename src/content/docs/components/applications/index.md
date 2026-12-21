@@ -1,6 +1,6 @@
 ---
 title: Applications
-lastUpdated: 2026-11-20
+lastUpdated: 2026-11-30
 description: 'What Keboola applications are, how they differ from transformations, and the ones documented here: Custom Python, Data Gateway, Generative AI and the triggers.'
 slug: 'components/applications'
 redirect_from:
@@ -33,10 +33,6 @@ Applications may
 - extract data from outside sources.
 - be created by you, Keboola, or third parties. 
 - have support provided by their author. 
-
-The following screenshot shows some of many Keboola applications (created by both, Keboola and 3rd parties): 
-
-![Keboola and 3rd parties Applications in Keboola](/components/applications/applications.png)
 
 If you want to learn more about Applications or are interested in creating one, go to 
 our [Developer Documentation](https://developers.keboola.com/extend/).

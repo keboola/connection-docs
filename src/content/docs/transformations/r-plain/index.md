@@ -1,6 +1,6 @@
 ---
 title: R Transformation
-lastUpdated: 2026-10-13
+lastUpdated: 2026-11-30
 slug: 'transformations/r-plain'
 description: 'Write an R transformation that fits the Keboola environment and its limits, load packages, avoid row names in output, and develop it in a workspace or locally.'
 redirect_from:
@@ -18,10 +18,12 @@ faster to do in [SQL Transformations](/transformations/#backends).
 ## Environment
 The R script is executed in an isolated [environment](https://developers.keboola.com/extend/#component).
 The current R version is **4.0.5**, however it is possible to switch your configuration to run on other versions if available.
+To switch, click **Backend version** in the transformation's side panel, pick a version in the **Transformation Backend
+Version** dialog, and click **Save**.
 
-![Screenshot - Change Backend](/transformations/r-plain/change-backend.png)
+![Screenshot - An R transformation with Backend version marked in the side panel](/transformations/r-plain/backend-version.png)
 
-![Screenshot - Version List](/transformations/r-plain/version-list.png)
+<!-- Checked 2026-11-30 in the UI of the screenshot project: the side panel of a new R transformation shows Backend version: R 4.0.5 + additional packages (including imagemagick); the dialog Transformation Backend Version has the select Backend version, default "R 4.0.5 + additional packages (including imagemagick) (default)", and Save. The other versions in the list were not opened. -->
 
 Any updates to the R version is always announced in the Keboola [changelog](https://changelog.keboola.com/).
 
@@ -123,9 +125,17 @@ To do so, [install R](https://cloud.r-project.org/), preferably the same [versio
 It is also helpful to use an IDE, such as the [Jupyter Notebook](https://jupyter.org).
 
 To simulate the input and output mapping, all you need to do is create the right directories with the right files.
-The following image shows the directory structure:
+The directory structure:
 
-![Screenshot - Data folder structure](/transformations/r-plain/tree.png)
+```text
+data/
+├── in/
+│   ├── tables/
+│   └── user/
+└── out/
+    ├── files/
+    └── tables/
+```
 
 The script itself is expected to be in the `data` directory; its name is arbitrary. It is possible to use relative directories,
 so that you can move the script to a Keboola transformation with no changes. To develop an R transformation which takes
@@ -179,9 +189,25 @@ Sys.sleep(3)
 TRUE
 ```
 
-produces the following events in the transformation job:
+produces the following events in the transformation job (shortened; in the order they arrive; timestamps from an example run):
 
-![Screenshot - Script Events](/transformations/r-plain/events.png)
+```text
+2021-04-23 09:08:54.232 : Initializing R transformation
+2021-04-23 09:08:54.262 : Processing block 'Block 1'
+2021-04-23 09:08:54.263 : Processing code 'events example'
+2021-04-23 09:08:54.377 : Running the R script
+[1] "doing something"
+[1] "doing something else"
+still doing something
+2021-04-23 09:09:06.392 : information
+2021-04-23 09:09:12.399 : R script finished
+error message
+2021-04-23 09:09:09.396 : error
+Using "local" file output staging.
+```
+
+The last two script lines, written to `stderr()` and by `app$logError`, arrive together as one error event.
+<!-- Checked 2026-12-09: keboola/r-docker-application prints app$logInfo to stdout and app$logError to stderr. -->
 
 The `app$logInfo` and `app$logError` functions are also internally available; they can be useful if you need to know 
 the precise server time of when an event occurred. The standard event timestamp in job events is the time when the event was received

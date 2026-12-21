@@ -1,6 +1,6 @@
 # kbagent command reference
 
-Generated from kbagent v1.4.1 by `scripts/gen_command_reference.py`.
+Generated from kbagent v1.4.5 by `scripts/gen_command_reference.py`.
 Derived from the CLI's own command tree -- do not edit by hand.
 
 ## Global options
@@ -1017,8 +1017,31 @@ Switch a data app's external GitHub repo to organization auth.
 | `--git-auth` `<str>` | yes | How the app clones its repo. Only 'organization' for now. |
 | `--git-repo` `<str>` |  | Replace the stored repository URL (an ssh:// or git@ URL must become https://HOST/OWNER/REPO for organization auth). |
 | `--git-branch` `<str>` |  | Replace the stored git branch (default: keep it). |
-| `--branch` `<int>` |  | Storage branch ID for the linked config (defaults to production). |
-| `--dry-run` |  | Show the Storage PUT body without writing it. |
+| `--branch` `<int>` |  | The app's own Storage branch; any other branch is refused. Omit it. |
+| `--dry-run` |  | Show the git-repo/change request without sending it. |
+
+### `kbagent data-app git-change`
+
+Switch a data app between a Keboola-managed and an external Git repository.
+
+| Option | Required | Description |
+|---|---|---|
+| `--project` / `-p` `<str>` |  | Project alias or ID (default: KBAGENT_PROJECT, then the active project, then the sole project) |
+| `--app-id` `<str>` | yes | Data Science numeric app id |
+| `--git-repo` `<str>` |  | External repository URL, without credentials. Mutually exclusive with --managed. |
+| `--managed` |  | Use the Keboola-managed repository (a new empty one when the app has none). |
+| `--git-branch` `<str>` |  | Git branch (default: keep the stored one). It must exist. |
+| `--entrypoint` `<str>` |  | Streamlit entrypoint file (default: keep the stored one). |
+| `--git-auth` `<str>` |  | organization (Keboola GitHub connection, HTTPS URL) or none (public repository). |
+| `--git-username` `<str>` |  | Username for password authentication (HTTPS URL). |
+| `--git-pat-file` `<file>` |  | Read the password or token from this file. |
+| `--git-pat-stdin` |  | Read the password or token from stdin. |
+| `--git-pat-env` `<str>` |  | Name of the environment variable that holds the password. |
+| `--git-ssh-key-file` `<file>` |  | Read the OpenSSH private key from this file (SSH URL). |
+| `--git-ssh-key-stdin` |  | Read the OpenSSH private key from stdin. |
+| `--dry-run` |  | Show the request, secrets masked, without changing the app. |
+| `--deploy` |  | After the change, deploy the new configuration version. |
+| `--yes` / `-y` |  | Skip the confirmation prompt. |
 
 ### `kbagent data-app git-repo`
 
@@ -1282,6 +1305,7 @@ Upload a CSV (or gzipped CSV) file into a storage table.
 | `--enclosure` `<str>` |  | CSV value enclosure character (default: '"')' |
 | `--auto-create` / `--no-auto-create` |  | Auto-create bucket and table if they don't exist (default: on). Columns are inferred as STRING from the CSV header row. |
 | `--branch` `<int>` |  | Dev branch ID (defaults to active branch if set via 'branch use') |
+| `--import-method` `<auto|single_statement|multi_statement>` |  | How a Snowflake import writes the table. auto (default): the platform default, nothing is sent. single_statement: one MERGE (incremental) or INSERT OVERWRITE (full). multi_statement: a deduplication table and separate statements. Snowflake only: another value than auto on another backend is refused (INVALID_ARGUMENT, exit 2) and nothing is imported. |
 | `--wait` / `--no-wait` |  | Wait for the Storage import job to finish. Default: wait. --no-wait returns as soon as the job is queued and prints its job ID; follow it with `storage job-detail --wait`. The upload of the file itself is always awaited. |
 | `--timeout` `<float>` |  | Seconds to wait for the import job. Default: 600. On timeout the import keeps running server-side; the error names its job ID. |
 | `--progress` |  | Always report transfer progress on stderr (percent, speed, elapsed, ETA), also with --json and without a terminal: a bar on a terminal, otherwise one line every 10s. stdout is untouched. |
@@ -1455,6 +1479,7 @@ Load a Storage File into a table.
 | `--delimiter` `<str>` |  | CSV column delimiter |
 | `--enclosure` `<str>` |  | CSV value enclosure character |
 | `--branch` `<int>` |  | Dev branch ID (defaults to active branch if set via 'branch use') |
+| `--import-method` `<auto|single_statement|multi_statement>` |  | How a Snowflake import writes the table. auto (default): the platform default, nothing is sent. single_statement: one MERGE (incremental) or INSERT OVERWRITE (full). multi_statement: a deduplication table and separate statements. Snowflake only: another value than auto on another backend is refused (INVALID_ARGUMENT, exit 2) and nothing is imported. |
 | `--wait` / `--no-wait` |  | Wait for the Storage import job to finish. Default: wait. --no-wait returns as soon as the job is queued and prints its job ID; follow it with `storage job-detail --wait`. The upload of the file itself is always awaited. |
 | `--timeout` `<float>` |  | Seconds to wait for the import job. Default: 600. On timeout the import keeps running server-side; the error names its job ID. |
 
@@ -1589,6 +1614,20 @@ Convert legacy KBC.column.* descriptions to the native definition endpoint.
 | `--dry-run` |  | Show what would be migrated without writing |
 | `--yes` / `-y` |  | Skip confirmation prompt |
 | `--branch` `<int>` |  | Dev branch ID (defaults to active branch if set via 'branch use') |
+
+### `kbagent storage clustering-set`
+
+Set or remove the clustering of a BigQuery table in place (waits for the job).
+
+| Option | Required | Description |
+|---|---|---|
+| `--project` / `-p` `<str>` |  | Project alias or ID (default: KBAGENT_PROJECT, then the active project, then the sole project) |
+| `--table-id` `<str>` | yes | Table ID (e.g. 'in.c-bucket.table') |
+| `--clustering-field` `<str>` |  | Column to cluster by, in order (BigQuery, 1 to 4). Repeatable. Replaces the current clustering. |
+| `--clear` |  | Remove the clustering. Mutually exclusive with --clustering-field. |
+| `--branch` `<int>` |  | Dev branch ID (defaults to active branch; 0 is production) |
+| `--dry-run` |  | Show the current and the requested clustering without writing |
+| `--timeout` `<float>` |  | Seconds to wait for the storage job (default 60). On timeout the job KEEPS RUNNING server-side -- kbagent stops watching, it does not cancel. |
 
 ### `kbagent storage job-detail`
 
@@ -2480,7 +2519,7 @@ Load tables into a workspace.
 | `--workspace-id` `<int>` | yes | Workspace ID |
 | `--table-id` `<str>` | yes | Table ID to load (repeat for more tables, e.g. in.c-bucket.table-name) |
 | `--preserve` |  | Keep existing tables in the workspace (default: clear before loading) |
-| `--load-type` `<str>` |  | clone|copy|view. Default (omitted) is auto: a zero-copy CLONE for every table the workspace backend can clone, COPY for the rest. An explicit value is sent as-is; an ineligible combination is rejected by the API with the exact reason. |
+| `--load-type` `<str>` |  | clone|copy|view. Default (omitted) is auto: a zero-copy CLONE for every table the workspace backend can clone, COPY for the rest. An explicit value is sent as-is; an ineligible combination is rejected by the API with the exact reason. Exception: on a read_only false workspace Storage loads an explicit view as CLONE or COPY, the result still says view and the 1 GB size guard does not run. |
 | `--force` |  | Skip the size guard that asks before COPYing a table larger than 1 GB. |
 | `--timeout` `<float>` |  | Seconds to wait for the load job. On timeout the job KEEPS RUNNING server-side -- kbagent stops watching, it does not cancel. |
 
@@ -3179,7 +3218,7 @@ Create one RLS policy for one table (``targeted`` scope unless ``--scope organiz
 |---|---|---|
 | `--project` / `-p` `<str>` |  | Project alias -- the project that owns the policy (default: the active project) |
 | `--table-id` `<str>` | yes | Storage table ID, e.g. in.c-crm.invoices |
-| `--rules` `<str>` | yes | JSON|@file|- array of {subjects|groups, condition} objects (subjects are '<idp>|<sub>', an administrator behind a Storage token is 'keboola|<user id>'; '["*"]' is every identified reader; an email is not allowed); rules matching one identity combine with OR (see rls-workflow.md for the condition shape) |
+| `--rules` `<str>` | yes | JSON|@file|- array of {subjects|groups, condition} objects (subjects are '<idp>|<sub>', an administrator behind a Storage token is 'keboola|<user id>', yours: 'kbagent rls subject'; '["*"]' is every identified reader; an email is not allowed); rules matching one identity combine with OR (see rls-workflow.md for the condition shape) |
 | `--default` `<str>` |  | JSON|@file|- condition for identities no rule matches, e.g. '{"false": true}' (no rows); omitted, an ordinary reader gets no rows and an administrator the 403 |
 | `--dialect` `<snowflake|bigquery>` |  | Workspace SQL dialect; must match the project backend (default: left out of the policy) |
 | `--scope` `<targeted|organization>` |  | targeted (default): the owning project plus --target-project grants. organization: EVERY project of the organization -- an explicit, organization-admin-only choice, gated as destructive. |
@@ -3272,6 +3311,14 @@ Find the bindings whose workspace no longer exists; with --yes, delete them.
 | `--older-than` `<int>` |  | Only bindings last updated more than this many days ago |
 | `--dry-run` |  | Only report the orphaned bindings (the default) |
 | `--yes` / `-y` |  | Delete the orphaned bindings |
+
+### `kbagent rls subject`
+
+Show your own RLS subject, for the 'subjects' list of a policy rule.
+
+| Option | Required | Description |
+|---|---|---|
+| `--project` / `-p` `<str>` |  | Project alias (default: the active project) |
 
 ## `cls`
 

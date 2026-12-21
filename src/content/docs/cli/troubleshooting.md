@@ -29,19 +29,28 @@ uvx --from keboola-cli kbagent --version
 
 **Cause:** the Storage API token registered for the project was revoked, expired, or mistyped.
 
-**Fix:** create a fresh token in the Keboola UI and give it to the project you already registered:
+**Fix:** for a project you signed in with `auth login`, simply sign in again:
 
 ```bash
-kbagent project edit --project prod --token NEW_TOKEN
+kbagent auth login --stack https://connection.keboola.com --register-projects
+```
+
+For a legacy static-token project, create a fresh token in the Keboola UI and give it to the project you already registered:
+
+<!-- kbagent-check: skip-next. `--legacy-token` ships with the next kbagent release (keboola/cli PR1); the vendored command reference is v1.4.5. -->
+```bash
+kbagent project edit --project prod --legacy-token --token NEW_TOKEN
 ```
 
 For projects onboarded via `org setup`, `kbagent project refresh` re-mints the project token instead.
 
 ## Token lacks permission — `ACCESS_DENIED` / `MISSING_MASTER_TOKEN`
 
-**Cause:** the operation needs more than your token has. A plain Storage token is enough for browsing, but `token create` requires the `canManageTokens` permission, and creating branches or workspaces needs an admin (master) token.
+**Cause:** the operation needs more than your token has. A plain Storage token is enough for browsing. Creating branches needs a token that may manage development branches, creating workspaces needs write access to an output bucket, and `token create` needs a master token.
 
-**Fix:** re-register the project with an admin token for those operations — or keep the limited token on purpose and do the privileged step in the UI.
+<!-- Checked 2026-11-30: Storage API spec (POST dev-branches 403 without `canManageDevBranches`; POST workspaces 403 without write access to an output bucket); keboola/cli commands/token.py guards a master token for `token create`. Same sources as cli/getting-started and cli/workflows. -->
+
+**Fix:** re-register the project with a token that has the right for that operation ([API tokens](/management/project/tokens/)) — or keep the limited token on purpose and do the privileged step in the UI.
 
 ## Operation blocked by kbagent itself — `PERMISSION_DENIED`
 

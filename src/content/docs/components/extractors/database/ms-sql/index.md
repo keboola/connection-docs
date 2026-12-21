@@ -1,8 +1,10 @@
 ---
 title: Microsoft SQL
-lastUpdated: 2026-10-14
+lastUpdated: 2026-11-30
 slug: 'components/extractors/database/microsoft-sql'
 description: 'Sync SQL Server and Azure SQL data into Keboola with queries, or with native CDC on CDC-enabled tables to capture deletions too.'
+redirect_from:
+  - /components/extractors/database/ms-sql/
 ---
 
 
@@ -33,6 +35,8 @@ refer to the [official documentation](https://learn.microsoft.com/en-us/sql/rela
 
 Tables with CDC enabled are indicated in the `Table` dropdown with a `[CDC]` prefix. 
 
+<!-- VERIFY(Nikita): cdc_table.png below is kept unchecked. Today's UI could not be shown: it needs an MS SQL configuration with credentials to a CDC-enabled test database, which the screenshot project lacks. Replace it with a ringed still of the CDC Mode option once such a database exists. -->
+
 ![Screenshot - CDC Table Detail](/components/extractors/database/ms-sql/cdc_table.png)
 
 Upon selecting a CDC-enabled table, the `CDC Mode` option will become visible in the `Incremental Fetching` box. Check this option to activate the CDC syncing for that table.
@@ -52,5 +56,6 @@ This flag indicates whether the row was deleted. `0` indicates it was not delete
 
 - Schema (DDL) changes are not supported. Any alterations post-CDC setup will not reflect in the table. Destructive DDL may lead to synchronization failures with various [errors](https://learn.microsoft.com/en-us/sql/relational-databases/track-changes/about-change-data-capture-sql-server?view=sql-server-ver16#handling-changes-to-source-table).
 - The retention window for changes in the CDC tables can vary per [setup](https://learn.microsoft.com/en-us/sql/relational-databases/track-changes/administer-and-monitor-change-data-capture-sql-server?view=sql-server-ver16#structure-of-the-cleanup-job).
-  If the configuration runs after a period longer than the CDC retention window (i.e., some older change events might have been already dropped from the CDC table), the component will do a full sync, reloading the entire table. This could prolong execution times.
-  <br>***Note:** This behavior can be adjusted.*
+  If the configuration runs after a period longer than the CDC retention window (some older change events may already be gone from the CDC table), the run fails with the message `The CDC LSN range is not available for capture instance <schema>_<table>`. The same error appears when the CDC capture job is not running or the capture instance is missing.
+  To recover, delete the output table, clear the table's stored last fetched value and run it again. Don't switch the table to non-incremental loading to get past the error: in CDC mode, that replaces the output table with the run's net changes only.
+- Only the default capture instance, named `<schema>_<table>`, is supported. A capture instance created with a custom `@capture_instance` name is not.

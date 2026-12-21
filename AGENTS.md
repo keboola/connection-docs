@@ -36,7 +36,8 @@ src/
   styles/custom.css  # all UI/CSS customization
   integrations/   # custom Astro integrations: redirect-from, beacon-transforms,
                   # page-markdown (the "View as Markdown" twin), pagefind-titles,
-                  # agent-only (:::agent blocks, twin only)
+                  # agent-only (:::agent blocks, twin only),
+                  # image-dimensions (width/height on public/ images)
   sidebar.mjs     # generated from _data/navigation.yml
 public/           # static assets served as-is (images, favicon, llms)
 api/chat.ts       # "Ask Kai" backend (Vercel function → Keboola AI Service)
@@ -113,7 +114,9 @@ forgotten closing `:::`), is cut by a `:::` in a code sample, or is written with
 too few colons (`::agent`). See `src/integrations/agent-only.mjs`.
 
 Images: place them under `public/<section>/` and reference them with an absolute
-path (`![Alt](/section/page/image.png)`). Click-to-zoom is automatic.
+path (`![Alt](/section/page/image.png)`). Click-to-zoom is automatic. The build
+adds each image's width and height. If an image path doesn't exist in the build,
+the build fails in CI (locally it only warns).
 
 ### Moving, merging or deleting a page
 
@@ -183,10 +186,14 @@ CI runs `npm run check:cli` and `npm run build` on every PR. Run both locally fi
   `[feedback] undelivered comment`. Tests: `npm test`.
 - `api/log-ingest.ts` receives the Vercel log drain (team settings → Drains,
   Logs, project connection-docs only, source `static` only, so the function's
-  own invocation logs don't loop back) and forwards page, `.md` and `llms.txt`
-  requests to a Keboola Data Stream, with hashed IPs and no query strings. It
-  needs `LOG_INGEST_SECRET` (the drain's signature secret), `LOG_INGEST_URL` and
-  `LOG_INGEST_IP_SALT`, and answers 503 while any is missing. Rows carry the
+  own invocation logs don't loop back) and forwards page, `.md`, `llms.txt` and
+  `robots.txt` requests to a Keboola Data Stream, with hashed IPs and no query
+  strings, plus one `assets` record per visitor and batch that loaded the
+  `/_astro/` page bundles. A marker proves a browser that rendered a page; no
+  marker proves nothing, since the bundles are cached for a year and later pages
+  don't load them again. It needs `LOG_INGEST_SECRET` (the drain's signature
+  secret), `LOG_INGEST_URL` and `LOG_INGEST_IP_SALT`, and answers 503 while any
+  is missing. Rows carry the
   drain entry `id`; a retried batch arrives twice, so keep one row per id.
   Tests: `npm test`.
 
