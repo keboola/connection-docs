@@ -179,7 +179,8 @@ To enable incremental fetching, you have to specify the ordering column. When in
 enabled, the rows in the table are extracted in the order determined by the ordering column. The last
 fetched value is recorded in the configuration state. Only new rows are fetched from the sourced database when the extraction runs again. 
 To configure incremental fetching, open the table details and select the ordering column.
-The configuration then shows the last fetched value.
+After the first run, the table details show the **Last Fetched Value** in the **Incremental Fetching** box.
+<!-- VERIFY(Nikita): the box and label names come from the 2019 still incremental-fetching-2.png (removed in #1311). Check them in the current UI after a run. -->
 
 <!-- VERIFY(Nikita): this task has no picture. It needs a ringed still of a table row in a database connector's table list (the step that opens the table details), and that list appears only after the connector has working credentials to a reachable test database, which the screenshot project lacks. Also name the control: "go to table details" does not say what to click. -->
 
