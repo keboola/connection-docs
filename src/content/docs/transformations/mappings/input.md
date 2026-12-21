@@ -1,6 +1,6 @@
 ---
 title: Input mapping options
-lastUpdated: 2026-11-30
+lastUpdated: 2026-12-09
 slug: 'transformations/mappings/input'
 sidebar:
   label: Input Mapping

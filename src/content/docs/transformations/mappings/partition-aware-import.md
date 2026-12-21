@@ -1,6 +1,6 @@
 ---
 title: Reduce the BigQuery cost of incremental loads with partition-aware import
-lastUpdated: 2026-11-12
+lastUpdated: 2026-12-08
 slug: 'transformations/mappings/partition-aware-import'
 sidebar:
   label: Partition-Aware Import

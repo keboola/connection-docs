@@ -1,6 +1,6 @@
 ---
 title: Azure Cosmos DB
-lastUpdated: 2026-11-30
+lastUpdated: 2026-12-09
 slug: 'components/extractors/database/cosmosdb'
 description: 'Fetch items from Azure Cosmos DB over the SQL API with an endpoint, database ID and key, in raw or mapping mode, with a generated or custom query.'
 ---

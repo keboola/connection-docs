@@ -1,6 +1,6 @@
 ---
 title: dbt Cloud
-lastUpdated: 2026-11-30
+lastUpdated: 2026-12-09
 description: Trigger dbt Cloud jobs from Keboola and extract data from the dbt Cloud API with two dedicated components.
 slug: 'transformations/dbt/cloud'
 ---

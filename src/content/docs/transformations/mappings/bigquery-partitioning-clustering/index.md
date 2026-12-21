@@ -1,5 +1,6 @@
 ---
 title: BigQuery Partitioning and Clustering in Output Mapping
+lastUpdated: 2026-12-08
 slug: 'transformations/mappings/bigquery-partitioning-clustering'
 sidebar:
   label: BigQuery Partitioning and Clustering
