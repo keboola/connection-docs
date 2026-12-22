@@ -32,7 +32,7 @@ under **Developer settings** in the section list.
 <!-- Explanation-type page. Source: keboola/connection-docs history; classified 2026-10-13. -->
 
 ## Legacy Storage Token
-Each project administrator has a legacy storage token, described by their email address; on the **API tokens**
+Each project member has a legacy storage token, described by their email address; on the **API tokens**
 page it is the row with your own email. The legacy storage token cannot be modified, shared or deleted.
 The only way to delete it is by [removing the user](/management/project/users/#removing-user)
 from the project on the **Project settings** → **Users** page.

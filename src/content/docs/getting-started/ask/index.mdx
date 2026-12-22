@@ -32,7 +32,7 @@ does, out of your own project.
   <span slot="cli">
     <a href="/cli/getting-started/">kbagent</a>, with the project registered through the{' '}
     <a href="/cli/getting-started/#ci-and-unattended-runs">legacy Storage token route</a>{' '}
-    (the project's master token, <code>project add --legacy-token</code>). A browser login from{' '}
+    (the project's legacy storage token, <code>project add --legacy-token</code>). A browser login from{' '}
     <code>kbagent auth login</code> does not reach Kai.
   </span>
 </Prereqs>
@@ -204,7 +204,7 @@ Storage's own **Data Sample** tab answers the simpler half without a workspace a
 
 `kbagent kai ask` puts the same question from a terminal and prints the answer, tables and all. It
 is one shot: no chat to keep, nothing created. It needs [kbagent](/cli/) connected to the
-project. Because Kai still requires the project's master token rather than a browser session, register the
+project. Because Kai still requires the project's legacy storage token rather than a browser session, register the
 project through the legacy route — `project add` with the `--legacy-token` flag and the token
 fed from `--token-env` or `--token-stdin` (see [CI and unattended runs](/cli/getting-started/#ci-and-unattended-runs)).
 
