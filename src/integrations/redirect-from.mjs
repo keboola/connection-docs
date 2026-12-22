@@ -1,5 +1,5 @@
 import { readFileSync, writeFileSync, copyFileSync, mkdirSync, readdirSync, statSync, existsSync } from 'node:fs';
-import { join, extname } from 'node:path';
+import { join, extname, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 /**
@@ -10,7 +10,12 @@ import { fileURLToPath } from 'node:url';
  * The redirect page uses a <meta http-equiv="refresh"> tag to redirect to the
  * page's actual URL (derived from its `slug` frontmatter field).
  *
- * Next to it goes a copy of the target page's markdown twin. middleware.ts sends
+ * It also redirects a page's file path to its slug when the two differ
+ * (ms-sql/index.md published at /…/microsoft-sql/). Kai's index (the AI
+ * Service) knows pages by their repo file paths, so its links and source chips
+ * use the file path; without this redirect they 404.
+ *
+ * Next to each redirect page goes a copy of the target page's markdown twin. middleware.ts sends
  * a client that asks for markdown to `<path>/index.md` for any page path, so
  * without the copy an old URL is a 404 for that client. The twin's links are
  * absolute, so the copy reads the same at the old path.
@@ -103,6 +108,16 @@ function redirectHtml(targetUrl) {
 }
 
 /**
+ * The URL a content file would have if its slug followed its path:
+ * `components/x/ms-sql/index.md` -> `/components/x/ms-sql/`.
+ */
+export function filePathUrl(contentDir, file) {
+  const rel = relative(contentDir, file).split(sep).join('/');
+  const path = rel.replace(/\.mdx?$/i, '').replace(/(^|\/)index$/i, '');
+  return normalizePath(path);
+}
+
+/**
  * Normalize a URL path to ensure it has a leading and trailing slash.
  */
 function normalizePath(p) {
@@ -113,8 +128,27 @@ function normalizePath(p) {
 }
 
 /**
+ * Every URL path the build serves as a page or a redirect page, sorted.
+ * Written to dist/valid-paths.json so the Ask Kai function can check the
+ * links in an answer before the reader sees them (api/chat.ts).
+ */
+export function collectPaths(outDir) {
+  const paths = [];
+  const walk = (dir, url) => {
+    for (const entry of readdirSync(dir)) {
+      const full = join(dir, entry);
+      if (statSync(full).isDirectory()) walk(full, `${url}${entry}/`);
+      else if (entry === 'index.html') paths.push(url);
+    }
+  };
+  walk(outDir, '/');
+  return paths.sort();
+}
+
+/**
  * Write a redirect page and a copy of the target's markdown twin for every
- * `redirect_from` path found under `contentDir`.
+ * `redirect_from` path found under `contentDir`, and for every file path that
+ * differs from its page's slug.
  */
 export function writeRedirects({ contentDir, outDir, logger }) {
   const mdFiles = findMarkdownFiles(contentDir);
@@ -133,15 +167,22 @@ export function writeRedirects({ contentDir, outDir, logger }) {
       redirectPaths = [fm.redirect_from];
     }
 
-    if (redirectPaths.length === 0) continue;
-
     // Determine target URL from the slug field
     if (!fm.slug) {
-      logger.warn(`File has redirect_from but no slug: ${file}`);
+      if (redirectPaths.length) logger.warn(`File has redirect_from but no slug: ${file}`);
       continue;
     }
 
     const targetUrl = normalizePath(fm.slug);
+
+    // The file path, when it differs from the slug (see the header).
+    const fromFile = filePathUrl(contentDir, file);
+    if (fromFile !== '/' && fromFile !== targetUrl && !redirectPaths.some((r) => normalizePath(r) === fromFile)) {
+      redirectPaths.push(fromFile);
+    }
+
+    if (redirectPaths.length === 0) continue;
+
     const targetTwin = join(outDir, targetUrl, 'index.md');
     if (!existsSync(targetTwin)) {
       throw new Error(
@@ -193,6 +234,10 @@ export default function redirectFrom() {
         }
 
         writeRedirects({ contentDir, outDir, logger });
+
+        const paths = collectPaths(outDir).filter((p) => !p.startsWith('/_astro/') && !p.startsWith('/pagefind/'));
+        writeFileSync(join(outDir, 'valid-paths.json'), JSON.stringify(paths));
+        logger.info(`Wrote ${paths.length} paths to valid-paths.json`);
       },
     },
   };
