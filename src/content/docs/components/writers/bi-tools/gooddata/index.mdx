@@ -40,7 +40,7 @@ the configuration non-trivial.
 
 The first step is to configure the GoodData project the connector writes to. Click **Set Up GoodData Project**:
 
-![Screenshot - Set Up GoodData Project](/components/writers/bi-tools/gooddata/gooddata-set-up-project.png)
+![GoodData configuration with the Set Up GoodData Project button ringed in the GoodData Project box](/components/writers/bi-tools/gooddata/gooddata-set-up-project.png)
 
 ## Project Setup
 
@@ -65,7 +65,7 @@ It is also possible to have different date dimensions representing, e.g., a cale
 
 To add a date dimension, click **New Date Dimension**:
 
-![Screenshot - New Date Dimension](/components/writers/bi-tools/gooddata/gooddata-new-date-dimension.png)
+![GoodData configuration with the New Date Dimension button ringed in the Date Dimensions box](/components/writers/bi-tools/gooddata/gooddata-new-date-dimension.png)
 
 When creating a date dimension, you have to enter the dimension name and a dimension template. The available templates are:
 
@@ -77,7 +77,7 @@ When creating a date dimension, you have to enter the dimension name and a dimen
 
 Click the **New Table** button to add a new table to the connector:
 
-![Screenshot - New Table](/components/writers/bi-tools/gooddata/gooddata-new-table.png)
+![GoodData configuration with the New Table button ringed in the Tables box, below the collapsed Tables load settings box](/components/writers/bi-tools/gooddata/gooddata-new-table.png)
 
 Select an existing table from the [storage](/storage/tables/) and enter a *Title* which will be used for the table in
 the GoodData project (you can change the title later if needed). The next step is to configure the table columns.
@@ -121,15 +121,18 @@ From the table configuration page, you can also **Run** a load of a single table
 tables, it will fail with the message: `Schema reference of column 'X' of dataset Y is invalid.`
 
 ## Writing Data
-You can write data to a GoodData project in several ways.
+You can write data to a GoodData project in several ways. Both settings below are in the **Tables load settings** box.
+To expand the box, click the row with the arrow under its title.
 
-By default, the LDM is updated with each run of the data destination connector. If your project structure settled down and does not
-change often, you may wish to switch to **Load data only** mode. This saves some time from each run and also
+{/* VERIFY(Nikita): the box name, the Update Mode and Load Mode labels and the radio labels come from the 2021 still gooddata-9.png (removed in #1313) and the current still gooddata-new-table.png, where the box is collapsed. Capture a ringed still of the expanded box. */}
+
+By default, the LDM is updated with each run of the data destination connector (**Update Mode** set to **Update model and load data**). If your project structure settled down and does not
+change often, you may wish to set **Update Mode** to **Load data only**. This saves some time from each run and also
 is somewhat safer against inadvertent changes of the model. When you change the LDM definition in the connector and load data
 without updating the model, you are likely to receive an error similar to this: `"The object identifier "XY" mentioned in the manifest
 does not represent a valid object. Adjust the manifest or create the object."`.
 
-Another option is to switch between **Separate load** and **Multiload**. These represent different modes of transferring data into
+Another option is to set **Load Mode** to **Separate - one table at a time** or **Multiload - all tables at once**. These represent different modes of transferring data into
 GoodData, and depending on the size and nature of your project, either of them may be faster.
 
 Don't forget to **Save** the configuration, then click **Run Component**.
