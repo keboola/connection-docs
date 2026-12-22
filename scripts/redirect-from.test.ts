@@ -1,6 +1,8 @@
 // Tests for src/integrations/redirect-from.mjs: what a browser and a markdown
-// client find at a path listed in `redirect_from`. middleware.ts sends the
-// markdown client to twinPath(), so that is the file looked up here. Run: npm test
+// client find at a path listed in `redirect_from`, and at a page's file path when
+// it differs from the slug (Kai's index knows pages by file path). middleware.ts
+// sends the markdown client to twinPath(), so that is the file looked up here.
+// Run: npm test
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -8,7 +10,7 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 
-import { writeRedirects } from '../src/integrations/redirect-from.mjs';
+import { filePathUrl, writeRedirects } from '../src/integrations/redirect-from.mjs';
 import { twinPath } from '../src/lib/markdown-negotiation.mjs';
 
 const logger = { info() {}, warn() {} };
@@ -73,4 +75,29 @@ test('a target with no markdown twin fails the build instead of leaving a 404', 
     () => build(t, { content: FLOWS.content, site: { 'flows/index.html': '<h1>Flows</h1>' } }),
     /no markdown twin.*\/flows\//s,
   );
+});
+
+test('a file path that differs from the slug redirects both clients to the page', (t) => {
+  const site = build(t, {
+    content: { 'database/ms-sql/index.md': "---\ntitle: MS SQL\nslug: 'database/microsoft-sql'\n---\nText\n" },
+    site: { 'database/microsoft-sql/index.html': '<h1>MS SQL</h1>', 'database/microsoft-sql/index.md': '# MS SQL\n' },
+  });
+  assert.match(site.html('/database/ms-sql/'), /content="0;url=\/database\/microsoft-sql\/"/);
+  assert.equal(site.markdown('/database/ms-sql/'), '# MS SQL\n');
+});
+
+const root = join('/repo', 'src', 'content', 'docs');
+
+test('index files map to their folder', () => {
+  assert.equal(filePathUrl(root, join(root, 'components/extractors/database/ms-sql/index.md')), '/components/extractors/database/ms-sql/');
+  assert.equal(filePathUrl(root, join(root, 'storage/index.mdx')), '/storage/');
+});
+
+test('other files keep their name without the extension', () => {
+  assert.equal(filePathUrl(root, join(root, 'management/pay-as-you-go.md')), '/management/pay-as-you-go/');
+  assert.equal(filePathUrl(root, join(root, 'transformations/dbt/cli/cli.md')), '/transformations/dbt/cli/cli/');
+});
+
+test('the root index maps to the site root', () => {
+  assert.equal(filePathUrl(root, join(root, 'index.md')), '/');
 });
