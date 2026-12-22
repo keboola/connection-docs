@@ -33,7 +33,8 @@ pip install kai-client
 
 ## Prerequisites
 
-The Kai Python Client requires a [Master Token](/management/project/tokens/#legacy-storage-token) to authenticate with the Keboola API. Standard tokens with limited permissions will not work. You can create a Master Token in your project's **Settings → API Tokens**.
+The Kai Python Client requires a [legacy storage token](/management/project/tokens/#legacy-storage-token) to authenticate with the Keboola API. Standard tokens with limited permissions will not work. You can create a legacy storage token in your project's **Project settings → Developer settings → API tokens**.
+<!-- VERIFY(Nikita): concern 3 of the keboola-pr-reviewer-bot review on PR #1338 — "Master Token" renamed to "legacy storage token" and "Settings → API Tokens" to the PR's own UI path. The verb "create" is kept from the pre-PR sentence, but the code disagrees with it: keboola/connection connection/src/Controller/Storage/Tokens/TokenCreateAction.php:80 states "it is not possible to create a new master token", and the API tokens page says the legacy storage token is created automatically when joining a project. Owner wording decision needed: keep "create", or change to "find" (on the API tokens page it is the row with your own email). Left as "create" pending that decision. -->
 
 ## Quick Start
 
@@ -44,7 +45,7 @@ from kai_client import KaiClient
 async def main():
     # Auto-discover the Kai API URL from your Keboola stack
     client = await KaiClient.from_storage_api(
-        storage_api_token="your-master-token",
+        storage_api_token="your-legacy-storage-token",
         storage_api_url="https://connection.keboola.com"  # Your stack URL
     )
 
@@ -73,7 +74,7 @@ The package includes a `kai` CLI for quick interactions without writing code.
 Set your credentials as environment variables:
 
 ```bash
-export STORAGE_API_TOKEN="your-master-token"
+export STORAGE_API_TOKEN="your-legacy-storage-token"
 export STORAGE_API_URL="https://connection.keboola.com"
 ```
 
