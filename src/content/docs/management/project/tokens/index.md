@@ -37,11 +37,11 @@ page it is the row with your own email. The legacy storage token cannot be modif
 The only way to delete it is by [removing the user](/management/project/users/#removing-user)
 from the project on the **Project settings** → **Users** page.
 
-A single user has only a single legacy storage token. The legacy storage token can create other tokens, as can a personal
-access token created by a project admin; a personal access token derived from a CLI login cannot
-(the server refuses it). The legacy storage token always has access to all components, so having it allows you
-to do everything available in the Keboola user interface. Its value can be revealed again in the Keboola
-UI, in the browser only.
+A single user has only a single legacy storage token. What the token may do follows your project role: a read-only
+member's token cannot create tokens, and a guest's token manages buckets only. Where the role allows it, the legacy
+storage token can create other tokens, as can a personal access token created by a project admin; a personal access
+token derived from a CLI login cannot (the server refuses it). Its value can be revealed again in the Keboola UI,
+in the browser only.
 
 ## Working with Tokens
 API tokens are created
