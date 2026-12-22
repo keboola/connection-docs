@@ -2,6 +2,7 @@
 title: Pay As You Go (Free Plan)
 lastUpdated: 2026-10-29
 slug: 'management/payg-project'
+search_keywords: [free tier, free plan, free tier pricing]
 description: 'The limits of a Free Plan project, its free monthly minutes and how to buy more, how to upgrade it to a standard project, and when an inactive one is deleted.'
 ---
 
