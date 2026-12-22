@@ -2,7 +2,7 @@
 title: Project Limits
 lastUpdated: 2026-10-13
 slug: 'management/project/limits'
-search_keywords: [limits]
+search_keywords: [limits, ppu, pricing, job cost]
 description: Business and platform limits of a Keboola project - time credits (PPU) per job type, Apps pricing, storage size, and platform quotas.
 redirect_from:
   - /management/limits/
@@ -54,7 +54,7 @@ based on
 Types:
 - **KBC** - Generic type of PPU used in the projects.
 - **SQL** - PPU used for SQL transformation jobs, in case the customer is using [BYODB](/storage/byodb) and has a separate product for SQL jobs.
-- **CDC** - PPU used for CDC extractor jobs, in case the customer is using [CDC](/components/extractors/database/#change-data-capture-cdc) and has a separate product for CDC jobs.
+- **CDC** - PPU used for CDC extractor jobs, in case the customer is using [CDC](/components/extractors/database/cdc/) and has a separate product for CDC jobs.
 
 **Which job type does your work bill as?**
 

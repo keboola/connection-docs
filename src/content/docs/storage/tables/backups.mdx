@@ -45,6 +45,9 @@ You can restore a table as it was at any point in time up to the [limit set](/ma
 **Result:** a new table in the bucket you selected, with the data as it was at the selected time point. Data types are
 not carried over: re-create them on the new table.
 
+If your BigQuery project uses [policy tags](/storage/byodb/bigquery-policy-tags/#known-gaps), the new table gets the tags
+that the source table carries now, not at the selected time, so a column untagged since then is restored unprotected.
+
 **Check:**
 
 <Tabs syncKey="howto">

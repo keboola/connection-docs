@@ -1,16 +1,17 @@
 ---
 title: Jobs
-lastUpdated: 2026-10-13
+lastUpdated: 2026-11-30
 slug: 'management/jobs'
-description: Track component jobs in Keboola — the jobs log and search syntax, the job lifecycle and states, waiting and parallelism limits, and how to terminate a running job.
+search_keywords: [kill job, cancel job, stop job, terminate job, job stuck]
+description: Track component jobs in Keboola — the jobs log and its filters, the job lifecycle and states, waiting and parallelism limits, and how to terminate a running job.
 ---
 
 
 
 Most of the things done in Keboola run as background, asynchronous jobs.
-For an overview of all jobs, running and finished, go to the **Jobs** section:
+For an overview of all jobs, running and finished, click **Jobs** in the left navigation:
 
-![Screenshot - Jobs](/management/jobs/jobs.png)
+![The Jobs page, with Jobs ringed in the left navigation](/management/jobs/jobs-open.png)
 
 All jobs are logged and their tracked history is virtually unlimited. Click on a job to see details on 
 
@@ -20,55 +21,25 @@ All jobs are logged and their tracked history is virtually unlimited. Click on a
 - what events occurred during the job execution.
 - what exact parameters were used for the job (this might be useful when working with the [API](/extend/jobs/#working-with-the-jobs-api)).
 
-![Screenshot - Jobs Detail](/management/jobs/jobs-detail.png)
-
 <!-- Reference-type page. Source: keboola/connection-docs history; classified 2026-10-13. -->
 
 ## Searching the jobs log
 
-Using the search box and advanced patterns you can easily find job based on various parameters. 
+Filter the list with the fields above it: **Status**, **User**, **Component**, **Configuration**, a time range
+(**All time** by default), **Duration**, **Job ID or Run ID** and **Row**.
+There is no free-text search box.
 
-### Search attributes
+<!-- Checked 2026-12-09 in the screenshot project (production branch): the Jobs page has the filters Status, User, Component, Configuration, a time range (All time), Duration, Job ID or Run ID and Row, and no free-text search box. The query syntax of the earlier jobs log (search attributes, modifiers and examples such as status:success or durationSeconds:>120) was taken off this page on 2026-12-15 and is kept in full in notes/management/MISSING.md. VERIFY(Nikita): does that syntax still work anywhere, such as the Jobs API? If it does, put it back on that page. -->
 
-| | Query |
-|---|---|
-| **Job status** | `status:success` |
-| **User who created the job**   | `token.description:john.doe@company.com` |
-| (Docker) **Component name**     | `params.component:keboola.ex-http` <br /> OR <br /> `component:docker params.component:keboola.ex-http` |
-| **Config ID**       | `params.config:351711187` |
-| **Duration**        | `durationSeconds:>120` |
-| **Time started**   | `startTime:[2018-06-21 TO 2018-07-01]` |
-| **Time finished**   | `endTime:[2018-06-21 TO 2018-07-01]` |
-| **Component type**    | `component:transformation` <br /> *(possible values are `docker`, `transformation` and `orchestrator`)*  |
-
-### Modifiers
-
-| | Query |
-|---|---|
-| **Exclude some results**   | `-status:success` <br /> (Note the _minus sign_ before the query) |
-| **Open ended time query**     | `endTime:[2018-06-21 TO *]` <br /> Show jobs after 21st June 2018. |
-
-### Useful examples
-
-| | Query |
-|---|---|
-| **Failed flows**  | `component:orchestrator status:error` |
-| **Long running non-successful flows (more than 2 hours)**  | `component:orchestrator durationSeconds:>7200 -status:success` |
-| **Flows which ended with warning**  | `component:orchestrator status:warning` |
-| **Failed transformations**  | `component:transformation status:error`  |
-| **Failed jobs from Docker component HTTP data source connector**  | `params.component:keboola.ex-http status:error` <br />  |
-| **Jobs from either HTTP data source or Google Sheets data destination connector** | `params.component:(keboola.ex-http OR keboola.wr-google-sheets)` |
-| **All non-successful jobs from either HTTP or Google Sheets writer** | `params.component:(keboola.ex-http OR keboola.wr-google-sheets) AND -status:success` |
-  
 For the API side of jobs (create, poll, debug, the job object), see [Jobs API](/extend/jobs/).
 
 ## Running Jobs
 Jobs are either run [manually from any configuration](/getting-started/) or automatically by the 
 [flow](/flows/) at a scheduled time. In either case, a job moves from `created` or `waiting` through `processing` to a final state; the full list of states and what each one means is on the [Jobs API](/extend/jobs/#job-status) page.
 
-Until a job is finished (i.e., it is waiting or processing), it can be terminated:
+Until a job is finished (i.e., it is waiting or processing), it can be terminated with the **Terminate** button.
 
-![Screenshot - Terminate Job](/management/jobs/terminate-job.png)
+<!-- VERIFY(Nikita): picture missing. Add a ringed still of the Terminate button on a running job's detail; the screenshot project had no running job on 2026-11-30 (running one is not allowed for screenshots), and the 2019 shot showed an old UI with a person's name. -->
 
 *Note that a job is not terminated immediately upon clicking the **Terminate** button. Its termination usually takes 
 a few seconds.*

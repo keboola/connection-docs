@@ -226,6 +226,15 @@ site-search kbd {
   border-radius: 3px;
 }
 
+/* A page's `search_keywords` only steer the ranking, but Pagefind prints every
+   metadata field under the result ("Keywords: kill job|cancel job|…"). Hide
+   that one tag, and the list around it when it holds nothing else. */
+#starlight__search [data-pagefind-ui-meta='keywords'],
+#starlight__search
+  .pagefind-ui__result-tags:not(:has(> :not([data-pagefind-ui-meta='keywords']))) {
+  display: none;
+}
+
 /* "Ask Kai" CTA injected at the top of the search modal (AskKaiDrawer.astro).
    A polished card: gradient badge + title + live query subtitle + arrow.
    Clicking it opens the Kai chat drawer with the typed query. */
@@ -2348,6 +2357,63 @@ a[target='_blank'] > .sr-only[data-pagefind-ignore] {
 @media (max-width: 50rem) {
   .skill-download-btn { white-space: normal; max-width: 100%; }
 }
+/* Dark theme: the accent is a light blue there, so white text on it reads at
+   2.8:1. Dark text on the same blue clears 4.5:1. */
+:root[data-theme='dark'] .skill-download-btn,
+:root[data-theme='dark'] .skill-download-btn:hover {
+  color: var(--kbc-grey-900) !important;
+}
+
+/* Telemetry Data diagram in the dark theme. The script injects light colors
+   only (white canvas, white nodes, #333 text). These rules outrank its single
+   classes, and CSS fill/stroke beat the SVG attributes it sets. The mode
+   colors and the white node titles stay as they are. */
+:root[data-theme='dark'] .dv-container {
+  background: var(--bg-3);
+  border-color: var(--border-2);
+}
+:root[data-theme='dark'] .dv-toolbar {
+  background: var(--bg-2);
+  border-bottom-color: var(--border-2);
+}
+:root[data-theme='dark'] .dv-label { color: var(--fg-3); }
+:root[data-theme='dark'] .dv-separator { background: var(--border-2); }
+:root[data-theme='dark'] .dv-btn:not(.active) {
+  background: var(--bg-3);
+  border-color: var(--border-2);
+  color: var(--fg-2);
+}
+:root[data-theme='dark'] .dv-btn:not(.active):hover { background: var(--bg-1); }
+:root[data-theme='dark'] .dv-dir-btn.active {
+  background: var(--fg-2);
+  border-color: var(--fg-2);
+  color: var(--kbc-grey-900);
+}
+:root[data-theme='dark'] .dv-ctrl-group,
+:root[data-theme='dark'] .dv-fullscreen-btn {
+  background: var(--bg-2);
+  border-color: var(--border-2);
+}
+:root[data-theme='dark'] .dv-ctrl-btn {
+  background: var(--bg-2);
+  border-bottom-color: var(--border-2);
+}
+:root[data-theme='dark'] .dv-ctrl-btn,
+:root[data-theme='dark'] .dv-fullscreen-btn { color: var(--fg-3); }
+:root[data-theme='dark'] .dv-ctrl-btn:hover,
+:root[data-theme='dark'] .dv-fullscreen-btn:hover {
+  background: var(--bg-1);
+  color: var(--fg-1);
+}
+:root[data-theme='dark'] .dv-tooltip { border: 1px solid var(--border-2); }
+:root[data-theme='dark'] .dv-node-bg { fill: var(--bg-2); stroke: var(--border-2); }
+/* Column rows alternate: odd rows were #f8f9fa, even rows #fff. */
+:root[data-theme='dark'] .dv-node-columns > rect:nth-of-type(odd) { fill: #2a2e34; }
+:root[data-theme='dark'] .dv-node-columns > rect:nth-of-type(even) { fill: var(--bg-2); }
+:root[data-theme='dark'] .dv-node-columns > text { fill: var(--fg-2); }
+/* Edges: #999 stays readable, but the #333 hover color disappears on a dark canvas. */
+:root[data-theme='dark'] .dv-edge:hover { stroke: var(--fg-2); }
+:root[data-theme='dark'] #arrowhead-hover polygon { fill: var(--fg-2); }
 
 /* ==========================================================================
    404 page — recovery block + Ink-dash panel

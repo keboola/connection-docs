@@ -1,13 +1,13 @@
 ---
 title: AI Rules
-lastUpdated: 2026-11-18
+lastUpdated: 2026-11-30
 description: 'In AI Rules, you write instructions for the AI features in the Keboola platform.'
 slug: 'management/project/ai-rules'
 ---
 
 
 
-The **AI Rules** section allows users to define specific instructions for AI functionality within Keboola platform. Currently, users can customize how the **AI Generated Descriptions** feature behaves and responds in different contexts.
+In the **AI Rules** settings (**Project settings** → **Kai Agent** → **Description generation**), you write instructions for the AI features in the Keboola platform. Currently, users can customize how the **AI Generated Descriptions** feature behaves and responds in different contexts.
 
 **Customizable AI Instructions**
 
@@ -22,11 +22,9 @@ The **AI Rules** section allows users to define specific instructions for AI fun
 - For example, when describing code, the AI might be instructed to follow a particular descriptive structure.
 - When working with Flows, it might follow different writing guidelines.
 
-![screenshot.png](screenshot.png)
-
 ## Global Instructions
 
-**Global instructions** are the default guidelines that apply to all components. You can define the AI’s general behavior for generating descriptions here.
+**Global instructions** are the default guidelines that apply to all components. Type them in the text box under **Global instructions** to set the AI’s general behavior for generating descriptions.
 
 ## Component-Specific Instructions
 
@@ -34,7 +32,12 @@ The **AI Rules** section allows users to define specific instructions for AI fun
 
 For example, you might want the AI to use a more technical tone when describing code, and a more casual tone when describing Flows. **Note** that you can only select from components **that already have a configuration** in the project.
 
-Component-specific instructions extend the global instructions. This means that if a specific instruction is defined for a component, the global instruction will still apply to it as well.
+To add one, select the component in **Add component for specific instructions**:
+
+![Description generation settings with Add component for specific instructions ringed](/management/project/ai-rules/ai-rules-add-component.png)
+
+Component-specific instructions extend the global instructions, so a component with its own instruction still gets the global one.
+<!-- Checked 2026-12-09 in the screenshot project: under Global instructions the UI says "Instructions applied to all components by default. Used to ensure consistency and shared behavior across the project." VERIFY(Nikita): do component-specific instructions add to the global ones or replace them? The UI text under Component-specific instructions says both: "Extend the default instructions for specific components." and "These custom instructions will be used instead of the default instructions when generating descriptions for the selected components." Check what the description generator sends, then settle the sentence above and the example below. -->
 
 For example, suppose you have:
 - A global instruction: _“Write all texts in Czech language.”_

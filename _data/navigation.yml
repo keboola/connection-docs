@@ -283,6 +283,9 @@ items:
               - url: /components/extractors/database/
                 title: Databases
                 items:
+                  - url: /components/extractors/database/cdc/
+                    label: How CDC works
+
                   - url: /components/extractors/database/mysql/
                     title: MySQL
 

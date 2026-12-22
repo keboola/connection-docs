@@ -1,14 +1,14 @@
 # Writers screenshots: capture plans
 
-Each `writers-*.json` file here is the capture plan behind one ringed screenshot in
+Each of the 16 plans in the table below is the capture plan behind one ringed screenshot in
 `public/components/writers/`: a blue ring on the control the step tells the reader to click, on the
 whole screen, 760 px wide. When the UI changes, re-render from the plan instead of reshooting by hand. If a
 step fails, the control it names has moved or been renamed: check the page text too.
 
 The plans run in project 264's development branch `docs-screenshots` (434234), against empty
-configurations created there for these shots (below). Nothing in them holds credentials. Each plan only
-opens a page and rings a control; it clicks and saves nothing. The storage and other data destination pages, with their plans,
-are in `README-writers-2.md` (a separate PR).
+configurations created there for these shots (below). Nothing in them holds credentials. Each of these 16
+plans only opens a page and rings a control; it clicks and saves nothing. The storage and other data destination pages, with their plans,
+are in `README-writers-2.md`; two of those plans click, and one opens the `default` branch.
 
 | Plan | Output | Page, step |
 |---|---|---|
@@ -40,9 +40,11 @@ Then copy the frame in `ring-frames/` where the ring is fully drawn to the plan'
 above). Open it before copying.
 
 The masks cover e-mail addresses and relative times. The configuration pages show a **Versions** box
-with the name of whoever created the configuration; in the 720 px-high frame it stays out of view in every plan here (checked by eye and
-OCR on 2026-11-30). If a re-render brings it into view, `redact` that line by CSS: never put the name in
-a mask, the repo is public.
+with the name of whoever created the configuration. In the 720 px-high frame it stays out of view in every plan here except
+`writers-tableau-set-up-upload.json`, where the **Versions** heading sits at the bottom edge and the list starts just
+below it. That plan now carries `"redact": [{ "text": "ago by" }]`, which empties the "N hours ago by <name>" lines
+of the Versions box (see `README-components-other.md`); `tableau-set-up-upload.png` was not re-rendered with it. If a
+re-render brings the box into view in another plan, add the same `redact`: never put the name in a mask, the repo is public.
 
 ## Configurations created for these shots
 
@@ -73,7 +75,7 @@ Each has a `VERIFY(Nikita)` comment on its page saying which picture is missing 
   table and foreign-key steps.
 - Tableau's TDE download link appears only after a successful run.
 - Redshift (`keboola.wr-redshift-v2`) and Synapse (`keboola.wr-synapse`) do not exist on project 264's
-  stack (GCP europe-west3): they need a project on an AWS or Azure stack.
+  stack (GCP europe-west3): Redshift needs a project on an AWS stack, Synapse one on an Azure stack.
 
 ## Removed
 
@@ -147,20 +149,28 @@ a person's name, an e-mail, a photo avatar, a key or a token. Their byte-identic
 - `public/components/writers/database/postgresql/postgre-3.png`: old UI; the screen needs what project 264 cannot give (VERIFY on the page): it appears only after the credentials are saved, and the docs-shot configuration in project 264 holds no credentials (2026-11-30).
 - `public/components/writers/database/postgresql/postgre-5.png`: column form; text lists name, type, nullable, default; avatar, name in Versions
 - `public/components/writers/database/postgresql/postgre-6.png`: old UI; the screen needs what project 264 cannot give (VERIFY on the page): it needs a configured table, which needs saved credentials, and the docs-shot configuration in project 264 holds no credentials (2026-11-30).
-- `public/components/writers/database/redshift/redshift-1.png`: old UI; the screen needs what project 264 cannot give (VERIFY on the page): the connector (keboola.wr-redshift-v2) does not exist on project 264's stack (GCP europe-west3, "Component not found"), so a project on an AWS or Azure stack is needed (2026-11-30).
+- `public/components/writers/database/redshift/redshift-1.png`: old UI; the screen needs what project 264 cannot give (VERIFY on the page): the connector (keboola.wr-redshift-v2) does not exist on project 264's stack (GCP europe-west3, "Component not found"), so a project on an AWS stack is needed (2026-11-30).
 - `public/components/writers/database/redshift/redshift-2.png`: text lists the fields; avatar
 - `public/components/writers/database/redshift/redshift-3.png`: provisioned credentials with a real cluster host and workspace user; avatar
-- `public/components/writers/database/redshift/redshift-4.png`: old UI; the screen needs what project 264 cannot give (VERIFY on the page): the connector (keboola.wr-redshift-v2) does not exist on project 264's stack (GCP europe-west3, "Component not found"), so a project on an AWS or Azure stack is needed.
+- `public/components/writers/database/redshift/redshift-4.png`: old UI; the screen needs what project 264 cannot give (VERIFY on the page): the connector (keboola.wr-redshift-v2) does not exist on project 264's stack (GCP europe-west3, "Component not found"), so a project on an AWS stack is needed.
 - `public/components/writers/database/redshift/redshift-6.png`: column form; avatar, name
-- `public/components/writers/database/redshift/redshift-7.png`: old UI; the screen needs what project 264 cannot give (VERIFY on the page): the connector (keboola.wr-redshift-v2) does not exist on project 264's stack (GCP europe-west3, "Component not found"), so a project on an AWS or Azure stack is needed.
+- `public/components/writers/database/redshift/redshift-7.png`: old UI; the screen needs what project 264 cannot give (VERIFY on the page): the connector (keboola.wr-redshift-v2) does not exist on project 264's stack (GCP europe-west3, "Component not found"), so a project on an AWS stack is needed.
 - `public/components/writers/database/snowflake/snowflake-1.png`: pre-2026 UI; replaced by the ringed still `snowflake-set-up-connection.png`
 - `public/components/writers/database/snowflake/snowflake-2.png`: key-pair form; text lists every field
 - `public/components/writers/database/snowflake/snowflake-3.png`: provisioned credentials with a real workspace user and database; avatar
 - `public/components/writers/database/snowflake/snowflake-4.png`: old UI; the screen needs what project 264 cannot give (VERIFY on the page): it appears only after the credentials are saved, and the docs-shot configuration in project 264 holds no credentials (2026-11-30).
 - `public/components/writers/database/snowflake/snowflake-5.png`: column form; text lists the columns; name in Versions, avatar
 - `public/components/writers/database/snowflake/snowflake-6.png`: old UI; the screen needs what project 264 cannot give (VERIFY on the page): it needs a configured table, which needs saved credentials, and the docs-shot configuration in project 264 holds no credentials (2026-11-30).
-- `public/components/writers/database/synapse/synapse-1.png`: old UI; the screen needs what project 264 cannot give (VERIFY on the page): the connector (keboola.wr-synapse) does not exist on project 264's stack (GCP europe-west3, "Component not found"), so a project on an AWS or Azure stack is needed (2026-11-30).
-- `public/components/writers/database/synapse/synapse-2.png`: old UI; the screen needs what project 264 cannot give (VERIFY on the page): the connector (keboola.wr-synapse) does not exist on project 264's stack (GCP europe-west3, "Component not found"), so a project on an AWS or Azure stack is needed.
+- `public/components/writers/database/synapse/synapse-1.png`: old UI; the screen needs what project 264 cannot give (VERIFY on the page): the connector (keboola.wr-synapse) does not exist on project 264's stack (GCP europe-west3, "Component not found"), so a project on an Azure stack is needed (2026-11-30).
+- `public/components/writers/database/synapse/synapse-2.png`: old UI; the screen needs what project 264 cannot give (VERIFY on the page): the connector (keboola.wr-synapse) does not exist on project 264's stack (GCP europe-west3, "Component not found"), so a project on an Azure stack is needed.
 - `public/components/writers/database/synapse/synapse-3.png`: select-table dialog; project named after a person
 - `public/components/writers/database/synapse/synapse-4.png`: column form; name in Versions
-- `public/components/writers/database/synapse/synapse-5.png`: old UI; the screen needs what project 264 cannot give (VERIFY on the page): the connector (keboola.wr-synapse) does not exist on project 264's stack (GCP europe-west3, "Component not found"), so a project on an AWS or Azure stack is needed.
+- `public/components/writers/database/synapse/synapse-5.png`: old UI; the screen needs what project 264 cannot give (VERIFY on the page): the connector (keboola.wr-synapse) does not exist on project 264's stack (GCP europe-west3, "Component not found"), so a project on an Azure stack is needed.
+
+Removed in the follow-up after #1313 (no page, `_data/`, `vercel.json` or note referenced them; byte-identical copies under `src/content/docs/components/writers/` removed too):
+
+- `public/components/writers/database/exasol/setup_credentials.png`: unreferenced; pre-2026 UI, a person's name in Versions; the page has the ringed still `exasol-set-up-connection.png`
+- `public/components/writers/database/exasol/column_settings.png`: unreferenced; pre-2026 UI, a person's name in Versions; the text lists the column fields
+- `public/components/writers/database/firebolt/firebolt-addrow.png`: unreferenced; pre-2026 UI, a person's name in Versions; the text names **Add Table**
+- `public/components/writers/database/firebolt/firebolt-whole-config.png`: unreferenced; pre-2026 UI, a person's name in Versions; the text lists the table settings
+- `public/components/writers/bi-tools/looker/02.png`: unreferenced; 2019-21 UI; the page has the ringed still `looker-connect-account.png`
