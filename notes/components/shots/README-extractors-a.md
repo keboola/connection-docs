@@ -149,3 +149,10 @@ Project 264 cannot show these screens, so each page carries a `VERIFY(Nikita)` c
 - `public/components/extractors/database/mongodb/mongodb-2.png`: replaced by a ringed still (`mongodb-add-row.png`); old shot: 2019 UI, avatar
 - `public/components/extractors/database/sqldb/sqldb-1.png`: replaced by a ringed still (`sqldb-set-up-connection.png`); old shot: 2019 UI, avatar
 - `public/components/extractors/erp/k2/open_auth.png`: replaced by a ringed still (`k2-open-authorization.png`); old shot: 2023-25 top nav, a person's name in Versions
+
+Removed in the follow-up after #1311 (no page, `_data/`, `vercel.json` or note referenced them; byte-identical copies under `src/content/docs/components/extractors/` removed too):
+
+- `public/components/extractors/database/oracle/img.png`, `img_1.png`, `img_3.png`, `img_4.png`: unreferenced; byte-identical to the PostgreSQL CDC crops `postgresql/img*.png` removed above, so not Oracle screens
+- `public/components/extractors/database/oracle/img_2.png`: unreferenced; a PostgreSQL CDC Sync Options crop (signalling table `public.debezium_signals`), not an Oracle screen
+- `public/components/extractors/database/mysql/img.png`: unreferenced; MySQL CDC Connection Settings form crop; the text lists the fields
+- `public/components/extractors/erp/k2/add_row.png`: unreferenced; 2022 UI, a person's name in Versions; the page names **Add row**

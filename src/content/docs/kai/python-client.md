@@ -112,7 +112,7 @@ For a Python/JS app with a React frontend and a Node backend, use the ready-made
 
 #### Streamlit Apps
 
-The [kai-streamlit plugin](https://github.com/keboola/kai-client/tree/main/plugins/kai-streamlit) provides patterns and working code for building [Streamlit Apps](/data-apps/streamlit/) with an integrated Kai chat interface. It handles the async bridge between Streamlit's synchronous model and the KaiClient's async API, streaming responses into Streamlit containers, tool approval flows, and session state management across Streamlit reruns. In an app, decline tool approvals and Kai's questions rather than showing Approve buttons to visitors.
+The [kai-streamlit plugin](https://github.com/keboola/kai-client/tree/main/plugins/kai-dataapp/skills/kai-streamlit) provides patterns and working code for building [Streamlit Apps](/data-apps/streamlit/) with an integrated Kai chat interface. It handles the async bridge between Streamlit's synchronous model and the KaiClient's async API, streaming responses into Streamlit containers, tool approval flows, and session state management across Streamlit reruns. In an app, decline tool approvals and Kai's questions rather than showing Approve buttons to visitors.
 
 To get started, install the dependencies:
 
@@ -135,7 +135,7 @@ def run_async(coro):
         loop.close()
 ```
 
-See the [plugin repository](https://github.com/keboola/kai-client/tree/main/plugins/kai-streamlit) for a complete working example with streaming, tool approval, and suggested action buttons.
+See the [plugin repository](https://github.com/keboola/kai-client/tree/main/plugins/kai-dataapp/skills/kai-streamlit) for a complete working example with streaming, tool approval, and suggested action buttons.
 
 ### Kai via CLI with Claude Code
 
