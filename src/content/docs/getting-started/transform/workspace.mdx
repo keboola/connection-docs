@@ -169,7 +169,7 @@ terminal. It needs to be [installed](/cli/getting-started/) and connected to you
 `kbagent auth login`, which stores the connection under an alias. The examples use `docs-demo`,
 substitute yours. A browser login is enough for the workspace commands; creating a workspace needs a
 project role with write access, not the read-only role.
-{/* VERIFY(Nikita): the CLI has no master-token check for workspace commands, and its auth docs list
+{/* VERIFY(Nikita): the CLI has no `isMasterToken` check for workspace commands, and its auth docs list
 `workspace` as working on a browser session. The Storage API 403 names only write access and the
 read-only role. Confirm the exact role needed to create a workspace. */}
 
