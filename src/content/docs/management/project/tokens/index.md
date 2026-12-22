@@ -40,6 +40,12 @@ You cannot share or delete it. It is deleted when the user is
 What the token may do follows your project role:
 
 - The token of an Admin or Share member can create and manage other tokens.
+- The token of a Developer or Reviewer can create and manage other tokens with limits: it cannot create tokens with the
+  `canCreateJobs`, `canManageDevBranches` or `canManageProtectedDefaultBranch` permission, and it cannot delete or
+  refresh other tokens that have `canCreateJobs`.
+- The token of a Production Manager cannot create ordinary limited tokens. It can create tokens with the `canCreateJobs`
+  or `canReadAllProjectEvents` permission. Of the other tokens, it can delete or refresh only those with
+  `canCreateJobs`.
 - The token of a Guest can create only tokens without access to buckets and components, and cannot manage other tokens.
 - The token of a ReadOnly member cannot create or manage other tokens.
 
