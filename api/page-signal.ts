@@ -22,14 +22,18 @@
  * What is kept: only what sanitize() lets through, numbers clamped, nothing
  * free-form but the path (query stripped) and the user agent (capped). Requests
  * from another origin (previews, other sites) are dropped without an error, so
- * test traffic never reaches the stream.
+ * test traffic never reaches the stream. The Origin header stops browsers, not
+ * curl, so there is a per-IP limit too; it lives in one function instance and is
+ * a backstop, and a Vercel Firewall rule on /api/page-signal is what would hold
+ * across instances.
  *
  * Env: LOG_INGEST_URL and LOG_INGEST_IP_SALT (required, shared with
  * log-ingest), LOG_INGEST_TOKEN (optional). Without the required ones: 503.
  *
  * Request:  POST, JSON text `{ v: 1, pages: [{ pv, path, partial, ...signals }] }`
  * Response: 204 stored or dropped; 400 not a valid payload; 405 another
- *           method; 413 too large; 502 the stream refused it.
+ *           method; 413 too large; 429 too many from one IP; 502 the stream
+ *           refused it.
  */
 
 import { createHmac, randomUUID } from 'node:crypto';
@@ -149,10 +153,31 @@ function clientIp(request: Request): string {
   return (request.headers.get('x-real-ip') || request.headers.get('x-forwarded-for')?.split(',')[0] || '').trim();
 }
 
+/** Beacons per IP and window: a reader sends a few per visit, an office shares one IP. */
+const IP_WINDOW_MS = 10 * 60 * 1000;
+export const IP_MAX_BEACONS = 300;
+const ipHits = new Map<string, { since: number; n: number }>();
+
+export function allowBeacon(ip: string, now = Date.now()): boolean {
+  // Keep the map from growing without bound on a long-lived instance.
+  if (ipHits.size > 10_000) {
+    for (const [k, v] of ipHits) if (now - v.since >= IP_WINDOW_MS) ipHits.delete(k);
+  }
+  const hit = ipHits.get(ip);
+  if (!hit || now - hit.since >= IP_WINDOW_MS) {
+    ipHits.set(ip, { since: now, n: 1 });
+    return true;
+  }
+  hit.n += 1;
+  return hit.n <= IP_MAX_BEACONS;
+}
+
 export async function handle(request: Request): Promise<Response> {
   if (request.method !== 'POST') return Response.json({ error: 'Method not allowed' }, { status: 405 });
   if (!INGEST_URL || !IP_SALT) return Response.json({ error: 'Page signals are not configured' }, { status: 503 });
   if (!fromSite(request)) return new Response(null, { status: 204 });
+  const ip = clientIp(request);
+  if (!allowBeacon(ip)) return Response.json({ error: 'Too many requests' }, { status: 429 });
 
   const text = await request.text();
   if (text.length > MAX_BODY) return Response.json({ error: 'Too large' }, { status: 413 });
@@ -166,7 +191,7 @@ export async function handle(request: Request): Promise<Response> {
 
   const now = new Date();
   const ua = (request.headers.get('user-agent') || '').slice(0, MAX_UA);
-  const ipHash = hashIp(clientIp(request), IP_SALT, now);
+  const ipHash = hashIp(ip, IP_SALT, now);
   const records = pages.map(({ path, ...signal }) => ({
     id: randomUUID(),
     ts: now.toISOString(),

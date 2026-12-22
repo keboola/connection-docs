@@ -125,3 +125,13 @@ test('without URL or salt: 503; GET: 405; stream down: 502', async () => {
   mockFetch(500);
   assert.equal((await mod.handle(req({ v: 1, pages: [page()] }))).status, 502);
 });
+
+test('too many beacons from one IP: 429, others and the next window are fine', async () => {
+  const mod = await load(ENV, 'limit');
+  for (let i = 0; i < mod.IP_MAX_BEACONS; i++) assert.equal(mod.allowBeacon('203.0.113.7'), true);
+  const calls = mockFetch();
+  assert.equal((await mod.handle(req({ v: 1, pages: [page()] }))).status, 429);
+  assert.equal(calls.length, 0);
+  assert.equal((await mod.handle(req({ v: 1, pages: [page()] }, { origin: 'https://help.keboola.com', 'x-real-ip': '203.0.113.8' }))).status, 204);
+  assert.equal(mod.allowBeacon('203.0.113.7', Date.now() + 11 * 60 * 1000), true);
+});

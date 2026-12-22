@@ -9,8 +9,8 @@
  * Sending, kept cheap: one sendBeacon when the tab is hidden or closed, with
  * every page of the visit (client-side navigations included), plus one
  * partial summary 15 s after the first page, so a browser that never hides
- * its tab still reports. A hide with nothing new sends nothing. Only
- * production builds send; `npm run dev` doesn't.
+ * its tab still reports. A hide with no new input and under 5 s of new reading
+ * time sends nothing. Only production builds send; `npm run dev` doesn't.
  *
  * Nothing is stored and no cookie is set. Coordinates, keys and text never
  * leave the page: only counts, ratios and a verdict per page view.
@@ -20,7 +20,7 @@
  */
 ---
 <script>
-  import { summarize, MAX_EVENTS, type EventLog } from '../lib/page-signals';
+  import { summarize, addPosition, isTeleport, MAX_EVENTS, type EventLog, type Position } from '../lib/page-signals';
 
   interface PageView {
     pv: string;
@@ -28,16 +28,22 @@
     t0: number;
     log: EventLog;
     visibleSince: number | null;
+    /** Events so far, also those past the MAX_EVENTS cap. */
+    events: number;
     sentEvents: number;
+    sentVisibleMs: number;
   }
 
   const ENDPOINT = '/api/page-signal';
   const PAGES_PER_BEACON = 10;
+  const MIN_NEW_VISIBLE_MS = 5000;
   const debug = /[?&]signal-debug\b/.test(location.search);
   const enabled = !import.meta.env.DEV && typeof navigator.sendBeacon === 'function';
 
   const queue: PageView[] = [];
   let current: PageView | null = null;
+  /** The cursor's latest positions, kept across client-side navigations. */
+  const trail: Position[] = [];
 
   function randomId(): string {
     if (crypto.randomUUID) return crypto.randomUUID();
@@ -51,7 +57,9 @@
       path: location.pathname,
       t0: now,
       visibleSince: document.visibilityState === 'visible' ? now : null,
+      events: 0,
       sentEvents: -1,
+      sentVisibleMs: 0,
       log: {
         // The starting scroll position, so a first scripted jump counts too.
         moves: [], clicks: [], wheels: [], scrolls: [{ t: 0, y: window.scrollY }], keys: [], touches: [],
@@ -61,9 +69,6 @@
       },
     };
   }
-
-  const eventCount = (l: EventLog) =>
-    l.moves.length + l.clicks.length + l.wheels.length + l.scrolls.length + l.keys.length + l.touches.length;
 
   /** Visible time so far, without stopping the clock. */
   function visibleNow(p: PageView): number {
@@ -97,42 +102,59 @@
   function flush(final = false) {
     const pages = queue.splice(0).map((p) => entry(p, false));
     if (current) {
-      const n = eventCount(current.log);
-      if (n !== current.sentEvents || pages.length) {
+      const visible = visibleNow(current);
+      const changed = current.events !== current.sentEvents || visible - current.sentVisibleMs >= MIN_NEW_VISIBLE_MS;
+      if (changed || pages.length) {
         pages.push(entry(current, !final));
-        current.sentEvents = n;
+        current.sentEvents = current.events;
+        current.sentVisibleMs = visible;
       }
     }
     if (pages.length) send(pages);
   }
 
-  /** Event time relative to the current page view, or null between pages. */
+  /**
+   * Event time relative to the current page view. Null between pages, and for
+   * an event that waited in the queue while the page changed: it happened on
+   * the page before.
+   */
   function rel(e: Event): number | null {
-    return current ? e.timeStamp - current.t0 : null;
+    return current && e.timeStamp >= current.t0 ? e.timeStamp - current.t0 : null;
   }
 
   function push<T>(list: T[], item: T) {
+    current!.events++;
     if (list.length < MAX_EVENTS) list.push(item);
   }
 
   const opts = { capture: true, passive: true } as const;
 
+  const seen = (e: MouseEvent, move: boolean) => addPosition(trail, { t: e.timeStamp, x: e.clientX, y: e.clientY, move });
+
   window.addEventListener('mousemove', (e) => {
+    if (!e.isTrusted) return;
+    seen(e, true);
     const t = rel(e);
-    if (t === null || !e.isTrusted) return;
+    if (t === null) return;
     push(current!.log.moves, { t, x: e.clientX, y: e.clientY });
   }, opts);
 
   window.addEventListener('pointerdown', (e) => {
+    if (!e.isTrusted) return;
+    const mouse = e.pointerType === 'mouse';
+    const teleport = mouse && isTeleport({ t: e.timeStamp, x: e.clientX, y: e.clientY }, trail);
+    if (mouse) seen(e, false);
     const t = rel(e);
-    if (t === null || !e.isTrusted) return;
-    if (e.pointerType === 'mouse') push(current!.log.clicks, { t, x: e.clientX, y: e.clientY });
+    if (t === null) return;
+    if (mouse) push(current!.log.clicks, { t, teleport });
     else push(current!.log.touches, t);
   }, opts);
 
   window.addEventListener('wheel', (e) => {
+    if (!e.isTrusted) return;
+    seen(e, false);
     const t = rel(e);
-    if (t === null || !e.isTrusted) return;
+    if (t === null) return;
     push(current!.log.wheels, { t, dy: e.deltaY });
   }, opts);
 
@@ -162,8 +184,10 @@
 
   window.addEventListener('pagehide', () => flush(true));
 
-  // Client-side navigation (ClientRouter): the page being left is finished.
-  document.addEventListener('astro:before-preparation', () => {
+  // Client-side navigation (ClientRouter): the page being left is finished. Not
+  // on before-preparation: a navigation can still be aborted there, and then no
+  // page-load follows.
+  document.addEventListener('astro:before-swap', () => {
     if (!current) return;
     if (current.visibleSince !== null) current.log.visibleMs += performance.now() - current.visibleSince;
     current.visibleSince = null;

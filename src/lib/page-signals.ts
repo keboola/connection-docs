@@ -33,7 +33,10 @@
  */
 
 export interface Move { t: number; x: number; y: number }
-export interface Click { t: number; x: number; y: number }
+/** A mouse click; whether the cursor travelled to it is judged as it happens (isTeleport). */
+export interface Click { t: number; teleport: boolean }
+/** Where the cursor was seen: a move, or the spot of a wheel turn or a click. */
+export interface Position { t: number; x: number; y: number; move: boolean }
 export interface Wheel { t: number; dy: number }
 export interface Scroll { t: number; y: number }
 
@@ -156,25 +159,31 @@ export function strokeShape(stroke: Move[]): { straightness: number; stepCv: num
   return { straightness: chord / path, stepCv: cv(steps) ?? 0 };
 }
 
+/** How long before a click the cursor must have been near it. */
+const TRAVEL_MS = 500;
+
 /**
- * Clicks that land where the cursor never travelled: fewer than 3 moves in
- * the 500 ms before, and the cursor's last known position (if any) more than
- * 40 px away. A person who pauses over a link before clicking has the cursor
- * already there, so the pause alone doesn't count.
+ * Add a cursor position to the trail and drop what no later click needs: the
+ * trail keeps the last TRAVEL_MS and the one position before it. It spans page
+ * views, because the cursor stays where it was when the page changes.
  */
-export function teleportClicks(clicks: Click[], moves: Move[]): number {
-  let n = 0;
-  for (const c of clicks) {
-    const before = moves.filter((m) => m.t <= c.t);
-    const recent = before.filter((m) => c.t - m.t <= 500);
-    if (recent.length >= 3) continue;
-    // Where the cursor rested before the window: a script's single move
-    // right onto the target doesn't count as travel.
-    const earlier = before.filter((m) => c.t - m.t > 500);
-    const last = earlier[earlier.length - 1];
-    if (!last || dist(last, c) > 40) n++;
-  }
-  return n;
+export function addPosition(trail: Position[], p: Position): void {
+  trail.push(p);
+  while (trail.length > 1 && p.t - trail[1].t > TRAVEL_MS) trail.shift();
+}
+
+/**
+ * Does a click land where the cursor never travelled? Fewer than 3 moves in
+ * the 500 ms before, and the cursor's last known position before that (if any)
+ * more than 40 px away: a script's single move right onto the target doesn't
+ * count as travel. A person who pauses over a link before clicking, or clicks
+ * twice in the same place, has the cursor already there.
+ */
+export function isTeleport(click: { t: number; x: number; y: number }, trail: Position[]): boolean {
+  const before = trail.filter((p) => p.t <= click.t);
+  if (before.filter((p) => p.move && click.t - p.t <= TRAVEL_MS).length >= 3) return false;
+  const last = before.filter((p) => click.t - p.t > TRAVEL_MS).pop();
+  return !last || dist(last, click) > 40;
 }
 
 /**
@@ -254,7 +263,7 @@ export function summarize(log: EventLog): PageSignals {
     straightness_med: round(median(shapes.map((s) => s.straightness))),
     step_cv_med: round(median(shapes.map((s) => s.stepCv))),
     interval_med_ms: intervals.length >= 10 ? round(median(intervals), 1) : null,
-    teleport_clicks: teleportClicks(log.clicks, log.moves),
+    teleport_clicks: log.clicks.filter((c) => c.teleport).length,
     scroll_jumps: scrollJumps(log),
     wheel_momentum: round(wheelMomentum(log.wheels), 2),
     visible_ms: Math.round(log.visibleMs),
@@ -276,8 +285,9 @@ export function verdict(s: Omit<PageSignals, 'verdict'>): Verdict {
   // the keyboard are excluded by scrollJumps or by the input itself.)
   if (s.scroll_jumps >= 2 && s.first_input_ms === null) return 'bot_like';
   if (s.first_input_ms === null) return 'no_input';
-  // Moves fired back to back, faster than any screen refreshes.
-  if (s.interval_med_ms !== null && s.interval_med_ms < 3) return 'bot_like';
+  // Moves fired back to back, faster than any screen refreshes (a person's
+  // moves arrive once per frame: 2.8 ms apart at 360 Hz, 1.9 ms at 540 Hz).
+  if (s.interval_med_ms !== null && s.interval_med_ms < 1.5) return 'bot_like';
   // Every click teleported and the cursor barely moved.
   if (s.clicks > 0 && s.teleport_clicks === s.clicks && s.moves < 10) return 'bot_like';
   // Ruler-straight strokes in equal steps (Playwright's mouse.move with
