@@ -38,10 +38,10 @@ The only way to delete it is by [removing the user](/management/project/users/#r
 from the project on the **Project settings** → **Users** page.
 
 A single user has only a single legacy storage token. What the token may do follows your project role: a read-only
-member's token cannot create tokens, and a guest's token manages buckets only. Where the role allows it, the legacy
-storage token can create other tokens, as can a personal access token created by a project admin; a personal access
-token derived from a CLI login cannot (the server refuses it). Its value can be revealed again in the Keboola UI,
-in the browser only.
+member's token cannot create tokens, and a guest's token can create only tokens with limited permissions and cannot
+manage other tokens. Where the role allows it, the legacy storage token can create other tokens, as can a personal
+access token created by a project admin; a personal access token derived from a CLI login cannot (the server refuses
+it). Its value can be revealed again in the Keboola UI, in the browser only.
 
 ## Working with Tokens
 API tokens are created
