@@ -18,7 +18,7 @@ Practical recipes for [kbagent](/cli/). Each is self-contained: a goal, the step
 <Prereqs id="before-you-start" needs={[]}>
   <li><strong>kbagent, installed and connected to your projects:</strong> <a href="/cli/getting-started/">Get started with kbagent</a>.</li>
   <li><strong>For onboarding a whole organization, a Manage API token of an organization admin</strong> (<code>org setup --org-id</code> requires one).</li>
-  <li><strong>For minting tokens (<code>token create</code>), the <a href="/management/project/tokens/">legacy storage token</a>:</strong> the token of your own user account. A personal access token created by a project admin works too; one derived from a CLI login cannot create tokens. The tokens <code>org setup</code> mints are limited tokens.</li>
+  <li><strong>For minting tokens (<code>token create</code>):</strong> `kbagent token create` needs a project registered with your <a href="/management/project/tokens/#legacy-storage-token">legacy storage token</a> (<code>project add --legacy-token</code>), and a role that may create tokens. A project connected with <code>auth login</code> is usually refused. The tokens <code>org setup</code> mints cannot create tokens, but they can access all buckets and files of the project.</li>
   <li><strong>Branches 2.0</strong> (the <code>branches-merge-requests</code> feature) in the project, for merge requests.</li>
   <li><strong>Git,</strong> for the GitOps recipes and for linking a git branch to a dev branch.</li>
   <li><strong>For scheduling an AI agent, the agent's own CLI</strong> (<code>claude</code>, <code>codex</code> or <code>gemini</code>) on the machine that runs <code>kbagent serve</code> or <code>kbagent agent run</code>.</li>

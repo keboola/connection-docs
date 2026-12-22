@@ -33,7 +33,7 @@ pip install kai-client
 
 ## Prerequisites
 
-The Kai Python Client requires a [legacy storage token](/management/project/tokens/#legacy-storage-token) to authenticate with the Keboola API. Standard tokens with limited permissions will not work. You already have one: every project member gets a legacy storage token automatically when joining the project. Find it on the **Project settings → Developer settings → API tokens** page — it is the row with your own email.
+To authenticate, use your [legacy storage token](/management/project/tokens/#legacy-storage-token). Every project member with one of the [user roles](/management/project/users/#user-roles) has one; that page says how to see its value.
 
 ## Quick Start
 

@@ -32,16 +32,23 @@ under **Developer settings** in the section list.
 <!-- Explanation-type page. Source: keboola/connection-docs history; classified 2026-10-13. -->
 
 ## Legacy Storage Token
-Each project member has a legacy storage token, described by their email address; on the **API tokens**
-page it is the row with your own email. The legacy storage token cannot be modified, shared or deleted.
-The only way to delete it is by [removing the user](/management/project/users/#removing-user)
-from the project on the **Project settings** → **Users** page.
+Each project member with one of the [user roles](/management/project/users/#user-roles) has one legacy storage token
+in the project, by default described by their email address. On the **API tokens** page it is the row marked **Yours**.
+You cannot share or delete it. It is deleted when the user is
+[removed from the project](/management/project/users/#removing-user).
 
-A single user has only a single legacy storage token. What the token may do follows your project role: a read-only
-member's token cannot create tokens, and a guest's token can create only tokens with limited permissions and cannot
-manage other tokens. Where the role allows it, the legacy storage token can create other tokens, as can a personal
-access token created by a project admin; a personal access token derived from a CLI login cannot (the server refuses
-it). Its value can be revealed again in the Keboola UI, in the browser only.
+What the token may do follows your project role:
+
+- The token of an Admin or Share member can create and manage other tokens.
+- The token of a Guest can create only tokens without access to buckets and components, and cannot manage other tokens.
+- The token of a ReadOnly member cannot create or manage other tokens.
+
+A personal access token that you create yourself follows the same rules, unless you made it read-only: then it cannot
+create or manage tokens.
+
+To see the value of your own token again, go to **Project settings → Account → Access Tokens**, open
+**Legacy Storage tokens** and reveal it. If you can't reveal it there, [refresh the token](#refreshing-token) to get
+a new value; the old value stops working immediately.
 
 ## Working with Tokens
 API tokens are created
@@ -52,16 +59,15 @@ API tokens are created
 4. automatically when using [external OAuth](/components/authorization/#ask-the-account-owner-to-authorize) authorization.
 5. manually when needed.
 
-Automatically created tokens have the lowest possible permissions for their task and also set expiration if possible.
+The other automatically created tokens have the lowest possible permissions for their task and also set expiration if possible.
 These are the typical reasons to manually create a new API token:
 
 - You want to use the [APIs](/overview/api/); this includes all of the [Storage clients](https://developers.keboola.com/integrate/storage/#storage-api-clients).
 - You need to limit access to certain data (for example, share a single table) or components.
 
 Although tokens cannot be used to directly log in to the Keboola user interface, they do allow executing almost all 
-operations in a Keboola project. As such, they must be treated as secret. For a limited token, the token 
-string is shown only when the token is created and it is not accessible later (the legacy storage token can be revealed
-in the browser, see [Legacy Storage Token](#legacy-storage-token)). You should 
+operations in a Keboola project. As such, they must be treated as secret. The value of a limited token is shown only
+when the token is created or refreshed. For your own token, see [Legacy Storage Token](#legacy-storage-token). You should 
 immediately [refresh a token](#refreshing-token) in case there is a suspicion that the 
 token string was revealed to unauthorized persons.
 
@@ -70,8 +76,8 @@ When creating a new token, the following rules apply:
 - Tokens by default give **no access** to any of the Keboola component configurations.
 - Token bearers can only access **permitted** Storage buckets via the [Storage API](http://developers.keboola.com/integrate/storage/) or
 [Storage console](https://storage-api-console.keboola.com/). 
-- Tokens **cannot** be used to run any actions in your project. However, they can trigger flows.
-- Tokens **cannot** be used to create other tokens; that requires the legacy storage token or a personal access token created by a project admin.
+- A token can run only the components you allow it to use.
+- Tokens **cannot** be used to create other tokens. Only a member's [legacy storage token](#legacy-storage-token) or personal access token can do that, if the member's role allows it.
 
 You should never share the same token in multiple applications. The number of tokens is not 
 limited in any way, and there are no charges associated with them. Therefore, every time you need to provide
@@ -123,7 +129,7 @@ You can also specify if a token is allowed to delete configurations in [Trash](/
 selecting **Full Access** for Trash. This is rarely needed.
 
 ## Refreshing Token
-Every token can be **refreshed**: a new token value (token string) is generated, and the old token becomes 
+Every token except internal ones can be **refreshed**: a new token value (token string) is generated, and the old token becomes 
 immediately invalid. That means you have to update all places where the token was used.
 
 To refresh a token, click its **Refresh token** icon in the token list.
@@ -133,7 +139,7 @@ To refresh a token, click its **Refresh token** icon in the token list.
 <!-- Checked 2026-12-09 in the production branch of the screenshot project: every project admin's own token row has a Refresh token icon; internal tokens, such as the ones Scheduler creates, have only a Send via email icon in the list, and an internal token's detail has only Send via email plus the note "Internal token: Note that internal tokens cannot be modified by users in the UI". VERIFY(Nikita): where a regular (non-internal) limited token is refreshed; the screenshot project has none, so whether "Every token can be refreshed" holds in the UI is still open, and internal tokens look like an exception. -->
 
 A confirmation dialog is displayed. When you click **Refresh**, the old token will become invalid.
-A new token is generated. Copy the new value now; it is shown only once.
+A new token is generated. Copy the new value now. If you refresh another member's legacy storage token, only that member can get its value.
 
 ## Sharing Token
 :::caution[Deprecated]
@@ -142,8 +148,8 @@ To get a token value again, [refresh the token](#refreshing-token); the old valu
 [announcement](https://changelog.keboola.com/sending-api-tokens-via-email-will-be-removed-on-february-4-2027/) for details.
 :::
 
-An existing token can be shared to an arbitrary email address (including yours). You can
-share a token by clicking the **Send via email** button on the token detail page (or its icon in the token list). Note that the legacy storage token cannot be shared. 
+You can share a token that you created to an arbitrary email address (including yours). You can
+share it by clicking the **Send via email** button on the token detail page (or its icon in the token list). Note that the legacy storage token cannot be shared. 
 
 ![A token detail page with Send via email ringed](/management/project/tokens/tokens-send.png)
 

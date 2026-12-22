@@ -46,7 +46,7 @@ For projects onboarded via `org setup`, `kbagent project refresh` re-mints the p
 
 ## Token lacks permission — `ACCESS_DENIED` / `MISSING_MASTER_TOKEN`
 
-**Cause:** the operation needs more than the token you have. A plain API token is enough for browsing. Creating branches needs a token that may manage development branches, creating workspaces needs write access to an output bucket, and `token create` needs the legacy storage token or a personal access token created by a project admin.
+**Cause:** the operation needs more than the token you have. To browse, give the API token access to the buckets and components you want to see. Creating branches needs a token that may manage development branches, creating workspaces needs write access to an output bucket. `kbagent token create` needs a project registered with your legacy storage token (`project add --legacy-token`), and a role that may create tokens. A project connected with `auth login` is usually refused.
 
 <!-- Checked 2026-11-30: Storage API spec (POST dev-branches 403 without `canManageDevBranches`; POST workspaces 403 without write access to an output bucket); keboola/cli commands/token.py guards the isMasterToken check for `token create`. Same sources as cli/getting-started and cli/workflows. -->
 
