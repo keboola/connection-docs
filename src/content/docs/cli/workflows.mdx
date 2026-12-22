@@ -41,6 +41,8 @@ KBC_MANAGE_API_TOKEN=xxx kbagent --allow-env-manage-token \
 
 kbagent registers each project and mints a per-project Storage token. **Result:** `kbagent project list` shows them all, and read commands can now fan out across the whole org.
 
+Both `org setup` routes mint **static** tokens, so they register legacy-token projects — the route for unattended and CI onboarding. On an interactive machine, sign in with `kbagent auth login` and register with `auth register-projects --all` instead.
+
 ## Work in a development branch
 
 **Goal:** change configurations without touching production.
@@ -151,7 +153,7 @@ kbagent workspace query --project prod --workspace-id <id> \
 kbagent token create --project prod --description "nightly-ci" --expires-in 86400
 ```
 
-**Result:** a scoped Storage token (shown once) that auto-expires. `--expires-in` is in seconds — omit it for a token that never expires. `token refresh --token-id <id>` rotates one; `token delete` revokes immediately.
+**Result:** a scoped Storage token (shown once) that auto-expires. `--expires-in` is in seconds — omit it for a token that never expires. `token refresh --token-id <id>` rotates one; `token delete` revokes immediately. Prefer this over registering a long-lived token with `project add --legacy-token`: a session from `auth login` needs no token at all, and a minted token can be scoped and short-lived.
 
 ## Encrypt secrets
 

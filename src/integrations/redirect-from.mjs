@@ -1,4 +1,4 @@
-import { readFileSync, writeFileSync, mkdirSync, readdirSync, statSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, copyFileSync, mkdirSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { join, extname, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -15,8 +15,14 @@ import { fileURLToPath } from 'node:url';
  * Service) knows pages by their repo file paths, so its links and source chips
  * use the file path; without this redirect they 404.
  *
+ * Next to each redirect page goes a copy of the target page's markdown twin. middleware.ts sends
+ * a client that asks for markdown to `<path>/index.md` for any page path, so
+ * without the copy an old URL is a 404 for that client. The twin's links are
+ * absolute, so the copy reads the same at the old path.
+ *
  * Runs in the `astro:build:done` hook, after all pages have been built,
- * so it will not overwrite any real pages that already exist.
+ * so it will not overwrite any real pages that already exist. It must be listed
+ * after pageMarkdown() in astro.config.mjs, which writes the twins.
  */
 
 /**
@@ -139,6 +145,76 @@ export function collectPaths(outDir) {
   return paths.sort();
 }
 
+/**
+ * Write a redirect page and a copy of the target's markdown twin for every
+ * `redirect_from` path found under `contentDir`, and for every file path that
+ * differs from its page's slug.
+ */
+export function writeRedirects({ contentDir, outDir, logger }) {
+  const mdFiles = findMarkdownFiles(contentDir);
+  let redirectCount = 0;
+  let skippedCount = 0;
+
+  for (const file of mdFiles) {
+    const content = readFileSync(file, 'utf-8');
+    const fm = parseFrontmatter(content);
+
+    // Collect redirect paths
+    let redirectPaths = [];
+    if (Array.isArray(fm.redirect_from)) {
+      redirectPaths = fm.redirect_from;
+    } else if (typeof fm.redirect_from === 'string') {
+      redirectPaths = [fm.redirect_from];
+    }
+
+    // Determine target URL from the slug field
+    if (!fm.slug) {
+      if (redirectPaths.length) logger.warn(`File has redirect_from but no slug: ${file}`);
+      continue;
+    }
+
+    const targetUrl = normalizePath(fm.slug);
+
+    // The file path, when it differs from the slug (see the header).
+    const fromFile = filePathUrl(contentDir, file);
+    if (fromFile !== '/' && fromFile !== targetUrl && !redirectPaths.some((r) => normalizePath(r) === fromFile)) {
+      redirectPaths.push(fromFile);
+    }
+
+    if (redirectPaths.length === 0) continue;
+
+    const targetTwin = join(outDir, targetUrl, 'index.md');
+    if (!existsSync(targetTwin)) {
+      throw new Error(
+        `redirect_from: no markdown twin for ${targetUrl}, the target of ${redirectPaths.join(', ')}. ` +
+          'Is redirectFrom() listed after pageMarkdown() in astro.config.mjs?',
+      );
+    }
+
+    for (const redirectPath of redirectPaths) {
+      const cleanPath = redirectPath.replace(/^\//, '').replace(/\/$/, '');
+      if (!cleanPath) continue;
+
+      const htmlDir = join(outDir, cleanPath);
+      const htmlFile = join(htmlDir, 'index.html');
+
+      // Don't overwrite existing pages
+      if (existsSync(htmlFile)) {
+        logger.info(`Skipping redirect ${redirectPath} -> ${targetUrl} (page already exists)`);
+        skippedCount++;
+        continue;
+      }
+
+      mkdirSync(htmlDir, { recursive: true });
+      writeFileSync(htmlFile, redirectHtml(targetUrl));
+      copyFileSync(targetTwin, join(htmlDir, 'index.md'));
+      redirectCount++;
+    }
+  }
+
+  logger.info(`Generated ${redirectCount} redirect pages (${skippedCount} skipped, page already exists)`);
+}
+
 export default function redirectFrom() {
   return {
     name: 'redirect-from',
@@ -157,58 +233,7 @@ export default function redirectFrom() {
           return;
         }
 
-        const mdFiles = findMarkdownFiles(contentDir);
-        let redirectCount = 0;
-        let skippedCount = 0;
-
-        for (const file of mdFiles) {
-          const content = readFileSync(file, 'utf-8');
-          const fm = parseFrontmatter(content);
-
-          // Collect redirect paths
-          let redirectPaths = [];
-          if (Array.isArray(fm.redirect_from)) {
-            redirectPaths = fm.redirect_from;
-          } else if (typeof fm.redirect_from === 'string') {
-            redirectPaths = [fm.redirect_from];
-          }
-
-          if (!fm.slug) {
-            if (redirectPaths.length) logger.warn(`File has redirect_from but no slug: ${file}`);
-            continue;
-          }
-
-          const targetUrl = normalizePath(fm.slug);
-
-          // The file path, when it differs from the slug (see the header).
-          const fromFile = filePathUrl(contentDir, file);
-          if (fromFile !== '/' && fromFile !== targetUrl && !redirectPaths.some((r) => normalizePath(r) === fromFile)) {
-            redirectPaths.push(fromFile);
-          }
-
-          if (redirectPaths.length === 0) continue;
-
-          for (const redirectPath of redirectPaths) {
-            const cleanPath = redirectPath.replace(/^\//, '').replace(/\/$/, '');
-            if (!cleanPath) continue;
-
-            const htmlDir = join(outDir, cleanPath);
-            const htmlFile = join(htmlDir, 'index.html');
-
-            // Don't overwrite existing pages
-            if (existsSync(htmlFile)) {
-              logger.info(`Skipping redirect ${redirectPath} -> ${targetUrl} (page already exists)`);
-              skippedCount++;
-              continue;
-            }
-
-            mkdirSync(htmlDir, { recursive: true });
-            writeFileSync(htmlFile, redirectHtml(targetUrl));
-            redirectCount++;
-          }
-        }
-
-        logger.info(`Generated ${redirectCount} redirect pages (${skippedCount} skipped, page already exists)`);
+        writeRedirects({ contentDir, outDir, logger });
 
         const paths = collectPaths(outDir).filter((p) => !p.startsWith('/_astro/') && !p.startsWith('/pagefind/'));
         writeFileSync(join(outDir, 'valid-paths.json'), JSON.stringify(paths));
