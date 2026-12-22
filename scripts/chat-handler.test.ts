@@ -141,7 +141,8 @@ test('per-IP limit: the 21st question in 10 minutes gets 429, other IPs pass', a
 test('per-IP limit: the handler answers 429 with JSON and never calls upstream', async () => {
   const mod = await load(LIVE, 'ratelimit-handler');
   let calls = 0;
-  globalThis.fetch = (async () => {
+  globalThis.fetch = (async (url: string) => {
+    if (String(url).endsWith('/valid-paths.json')) return new Response('[]');
     calls++;
     return answer();
   }) as any;
@@ -158,7 +159,10 @@ test('per-IP limit: the handler answers 429 with JSON and never calls upstream',
 test('a 5xx is retried with a waking-up event, then the answer streams', async () => {
   const mod = await load(LIVE, 'retry-5xx');
   let calls = 0;
-  globalThis.fetch = (async () => (++calls === 1 ? new Response('', { status: 503 }) : answer('Hi.'))) as any;
+  globalThis.fetch = (async (url: string) => {
+    if (String(url).endsWith('/valid-paths.json')) return new Response('[]'); // the link guard's list
+    return ++calls === 1 ? new Response('', { status: 503 }) : answer('Hi.');
+  }) as any;
   const r = res();
   await mod.default(req('POST', { message: 'Hello' }), r);
   const ev = events(r);
@@ -171,7 +175,8 @@ test('a 5xx is retried with a waking-up event, then the answer streams', async (
 test('a timeout ends the request without a retry it has no budget for', async () => {
   const mod = await load(LIVE, 'retry-timeout');
   let calls = 0;
-  globalThis.fetch = (async () => {
+  globalThis.fetch = (async (url: string) => {
+    if (String(url).endsWith('/valid-paths.json')) return new Response('[]');
     calls++;
     throw new DOMException('The operation was aborted due to timeout', 'TimeoutError');
   }) as any;
@@ -187,7 +192,8 @@ test('a timeout ends the request without a retry it has no budget for', async ()
 test('a 4xx from upstream is not retried', async () => {
   const mod = await load(LIVE, 'retry-4xx');
   let calls = 0;
-  globalThis.fetch = (async () => {
+  globalThis.fetch = (async (url: string) => {
+    if (String(url).endsWith('/valid-paths.json')) return new Response('[]');
     calls++;
     return new Response('', { status: 401 });
   }) as any;
@@ -205,6 +211,7 @@ test('a client disconnect aborts the upstream call and stops retries', async () 
   let upstreamSignal: AbortSignal | undefined;
   const r = res();
   globalThis.fetch = ((_url: string, init: any) => {
+    if (String(_url).endsWith('/valid-paths.json')) return Promise.resolve(new Response('[]'));
     calls++;
     upstreamSignal = init.signal;
     // The reader closes the drawer while the AI Service is still thinking.
@@ -227,7 +234,8 @@ test('a client disconnect aborts the upstream call and stops retries', async () 
 test('a message over the cap is a 400 whose error the widget can show', async () => {
   const mod = await load(LIVE, 'toolong');
   let calls = 0;
-  globalThis.fetch = (async () => {
+  globalThis.fetch = (async (url: string) => {
+    if (String(url).endsWith('/valid-paths.json')) return new Response('[]');
     calls++;
     return answer();
   }) as any;
@@ -245,4 +253,122 @@ test('the widget textarea maxlength matches MAX_MESSAGE_CHARS', async () => {
   const m = astro.match(/id="ak-input"[\s\S]*?maxlength="(\d+)"[\s\S]*?<\/textarea>/);
   assert.ok(m, 'textarea #ak-input has a maxlength');
   assert.equal(Number(m[1]), mod.MAX_MESSAGE_CHARS);
+});
+
+test('source chips: repo files that are not pages are dropped, the CLI reference is mapped', async () => {
+  const { normalizeSourceUrl } = await load(LIVE, 'normalize-sources');
+  // Pages indexed by repo path become their published URL.
+  assert.equal(normalizeSourceUrl('https://help.keboola.com/connection-docs/src/content/docs/storage/index.md'), 'https://help.keboola.com/storage/');
+  // A file path that differs from the slug is kept; the build redirects it.
+  assert.equal(normalizeSourceUrl('https://help.keboola.com/connection-docs/src/content/docs/components/extractors/database/ms-sql/index.md'), 'https://help.keboola.com/components/extractors/database/ms-sql/');
+  // The generated kbagent reference, including the name the index mangles.
+  assert.equal(normalizeSourceUrl('https://help.keboola.com/connection-docs/_data/cli/command-#reference.md'), 'https://help.keboola.com/cli/commands/');
+  assert.equal(normalizeSourceUrl('https://help.keboola.com/connection-docs/_data/cli/command-reference.md'), 'https://help.keboola.com/cli/commands/');
+  // Maintainer notes are not pages.
+  assert.equal(normalizeSourceUrl('https://help.keboola.com/connection-docs/notes/getting-started/DECISIONS.md'), null);
+  assert.equal(normalizeSourceUrl('https://help.keboola.com/connection-docs/notes/page-maps/kai-and-ai.md'), null);
+  // Published URLs and other hosts pass through.
+  assert.equal(normalizeSourceUrl('https://help.keboola.com/kai/pricing/'), 'https://help.keboola.com/kai/pricing/');
+  assert.equal(normalizeSourceUrl('https://components.keboola.com/components/keboola.ex-db-mssql'), 'https://components.keboola.com/components/keboola.ex-db-mssql');
+});
+
+test('link guard: a docs link that does not exist becomes its nearest existing parent', async () => {
+  const { fixAnswerLinks, fixDocsUrl, resolveDocsPath } = await load(LIVE, 'link-guard');
+  const paths = new Set(['/', '/components/', '/components/extractors/', '/components/extractors/database/',
+    '/components/extractors/database/mysql/', '/components/extractors/database/ms-sql/', '/storage/']);
+  assert.equal(resolveDocsPath('/components/extractors/database/mysql/cdc/', paths), '/components/extractors/database/mysql/');
+  assert.equal(resolveDocsPath('/storage', paths), '/storage/');
+  assert.equal(resolveDocsPath('/nope/deeper/', paths), null);
+  // A valid page keeps its anchor; a replaced one drops it.
+  assert.equal(fixDocsUrl('https://help.keboola.com/storage/#buckets', paths), 'https://help.keboola.com/storage/#buckets');
+  assert.equal(fixDocsUrl('https://help.keboola.com/components/extractors/database/mysql/cdc/#setup', paths), 'https://help.keboola.com/components/extractors/database/mysql/');
+  // A malformed %-escape does not throw; the raw path is resolved like any other.
+  assert.equal(fixDocsUrl('https://help.keboola.com/storage/%E0%A4%A/', paths), 'https://help.keboola.com/storage/');
+  assert.equal(fixAnswerLinks('See [x](/storage/100%/).', paths), 'See [x](/storage/).');
+  // Files, other hosts and the root pass through.
+  assert.equal(fixDocsUrl('https://help.keboola.com/llms.txt', paths), 'https://help.keboola.com/llms.txt');
+  assert.equal(fixDocsUrl('https://components.keboola.com/components/x', paths), 'https://components.keboola.com/components/x');
+
+  const text = [
+    'See [MySQL CDC](https://help.keboola.com/components/extractors/database/mysql/cdc/).',
+    'Also https://help.keboola.com/components/extractors/database/postgresql/cdc/, and [Storage](/storage/).',
+    'Gone: [old page](/nope/deeper/). API: `POST /v2/storage/branch/{id}/buckets`.',
+  ].join('\n');
+  assert.equal(fixAnswerLinks(text, paths), [
+    'See [MySQL CDC](https://help.keboola.com/components/extractors/database/mysql/).',
+    'Also https://help.keboola.com/components/extractors/database/, and [Storage](/storage/).',
+    'Gone: old page. API: `POST /v2/storage/branch/{id}/buckets`.',
+  ].join('\n'));
+});
+
+test('link guard: the answer text and chips are fixed before they are sent', async () => {
+  const mod = await load(LIVE, 'link-guard-e2e');
+  globalThis.fetch = (async (url: string) => {
+    if (String(url).endsWith('/valid-paths.json')) {
+      return Response.json(['/', '/kai/', '/storage/', ...Array.from({ length: 60 }, (_, i) => `/p${i}/`)]);
+    }
+    return Response.json({ text: 'Read [Kai](https://help.keboola.com/kai/setup/).', sourceUrls: ['https://help.keboola.com/storage/x/', 'https://help.keboola.com/zzz/'] });
+  }) as any;
+  const r = res();
+  await mod.default(req('POST', { message: 'Kai?' }, { 'x-forwarded-for': '203.0.113.99' }), r);
+  const ev = events(r);
+  assert.deepEqual(ev.find((e) => e.type === 'text-delta'), { type: 'text-delta', text: 'Read [Kai](https://help.keboola.com/kai/).' });
+  assert.deepEqual(ev.find((e) => e.type === 'sources').items.map((i: any) => i.url), ['https://help.keboola.com/storage/']);
+});
+
+test('link guard: edge cases from review', async () => {
+  const { fixAnswerLinks, fixDocsUrl, resolveDocsPath } = await load(LIVE, 'link-guard-edges');
+  const paths = new Set(['/a/', '/storage/', '/storage/buckets/']);
+  // Empty segments and protocol-relative links terminate.
+  assert.equal(resolveDocsPath('/a//b/', paths), '/a/');
+  assert.equal(resolveDocsPath('//', paths), null);
+  assert.equal(fixAnswerLinks('[x](/a//b/)', paths), '[x](/a/)');
+  assert.equal(fixAnswerLinks('[x](//evil.com/s/)', paths), '[x](//evil.com/s/)');
+  // Code is left alone, prose around it is fixed.
+  const fenced = '```\ncurl https://help.keboola.com/storage/nope/x\n[a](/zzz/q/)\n```';
+  assert.equal(fixAnswerLinks(fenced, paths), fenced);
+  assert.equal(fixAnswerLinks('Run `curl https://help.keboola.com/zzz/y/` then see /x [S](/storage/nope/).', paths),
+    'Run `curl https://help.keboola.com/zzz/y/` then see /x [S](/storage/).');
+  // A docs URL alone in backticks reads as a link, so it is fixed.
+  assert.equal(fixAnswerLinks('Docs: `https://help.keboola.com/storage/nope/`', paths), 'Docs: `https://help.keboola.com/storage/`');
+  // [url](url) with no page left does not collapse into a bare URL scanned twice.
+  assert.equal(fixAnswerLinks('[https://help.keboola.com/zzz/](https://help.keboola.com/zzz/)', paths), 'https://help.keboola.com/');
+  // A URL in plain parentheses, and a link whose label holds code, are fixed too.
+  assert.equal(fixAnswerLinks('Docs (https://help.keboola.com/storage/nope/).', paths), 'Docs (https://help.keboola.com/storage/).');
+  assert.equal(fixAnswerLinks('[`cmd`](https://help.keboola.com/storage/nope/)', paths), '[`cmd`](https://help.keboola.com/storage/)');
+  assert.equal(fixAnswerLinks('[the `cmd` page](/storage/nope/)', paths), '[the `cmd` page](/storage/)');
+  assert.equal(fixAnswerLinks("[x](/storage/nope/ 'T')", paths), "[x](/storage/ 'T')");
+  assert.equal(fixAnswerLinks('Run `cmd` (/storage/nope/) as is.', paths), 'Run `cmd` (/storage/nope/) as is.');
+  // A repo path in the text is repaired like in the source chips; a repo file that is no page loses its link.
+  assert.equal(fixAnswerLinks('[x](https://help.keboola.com/connection-docs/src/content/docs/storage/index.md)', paths), '[x](https://help.keboola.com/storage/)');
+  assert.equal(fixAnswerLinks('[x](/src/content/docs/storage/buckets/)', paths), '[x](/storage/buckets/)');
+  assert.equal(fixAnswerLinks('[x](https://help.keboola.com/connection-docs/notes/a.md)', paths), 'x');
+  // A title survives; query and anchor survive on a valid page, encoded or not.
+  assert.equal(fixAnswerLinks('[x](/storage/nope/ "Storage")', paths), '[x](/storage/ "Storage")');
+  assert.equal(fixDocsUrl('/storage/buckets/?a=1#top', paths), '/storage/buckets/?a=1#top');
+  assert.equal(fixDocsUrl('/%73torage/buckets/#top', paths), '/storage/buckets/#top');
+});
+
+test('link guard: when the path list fails to load, the answer is sent unchanged', async () => {
+  const mod = await load(LIVE, 'link-guard-down');
+  globalThis.fetch = (async (url: string) => {
+    if (String(url).endsWith('/valid-paths.json')) return new Response('nope', { status: 500 });
+    return Response.json({ text: 'Read [Kai](https://help.keboola.com/kai/setup/).', sourceUrls: [] });
+  }) as any;
+  const r = res();
+  await mod.default(req('POST', { message: 'Kai?' }, { 'x-forwarded-for': '203.0.113.98' }), r);
+  assert.deepEqual(events(r).find((e) => e.type === 'text-delta'), { type: 'text-delta', text: 'Read [Kai](https://help.keboola.com/kai/setup/).' });
+});
+
+test('link guard: links to the retired developers.keboola.com go to the same page on help', async () => {
+  const { fixAnswerLinks, fixDocsUrl } = await load(LIVE, 'link-guard-dev');
+  const paths = new Set(['/extend/', '/extend/component/', '/integrate/storage/api/import-export/']);
+  assert.equal(fixDocsUrl('https://developers.keboola.com/integrate/storage/api/import-export/#manually-uploading-a-file', paths),
+    'https://help.keboola.com/integrate/storage/api/import-export/#manually-uploading-a-file');
+  assert.equal(fixDocsUrl('https://developers.keboola.com/extend/component/php/', paths), 'https://help.keboola.com/extend/component/');
+  assert.equal(fixDocsUrl('https://developers.keboola.com/', paths), 'https://help.keboola.com/');
+  assert.equal(
+    fixAnswerLinks('See [Extend](https://developers.keboola.com/extend/), https://developers.keboola.com/nope/x/ and `https://developers.keboola.com/extend/`.', paths),
+    'See [Extend](https://help.keboola.com/extend/), https://help.keboola.com/ and `https://help.keboola.com/extend/`.',
+  );
 });

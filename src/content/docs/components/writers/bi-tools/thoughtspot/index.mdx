@@ -33,13 +33,14 @@ and TQL commands to load that data. These commands are executed on the server th
 Therefore the [SSH credentials](https://docs.thoughtspot.com/software/latest/login-console) are 
 needed to connect to the server instance.
 
-![Screenshot - Set up Credentials](/components/writers/bi-tools/thoughtspot/thoughtspot-set-up-connection.png)
+![ThoughtSpot configuration with the Set up Credentials button ringed in the Connect Database box](/components/writers/bi-tools/thoughtspot/thoughtspot-set-up-connection.png)
 
 ## Table Configuration
-The next step is to configure the tables you want to write. Click the **Add New Table** button and select 
-an existing table from Storage.
+The next step is to configure the tables you want to write. Click **Add Table**, select an existing table from Storage and click **Create**.
 
 {/* VERIFY(Nikita): picture missing: a ringed still on the button that adds a table; it appears only after the credentials are saved, and the docs-shot configuration in the screenshot project holds no credentials (2026-11-30). */}
+
+{/* VERIFY(Nikita): only the 2025 Snowflake still snowflake-4.png (removed in #1313) shows **Add Table** and the **Create** button of its dialog. Older stills of the generic database destination UI show ADD TABLE on the page (synapse-2.png) and an Add new table dialog that confirms with ADD TABLE (mysql-3.png). Check both labels on this connector. */}
 
 Then specify the table configuration. Use the **preview** icon to peek at the column contents.
 
