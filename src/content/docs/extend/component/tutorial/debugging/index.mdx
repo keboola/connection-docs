@@ -17,7 +17,7 @@ replicated locally, so that you can analyze what is happening if something is no
 <Prereqs id="before-you-start" needs={[]}>
   <li><strong>A component deployed through the <a href="/extend/component/tutorial/">component quick start</a>.</strong> A saved configuration of it in a Keboola project helps (the examples refer to one by ID), but the debug job also takes the configuration inline as <code>configData</code>.</li>
   <li><strong><a href="https://www.docker.com/">Docker</a> on your computer,</strong> to build and run the image locally.</li>
-  <li><strong>A <a href="/management/project/tokens/">Storage API token</a> that can run the component,</strong> for the Queue API calls. New tokens have no access to components; a legacy storage token has access to all of them.</li>
+  <li><strong>A <a href="/management/project/tokens/">Storage API token</a> that can run the component,</strong> for the Queue API calls. New tokens have no access to components; your legacy storage token (unless your role is ReadOnly) has access to all of them.</li>
   <li><strong><code>curl</code> or an API client such as Postman.</strong></li>
   <li><strong>For <a href="#running-specific-tags">Running Specific Tags</a>, push access to the component's repository,</strong> to commit and tag a test version.</li>
 </Prereqs>

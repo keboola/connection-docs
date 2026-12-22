@@ -22,7 +22,7 @@ Artifacts configuration can be created or edited only through the [Storage API](
 
 <Prereqs id="before-you-start" needs={[]} tabs={3}>
   <li><strong>The <code>artifacts</code> feature, enabled in your project:</strong> contact <a href="mailto:support@keboola.com">support@keboola.com</a> to enable it.</li>
-  <li><strong>A <a href="/management/project/tokens/">Storage API token</a></strong> for the API calls in examples 2 to 4. New tokens have no access to component configurations, so give it access to the Python transformation (<code>keboola.python-transformation-v2</code>), or use a legacy storage token.</li>
+  <li><strong>A <a href="/management/project/tokens/">Storage API token</a></strong> for the API calls in examples 2 to 4. New tokens have no access to component configurations, so give it access to the Python transformation (<code>keboola.python-transformation-v2</code>), or use your legacy storage token (unless your role is ReadOnly).</li>
   <li><strong><code>curl</code> in a terminal,</strong> for the API calls.</li>
   <li><strong>For example 4, a project where you can create a <a href="/flows/flows-legacy/">Legacy Flow</a>,</strong> or an existing Legacy Flow you can add tasks to. Newer projects can't create Legacy Flows.</li>
   <span slot="cli"><a href="/cli/getting-started/">kbagent</a>, connected to your project. The checks only read.</span>
