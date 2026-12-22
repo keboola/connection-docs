@@ -16,7 +16,7 @@ This data destination connector sends data to a [Firebolt](https://www.firebolt.
 
 First, click **Set up Credentials**:
 
-![Screenshot - Set up Credentials](/components/writers/database/firebolt/firebolt-set-up-connection.png)
+![Firebolt configuration with the Set up Credentials button ringed in the Connect Database box](/components/writers/database/firebolt/firebolt-set-up-connection.png)
 
 Fill in your Firebolt **Username**, **Password**, and **Database Name**. To use the connector, you must fill in credentials for an S3 
 bucket, which will be used for staging. The data destination connector will push data to the bucket and Firebolt will download the data from it.
@@ -26,16 +26,18 @@ bucket, which will be used for staging. The data destination connector will push
 
 
 ## Table Configuration
-The next step is to configure the tables you want to write. Click **Add New Table** and select an existing table from Storage.
+The next step is to configure the tables you want to write. Click **Add Table**, select an existing table from Storage and click **Create**.
 
 <!-- VERIFY(Nikita): picture missing: a ringed still on the button that adds a table; it appears only after the credentials are saved, and the docs-shot configuration in the screenshot project holds no credentials (2026-11-30). -->
+
+<!-- VERIFY(Nikita): only the 2025 Snowflake still snowflake-4.png (removed in #1313) shows **Add Table** and the **Create** button of its dialog. Older stills of the generic database destination UI show ADD TABLE on the page (synapse-2.png) and an Add new table dialog that confirms with ADD TABLE (mysql-3.png). Check both labels on this connector. -->
 
 Then specify table configuration. Use the **preview** icon to peek at the column contents.
 
 For each column you can specify its
 
 - **name** in the destination database; you can also use the select box in the table header to bulk convert the case of all names.
-- **data type** (one of [Firebolt data types](https://docs.firebolt.io/general-reference/data-types)); you can also use the select box in the table header to bulk set the type for all columns. Setting the data type to `IGNORE` means that the column will not be present in the destination table.
+- **data type** (one of [Firebolt data types](https://docs.firebolt.io/reference-sql/data-types)); you can also use the select box in the table header to bulk set the type for all columns. Setting the data type to `IGNORE` means that the column will not be present in the destination table.
 - **nullable**; when checked, the column will be marked as nullable and empty values (`''`) in that column will be converted to `NULL`. Use this for non-string columns with missing data.
 
 The Firebolt connector can take advantage of the [column metadata](/storage/tables/#metadata). If they are available, the
@@ -76,7 +78,7 @@ You can set the type of load for the output to Firebolt using **Full Load** or *
 ## Firebolt Indexes
 
 Using this data destination connector you can also set up Firebolt Indexes for your specific table. More information about each index can be found in the
-following index sections or on the [Firebolt documentation page](https://docs.firebolt.io/concepts/get-instant-query-response-time). 
+following index sections or on the [Firebolt documentation page](https://docs.firebolt.io/performance-and-observability/storage-and-indexing). 
 To set the indexes, click on the pencil icon on either the primary index or join/aggregation index. Join indexes are available for 
 dimension tables and aggregation indexes are available for fact tables.
 

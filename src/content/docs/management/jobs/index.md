@@ -2,6 +2,7 @@
 title: Jobs
 lastUpdated: 2026-11-30
 slug: 'management/jobs'
+search_keywords: [kill job, cancel job, stop job, terminate job, job stuck]
 description: Track component jobs in Keboola — the jobs log and its filters, the job lifecycle and states, waiting and parallelism limits, and how to terminate a running job.
 ---
 

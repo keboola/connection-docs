@@ -226,6 +226,15 @@ site-search kbd {
   border-radius: 3px;
 }
 
+/* A page's `search_keywords` only steer the ranking, but Pagefind prints every
+   metadata field under the result ("Keywords: kill job|cancel job|…"). Hide
+   that one tag, and the list around it when it holds nothing else. */
+#starlight__search [data-pagefind-ui-meta='keywords'],
+#starlight__search
+  .pagefind-ui__result-tags:not(:has(> :not([data-pagefind-ui-meta='keywords']))) {
+  display: none;
+}
+
 /* "Ask Kai" CTA injected at the top of the search modal (AskKaiDrawer.astro).
    A polished card: gradient badge + title + live query subtitle + arrow.
    Clicking it opens the Kai chat drawer with the typed query. */

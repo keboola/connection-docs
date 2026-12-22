@@ -2,6 +2,7 @@
 title: Create and manage configurations
 lastUpdated: 2026-12-09
 slug: 'components/configurations'
+search_keywords: [undo, undo change]
 sidebar:
   label: Configurations
 description: 'Create a component configuration, run it, describe it, compare and roll back its versions, copy it, and delete or restore it from Trash.'
