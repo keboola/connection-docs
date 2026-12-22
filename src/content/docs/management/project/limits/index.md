@@ -2,7 +2,7 @@
 title: Project Limits
 lastUpdated: 2026-10-13
 slug: 'management/project/limits'
-search_keywords: [limits]
+search_keywords: [limits, ppu, pricing, job cost]
 description: Business and platform limits of a Keboola project - time credits (PPU) per job type, Apps pricing, storage size, and platform quotas.
 redirect_from:
   - /management/limits/
