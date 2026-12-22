@@ -297,6 +297,12 @@ export function fixDocsUrl(url: string, paths: Set<string>): string | null {
   // on help.keboola.com, almost always under the same path.
   const dev = u.hostname === 'developers.keboola.com';
   if (!dev && u.hostname !== 'help.keboola.com') return url;
+  if (!dev) {
+    // A repo path (…/src/content/docs/storage/index.md) is repaired as in the source chips.
+    const page = normalizeSourceUrl(u.href);
+    if (page === null) return null;
+    if (page !== u.href) u = new URL(page);
+  }
   if (/\.[a-z0-9]+$/i.test(u.pathname)) return url; // a file (llms.txt, .md twin)
   if (u.pathname === '/') return dev ? `${DOCS_ORIGIN}/` : url;
   let path = u.pathname;
@@ -318,7 +324,7 @@ const DOCS_HOST = String.raw`(?:help|developers)\.keboola\.com`;
 // A markdown link to a docs page (optional "title"), or a bare docs URL. One
 // pass, so a link replaced by its label is not scanned again as a bare URL.
 const DOCS_LINK = new RegExp(
-  String.raw`\[([^\]]*)\]\(((?:https?:\/\/${DOCS_HOST})?\/(?!\/)[^)\s]*)(\s+"[^"]*")?\)|(?<![(\w/])https?:\/\/${DOCS_HOST}\/[^\s)\]"'<>\x60*]*`,
+  String.raw`\[([^\]]*)\]\(((?:https?:\/\/${DOCS_HOST})?\/(?!\/)[^)\s]*)(\s+(?:"[^"]*"|'[^']*'))?\)|(?<![\w/])https?:\/\/${DOCS_HOST}\/[^\s)\]"'<>\x60*]*`,
   'g',
 );
 
@@ -337,13 +343,23 @@ function fixProse(text: string, paths: Set<string>): string {
   });
 }
 
+/** Fix the URL of a link whose label ended in a code span: the text after it starts `…](url)`. */
+function fixLinkTail(text: string, paths: Set<string>): string {
+  return text.replace(/^([^\[\]\n]*\]\()(\/(?!\/)[^)\s]*)/, (_all, head: string, url: string) =>
+    head + (fixDocsUrl(url, paths) ?? '/'),
+  );
+}
+
 /** Rewrite every docs link in an answer, outside code spans and fenced code blocks. */
 export function fixAnswerLinks(text: string, paths: Set<string>): string {
   // Odd parts are code: ``` fences (to the end if unclosed) and `inline` spans.
   // Kai often writes a docs URL alone in backticks; that span is a link to the
   // reader, so it is fixed. Any other code is left as it is.
+  // A link whose label holds code ([`kbagent`](/cli/)) is split at the code span,
+  // so its URL is fixed first, on its own.
   return text
     .split(/(```[\s\S]*?(?:```|$)|`[^`\n]*`)/)
+    .map((part, i, parts) => (i % 2 === 0 && i > 0 && !parts[i - 1].startsWith('```') ? fixLinkTail(part, paths) : part))
     .map((part, i) => {
       if (i % 2 === 0) return fixProse(part, paths);
       const url = part.match(new RegExp(String.raw`^\x60(https?:\/\/${DOCS_HOST}\/\S*)\x60$`))?.[1];

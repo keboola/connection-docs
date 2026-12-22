@@ -10,7 +10,8 @@
 // Each question spends AI quota on the shared token, and /api/chat allows 20
 // questions per IP in 10 minutes, so keep the list at 20 or fewer. For a
 // help.keboola.com link it checks the live URL and, with --dist, the local
-// build (redirect pages count). Exits 1 when a link is broken.
+// build (redirect pages count). Exits 1 when a link is broken
+// or a question got no answer.
 
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 
@@ -59,6 +60,7 @@ async function ask(question) {
     headers: { 'content-type': 'application/json', origin: BASE, 'user-agent': 'docs-link-audit' },
     body: JSON.stringify({ message: question }),
   });
+  if (!res.ok) throw new Error(`HTTP ${res.status}`); // 429 past the limit, 5xx: not an answer
   let text = '';
   let sources = [];
   for (const line of (await res.text()).split('\n')) {
@@ -68,7 +70,7 @@ async function ask(question) {
     if (ev.type === 'sources') sources = ev.items.map((i) => i.url);
     if (ev.type === 'error') throw new Error(ev.message);
   }
-  const inText = [...text.matchAll(TEXT_LINK)].map((m) => (m[1] ? BASE + m[1] : m[0]));
+  const inText = [...text.matchAll(TEXT_LINK)].map((m) => (m[1] ? BASE + m[1] : m[0].replace(/[.,;:!?*]+$/, '')));
   return { text, sources, inText };
 }
 
@@ -82,7 +84,8 @@ async function check(url) {
   }
   const u = new URL(url);
   if (DIST && u.hostname === 'help.keboola.com') {
-    const file = `${DIST}${u.pathname.replace(/\/$/, '')}/index.html`;
+    const isFile = /\.[a-z0-9]+$/i.test(u.pathname);
+    const file = isFile ? `${DIST}${u.pathname}` : `${DIST}${u.pathname.replace(/\/$/, '')}/index.html`;
     if (!existsSync(file)) problems.push('missing from build');
   }
   return problems;
@@ -90,6 +93,7 @@ async function check(url) {
 
 const links = new Map();
 const answers = [];
+let failed = 0;
 for (const q of QUESTIONS) {
   try {
     const a = await ask(q);
@@ -97,6 +101,7 @@ for (const q of QUESTIONS) {
     for (const url of [...a.sources, ...a.inText]) links.set(url, [...(links.get(url) ?? []), q]);
     process.stdout.write('.');
   } catch (e) {
+    failed++;
     console.log(`\n! ${q}: ${e.message}`);
   }
 }
@@ -110,5 +115,6 @@ for (const [url, qs] of links) {
   broken++;
   console.log(`BROKEN ${url} (${problems.join(', ')}) from: ${qs[0]}`);
 }
-console.log(broken ? `${broken} broken` : 'all links resolve');
-process.exit(broken ? 1 : 0);
+if (failed) console.log(`${failed} of ${QUESTIONS.length} questions got no answer`);
+console.log(broken ? `${broken} broken` : 'all links found resolve');
+process.exit(broken || failed ? 1 : 0);

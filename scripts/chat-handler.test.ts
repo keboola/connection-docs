@@ -333,6 +333,16 @@ test('link guard: edge cases from review', async () => {
   assert.equal(fixAnswerLinks('Docs: `https://help.keboola.com/storage/nope/`', paths), 'Docs: `https://help.keboola.com/storage/`');
   // [url](url) with no page left does not collapse into a bare URL scanned twice.
   assert.equal(fixAnswerLinks('[https://help.keboola.com/zzz/](https://help.keboola.com/zzz/)', paths), 'https://help.keboola.com/');
+  // A URL in plain parentheses, and a link whose label holds code, are fixed too.
+  assert.equal(fixAnswerLinks('Docs (https://help.keboola.com/storage/nope/).', paths), 'Docs (https://help.keboola.com/storage/).');
+  assert.equal(fixAnswerLinks('[`cmd`](https://help.keboola.com/storage/nope/)', paths), '[`cmd`](https://help.keboola.com/storage/)');
+  assert.equal(fixAnswerLinks('[the `cmd` page](/storage/nope/)', paths), '[the `cmd` page](/storage/)');
+  assert.equal(fixAnswerLinks("[x](/storage/nope/ 'T')", paths), "[x](/storage/ 'T')");
+  assert.equal(fixAnswerLinks('Run `cmd` (/storage/nope/) as is.', paths), 'Run `cmd` (/storage/nope/) as is.');
+  // A repo path in the text is repaired like in the source chips; a repo file that is no page loses its link.
+  assert.equal(fixAnswerLinks('[x](https://help.keboola.com/connection-docs/src/content/docs/storage/index.md)', paths), '[x](https://help.keboola.com/storage/)');
+  assert.equal(fixAnswerLinks('[x](/src/content/docs/storage/buckets/)', paths), '[x](/storage/buckets/)');
+  assert.equal(fixAnswerLinks('[x](https://help.keboola.com/connection-docs/notes/a.md)', paths), 'x');
   // A title survives; query and anchor survive on a valid page, encoded or not.
   assert.equal(fixAnswerLinks('[x](/storage/nope/ "Storage")', paths), '[x](/storage/ "Storage")');
   assert.equal(fixDocsUrl('/storage/buckets/?a=1#top', paths), '/storage/buckets/?a=1#top');
