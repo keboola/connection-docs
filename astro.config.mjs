@@ -37,10 +37,11 @@ export default defineConfig({
     rehypePlugins: [externalLinks],
   },
   integrations: [
-    redirectFrom(),
     // Sizes <img> tags in the built HTML; see the file for why it runs on dist/.
     imageDimensions(),
     pageMarkdown({ siteTitle: SITE_TITLE }),
+    // After pageMarkdown: copies each target's index.md to the old path.
+    redirectFrom(),
     starlight({
       title: SITE_TITLE,
       favicon: '/favicon.ico',
