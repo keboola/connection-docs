@@ -18,13 +18,13 @@ Practical recipes for [kbagent](/cli/). Each is self-contained: a goal, the step
 <Prereqs id="before-you-start" needs={[]}>
   <li><strong>kbagent, installed and connected to your projects:</strong> <a href="/cli/getting-started/">Get started with kbagent</a>.</li>
   <li><strong>For onboarding a whole organization, a Manage API token of an organization admin</strong> (<code>org setup --org-id</code> requires one).</li>
-  <li><strong>For minting tokens (<code>token create</code>), a master <a href="/management/project/tokens/">token</a>:</strong> the token of your own user account, shown as <strong>Master</strong> in <code>kbagent token list</code>. The tokens <code>org setup</code> mints are not master tokens.</li>
+  <li><strong>For minting tokens (<code>token create</code>):</strong> `kbagent token create` needs a project registered with your <a href="/management/project/tokens/#legacy-storage-token">legacy storage token</a> (<code>project add --legacy-token</code>), and a role that may create tokens. A project connected with <code>auth login</code> is usually refused. The tokens <code>org setup</code> mints cannot create tokens, but they can access all buckets and files of the project.</li>
   <li><strong>Branches 2.0</strong> (the <code>branches-merge-requests</code> feature) in the project, for merge requests.</li>
   <li><strong>Git,</strong> for the GitOps recipes and for linking a git branch to a dev branch.</li>
   <li><strong>For scheduling an AI agent, the agent's own CLI</strong> (<code>claude</code>, <code>codex</code> or <code>gemini</code>) on the machine that runs <code>kbagent serve</code> or <code>kbagent agent run</code>.</li>
 </Prereqs>
 
-{/* Checked 2026-11-30: keboola/cli commands/token.py and services/token_service.py guard a master token only for `token create` (and `config oauth-url`); `branch create` and `workspace` have no such guard. Storage API spec: branch create needs the `canManageDevBranches` right, workspace create write access to an output bucket. */}
+{/* Checked 2026-11-30: keboola/cli commands/token.py and services/token_service.py guard the isMasterToken check only for `token create` (and `config oauth-url`); `branch create` and `workspace` have no such guard. Storage API spec: branch create needs the `canManageDevBranches` right, workspace create write access to an output bucket. */}
 
 {/* VERIFY(Nikita): whether a browser session (`auth login`) passes the `isMasterToken` check for `kbagent token create` (token_service.py reads `isMasterToken` from project info; docs/auth.md does not say). Settle by running `token create` on a session project. */}
 
@@ -39,7 +39,7 @@ KBC_MANAGE_API_TOKEN=xxx kbagent --allow-env-manage-token \
   org setup --org-id 123 --url https://connection.keboola.com --yes
 ```
 
-kbagent registers each project and mints a per-project Storage token. **Result:** `kbagent project list` shows them all, and read commands can now fan out across the whole org.
+kbagent registers each project and mints a per-project API token. **Result:** `kbagent project list` shows them all, and read commands can now fan out across the whole org.
 
 Both `org setup` routes mint **static** tokens, so they register legacy-token projects — the route for unattended and CI onboarding. On an interactive machine, sign in with `kbagent auth login` and register with `auth register-projects --all` instead.
 
@@ -153,7 +153,7 @@ kbagent workspace query --project prod --workspace-id <id> \
 kbagent token create --project prod --description "nightly-ci" --expires-in 86400
 ```
 
-**Result:** a scoped Storage token (shown once) that auto-expires. `--expires-in` is in seconds — omit it for a token that never expires. `token refresh --token-id <id>` rotates one; `token delete` revokes immediately. Prefer this over registering a long-lived token with `project add --legacy-token`: a session from `auth login` needs no token at all, and a minted token can be scoped and short-lived.
+**Result:** a scoped API token (shown once) that auto-expires. `--expires-in` is in seconds — omit it for a token that never expires. `token refresh --token-id <id>` rotates one; `token delete` revokes immediately. Prefer this over registering a long-lived token with `project add --legacy-token`: a session from `auth login` needs no token at all, and a minted token can be scoped and short-lived.
 
 ## Encrypt secrets
 

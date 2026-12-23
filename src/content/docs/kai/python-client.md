@@ -33,7 +33,7 @@ pip install kai-client
 
 ## Prerequisites
 
-The Kai Python Client requires a [Master Token](/management/project/tokens/#master-tokens) to authenticate with the Keboola API. Standard tokens with limited permissions will not work. You can create a Master Token in your project's **Settings → API Tokens**.
+To authenticate, use your [legacy storage token](/management/project/tokens/#legacy-storage-token). Every project member with one of the [user roles](/management/project/users/#user-roles) has one; that page says how to see its value.
 
 ## Quick Start
 
@@ -44,7 +44,7 @@ from kai_client import KaiClient
 async def main():
     # Auto-discover the Kai API URL from your Keboola stack
     client = await KaiClient.from_storage_api(
-        storage_api_token="your-master-token",
+        storage_api_token="your-legacy-storage-token",
         storage_api_url="https://connection.keboola.com"  # Your stack URL
     )
 
@@ -73,7 +73,7 @@ The package includes a `kai` CLI for quick interactions without writing code.
 Set your credentials as environment variables:
 
 ```bash
-export STORAGE_API_TOKEN="your-master-token"
+export STORAGE_API_TOKEN="your-legacy-storage-token"
 export STORAGE_API_URL="https://connection.keboola.com"
 ```
 

@@ -18,8 +18,8 @@ This walkthrough takes you from nothing to browsing a real project with [kbagent
 
 <Prereqs needs={['project']}>
   <li><strong>A terminal:</strong> on macOS or Linux, one with <code>curl</code>; on Windows, PowerShell, plus <code>winget</code> or uv for the recommended route (the Git for Windows and self-contained zip routes need neither). You don't need Python: the install sets up uv, which brings its own.</li>
-  <li><strong>A browser to sign in to Keboola</strong> — Step 2 signs you in. A Storage API token is only needed for CI and other unattended runs, covered at the end of Step 2.</li>
-  <li><strong>For <a href="#connect-more-projects">Connect more projects</a> only:</strong> a Manage API token. A personal access token covers <code>--project-id</code>; <code>--org-id</code> needs an organization admin's token.</li>
+  <li><strong>A browser to sign in to Keboola</strong> — Step 2 signs you in. An API token is only needed for CI, other unattended runs, Kai and the Python SDK.</li>
+  <li><strong>For <a href="#connect-more-projects">Connect more projects</a> only:</strong> a Manage API token. A personal access token covers <code>--project-id</code>; <code>--org-id</code> needs a Manage API token of an organization admin.</li>
 </Prereqs>
 
 {/* Prerequisites added 2026-11-27 (T4): curl as the only install-script requirement and the uv bootstrap from keboola/cli install.sh on main; Manage API token scope from the `org setup` options in _data/cli/command-reference.md (kbagent 1.4.1). */}
@@ -117,7 +117,7 @@ On any platform you can also run kbagent through [uvx](https://docs.astral.sh/uv
 
 ## Step 2 — Connect your project
 
-Register a project with the CLI so you (or your agent) can reach it. The primary way is to sign in through your browser. A legacy Storage API token is the fallback for CI and other unattended runs — see [CI and unattended: legacy Storage token](#ci-and-unattended-legacy-storage-token) below.
+Register a project with the CLI so you (or your agent) can reach it. The primary way is to sign in through your browser. A legacy API token is the fallback for CI and other unattended runs — see [CI and unattended runs](#ci-and-unattended-runs) below.
 
 ### Sign in through the browser
 
@@ -141,9 +141,9 @@ It shows a picker of every project the account can reach and registers the ones 
 
 `auth login` needs a person to approve the sign-in in a browser, so it can't run unattended. On a machine without a browser, add `--device-code`: it prints a link and a code to open on another device. The picker of `auth register-projects` needs a real terminal; in a script, pass `--all` or `--project-id <id>` instead.
 
-### CI and unattended: legacy Storage token
+### CI and unattended runs
 
-CI, containers, cron, and anything else running unattended can't do the browser sign-in above, so for them kbagent still accepts a static Storage API token via `project add`. This is the **legacy** route: pass the explicit `--legacy-token` flag so the use is deliberate.
+CI, containers, cron, and anything else running unattended can't do the browser sign-in above, so for them kbagent still accepts a legacy static API token via `project add`. This is the **legacy** route: pass the explicit `--legacy-token` flag so the use is deliberate. For CI, create a dedicated token per tool on the **Project settings → Developer settings → API tokens** page, with a description (for example "kbagent - Jane"); [API tokens](/management/project/tokens/) covers that screen. For Kai and the Python SDK, use your [legacy storage token](/management/project/tokens/#legacy-storage-token). Since kbagent 0.94.0, a browser session covers apps and streams too.
 
 {/* kbagent-check: skip-next. `--legacy-token` ships with the next kbagent release (keboola/cli PR1); the vendored command reference is v1.4.5. */}
 ```bash
@@ -156,19 +156,13 @@ Swap the URL for your own stack. `prod` is an **alias** you pick. You use it wit
 
 You sign in once per machine. Every tool reads the same local config, so a project you connected here is already there in Claude Code, Cursor, VS Code and the rest. `kbagent project list` shows what is registered, and its `Auth` column says `session` or `static` per project.
 
-### When you need a legacy token
+**Project settings → Developer settings → Agentic CLI** shows the exact command that connects kbagent to your stack. For CI, create the token on the **API tokens** page and pass it through `--token-env`.
 
-CI, containers, cron, and anything else running unattended need a Storage API token, because `auth login` cannot run there — that is the only case for the legacy route above. Kai and the Python SDK still need a static token rather than a browser session. Since kbagent 0.94.0, a browser session covers apps and streams too.
+{/* Step 2's static-token half mirrors the Agentic CLI surface in the product UI (Project settings → Developer settings → Agentic CLI): the same `kbagent project add --project <name> --url <stack>` and the read-only token that page can put into the command. Checked 2026-11-23 with kbagent 1.4.1: `project add --project` is gone ("removed in 1.0.0. Use --alias", exit 2). VERIFY(Nikita): check whether the Agentic CLI page now builds the command with `--alias`. That page is feature-flagged, hence the API Tokens fallback. Browser-login half (`auth login` + `auth register-projects`, `--all`, the device-code path, the `Auth` column) and the static-token-only features from keboola/cli docs/auth.md on main; narrowed to Kai and the Python SDK (plus one semantic-layer command) by the v0.94.0 release notes, keboola/cli#759. 2026-12-16: token half demoted to a CI/unattended legacy section using `--legacy-token` (pending keboola/cli PR1, hence the kbagent-check skip above); the `--token YOUR_TOKEN` sample was removed in favor of `--token-env`. */}
 
-**These docs cannot create a token for you.** Open your project in the Keboola UI and go to **Settings → Developer settings → Agentic CLI**. That page builds the exact `kbagent project add` command for your project and your stack, and it can include a read-only token in it. Copy it from there.
+To browse, give the API token access to the buckets and components you want to see. Creating branches needs a token that may manage development branches, and creating workspaces needs write access to an output bucket. `kbagent token create` needs a project registered with your legacy storage token (`project add --legacy-token`), and a role that may create tokens. A project connected with `auth login` is usually refused. Token types and scoping options are covered in [API tokens](/management/project/tokens/).
 
-If you don't see **Agentic CLI** in your project's settings, create the token yourself under **Settings → API Tokens** and pass it as `--token`. [API tokens](/management/project/tokens/) covers that screen.
-
-{/* Step 2's static-token half mirrors the Agentic CLI surface in the product UI (Settings → Developer settings → Agentic CLI): the same `kbagent project add --project <name> --url <stack>` and the read-only token that page can put into the command. Checked 2026-11-23 with kbagent 1.4.1: `project add --project` is gone ("removed in 1.0.0. Use --alias", exit 2). VERIFY(Nikita): check whether the Agentic CLI page now builds the command with `--alias`. That page is feature-flagged, hence the API Tokens fallback. Browser-login half (`auth login` + `auth register-projects`, `--all`, the device-code path, the `Auth` column) and the static-token-only features from keboola/cli docs/auth.md on main; narrowed to Kai and the Python SDK (plus one semantic-layer command) by the v0.94.0 release notes, keboola/cli#759. 2026-12-16: token half demoted to a CI/unattended legacy section using `--legacy-token` (pending keboola/cli PR1, hence the kbagent-check skip above); the `--token YOUR_TOKEN` sample was removed in favor of `--token-env`. */}
-
-A Storage API token is enough for browsing. Creating branches needs a token that may manage development branches, and creating workspaces needs write access to an output bucket. Minting tokens with `kbagent token create` needs a master token. Token types and scoping options are covered in [API tokens](/management/project/tokens/).
-
-{/* Checked 2026-11-30: Storage API spec (POST dev-branches 403 without `canManageDevBranches`; POST workspaces 403 without write access to an output bucket); keboola/cli commands/token.py guards a master token for `token create`. */}
+{/* Checked 2026-11-30: Storage API spec (POST dev-branches 403 without `canManageDevBranches`; POST workspaces 403 without write access to an output bucket); keboola/cli commands/token.py guards the isMasterToken check for `token create`. */}
 
 :::caution
 kbagent only talks to your Keboola stack, but the config directory stores project credentials. Treat it as sensitive, and never paste tokens into shared terminals or commit them.

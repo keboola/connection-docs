@@ -18,7 +18,7 @@ cannot, e.g., when moving data between two different [organizations](/management
 {/* How-to-type page. Source: keboola/connection-docs history; classified 2026-10-13. */}
 
 <Prereqs id="before-you-start" needs={[]} tabs={3}>
-  <li><strong>A Storage API token from the source project</strong> with <strong>read</strong> access to exactly one bucket, created as described in <a href="#prepare-api-token">Prepare API token</a>. Creating it needs the Admin or Share <a href="/management/project/users/">role</a> in the source project; otherwise ask someone who has it. Each bucket needs its own token and configuration.</li>
+  <li><strong>A Storage API token from the source project</strong> with <strong>read</strong> access to exactly one bucket, created as described in <a href="#prepare-api-token">Prepare API token</a>. Creating it needs the Admin or Share <a href="/management/project/users/">role</a> in the source project (Developer or Reviewer in projects with Governed Change Management); otherwise ask someone who has it. Each bucket needs its own token and configuration.</li>
   <li><strong>The region (stack)</strong> of the source project.</li>
   <span slot="cli"><a href="/cli/getting-started/">kbagent</a>, connected to your project. The checks only read.</span>
 </Prereqs>
