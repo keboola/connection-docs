@@ -1,0 +1,61 @@
+---
+/**
+ * SearchSuggestions.astro
+ *
+ * Suggested searches under the empty box of the search modal. A click puts the
+ * query in the box and runs it. The list is picked by hand from the most-read
+ * task pages. When you change it, check in a production build that each query
+ * brings up the right page first.
+ *
+ * custom.css shows the list only while the box is empty, so it also comes back
+ * after Pagefind's Clear button, which fires no input event. In `npm run dev`
+ * the modal has no search box, so there is nothing to show.
+ */
+---
+
+<script>
+  const SUGGESTIONS = [
+    'MCP server',
+    'whitelist IP',
+    'invite user',
+    'storage token',
+    'pricing',
+    'API',
+  ];
+
+  const addSuggestions = () => {
+    const search = document.querySelector('#starlight__search');
+    if (!search || search.parentElement?.querySelector('.search-suggest')) return;
+
+    const box = document.createElement('div');
+    box.className = 'search-suggest';
+    box.setAttribute('role', 'group');
+    box.setAttribute('aria-labelledby', 'search-suggest-label');
+
+    const label = document.createElement('p');
+    label.id = 'search-suggest-label';
+    label.className = 'search-suggest-label';
+    label.textContent = 'Try searching for';
+    box.append(label);
+
+    for (const query of SUGGESTIONS) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'search-suggest-item';
+      button.textContent = query;
+      button.addEventListener('click', () => {
+        const input = search.querySelector<HTMLInputElement>('.pagefind-ui__search-input');
+        if (!input) return;
+        input.value = query;
+        // Pagefind searches on `input`; the Ask Kai card listens to it as well.
+        input.dispatchEvent(new Event('input', { bubbles: true }));
+        input.focus();
+      });
+      box.append(button);
+    }
+    search.after(box);
+  };
+
+  addSuggestions();
+  document.addEventListener('astro:page-load', addSuggestions);
+</script>
