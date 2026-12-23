@@ -27,8 +27,12 @@
  * a backstop, and a Vercel Firewall rule on /api/page-signal is what would hold
  * across instances.
  *
- * Env: LOG_INGEST_URL and LOG_INGEST_IP_SALT (required, shared with
- * log-ingest), LOG_INGEST_TOKEN (optional). Without the required ones: 503.
+ * Env: PUBLIC_PAGE_SIGNAL=1 switches the beacon on, here and in the page
+ * (src/components/Head.astro). Without it the script is not shipped and this
+ * endpoint drops everything with 204, so the code can be deployed before the
+ * consent decision and the Firewall rule are in place. LOG_INGEST_URL and
+ * LOG_INGEST_IP_SALT (required, shared with log-ingest), LOG_INGEST_TOKEN
+ * (optional). Without the required ones: 503.
  *
  * Request:  POST, JSON text `{ v: 1, pages: [{ pv, path, partial, ...signals }] }`
  * Response: 204 stored or dropped; 400 not a valid payload; 405 another
@@ -40,6 +44,7 @@ import { createHmac, randomUUID } from 'node:crypto';
 
 export const config = { runtime: 'nodejs' };
 
+const ENABLED = (process.env.PUBLIC_PAGE_SIGNAL || '').trim() === '1';
 const INGEST_URL = (process.env.LOG_INGEST_URL || '').trim();
 const INGEST_TOKEN = (process.env.LOG_INGEST_TOKEN || '').trim();
 const IP_SALT = (process.env.LOG_INGEST_IP_SALT || '').trim();
@@ -47,9 +52,12 @@ const IP_SALT = (process.env.LOG_INGEST_IP_SALT || '').trim();
 const SITE_HOST = 'help.keboola.com';
 const UPSTREAM_TIMEOUT_MS = 3000;
 export const MAX_BODY = 8192;
-export const MAX_PAGES = 20;
+/** The browser sends at most 10 pages per beacon (PAGES_PER_BEACON). */
+export const MAX_PAGES = 10;
 const MAX_UA = 512;
 const MAX_PATH = 512;
+/** location.pathname is percent-encoded, so a real path has none of these. */
+const PATH_OK = /^\/[^\s<>"'`\\\u0000-\u001f\u007f]*$/;
 
 const VERDICTS = new Set(['automation', 'no_input', 'low_input', 'bot_like', 'human_like']);
 
@@ -99,13 +107,15 @@ const isNum = (v: unknown): v is number => typeof v === 'number' && Number.isFin
 export function sanitizePage(p: any): CleanSignal | null {
   if (!p || typeof p !== 'object') return null;
   if (typeof p.pv !== 'string' || !/^[a-z0-9-]{8,40}$/i.test(p.pv)) return null;
-  if (typeof p.path !== 'string' || !p.path.startsWith('/')) return null;
+  if (typeof p.path !== 'string') return null;
+  const path = p.path.split(/[?#]/)[0].slice(0, MAX_PATH);
+  if (!PATH_OK.test(path)) return null;
   if (typeof p.verdict !== 'string' || !VERDICTS.has(p.verdict)) return null;
   if (!isNum(p.visible_ms)) return null;
 
   const out: any = {
     pv: p.pv.toLowerCase(),
-    path: p.path.split(/[?#]/)[0].slice(0, MAX_PATH),
+    path,
     partial: p.partial === true,
     visible_ms: Math.min(Math.round(p.visible_ms), 24 * HOUR),
     webdriver: p.webdriver === true,
@@ -174,11 +184,13 @@ export function allowBeacon(ip: string, now = Date.now()): boolean {
 
 export async function handle(request: Request): Promise<Response> {
   if (request.method !== 'POST') return Response.json({ error: 'Method not allowed' }, { status: 405 });
+  if (!ENABLED) return new Response(null, { status: 204 });
   if (!INGEST_URL || !IP_SALT) return Response.json({ error: 'Page signals are not configured' }, { status: 503 });
   if (!fromSite(request)) return new Response(null, { status: 204 });
   const ip = clientIp(request);
   if (!allowBeacon(ip)) return Response.json({ error: 'Too many requests' }, { status: 429 });
 
+  if (Number(request.headers.get('content-length')) > MAX_BODY) return Response.json({ error: 'Too large' }, { status: 413 });
   const text = await request.text();
   if (text.length > MAX_BODY) return Response.json({ error: 'Too large' }, { status: 413 });
   let pages: CleanSignal[] | null = null;

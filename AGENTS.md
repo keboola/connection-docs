@@ -208,7 +208,12 @@ CI runs `npm run check:cli` and `npm run build` on every PR. Run both locally fi
   so they join with the request log on `ip_hash` + `path`. Keep the last record
   per `signal.pv` (a page view can report twice). Only requests from
   help.keboola.com are forwarded; others get 204 and are dropped. It needs
-  `LOG_INGEST_URL` and `LOG_INGEST_IP_SALT` (503 without them). Add
+  `LOG_INGEST_URL` and `LOG_INGEST_IP_SALT` (503 without them). The whole
+  feature is off unless `PUBLIC_PAGE_SIGNAL=1` is set in Vercel: without it
+  `Head.astro` does not ship the script and the endpoint drops everything with
+  204. Switch it on only after the consent decision, a Vercel Firewall rate
+  limit on `/api/page-signal`, and a check that the Keboola transformation
+  filters on `kind`. Add
   `?signal-debug` to any page URL to see the payload in the console.
   Tests: `npm test`.
 

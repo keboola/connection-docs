@@ -14,10 +14,10 @@ afterEach(() => {
   Object.assign(console, realConsole);
 });
 
-const ENV = { LOG_INGEST_URL: 'https://stream.example/ingest', LOG_INGEST_IP_SALT: 'salt' };
+const ENV = { LOG_INGEST_URL: 'https://stream.example/ingest', LOG_INGEST_IP_SALT: 'salt', PUBLIC_PAGE_SIGNAL: '1' };
 
 async function load(env: Record<string, string>, tag: string) {
-  for (const k of Object.keys(process.env)) if (k.startsWith('LOG_INGEST_')) delete process.env[k];
+  for (const k of Object.keys(process.env)) if (k.startsWith('LOG_INGEST_') || k === 'PUBLIC_PAGE_SIGNAL') delete process.env[k];
   Object.assign(process.env, env);
   return import(`../api/page-signal.ts?${tag}`);
 }
@@ -90,6 +90,9 @@ test('bad payloads get 400 and nothing is sent', async () => {
     { v: 1, pages: [page({ verdict: 'person' })] },
     { v: 1, pages: [page({ pv: 'x' })] },
     { v: 1, pages: [page({ path: 'storage' })] },
+    { v: 1, pages: [page({ path: '/a b' })] },
+    { v: 1, pages: [page({ path: '/\n<script>alert(1)</script>' })] },
+    { v: 1, pages: [page({ path: '/x"y' })] },
     { v: 1, pages: [page({ moves: -1 })] },
     { v: 1, pages: [page({ moves: '5' })] },
     { v: 1, pages: [page({ straightness_med: 'high' })] },
@@ -118,7 +121,7 @@ test('too large: 413', async () => {
 });
 
 test('without URL or salt: 503; GET: 405; stream down: 502', async () => {
-  const off = await load({ LOG_INGEST_URL: ENV.LOG_INGEST_URL }, 'nosalt');
+  const off = await load({ LOG_INGEST_URL: ENV.LOG_INGEST_URL, PUBLIC_PAGE_SIGNAL: '1' }, 'nosalt');
   assert.equal((await off.handle(req({ v: 1, pages: [page()] }))).status, 503);
   const mod = await load(ENV, 'misc');
   assert.equal((await mod.handle(req(null, undefined, 'GET'))).status, 405);
@@ -134,4 +137,35 @@ test('too many beacons from one IP: 429, others and the next window are fine', a
   assert.equal(calls.length, 0);
   assert.equal((await mod.handle(req({ v: 1, pages: [page()] }, { origin: 'https://help.keboola.com', 'x-real-ip': '203.0.113.8' }))).status, 204);
   assert.equal(mod.allowBeacon('203.0.113.7', Date.now() + 11 * 60 * 1000), true);
+});
+
+test('switched off (no PUBLIC_PAGE_SIGNAL=1): beacons are dropped and nothing is sent', async () => {
+  const { PUBLIC_PAGE_SIGNAL: _on, ...off } = ENV;
+  for (const [env, tag] of [[off, 'off'], [{ ...off, PUBLIC_PAGE_SIGNAL: '0' }, 'off0']] as const) {
+    const mod = await load(env, tag);
+    const calls = mockFetch();
+    const res = await mod.handle(req({ v: 1, pages: [page()] }));
+    assert.equal(res.status, 204);
+    assert.equal(calls.length, 0);
+  }
+});
+
+test('a body announced as too large is refused before it is read', async () => {
+  const mod = await load(ENV, 'length');
+  const calls = mockFetch();
+  const big = new Request('https://help.keboola.com/api/page-signal', {
+    method: 'POST',
+    headers: { origin: 'https://help.keboola.com', 'x-real-ip': '203.0.113.9', 'content-length': String(mod.MAX_BODY + 1) },
+    body: 'x',
+  });
+  let read = false;
+  big.text = async () => { read = true; return 'x'; };
+  assert.equal((await mod.handle(big)).status, 413);
+  assert.equal(read, false);
+  assert.equal(calls.length, 0);
+});
+
+test('a beacon carries at most as many pages as the browser sends', async () => {
+  const mod = await load(ENV, 'pages');
+  assert.equal(mod.MAX_PAGES, 10);
 });
