@@ -2,6 +2,7 @@
 import type { Props } from '@astrojs/starlight/props';
 import Default from '@astrojs/starlight/components/Head.astro';
 import { ClientRouter } from 'astro:transitions';
+import PageSignal from './PageSignal.astro';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const importMap = JSON.stringify({
@@ -59,6 +60,9 @@ const twinUrl = hasTwin && Astro.site
 {twinUrl && <link rel="alternate" type="text/markdown" title="This page as Markdown" href={twinUrl} />}
 <Default {...Astro.props}><slot /></Default>
 <ClientRouter fallback="swap" />
+{/* People vs scripted browsers: see PageSignal.astro and api/page-signal.ts.
+    Off unless the build has PUBLIC_PAGE_SIGNAL=1. */}
+{import.meta.env.PUBLIC_PAGE_SIGNAL === '1' && <PageSignal />}
 <script is:inline>
   // Restore sidebar collapsed state synchronously — prevents FOUC on new tab open
   try {
