@@ -15,10 +15,10 @@ Work through these tasks in order for a new HTTP stream, or jump to the one you 
 {/* How-to-type page. Source: the Data Streams overview and the Data Streams reference as they stood before the 2026-11-19 section split. Text moved, steps not re-run in the app. */}
 
 <Prereqs id="before-you-start" needs={[]} tabs={3}>
-  <li><strong>The Admin or Share role in the project.</strong> Creating a stream and changing its settings are write operations, which need the master token of a user with one of those roles; see the <a href="/storage/data-streams/reference/">reference</a> and <a href="/management/project/users/#user-roles">User roles</a>.</li>
+  <li><strong>The Admin or Share role in the project.</strong> Creating a stream and changing its settings are write operations, which need the legacy storage token of a user with one of those roles; see the <a href="/storage/data-streams/reference/">reference</a> and <a href="/management/project/users/#user-roles">User roles</a>.</li>
   <li><strong>Data Streams available in the project.</strong></li>
   <li><strong>An application or service that can send HTTP POST requests</strong>, such as a webhook, to deliver the events.</li>
-  <li><strong>For a delivery guarantee:</strong> <code>curl</code> or another HTTP client, the master token of an Admin or Share user, the source ID (the segment after the project ID in the Data Stream URL) and your <a href="/overview/#stacks">stack's</a> Stream API host.</li>
+  <li><strong>For a delivery guarantee:</strong> <code>curl</code> or another HTTP client, the legacy storage token of an Admin or Share user, the source ID (the segment after the project ID in the Data Stream URL) and your <a href="/overview/#stacks">stack's</a> Stream API host.</li>
   <li><strong>For Kafka:</strong> a Kafka Connect cluster with an HTTP Sink connector installed.</li>
   <span slot="cli"><a href="/cli/getting-started/">kbagent</a>, connected to your project. The checks only read.</span>
 </Prereqs>
@@ -136,7 +136,7 @@ Both settings are changed with one request. For example, to turn off the wait fo
 ```bash
 curl --request PATCH "https://stream.keboola.com/v1/branches/default/sources/<sourceId>/settings" \
      --header "Content-Type: application/json" \
-     --header "X-StorageApi-Token: <master token of an Admin or Share user>" \
+     --header "X-StorageApi-Token: <legacy storage token of an Admin or Share user>" \
      --data '{"settings": [{"key": "storage.level.local.encoding.sync.wait", "value": false}]}'
 ```
 

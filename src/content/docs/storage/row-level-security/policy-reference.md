@@ -45,7 +45,7 @@ Each rule has exactly one selector: `subjects` or `groups`.
 - **Email is not a selector.** New policies cannot select a reader by email, because an identity provider can assert any email. Policies written earlier with `principal` or `principals` (schema 1.0.0 and 1.1.0) keep working and are read by their own rules. To change who they select, create a new policy with `subjects` or `groups`.
 - `"*"` must be the only entry of its list. It never matches a reader with no identity, and it cannot widen a stricter policy on the same table.
 
-To find the administrator ID that goes after `keboola|`, list the tokens of the project and read the `admin.id` of your own master token:
+To find the administrator ID that goes after `keboola|`, list the tokens of the project and read the `admin.id` of your own legacy storage token:
 
 ```bash
 kbagent --json token list --project my-project
@@ -220,7 +220,7 @@ Instead of a fixed value, a condition can use the reader's own identity:
 
 There is no project-only scope; a `targeted` policy with no targets covers its own project. Prefer `targeted`: an `organization` policy is loaded by every project of the organization, including projects on a different backend.
 
-A project administrator (master Storage token) can create, change and delete a `targeted` policy of their own project. Sharing it with other projects (`targetProjectIds`) or creating an `organization` policy needs the organization administrator role.
+A project member with the Admin, Share or Production Manager role can create, change and delete a `targeted` policy of their own project. Sharing it with other projects (`targetProjectIds`) or creating an `organization` policy needs the organization administrator role.
 
 The `dialect` field of a policy (`snowflake` or `bigquery`) is optional in the API, and Query Service does not read it: it compiles every condition for the backend of the workspace, so one policy works on both backends. The CLI leaves `dialect` out of a new policy unless you pass `--dialect`, and it refuses a `--dialect` that differs from the backend of the project.
 

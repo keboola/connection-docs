@@ -17,7 +17,7 @@ create in Storage and then activate through the Scheduler API.
 ## Before you start
 
 - A [Storage API token](/management/project/tokens/). The activation call in step 3 needs a token
-  with the admin or share role in the project: the master token of a project admin qualifies, a token
+  with the admin or share role in the project: the legacy storage token of a project admin qualifies, a token
   you created by hand does not. In projects with a protected default branch it has to be a production
   manager working on the default branch. Activation creates a further Storage token that the schedule
   runs under.

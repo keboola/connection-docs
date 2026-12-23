@@ -24,7 +24,7 @@ The first four tasks start the same way: open **Storage → Tables & Buckets**, 
 <Prereqs id="before-you-start" needs={[]} tabs={3}>
   <li><strong>The table you want to change.</strong> For <a href="#keep-the-lengths-and-precisions-of-a-typed-table">Keep the lengths and precisions</a>, the bucket you create it in instead.</li>
   <li><strong>A project role that can change data in Storage.</strong> The ReadOnly role can't; see <a href="/management/project/users/#user-roles">User roles</a>.</li>
-  <li><strong>For the data type tasks that call the Storage API:</strong> a <a href="/management/project/tokens/">Storage API token</a> with write access to the table's bucket. Your master token has it.</li>
+  <li><strong>For the data type tasks that call the Storage API:</strong> a <a href="/management/project/tokens/">Storage API token</a> with write access to the table's bucket. Your legacy storage token has it, unless your role is ReadOnly.</li>
   <li><strong>For the typed table tasks:</strong> a project on Snowflake or BigQuery. The Table Definition API and column definition updates work only there.</li>
   <li><strong>For the transformation examples:</strong> a Snowflake SQL transformation. The queries on this page are written for Snowflake.</li>
   <span slot="cli"><a href="/cli/getting-started/">kbagent</a>, connected to your project. The checks only read.</span>
