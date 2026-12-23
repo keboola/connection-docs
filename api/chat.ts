@@ -21,7 +21,7 @@
  *   data: {"type":"sources","items":[{ "url":"…", "label":"…" }]}
  *   data: {"type":"done"}
  *
- * Cold-start of the AI Service is handled with retries within a 15s budget —
+ * Cold-start of the AI Service is handled with retries within a 30s budget —
  * the function emits "waking up…" progress events between attempts.
  */
 
@@ -411,7 +411,9 @@ async function handleDocsQuestion(
   // Fetched while the AI Service works, so the link guard adds no wait.
   const pathsPromise = loadValidPaths();
   const startedAt = Date.now();
-  const budgetMs = 15_000;
+  // Real answers take 3–15 s; at 15 s about one question in eight timed out
+  // (440-question run, 2026-12-17). vercel.json gives the function 60 s.
+  const budgetMs = 30_000;
   const maxAttempts = 4;
 
   let answer: DocsAnswer | null = null;
@@ -429,7 +431,7 @@ async function handleDocsQuestion(
     if (remainingBudget <= 0) break;
     try {
       // Abort the in-flight fetch when the remaining budget runs out — without
-      // this, one hung upstream connection blows straight past the 15s budget.
+      // this, one hung upstream connection blows straight past the budget.
       answer = await askDocsQuestion(
         message,
         AbortSignal.any([clientGone.signal, AbortSignal.timeout(remainingBudget)]),

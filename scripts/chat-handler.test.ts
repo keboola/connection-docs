@@ -224,7 +224,7 @@ test('a client disconnect aborts the upstream call and stops retries', async () 
   await mod.default(req('POST', { message: 'Hello' }), r);
   assert.equal(calls, 1, 'no retry after the client left');
   assert.equal(upstreamSignal?.aborted, true);
-  assert.ok(Date.now() - started < 1000, 'did not wait for the 15s budget');
+  assert.ok(Date.now() - started < 1000, 'did not wait for the budget');
   const ev = events(r);
   assert.ok(!ev.some((e) => e.type === 'error' || e.type === 'text-delta'));
 });
