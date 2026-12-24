@@ -1,6 +1,6 @@
 # kbagent command reference
 
-Generated from kbagent v1.4.5 by `scripts/gen_command_reference.py`.
+Generated from kbagent v1.5.0 by `scripts/gen_command_reference.py`.
 Derived from the CLI's own command tree -- do not edit by hand.
 
 ## Global options
@@ -3218,7 +3218,7 @@ Create one RLS policy for one table (``targeted`` scope unless ``--scope organiz
 |---|---|---|
 | `--project` / `-p` `<str>` |  | Project alias -- the project that owns the policy (default: the active project) |
 | `--table-id` `<str>` | yes | Storage table ID, e.g. in.c-crm.invoices |
-| `--rules` `<str>` | yes | JSON|@file|- array of {subjects|groups, condition} objects (subjects are '<idp>|<sub>', an administrator behind a Storage token is 'keboola|<user id>', yours: 'kbagent rls subject'; '["*"]' is every identified reader; an email is not allowed); rules matching one identity combine with OR (see rls-workflow.md for the condition shape) |
+| `--rules` `<str>` | yes | JSON|@file|- array of {subjects|groups, condition} objects (subjects are '<idp>|<sub>', an administrator behind a Storage token is 'keboola|<user id>', yours: 'kbagent rls subject'; '["*"]' is every identified reader; an email is not allowed); rules matching one identity combine with OR; from schema 1.3.0 a gt/gte/lt/lte condition also needs 'type' (number|date|text) (see rls-workflow.md for the condition shape) |
 | `--default` `<str>` |  | JSON|@file|- condition for identities no rule matches, e.g. '{"false": true}' (no rows); omitted, an ordinary reader gets no rows and an administrator the 403 |
 | `--dialect` `<snowflake|bigquery>` |  | Workspace SQL dialect; must match the project backend (default: left out of the policy) |
 | `--scope` `<targeted|organization>` |  | targeted (default): the owning project plus --target-project grants. organization: EVERY project of the organization -- an explicit, organization-admin-only choice, gated as destructive. |
