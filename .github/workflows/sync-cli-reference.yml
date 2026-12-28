@@ -34,9 +34,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: "Checkout"
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name: "Setup Node.js"
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: "22"
       - name: "Fetch newest command reference"
@@ -84,7 +84,7 @@ jobs:
           esac
           { echo 'report<<KBEOF'; cat /tmp/report.txt; echo 'KBEOF'; } >> "$GITHUB_OUTPUT"
       - name: "Create pull request"
-        uses: peter-evans/create-pull-request@v7
+        uses: peter-evans/create-pull-request@v8
         with:
           add-paths: _data/cli/command-reference.md
           branch: sync/cli-command-reference
