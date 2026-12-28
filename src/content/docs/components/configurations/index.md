@@ -1,6 +1,6 @@
 ---
 title: Create and manage configurations
-lastUpdated: 2026-12-09
+lastUpdated: 2026-12-22
 slug: 'components/configurations'
 search_keywords: [undo, undo change]
 sidebar:

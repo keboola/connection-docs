@@ -1,6 +1,6 @@
 ---
 title: How kbagent works
-lastUpdated: 2026-11-23
+lastUpdated: 2026-12-16
 slug: 'cli/concepts'
 sidebar:
   label: How It Works

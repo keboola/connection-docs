@@ -1,6 +1,6 @@
 ---
 title: Kai Python Client
-lastUpdated: 2026-11-26
+lastUpdated: 2026-12-17
 description: 'Install and use the Kai Python Client, an async library and command-line tool for the Kai API, and integrate Kai into apps or use it with Claude Code.'
 slug: 'kai/python-client'
 ---

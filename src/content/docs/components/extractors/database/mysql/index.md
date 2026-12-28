@@ -1,6 +1,6 @@
 ---
 title: MySQL
-lastUpdated: 2026-11-30
+lastUpdated: 2026-12-17
 slug: 'components/extractors/database/mysql'
 description: 'Sync MySQL, MariaDB or Aurora data into Keboola with the query-based connector or log-based CDC, and set up the user, binlog and GTIDs that CDC needs.'
 redirect_from:

@@ -1,6 +1,6 @@
 ---
 title: Keboola Support
-lastUpdated: 2026-11-30
+lastUpdated: 2026-12-15
 description: 'Get help from Keboola support from inside your project, control support users'' access to it, and what to do if you are locked out of Keboola.'
 slug: 'management/support'
 ---

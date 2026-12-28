@@ -1,6 +1,6 @@
 ---
 title: Logging Specification
-lastUpdated: 2026-11-18
+lastUpdated: 2026-12-22
 description: 'Display events to Keboola end-users from your component, through standard output and standard error or a Graylog GELF logger.'
 slug: 'extend/common-interface/logging'
 search_keywords: [logs]
