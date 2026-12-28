@@ -1,6 +1,6 @@
 ---
 title: Project Users
-lastUpdated: 2026-11-30
+lastUpdated: 2026-12-22
 description: Invite users to a project, give them a role, change or remove their access, and set up sign-in with Google or multi-factor authentication.
 slug: 'management/project/users'
 search_keywords: [permissions, user permissions, roles, read only role, invite colleague]

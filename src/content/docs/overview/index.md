@@ -1,6 +1,6 @@
 ---
 title: Keboola Overview
-lastUpdated: 2026-11-30
+lastUpdated: 2026-12-15
 slug: 'overview'
 description: "What Keboola is and how its parts fit together: deployment options, architecture, governance, extending the platform, and the terms you meet everywhere, including stacks, jobs, tokens and the APIs."
 redirect_from:

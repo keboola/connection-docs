@@ -1,6 +1,6 @@
 ---
 title: Notifications
-lastUpdated: 2026-11-18
+lastUpdated: 2026-12-15
 description: 'The notification types for flows, jobs, apps, and credit usage, how to set up flow, job, and app notifications, and how webhook delivery works.'
 slug: 'management/notifications'
 ---

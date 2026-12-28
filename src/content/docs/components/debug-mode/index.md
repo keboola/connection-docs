@@ -1,6 +1,6 @@
 ---
 title: Debug mode
-lastUpdated: 2026-11-30
+lastUpdated: 2026-12-09
 slug: 'components/debug-mode'
 sidebar:
   label: Debug Mode

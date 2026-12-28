@@ -1,6 +1,6 @@
 ---
 title: Management
-lastUpdated: 2026-11-30
+lastUpdated: 2026-12-15
 description: 'Overview of managing a Keboola project: data governance and jobs, user types, project status and deletion, support, and the maintenance window.'
 slug: 'management'
 redirect_from:

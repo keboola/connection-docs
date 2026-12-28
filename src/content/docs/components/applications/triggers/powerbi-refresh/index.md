@@ -1,6 +1,6 @@
 ---
 title: Power BI Refresh
-lastUpdated: 2026-11-30
+lastUpdated: 2026-12-09
 description: 'Refresh Power BI datasets at the end of a flow: authorize, find the dataset ID, and create one configuration per Power BI workspace.'
 slug: 'components/applications/triggers/powerbi-refresh'
 ---
